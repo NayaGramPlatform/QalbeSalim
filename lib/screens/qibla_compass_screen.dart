@@ -4,23 +4,28 @@ import 'package:flutter/material.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 
-class QiblaCity {
+class _CityCoord {
   final String nameBn;
   final double lat;
   final double lon;
-  const QiblaCity(this.nameBn, this.lat, this.lon);
+  const _CityCoord(this.nameBn, this.lat, this.lon);
 }
 
-const List<QiblaCity> kOfflineCities = [
-  QiblaCity('ঢাকা', 23.8103, 90.4125),
-  QiblaCity('চট্টগ্রাম', 22.3569, 91.7832),
-  QiblaCity('সিলেট', 24.8949, 91.8687),
-  QiblaCity('খুলনা', 22.8456, 89.5403),
-  QiblaCity('রাজশাহী', 24.3745, 88.6042),
-  QiblaCity('রংপুর', 25.7439, 89.2752),
-  QiblaCity('বরিশাল', 22.7010, 90.3535),
-  QiblaCity('লন্ডন', 51.5074, -0.1278),
-  QiblaCity('নিউ ইয়র্ক', 40.7128, -74.0060),
+const List<_CityCoord> _kCities = [
+  _CityCoord('ঢাকা', 23.8103, 90.4125),
+  _CityCoord('চট্টগ্রাম', 22.3569, 91.7832),
+  _CityCoord('সিলেট', 24.8949, 91.8687),
+  _CityCoord('রাজশাহী', 24.3745, 88.6042),
+  _CityCoord('খুলনা', 22.8456, 89.5403),
+  _CityCoord('বরিশাল', 22.7010, 90.3535),
+  _CityCoord('রংপুর', 25.7439, 89.2752),
+  _CityCoord('ময়মনসিংহ', 24.7471, 90.4203),
+  _CityCoord('কুমিল্লা', 23.4607, 91.1809),
+  _CityCoord('কক্সবাজার', 21.4272, 92.0058),
+  _CityCoord('কলকাতা', 22.5726, 88.3639),
+  _CityCoord('রিয়াদ', 24.7136, 46.6753),
+  _CityCoord('মদিনা', 24.5247, 39.5692),
+  _CityCoord('লন্ডন', 51.5072, -0.1276),
 ];
 
 class QiblaCompassScreen extends StatefulWidget {
@@ -31,29 +36,55 @@ class QiblaCompassScreen extends StatefulWidget {
 }
 
 class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
-  QiblaCity _city = kOfflineCities.first;
-  double _qiblaBearing = 277.6;
-  double _deviceAzimuth = 0.0;
-  bool _hasLiveSensor = false;
   StreamSubscription<double>? _sub;
+  _CityCoord _city = _kCities[0];
+  double _qiblaBearing = 277.6;
+  double _sensorHeading = 0.0;
+  double _manualHeading = 0.0;
+  bool _hasSensor = false;
+  bool _manualMode = false;
+  bool _wasAligned = false;
 
   @override
   void initState() {
     super.initState();
     _loadBearing();
-    _sub = QalbeNativeBridge.compassAzimuthStream().listen((deg) {
-      if (!mounted) return;
-      setState(() {
-        _deviceAzimuth = deg;
-        _hasLiveSensor = true;
-      });
-    });
+    _startCompassStream();
+  }
+
+  void _startCompassStream() {
+    _sub?.cancel();
+    _sub = QalbeNativeBridge.compassAzimuthStream().listen(
+      (deg) {
+        if (!mounted || deg.isNaN || deg.isInfinite) return;
+        setState(() {
+          _sensorHeading = deg;
+          _hasSensor = true;
+        });
+        _checkAlignmentFeedback();
+      },
+      onError: (_) {},
+    );
   }
 
   Future<void> _loadBearing() async {
     final b = await QalbeNativeBridge.getQiblaBearing(lat: _city.lat, lon: _city.lon);
     if (!mounted) return;
     setState(() => _qiblaBearing = b);
+  }
+
+  double get _activeHeading => _manualMode ? _manualHeading : _sensorHeading;
+
+  double get _deltaToQibla => (_qiblaBearing - _activeHeading + 540.0) % 360.0 - 180.0;
+
+  void _checkAlignmentFeedback() {
+    final aligned = _deltaToQibla.abs() <= 6.0;
+    if (aligned && !_wasAligned) {
+      _wasAligned = true;
+      QalbeNativeBridge.vibrate('taqwa_shield');
+    } else if (!aligned && _deltaToQibla.abs() > 12.0) {
+      _wasAligned = false;
+    }
   }
 
   @override
@@ -64,156 +95,228 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final relativeAngle = (_qiblaBearing - _deviceAzimuth + 360) % 360;
-    final aligned = relativeAngle < 8 || relativeAngle > 352;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final heading = _activeHeading;
+    final delta = _deltaToQibla;
+    final isAligned = delta.abs() <= 6.0;
+    final dialAngleRad = -heading * math.pi / 180.0;
+    final qiblaNeedleRad = (_qiblaBearing - heading) * math.pi / 180.0;
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(gradient: QalbePalette.shieldBgGradient),
-        child: SafeArea(
+      appBar: AppBar(
+        title: Text('কিবলা কম্পাস (১০০% অফলাইন)', style: qalbeBnStyle(fontWeight: FontWeight.w700)),
+        actions: [
+          IconButton(
+            onPressed: () {
+              QalbeNativeBridge.playSound('toggle');
+              setState(() {
+                _manualMode = !_manualMode;
+                if (!_manualMode) _startCompassStream();
+              });
+            },
+            icon: Icon(_manualMode ? Icons.sensors_rounded : Icons.tune_rounded),
+            tooltip: _manualMode ? 'লাইভ সেন্সর চালু করুন' : 'ম্যানুয়াল ডায়াল',
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Row(
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: qalbeCardDecoration(isDark),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      style: IconButton.styleFrom(backgroundColor: Colors.white.withValues(alpha: 0.12)),
-                      icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'আপনার শহর (অফলাইন ক্যালকুলেশন)',
+                          style: qalbeBnStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                          ),
+                        ),
+                        Text(
+                          'কিবলা: ${toBnDigits(_qiblaBearing.toStringAsFixed(1))}°',
+                          style: qalbeBnStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: QalbePalette.emerald,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'কিবলা কম্পাস (১০০% অফলাইন)',
-                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            'Native Java SensorManager · পবিত্র কাবা শরীফ',
-                            style: TextStyle(color: Color(0xFF93C5FD), fontSize: 12),
-                          ),
-                        ],
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 36,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: _kCities.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 8),
+                        itemBuilder: (_, idx) {
+                          final c = _kCities[idx];
+                          final selected = c.nameBn == _city.nameBn;
+                          return InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () {
+                              QalbeNativeBridge.vibrate('tasbih_tick');
+                              setState(() => _city = c);
+                              _loadBearing();
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: selected
+                                    ? QalbePalette.emerald
+                                    : (isDark ? const Color(0xFF102447) : const Color(0xFFEAF3FC)),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                c.nameBn,
+                                style: qalbeBnStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: selected
+                                      ? Colors.white
+                                      : (isDark ? Colors.white : QalbePalette.deepSapphire),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(
-                height: 44,
-                child: ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: kOfflineCities.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 8),
-                  itemBuilder: (_, idx) {
-                    final c = kOfflineCities[idx];
-                    final selected = c.nameBn == _city.nameBn;
-                    return GestureDetector(
-                      onTap: () {
-                        QalbeNativeBridge.vibrate('tasbih_tick');
-                        setState(() => _city = c);
-                        _loadBearing();
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                        decoration: BoxDecoration(
-                          gradient: selected ? QalbePalette.primaryBtnGradient : null,
-                          color: selected ? null : Colors.white.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: selected ? QalbePalette.brightCyan : Colors.white.withValues(alpha: 0.18),
-                          ),
-                        ),
-                        child: Text(
-                          c.nameBn,
-                          style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  gradient: isAligned
+                      ? QalbePalette.primaryBtnGradient
+                      : QalbePalette.sapphireGradient,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      isAligned ? Icons.verified_rounded : Icons.explore_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        isAligned
+                            ? 'মাশাআল্লাহ! আপনি এখন সঠিক কিবলামুখী আছেন (কাবা শরিফ)'
+                            : delta > 0
+                                ? 'ফোনটি ডানে ${toBnDigits(delta.abs().round())}° ঘোরান'
+                                : 'ফোনটি বামে ${toBnDigits(delta.abs().round())}° ঘোরান',
+                        style: qalbeBnStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 22),
               Container(
-                width: 280,
-                height: 280,
+                width: 270,
+                height: 270,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
-                    colors: [
-                      aligned
-                          ? QalbePalette.emerald.withValues(alpha: 0.35)
-                          : QalbePalette.royalBlue.withValues(alpha: 0.25),
-                      const Color(0xFF061630),
-                    ],
+                    colors: isAligned
+                        ? [const Color(0xFF064E3B), const Color(0xFF06204A)]
+                        : [const Color(0xFF0B3A75), const Color(0xFF040D1E)],
                   ),
                   border: Border.all(
-                    color: aligned ? const Color(0xFF34D399) : QalbePalette.brightCyan,
-                    width: 3,
+                    color: isAligned ? QalbePalette.emerald : QalbePalette.brightCyan,
+                    width: isAligned ? 4.5 : 2.5,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: (aligned ? QalbePalette.emerald : QalbePalette.cyan).withValues(alpha: 0.35),
-                      blurRadius: 32,
-                      spreadRadius: 4,
+                      color: (isAligned ? QalbePalette.emerald : QalbePalette.cyan)
+                          .withValues(alpha: 0.35),
+                      blurRadius: 28,
+                      spreadRadius: 2,
                     ),
                   ],
                 ),
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
+                    Positioned(
+                      top: 6,
+                      child: Icon(
+                        Icons.arrow_drop_down_rounded,
+                        color: isAligned ? const Color(0xFF6EE7B7) : Colors.amberAccent,
+                        size: 28,
+                      ),
+                    ),
                     Transform.rotate(
-                      angle: -_deviceAzimuth * math.pi / 180.0,
-                      child: const SizedBox(
-                        width: 248,
-                        height: 248,
+                      angle: dialAngleRad,
+                      child: SizedBox(
+                        width: 230,
+                        height: 230,
                         child: Stack(
+                          alignment: Alignment.center,
                           children: [
-                            Align(
-                              alignment: Alignment.topCenter,
-                              child: Text('উ', style: TextStyle(color: Color(0xFF67E8F9), fontWeight: FontWeight.w800, fontSize: 16)),
+                            Positioned(
+                              top: 8,
+                              child: Text('উত্তর (N)',
+                                  style: qalbeBnStyle(
+                                      color: Colors.redAccent,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700)),
                             ),
-                            Align(
-                              alignment: Alignment.bottomCenter,
-                              child: Text('দ', style: TextStyle(color: Colors.white60, fontWeight: FontWeight.w700)),
+                            Positioned(
+                              bottom: 8,
+                              child: Text('দক্ষিণ (S)',
+                                  style: qalbeBnStyle(color: Colors.white70, fontSize: 11)),
                             ),
-                            Align(
-                              alignment: Alignment.centerRight,
-                              child: Text('পূ', style: TextStyle(color: Colors.white60, fontWeight: FontWeight.w700)),
+                            Positioned(
+                              right: 6,
+                              child: Text('পূর্ব',
+                                  style: qalbeBnStyle(color: Colors.white70, fontSize: 11)),
                             ),
-                            Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text('প', style: TextStyle(color: Colors.white60, fontWeight: FontWeight.w700)),
+                            Positioned(
+                              left: 6,
+                              child: Text('পশ্চিম',
+                                  style: qalbeBnStyle(color: Colors.white70, fontSize: 11)),
                             ),
                           ],
                         ),
                       ),
                     ),
                     Transform.rotate(
-                      angle: relativeAngle * math.pi / 180.0,
+                      angle: qiblaNeedleRad,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
-                            padding: const EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(7),
                             decoration: BoxDecoration(
-                              gradient: QalbePalette.primaryBtnGradient,
+                              color: isAligned ? QalbePalette.emerald : const Color(0xFF10B981),
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: QalbePalette.brightCyan.withValues(alpha: 0.55),
-                                  blurRadius: 16,
-                                ),
-                              ],
+                              border: Border.all(color: Colors.white, width: 2),
                             ),
-                            child: const Icon(Icons.mosque_rounded, color: Colors.white, size: 22),
+                            child: const Icon(Icons.mosque_rounded, color: Colors.white, size: 20),
                           ),
                           Container(
-                            width: 5,
-                            height: 76,
+                            width: 4,
+                            height: 68,
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
                                 begin: Alignment.topCenter,
@@ -223,57 +326,91 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
-                          const SizedBox(height: 58),
+                          const SizedBox(height: 54),
                         ],
                       ),
                     ),
                     Container(
-                      width: 16,
-                      height: 16,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      width: 68,
+                      height: 68,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF061630),
                         shape: BoxShape.circle,
+                        border: Border.all(color: QalbePalette.brightCyan, width: 2),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${toBnDigits(heading.round())}°',
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            _manualMode ? 'ম্যানুয়াল' : (_hasSensor ? 'লাইভ' : 'অপেক্ষা'),
+                            style: qalbeBnStyle(
+                              color: _hasSensor && !_manualMode
+                                  ? const Color(0xFF6EE7B7)
+                                  : Colors.amberAccent,
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
-                ),
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: qalbeCardDecoration(isDark),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      aligned ? 'আলহামদুলিল্লাহ! কিবলার দিক মিলেছে' : '${_city.nameBn} থেকে কাবা শরীফের কোণ',
-                      style: TextStyle(
-                        color: aligned ? const Color(0xFF34D399) : Colors.white,
-                        fontSize: 16,
+                      _manualMode
+                          ? 'ম্যানুয়াল কম্পাস ডায়াল চালু আছে'
+                          : (_hasSensor
+                              ? 'লাইভ ম্যাগনেটোমিটার সেন্সর সক্রিয়'
+                              : 'সেন্সর খুঁজছে — নিচে ম্যানুয়াল ডায়াল ব্যবহার করুন'),
+                      style: qalbeBnStyle(
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      '${toBnDigits(_qiblaBearing.toStringAsFixed(1))}° (উত্তর থেকে ঘড়ির কাঁটার দিকে)',
-                      style: const TextStyle(color: Color(0xFF67E8F9), fontSize: 15, fontWeight: FontWeight.w600),
+                    const SizedBox(height: 8),
+                    Slider(
+                      value: heading.clamp(0.0, 359.0),
+                      min: 0,
+                      max: 359,
+                      activeColor: QalbePalette.emerald,
+                      onChanged: (val) {
+                        setState(() {
+                          _manualMode = true;
+                          _manualHeading = val;
+                        });
+                        _checkAlignmentFeedback();
+                      },
                     ),
-                    const SizedBox(height: 6),
                     Text(
-                      _hasLiveSensor
-                          ? 'লাইভ সেন্সর সক্রিয় · বর্তমান মুখ: ${toBnDigits(_deviceAzimuth.toStringAsFixed(0))}°'
-                          : 'ফোনটি সমতলে ধরে ৮-আকৃতিতে হালকা ঘোরান (অথবা উপরের কোণ অনুসরণ করুন)',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Color(0xFFBFDBFE), fontSize: 12),
+                      'টিপস: ফোনটি সমতল রেখে ∞ (আট) আকৃতিতে ২–৩ বার ঘোরান। ফোনে সেন্সর না থাকলে উত্তর দিক ঠিক করে উপরের স্লাইডার ঘুরিয়ে ${_city.nameBn}-এর কিবলা (${toBnDigits(_qiblaBearing.toStringAsFixed(1))}°) দেখে নিন।',
+                      style: qalbeBnStyle(
+                        fontSize: 11.5,
+                        height: 1.5,
+                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const Spacer(),
             ],
           ),
         ),

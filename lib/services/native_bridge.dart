@@ -1,12 +1,61 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class QalbeNativeBridge {
   static const MethodChannel _channel = MethodChannel('org.nayagram.qalbesalim/native');
   static const EventChannel _compassChannel = EventChannel('org.nayagram.qalbesalim/compass');
+  static const String _soundPrefKey = 'qalbe_sound_enabled';
 
-  static Future<void> vibrate(String pattern) async {
+  static bool _soundEnabled = true;
+
+  static bool get isSoundEnabled => _soundEnabled;
+
+  static Future<bool> initSoundPref() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _soundEnabled = prefs.getBool(_soundPrefKey) ?? true;
+      await _channel.invokeMethod('setSoundEnabled', {'enabled': _soundEnabled});
+    } catch (_) {}
+    return _soundEnabled;
+  }
+
+  static Future<void> setSoundEnabled(bool enabled) async {
+    _soundEnabled = enabled;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_soundPrefKey, enabled);
+      await _channel.invokeMethod('setSoundEnabled', {'enabled': enabled});
+    } catch (_) {}
+    if (enabled) {
+      await playSound('toggle');
+    }
+  }
+
+  static Future<void> playSound([String type = 'click']) async {
+    if (!_soundEnabled) return;
+    try {
+      final ok = await _channel.invokeMethod<bool>('playSound', {'type': type});
+      if (ok != true) {
+        await SystemSound.play(SystemSoundType.click);
+      }
+    } catch (_) {
+      try {
+        await SystemSound.play(SystemSoundType.click);
+      } catch (_) {}
+    }
+  }
+
+  static Future<void> vibrate(String pattern, {bool withSound = true}) async {
+    if (withSound && _soundEnabled) {
+      final soundType = pattern == 'tasbih_complete' || pattern == 'victory'
+          ? 'complete'
+          : pattern == 'taqwa_shield'
+              ? 'qibla'
+              : 'tasbih';
+      unawaited(playSound(soundType));
+    }
     try {
       await _channel.invokeMethod('vibratePattern', {'pattern': pattern});
     } catch (_) {

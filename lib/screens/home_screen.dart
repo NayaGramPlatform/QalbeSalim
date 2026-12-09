@@ -216,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 10),
                             ],
                           ),
-                          child: Image.asset('assets/images/qalbe_salim_logo.png', fit: BoxFit.contain),
+                          child: ClipOval(child: Image.asset('assets/images/qalbe_salim_logo.png', fit: BoxFit.cover)),
                         ),
                         const SizedBox(width: 12),
                         const Expanded(
@@ -362,9 +362,9 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             _quickTile(
-              title: 'গোপন ডায়েরি ও লক',
-              sub: 'PIN + FLAG_SECURE',
-              icon: Icons.lock_rounded,
+              title: 'নাম, সন্তান ও দাম্পত্য',
+              sub: 'কোরআন, হাদিস ও বিজ্ঞান',
+              icon: Icons.favorite_rounded,
               colors: const [Color(0xFF6D28D9), Color(0xFF2563EB)],
               isDark: isDark,
               onTap: () {

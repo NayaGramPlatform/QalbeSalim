@@ -14,6 +14,19 @@ public class MainActivity extends FlutterFragmentActivity {
     private QalbeNativeEngine nativeEngine;
     private volatile EventChannel.EventSink activeCompassSink;
 
+    private void attachCompassStream(EventChannel.EventSink events) {
+        if (nativeEngine == null || events == null) return;
+        nativeEngine.startCompass(degrees -> runOnUiThread(() -> {
+            EventChannel.EventSink sink = activeCompassSink;
+            if (sink == events && sink != null && !isFinishing() && !isDestroyed()) {
+                try {
+                    sink.success(degrees);
+                } catch (Throwable ignored) {
+                }
+            }
+        }));
+    }
+
     @Override
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
@@ -22,14 +35,21 @@ public class MainActivity extends FlutterFragmentActivity {
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), METHOD_CHANNEL)
                 .setMethodCallHandler((call, result) -> {
                     try {
-                        if (nativeEngine == null) {
-                            result.success(false);
-                            return;
-                        }
                         switch (call.method) {
                             case "vibratePattern": {
                                 String pattern = call.argument("pattern");
                                 result.success(nativeEngine.triggerHapticPattern(pattern));
+                                break;
+                            }
+                            case "playSound": {
+                                String type = call.argument("type");
+                                result.success(nativeEngine.playSound(type));
+                                break;
+                            }
+                            case "setSoundEnabled": {
+                                Boolean enabled = call.argument("enabled");
+                                nativeEngine.setSoundEnabled(enabled == null || enabled);
+                                result.success(true);
                                 break;
                             }
                             case "setScreenSecure": {
@@ -38,11 +58,11 @@ public class MainActivity extends FlutterFragmentActivity {
                                 break;
                             }
                             case "getQiblaBearing": {
-                                Object latObj = call.argument("lat");
-                                Object lonObj = call.argument("lon");
-                                double safeLat = (latObj instanceof Number) ? ((Number) latObj).doubleValue() : 23.8103;
-                                double safeLon = (lonObj instanceof Number) ? ((Number) lonObj).doubleValue() : 90.4125;
-                                result.success(nativeEngine.calculateQiblaBearing(safeLat, safeLon));
+                                Number lat = call.argument("lat");
+                                Number lon = call.argument("lon");
+                                double latVal = lat != null ? lat.doubleValue() : 23.8103;
+                                double lonVal = lon != null ? lon.doubleValue() : 90.4125;
+                                result.success(nativeEngine.computeQiblaBearing(latVal, lonVal));
                                 break;
                             }
                             case "showLocalNotification": {
@@ -72,17 +92,7 @@ public class MainActivity extends FlutterFragmentActivity {
                     @Override
                     public void onListen(Object arguments, EventChannel.EventSink events) {
                         activeCompassSink = events;
-                        if (nativeEngine != null) {
-                            nativeEngine.startCompass(degrees -> runOnUiThread(() -> {
-                                EventChannel.EventSink sink = activeCompassSink;
-                                if (sink == events && sink != null && !isFinishing() && !isDestroyed()) {
-                                    try {
-                                        sink.success(degrees);
-                                    } catch (Throwable ignored) {
-                                    }
-                                }
-                            }));
-                        }
+                        attachCompassStream(events);
                     }
 
                     @Override
@@ -98,9 +108,25 @@ public class MainActivity extends FlutterFragmentActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        activeCompassSink = null;
         if (nativeEngine != null) {
             nativeEngine.stopCompass();
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (activeCompassSink != null) {
+            attachCompassStream(activeCompassSink);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        activeCompassSink = null;
+        if (nativeEngine != null) {
+            nativeEngine.shutdown();
+        }
+        super.onDestroy();
     }
 }
