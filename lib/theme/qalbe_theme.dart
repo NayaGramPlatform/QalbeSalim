@@ -208,3 +208,50 @@ TextStyle qalbeArabicStyle({
     fontFamilyFallback: const ['Noto Naskh Arabic', 'Droid Arabic Naskh', 'serif'],
   );
 }
+
+
+/// 100% Offline Tabular Islamic (Hijri) Calendar Date in Bengali
+String computeHijriDateBn(DateTime date) {
+  const monthsBn = [
+    'মুহাররম',
+    'সফর',
+    'রবিউল আউয়াল',
+    'রবিউস সানি',
+    'জুমাদাল উলা',
+    'জুমাদাস সানি',
+    'রজব',
+    'শাবান',
+    'রমজান',
+    'শাওয়াল',
+    'জিলকদ',
+    'জিলহজ',
+  ];
+  int day = date.day;
+  int month = date.month;
+  int year = date.year;
+  if (month < 3) {
+    year -= 1;
+    month += 12;
+  }
+  final int a = year ~/ 100;
+  final int b = 2 - a + (a ~/ 4);
+  final int jd = (365.25 * (year + 4716)).floor() +
+      (30.6001 * (month + 1)).floor() +
+      day +
+      b -
+      1524;
+  int l = jd - 1948440 + 10632;
+  final int n = (l - 1) ~/ 10631;
+  l = l - 10631 * n + 354;
+  final int j = ((10985 - l) ~/ 5316) * ((50 * l) ~/ 17719) +
+      (l ~/ 5670) * ((43 * l) ~/ 15238);
+  l = l -
+      ((30 - j) ~/ 15) * ((17719 * j) ~/ 50) -
+      (j ~/ 16) * ((15238 * j) ~/ 43) +
+      29;
+  final int hMonth = (24 * l) ~/ 709;
+  final int hDay = l - (709 * hMonth) ~/ 24;
+  final int hYear = 30 * n + j - 30;
+  final String mName = monthsBn[(hMonth - 1).clamp(0, 11)];
+  return '${toBnDigits(hDay)} $mName ${toBnDigits(hYear)} হিজরি';
+}

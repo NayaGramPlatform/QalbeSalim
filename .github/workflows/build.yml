@@ -42,10 +42,12 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           STORE_PASSWORD_QS: ${{ secrets.STORE_PASSWORD_QS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -z "${KEYSTORE_BASE64}" ] || [ -z "${KEY_ALIAS}" ] || [ -z "${STORE_PASSWORD_QS}" ]; then
-            echo "::error::Missing required keystore secrets (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD_QS)."
+          EFFECTIVE_STORE_PASS="${STORE_PASSWORD_QS:-${STORE_PASSWORD}}"
+          if [ -z "${KEYSTORE_BASE64}" ] || [ -z "${KEY_ALIAS}" ] || [ -z "${EFFECTIVE_STORE_PASS}" ]; then
+            echo "::error::Missing required keystore secrets (KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD_QS / STORE_PASSWORD)."
             exit 1
           fi
           KEYSTORE_PATH="${RUNNER_TEMP}/qalbesalim-release.jks"
@@ -54,7 +56,7 @@ jobs:
             -keystore "${KEYSTORE_PATH}" \
             -storetype JKS \
             -alias "${KEY_ALIAS}" \
-            -storepass "${STORE_PASSWORD_QS}" > /dev/null
+            -storepass "${EFFECTIVE_STORE_PASS}" > /dev/null
           echo "Verified permanent Play Store JKS keystore!"
 
       - name: Prepare Android Module & Gradle Wrapper
@@ -79,8 +81,8 @@ jobs:
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/qalbesalim-release.jks
           RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          RELEASE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD_QS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.STORE_PASSWORD_QS }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD_QS || secrets.STORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.STORE_PASSWORD || secrets.STORE_PASSWORD_QS }}
         run: |
           set -euo pipefail
           flutter build appbundle --release \
