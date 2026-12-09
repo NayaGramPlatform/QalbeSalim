@@ -1,0 +1,154 @@
+name: Qalbe Salim Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Signed Qalbe Salim AAB & APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Flutter Stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Load Version Metadata & Run Python Privacy Audit
+        id: meta
+        run: |
+          source version.properties
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_slug=${VERSION_SLUG}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "release_tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_tag=v${VERSION_SLUG}-b${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          fi
+          python3 tools/build_content_engine.py
+
+      - name: Decode & Verify Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STORE_PASSWORD_QS: ${{ secrets.STORE_PASSWORD_QS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64}" ]; then
+            echo "::error::Secret KEYSTORE_BASE64 is empty or not configured."
+            exit 1
+          fi
+          if [ -z "${KEY_ALIAS}" ]; then
+            echo "::error::Secret KEY_ALIAS is empty or not configured."
+            exit 1
+          fi
+          if [ -z "${STORE_PASSWORD_QS}" ]; then
+            echo "::error::Secret STORE_PASSWORD_QS is empty or not configured."
+            exit 1
+          fi
+
+          KEYSTORE_PATH="${RUNNER_TEMP}/qalbesalim-release.jks"
+          printf '%s' "${KEYSTORE_BASE64}" | tr -d '\r\n ' | base64 --decode > "${KEYSTORE_PATH}"
+
+          if [ ! -s "${KEYSTORE_PATH}" ]; then
+            echo "::error::Decoded keystore file is empty."
+            exit 1
+          fi
+
+          echo "Verifying JKS keystore alias with keytool..."
+          keytool -list \
+            -keystore "${KEYSTORE_PATH}" \
+            -storetype JKS \
+            -alias "${KEY_ALIAS}" \
+            -storepass "${STORE_PASSWORD_QS}" > /dev/null
+          echo "Keystore verified successfully (JKS alias present)."
+
+      - name: Prepare Android Module & Gradle Wrapper
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/qs_scaffold
+          flutter create --platforms=android --org org.nayagram --project-name qalbe_salim /tmp/qs_scaffold
+          cp -rn /tmp/qs_scaffold/android/* android/ || true
+          rm -rf android/app/src/main/kotlin
+          sed -i 's/applicationId = .*/applicationId = "org.nayagram.qalbesalim"/' android/app/build.gradle.kts
+          sed -i 's/namespace = .*/namespace = "org.nayagram.qalbesalim"/' android/app/build.gradle.kts
+          sed -i "s/versionName = .*/versionName = \"${{ steps.meta.outputs.version_name }}\"/" android/app/build.gradle.kts
+          python3 tools/patch_gradle_signing.py
+          chmod +x android/gradlew
+
+      - name: Get Flutter Dependencies & Analyze
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+
+      - name: Build Signed Release AAB & APK
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/qalbesalim-release.jks
+          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD_QS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.STORE_PASSWORD_QS }}
+        run: |
+          set -euo pipefail
+          flutter build appbundle --release \
+            --build-name="3.4.5" \
+            --build-number="${{ steps.meta.outputs.version_code }}"
+          flutter build apk --release \
+            --build-name="3.4.5" \
+            --build-number="${{ steps.meta.outputs.version_code }}"
+
+          mkdir -p release_out
+          cp build/app/outputs/bundle/release/app-release.aab "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.aab"
+          cp build/app/outputs/flutter-apk/app-release.apk "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.apk"
+
+          jarsigner -verify "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.aab"
+          jarsigner -verify "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.apk"
+          ls -lh release_out/
+
+      - name: Upload Signed Release Artifacts (AAB + APK)
+        uses: actions/upload-artifact@v4
+        with:
+          name: QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Signed-Release
+          path: |
+            release_out/*.aab
+            release_out/*.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.release_tag }}
+          name: "Qalbe Salim v${{ steps.meta.outputs.version_name }} (Play Store Signed)"
+          draft: false
+          prerelease: false
+          body: |
+            ## Qalbe Salim v${{ steps.meta.outputs.version_name }} (`org.nayagram.qalbesalim`)
+            **ক্বালবে সালীম — প্রশান্ত হৃদয়ের সঙ্গী** · ১০০% অফলাইন, বিজ্ঞাপনমুক্ত ও ক্র্যাশ-ফ্রি রিলিজ।
+
+            - **Build Code:** `${{ steps.meta.outputs.version_code }}`
+            - **Signing:** Permanent Play Store Release JKS (`QalbeSalimNG_QSKey`)
+            - **Verified:** `jarsigner -verify` passed for both AAB & APK.
+          files: |
+            release_out/*.aab
+            release_out/*.apk
+
+      - name: Cleanup Keystore from Runner Temp
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/qalbesalim-release.jks"
