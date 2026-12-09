@@ -39,7 +39,7 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             echo "release_tag=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
           else
-            echo "release_tag=v${VERSION_SLUG}-b${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "release_tag=v${VERSION_SLUG}-b$(printf "%03d" "${GITHUB_RUN_NUMBER}")" >> "$GITHUB_OUTPUT"
           fi
           python3 tools/build_content_engine.py
 
@@ -86,6 +86,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/qs_scaffold
           flutter create --platforms=android --org org.nayagram --project-name qalbe_salim /tmp/qs_scaffold
+          rm -rf /tmp/qs_scaffold/android/app/src/main/res/mipmap-* /tmp/qs_scaffold/android/app/src/main/res/drawable /tmp/qs_scaffold/android/app/src/main/res/drawable-v21
           cp -rn /tmp/qs_scaffold/android/* android/ || true
           rm -rf android/app/src/main/kotlin
           sed -i 's/applicationId = .*/applicationId = "org.nayagram.qalbesalim"/' android/app/build.gradle.kts
@@ -137,6 +138,7 @@ jobs:
           name: "Qalbe Salim v${{ steps.meta.outputs.version_name }} (Play Store Signed)"
           draft: false
           prerelease: false
+          make_latest: true
           body: |
             ## Qalbe Salim v${{ steps.meta.outputs.version_name }} (`org.nayagram.qalbesalim`)
             **ক্বালবে সালীম — প্রশান্ত হৃদয়ের সঙ্গী** · ১০০% অফলাইন, বিজ্ঞাপনমুক্ত ও ক্র্যাশ-ফ্রি রিলিজ।

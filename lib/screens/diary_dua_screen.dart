@@ -73,14 +73,18 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     final p = await SharedPreferences.getInstance();
     await p.setString('qalbe_diary_json', jsonEncode(updated));
     _titleCtrl.clear();
+    QalbeNativeBridge.playSound('complete');
     _bodyCtrl.clear();
+    if (!mounted) return;
     setState(() => _entries = updated);
   }
 
   Future<void> _deleteEntry(String id) async {
     final updated = _entries.where((e) => e['id'] != id).toList();
     final p = await SharedPreferences.getInstance();
+    QalbeNativeBridge.playSound('click');
     await p.setString('qalbe_diary_json', jsonEncode(updated));
+    if (!mounted) return;
     setState(() => _entries = updated);
   }
 
@@ -93,7 +97,9 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     final digest = sha256.convert(utf8.encode('qalbe_salim_pin::$pin')).toString();
     final p = await SharedPreferences.getInstance();
     await p.setString('qalbe_pin_hash', digest);
+    QalbeNativeBridge.playSound('complete');
     _pinCtrl.clear();
+    if (!mounted) return;
     setState(() {
       _hasPin = true;
       _pinMsg = 'অ্যাপ লক পিন নিরাপদে সংরক্ষিত হয়েছে।';
@@ -103,7 +109,9 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
 
   Future<void> _removePin() async {
     final p = await SharedPreferences.getInstance();
+    QalbeNativeBridge.playSound('click');
     await p.remove('qalbe_pin_hash');
+    if (!mounted) return;
     setState(() {
       _hasPin = false;
       _pinMsg = 'অ্যাপ লক বন্ধ করা হয়েছে।';
@@ -116,6 +124,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     await QalbeNativeBridge.setScreenSecure(enabled);
     final p = await SharedPreferences.getInstance();
     await p.setBool('qalbe_screen_secure', enabled);
+    if (!mounted) return;
     setState(() => _screenSecure = enabled);
   }
 

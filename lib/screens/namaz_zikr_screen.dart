@@ -57,6 +57,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
     QalbeNativeBridge.vibrate(next == preset.$3 ? 'tasbih_complete' : 'tasbih_tick');
     final p = await SharedPreferences.getInstance();
     await p.setInt('qalbe_tasbih_count', next);
+    if (!mounted) return;
     setState(() => _tasbihCount = next);
   }
 
@@ -64,6 +65,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
     QalbeNativeBridge.vibrate('tasbih_tick');
     final p = await SharedPreferences.getInstance();
     await p.setInt('qalbe_tasbih_count', 0);
+    if (!mounted) return;
     setState(() => _tasbihCount = 0);
   }
 
@@ -73,6 +75,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
     QalbeNativeBridge.vibrate(next == z.targetCount ? 'tasbih_complete' : 'tasbih_tick');
     final p = await SharedPreferences.getInstance();
     await p.setInt('qalbe_zikr_${_todayKey}_${z.id}', next);
+    if (!mounted) return;
     setState(() => _zikrCounts[z.id] = next);
   }
 
@@ -183,7 +186,9 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                       onSelected: (_) async {
                         final p = await SharedPreferences.getInstance();
                         await p.setInt('qalbe_tasbih_preset', i);
+                        QalbeNativeBridge.playSound('click');
                         await p.setInt('qalbe_tasbih_count', 0);
+                        if (!mounted) return;
                         setState(() {
                           _presetIdx = i;
                           _tasbihCount = 0;

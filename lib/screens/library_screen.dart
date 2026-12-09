@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
+import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -80,13 +81,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     crossAxisCount: 2,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    childAspectRatio: 1.08,
+                    childAspectRatio: 0.98,
                   ),
                   itemCount: names.length,
                   itemBuilder: (_, idx) {
                     final n = names[idx];
                     return GestureDetector(
                       onTap: () {
+                        QalbeNativeBridge.vibrate('tasbih_tick');
                         Clipboard.setData(ClipboardData(text: '${n.arabic} — ${n.bnName} (${n.meaningBn})'));
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('${n.bnName} কপি হয়েছে')),
@@ -117,6 +119,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             ),
                             Text(
                               n.arabic,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: qalbeArabicStyle(
                                 fontSize: 26,
@@ -127,6 +131,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                               children: [
                                 Text(
                                   n.bnName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
                                 ),
@@ -195,7 +201,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final active = _tab == index;
     return Expanded(
       child: GestureDetector(
-        onTap: () => setState(() => _tab = index),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          setState(() => _tab = index);
+        },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 11),

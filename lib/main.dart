@@ -59,6 +59,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     final nextDark = _themeMode != ThemeMode.dark;
     final p = await SharedPreferences.getInstance();
     await p.setBool('qalbe_dark_mode', nextDark);
+    if (!mounted) return;
     setState(() => _themeMode = nextDark ? ThemeMode.dark : ThemeMode.light);
   }
 

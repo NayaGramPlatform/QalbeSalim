@@ -71,6 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final next = !(_namaz[key] ?? false);
     final p = await SharedPreferences.getInstance();
     await p.setBool('qalbe_namaz_${_todayKey}_$key', next);
+    if (!mounted) return;
     setState(() => _namaz[key] = next);
   }
 
@@ -78,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
     QalbeNativeBridge.vibrate(status == 'won' ? 'victory' : 'tasbih_tick');
     final p = await SharedPreferences.getInstance();
     await p.setString('qalbe_nightly_$_todayKey', status);
+    if (!mounted) return;
     setState(() => _nightlyStatus = status);
   }
 
@@ -88,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     await p.setInt('qalbe_best_days', best);
     await p.setInt('qalbe_streak_start', nowMs);
+    if (!mounted) return;
     setState(() {
       _bestDays = best;
       _streakStartMs = nowMs;
