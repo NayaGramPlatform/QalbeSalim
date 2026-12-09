@@ -17,7 +17,7 @@ def read_version_properties() -> dict:
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
-                props[k.strip()] = v.strip()
+                props[k.strip()] = v.strip().strip('"').strip("'")
     return props
 
 
