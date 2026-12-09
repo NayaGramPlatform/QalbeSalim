@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/app_lock_screen.dart';
 import 'screens/diary_dua_screen.dart';
@@ -10,6 +9,12 @@ import 'theme/qalbe_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+  };
+  WidgetsBinding.instance.platformDispatcher.onError = (Object error, StackTrace stack) {
+    return true;
+  };
   runApp(const QalbeSalimApp());
 }
 
@@ -80,7 +85,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                     const SizedBox(width: 10),
                     Text(
                       'ক্বালবে সালীম',
-                      style: GoogleFonts.hindSiliguri(
+                      style: qalbeBnStyle(
                         fontWeight: FontWeight.w700,
                         color: _themeMode == ThemeMode.dark
                             ? Colors.white

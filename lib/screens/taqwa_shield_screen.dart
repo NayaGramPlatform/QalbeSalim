@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../data/offline_library.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -365,7 +364,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                         Text(
                           ayat.arabic,
                           textAlign: TextAlign.right,
-                          style: GoogleFonts.amiriQuran(color: Colors.white, fontSize: 25, height: 2.0),
+                          style: qalbeArabicStyle(color: Colors.white, fontSize: 25, height: 2.0),
                         ),
                         const SizedBox(height: 8),
                         Text(ayat.pronunciation, style: const TextStyle(color: Color(0xFF34D399), fontWeight: FontWeight.w600)),

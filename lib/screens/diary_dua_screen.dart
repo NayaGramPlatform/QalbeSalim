@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/content_manifest.dart';
 import '../data/offline_library.dart';
@@ -36,9 +35,17 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
     final raw = p.getString('qalbe_diary_json');
-    final list = raw != null
-        ? (jsonDecode(raw) as List).map((e) => Map<String, String>.from(e as Map)).toList()
-        : <Map<String, String>>[];
+    List<Map<String, String>> list = <Map<String, String>>[];
+    if (raw != null && raw.isNotEmpty) {
+      try {
+        list = (jsonDecode(raw) as List)
+            .whereType<Map>()
+            .map((e) => e.map((k, v) => MapEntry(k.toString(), v?.toString() ?? '')))
+            .toList();
+      } catch (_) {
+        list = <Map<String, String>>[];
+      }
+    }
     final secure = p.getBool('qalbe_screen_secure') ?? false;
     if (secure) {
       await QalbeNativeBridge.setScreenSecure(true);
@@ -232,7 +239,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                               Text(
                                 d.arabic,
                                 textAlign: TextAlign.right,
-                                style: GoogleFonts.amiriQuran(
+                                style: qalbeArabicStyle(
                                   fontSize: 23,
                                   color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                                 ),

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:local_auth/local_auth.dart';
 import '../theme/qalbe_theme.dart';
 
@@ -72,7 +71,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                 const SizedBox(height: 18),
                 Text(
                   'ক্বালবে সালীম সুরক্ষিত',
-                  style: GoogleFonts.hindSiliguri(
+                  style: qalbeBnStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,

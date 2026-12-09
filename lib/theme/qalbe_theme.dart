@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class QalbePalette {
   static const deepSapphire = Color(0xFF06204A);
@@ -145,7 +144,7 @@ ThemeData buildQalbeLightTheme() {
     ),
   );
   return base.copyWith(
-    textTheme: GoogleFonts.hindSiliguriTextTheme(base.textTheme).apply(
+    textTheme: base.textTheme.apply(
       bodyColor: QalbePalette.lightInk,
       displayColor: QalbePalette.lightInk,
     ),
@@ -167,9 +166,45 @@ ThemeData buildQalbeDarkTheme() {
     ),
   );
   return base.copyWith(
-    textTheme: GoogleFonts.hindSiliguriTextTheme(base.textTheme).apply(
+    textTheme: base.textTheme.apply(
       bodyColor: QalbePalette.darkInk,
       displayColor: QalbePalette.darkInk,
     ),
+  );
+}
+
+
+/// 100% Offline Bengali / Display TextStyle (zero network font fetching)
+TextStyle qalbeBnStyle({
+  Color? color,
+  double? fontSize,
+  FontWeight? fontWeight,
+  double? height,
+  double? letterSpacing,
+}) {
+  return TextStyle(
+    color: color,
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    height: height,
+    letterSpacing: letterSpacing,
+    fontFamilyFallback: const ['Noto Sans Bengali', 'Roboto', 'sans-serif'],
+  );
+}
+
+/// 100% Offline Quranic Arabic TextStyle (zero network font fetching)
+TextStyle qalbeArabicStyle({
+  Color? color,
+  double? fontSize,
+  FontWeight? fontWeight,
+  double? height,
+}) {
+  return TextStyle(
+    color: color,
+    fontSize: fontSize,
+    fontWeight: fontWeight ?? FontWeight.w500,
+    height: height ?? 2.0,
+    fontFamily: 'serif',
+    fontFamilyFallback: const ['Noto Naskh Arabic', 'Droid Arabic Naskh', 'serif'],
   );
 }

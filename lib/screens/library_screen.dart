@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
 import '../theme/qalbe_theme.dart';
@@ -119,7 +118,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             Text(
                               n.arabic,
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.amiriQuran(
+                              style: qalbeArabicStyle(
                                 fontSize: 26,
                                 color: isDark ? const Color(0xFF67E8F9) : QalbePalette.deepSapphire,
                               ),
@@ -260,7 +259,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           Text(
             arabic,
             textAlign: TextAlign.right,
-            style: GoogleFonts.amiriQuran(
+            style: qalbeArabicStyle(
               fontSize: 24,
               height: 2.0,
               color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
 import '../services/native_bridge.dart';
@@ -196,7 +195,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
               const SizedBox(height: 16),
               Text(
                 preset.$2,
-                style: GoogleFonts.amiriQuran(
+                style: qalbeArabicStyle(
                   fontSize: 30,
                   color: isDark ? const Color(0xFF67E8F9) : QalbePalette.deepEmerald,
                 ),
@@ -293,7 +292,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 Text(
                   z.arabic,
                   textAlign: TextAlign.right,
-                  style: GoogleFonts.amiriQuran(
+                  style: qalbeArabicStyle(
                     fontSize: 22,
                     color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                   ),

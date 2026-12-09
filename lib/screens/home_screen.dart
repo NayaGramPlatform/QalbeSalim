@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
 import '../services/native_bridge.dart';
@@ -241,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       'إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.amiriQuran(color: Colors.white, fontSize: 30, height: 1.95),
+                      style: qalbeArabicStyle(color: Colors.white, fontSize: 30, height: 1.95),
                     ),
                     const SizedBox(height: 6),
                     const Text(
@@ -595,7 +594,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   miracle.arabic,
                   textAlign: TextAlign.right,
-                  style: GoogleFonts.amiriQuran(
+                  style: qalbeArabicStyle(
                     fontSize: 23,
                     color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                   ),
@@ -632,7 +631,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   dailyAyat.arabic,
                   textAlign: TextAlign.right,
-                  style: GoogleFonts.amiriQuran(
+                  style: qalbeArabicStyle(
                     fontSize: 23,
                     color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                   ),
