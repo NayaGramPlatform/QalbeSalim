@@ -341,9 +341,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                             label: 'কবরের কথা স্মরণ',
                             labelColor: const Color(0xFFC4B5FD),
                             title: grave.titleBn,
-                            body: '${grave.bodyBn}
-
-${grave.closingBn}',
+                            body: '${grave.bodyBn}\n\n${grave.closingBn}',
                             tint: const Color(0x3D4C1D95),
                           ),
                         ],
