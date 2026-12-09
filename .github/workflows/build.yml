@@ -1,16 +1,33 @@
-name: Build Qalbe Salim Android APK & AAB
+name: Build & Release Qalbe Salim (Signed AAB & APK)
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-android:
+  build-release:
+    name: Build Flagship Android AAB & APK
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout Qalbe Salim
         uses: actions/checkout@v4
+
+      - name: Load Version Metadata
+        id: meta
+        run: |
+          source version.properties
+          echo "version_name=${VERSION_NAME}" >> $GITHUB_OUTPUT
+          echo "version_code=${VERSION_CODE}" >> $GITHUB_OUTPUT
+          echo "release_tag=v${VERSION_NAME}-b${GITHUB_RUN_NUMBER}" >> $GITHUB_OUTPUT
+          echo "Building Qalbe Salim v${VERSION_NAME} (Code: ${VERSION_CODE}, Run: ${GITHUB_RUN_NUMBER})"
+
+      - name: Run Python Offline Content & Privacy Audit Engine
+        run: python3 tools/build_content_engine.py
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -29,7 +46,7 @@ jobs:
           mkdir -p /tmp/qs_scaffold
           flutter create --platforms=android --org org.nayagram --project-name qalbe_salim /tmp/qs_scaffold
           cp -rn /tmp/qs_scaffold/android/* android/ || true
-          # Ensure applicationId and namespace match org.nayagram.qalbesalim
+          rm -rf android/app/src/main/kotlin
           if [ -f android/app/build.gradle.kts ]; then
             sed -i 's/applicationId = .*/applicationId = "org.nayagram.qalbesalim"/' android/app/build.gradle.kts
             sed -i 's/namespace = .*/namespace = "org.nayagram.qalbesalim"/' android/app/build.gradle.kts
@@ -37,22 +54,88 @@ jobs:
             sed -i 's/applicationId .*/applicationId = "org.nayagram.qalbesalim"/' android/app/build.gradle
             sed -i 's/namespace .*/namespace = "org.nayagram.qalbesalim"/' android/app/build.gradle
           fi
-          rm -rf android/app/src/main/kotlin/org/nayagram/qalbe_salim
 
-      - name: Get Dependencies & Analyze
+      - name: Configure Play Store JKS Release Signing
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEY_ALIAS" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/qalbesalim.jks
+            echo "signed_mode=Play Store Permanent JKS" >> $GITHUB_OUTPUT
+            ALIAS="$KEY_ALIAS"
+            SPASS="$STORE_PASSWORD"
+            KPASS="$KEY_PASSWORD"
+            echo "Play Store Permanent JKS Keystore Configured"
+          else
+            echo "GitHub Secrets not set yet — generating ephemeral test release keystore for instant APK/AAB preview."
+            keytool -genkeypair -v \
+              -keystore android/app/qalbesalim.jks \
+              -storetype JKS \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias qalbesalim_preview \
+              -storepass QalbePreview2026 \
+              -keypass QalbePreview2026 \
+              -dname "CN=Qalbe Salim, OU=NayaGramPlatform, O=NayaGram, L=Dhaka, C=BD"
+            echo "signed_mode=Preview Test Key (Add Permanent JKS Secrets for Google Play)" >> $GITHUB_OUTPUT
+            ALIAS="qalbesalim_preview"
+            SPASS="QalbePreview2026"
+            KPASS="QalbePreview2026"
+          fi
+
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=qalbesalim.jks\n' "$SPASS" "$KPASS" "$ALIAS" > android/key.properties
+          python3 tools/patch_gradle_signing.py
+
+      - name: Get Flutter Dependencies & Static Analysis
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
 
-      - name: Build Release APK & App Bundle (AAB)
+      - name: Build Signed Release AAB & Release APK
         run: |
-          flutter build apk --release
-          flutter build appbundle --release
+          flutter build appbundle --release \
+            --build-name=${{ steps.meta.outputs.version_name }} \
+            --build-number=${{ steps.meta.outputs.version_code }}
+          flutter build apk --release \
+            --build-name=${{ steps.meta.outputs.version_name }} \
+            --build-number=${{ steps.meta.outputs.version_code }}
 
-      - name: Upload Release APK & AAB Artifacts
+          mkdir -p release_out
+          cp build/app/outputs/bundle/release/app-release.aab "release_out/QalbeSalim-v${{ steps.meta.outputs.version_name }}-Release.aab"
+          cp build/app/outputs/flutter-apk/app-release.apk "release_out/QalbeSalim-v${{ steps.meta.outputs.version_name }}-Release.apk"
+
+          echo "=== Verifying Release AAB Signature ==="
+          jarsigner -verify "release_out/QalbeSalim-v${{ steps.meta.outputs.version_name }}-Release.aab"
+          ls -lh release_out/
+
+      - name: Upload Actions Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: QalbeSalim-Android-Release
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/bundle/release/app-release.aab
+          name: QalbeSalim-v${{ steps.meta.outputs.version_name }}-Release
+          path: release_out/*
+
+      - name: Publish GitHub Release (Direct AAB & APK Download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.release_tag }}
+          name: "Qalbe Salim v${{ steps.meta.outputs.version_name }} (Build ${{ steps.meta.outputs.version_code }})"
+          draft: false
+          prerelease: false
+          body: |
+            ## Qalbe Salim - ক্বালবে সালীম (`org.nayagram.qalbesalim`)
+            **প্রশান্ত হৃদয়ের সঙ্গী** — ১০০% অফলাইন, বিজ্ঞাপনমুক্ত ও ওপেন সোর্স ফ্ল্যাগশিপ ইসলামিক অ্যাপ।
+
+            ### নতুন ফ্ল্যাগশিপ আপডেট (v${{ steps.meta.outputs.version_name }})
+            - **Native Android Java Engine (`QalbeNativeEngine.java`)**: কাস্টম হ্যাপটিক ওয়েভফর্ম, হার্ডওয়্যার `SensorManager` কিবলা কম্পাস, `FLAG_SECURE` স্ক্রিনশট সুরক্ষা এবং নেটিভ নামাজ নোটিফিকেশন।
+            - **Python Content & Privacy Integrity Pipeline**: বিল্ডের আগে স্বয়ংক্রিয়ভাবে অফলাইন কোরআন/হাদিস/৯৯ নাম যাচাই ও Zero-INTERNET প্রাইভেসি অডিট।
+            - **আসমাউল হুসনা (আল্লাহর ৯৯ নাম)**, **লাইভ পরবর্তী ওয়াক্ত কাউন্টডাউন**, **তাকওয়া ঢালে শ্বাস-প্রশ্বাস গাইড ও ৩টি সুন্নাহ পদক্ষেপ** এবং **আন্তর্জাতিক ফ্ল্যাগশিপ স্যাফায়ার-এমেরাল্ড-সায়ান-ভায়োলেট UI/UX**।
+
+            ### সাইনিং স্ট্যাটাস
+            - **Signing Mode:** `${{ steps.signing.outputs.signed_mode }}`
+            - Google Play Console-এ আপলোডের জন্য রিপোজিটরি Secrets-এ আপনার স্থায়ী `KEYSTORE_BASE64`, `KEY_ALIAS`, `STORE_PASSWORD`, `KEY_PASSWORD` যোগ করে নিলে সরাসরি Play Store-এর জন্য স্থায়ীভাবে সাইন্ড AAB তৈরি হবে।
+          files: |
+            release_out/*.aab
+            release_out/*.apk

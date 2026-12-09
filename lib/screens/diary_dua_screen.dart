@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../data/content_manifest.dart';
 import '../data/offline_library.dart';
+import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 
 class DiaryDuaScreen extends StatefulWidget {
@@ -15,12 +18,14 @@ class DiaryDuaScreen extends StatefulWidget {
 }
 
 class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
-  int _tab = 0; // 0 = Diary, 1 = Duas, 2 = App Lock
-  final _noteCtrl = TextEditingController();
+  int _tab = 0;
+  final _titleCtrl = TextEditingController();
+  final _bodyCtrl = TextEditingController();
   final _pinCtrl = TextEditingController();
   List<Map<String, String>> _entries = [];
   bool _hasPin = false;
-  String _pinStatus = '';
+  bool _screenSecure = false;
+  String _pinMsg = '';
 
   @override
   void initState() {
@@ -30,60 +35,61 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
-    final raw = p.getString('qalbe_diary_entries');
-    final list = <Map<String, String>>[];
-    if (raw != null) {
-      final decoded = jsonDecode(raw) as List<dynamic>;
-      for (final item in decoded) {
-        final m = Map<String, dynamic>.from(item as Map);
-        list.add({
-          'date': (m['date'] ?? '').toString(),
-          'body': (m['body'] ?? '').toString(),
-        });
-      }
+    final raw = p.getString('qalbe_diary_json');
+    final list = raw != null
+        ? (jsonDecode(raw) as List).map((e) => Map<String, String>.from(e as Map)).toList()
+        : <Map<String, String>>[];
+    final secure = p.getBool('qalbe_screen_secure') ?? false;
+    if (secure) {
+      await QalbeNativeBridge.setScreenSecure(true);
     }
     if (!mounted) return;
     setState(() {
       _entries = list;
       _hasPin = (p.getString('qalbe_pin_hash') ?? '').isNotEmpty;
+      _screenSecure = secure;
     });
   }
 
-  Future<void> _addDiary() async {
-    final txt = _noteCtrl.text.trim();
-    if (txt.isEmpty) return;
-    final n = DateTime.now();
-    final dateStr = '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
-    final next = [
-      {'date': dateStr, 'body': txt},
-      ..._entries,
-    ];
+  Future<void> _saveEntry() async {
+    final body = _bodyCtrl.text.trim();
+    if (body.isEmpty) return;
+    QalbeNativeBridge.vibrate('tasbih_tick');
+    final now = DateTime.now();
+    final entry = {
+      'id': '${now.millisecondsSinceEpoch}',
+      'date': '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
+      'title': _titleCtrl.text.trim().isEmpty ? 'আজকের মনের কথা' : _titleCtrl.text.trim(),
+      'body': body,
+    };
+    final updated = [entry, ..._entries];
     final p = await SharedPreferences.getInstance();
-    await p.setString('qalbe_diary_entries', jsonEncode(next));
-    _noteCtrl.clear();
-    setState(() => _entries = next);
+    await p.setString('qalbe_diary_json', jsonEncode(updated));
+    _titleCtrl.clear();
+    _bodyCtrl.clear();
+    setState(() => _entries = updated);
   }
 
-  Future<void> _deleteDiary(int index) async {
-    final next = [..._entries]..removeAt(index);
+  Future<void> _deleteEntry(String id) async {
+    final updated = _entries.where((e) => e['id'] != id).toList();
     final p = await SharedPreferences.getInstance();
-    await p.setString('qalbe_diary_entries', jsonEncode(next));
-    setState(() => _entries = next);
+    await p.setString('qalbe_diary_json', jsonEncode(updated));
+    setState(() => _entries = updated);
   }
 
   Future<void> _savePin() async {
     final pin = _pinCtrl.text.trim();
-    if (pin.length != 4 || int.tryParse(pin) == null) {
-      setState(() => _pinStatus = 'ঠিক ৪ সংখ্যার ইংরেজি পিন দিন (যেমন: 1234)');
+    if (!RegExp(r'^\d{4}$').hasMatch(pin)) {
+      setState(() => _pinMsg = 'ঠিক ৪ সংখ্যার ইংরেজি পিন (যেমন 1234) দিন।');
       return;
     }
-    final hash = sha256.convert(utf8.encode('qalbe_salim_pin::$pin')).toString();
+    final digest = sha256.convert(utf8.encode('qalbe_salim_pin::$pin')).toString();
     final p = await SharedPreferences.getInstance();
-    await p.setString('qalbe_pin_hash', hash);
+    await p.setString('qalbe_pin_hash', digest);
     _pinCtrl.clear();
     setState(() {
       _hasPin = true;
-      _pinStatus = 'অ্যাপ লক পিন ফোনে নিরাপদে সংরক্ষিত হয়েছে।';
+      _pinMsg = 'অ্যাপ লক পিন নিরাপদে সংরক্ষিত হয়েছে।';
     });
     widget.onLockUpdated();
   }
@@ -93,24 +99,22 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     await p.remove('qalbe_pin_hash');
     setState(() {
       _hasPin = false;
-      _pinStatus = 'অ্যাপ লক বন্ধ করা হয়েছে।';
+      _pinMsg = 'অ্যাপ লক বন্ধ করা হয়েছে।';
     });
     widget.onLockUpdated();
   }
 
-  @override
-  void dispose() {
-    _noteCtrl.dispose();
-    _pinCtrl.dispose();
-    super.dispose();
+  Future<void> _toggleScreenSecure(bool enabled) async {
+    QalbeNativeBridge.vibrate('tasbih_tick');
+    await QalbeNativeBridge.setScreenSecure(enabled);
+    final p = await SharedPreferences.getInstance();
+    await p.setBool('qalbe_screen_secure', enabled);
+    setState(() => _screenSecure = enabled);
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardColor = isDark ? QalbePalette.darkCard : QalbePalette.lightCard;
-    final borderColor = isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder;
-
     return Column(
       children: [
         Padding(
@@ -119,222 +123,200 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
             children: [
               _tabBtn('গোপন ডায়েরি', 0, isDark),
               const SizedBox(width: 8),
-              _tabBtn('দোয়ার লিস্ট', 1, isDark),
+              _tabBtn('দোয়ার বই', 1, isDark),
               const SizedBox(width: 8),
-              _tabBtn('অ্যাপ লক', 2, isDark),
+              _tabBtn('নিরাপত্তা ও লক', 2, isDark),
             ],
           ),
         ),
         Expanded(
           child: _tab == 0
               ? ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(color: borderColor),
-                      ),
+                      padding: const EdgeInsets.all(18),
+                      decoration: qalbeCardDecoration(isDark),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            'আজকের মনের কথা (শুধু আপনার ফোনেই থাকবে)',
-                            style: GoogleFonts.hindSiliguri(
-                              fontWeight: FontWeight.w700,
-                              color: QalbePalette.violet,
-                            ),
+                          const Text('আজকের মনের কথা (১০০% অফলাইন)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                          const SizedBox(height: 10),
+                          TextField(
+                            controller: _titleCtrl,
+                            decoration: const InputDecoration(hintText: 'শিরোনাম (ঐচ্ছিক)', border: OutlineInputBorder()),
                           ),
                           const SizedBox(height: 10),
                           TextField(
-                            controller: _noteCtrl,
+                            controller: _bodyCtrl,
                             maxLines: 4,
-                            decoration: const InputDecoration(
-                              hintText: 'নিশ্চিন্তে মনের কথা লিখুন...',
-                              border: OutlineInputBorder(),
-                            ),
+                            decoration: const InputDecoration(hintText: 'আপনার গোপন নোট এখানে লিখুন...', border: OutlineInputBorder()),
                           ),
-                          const SizedBox(height: 10),
-                          ElevatedButton(
+                          const SizedBox(height: 12),
+                          ElevatedButton.icon(
+                            onPressed: _saveEntry,
+                            icon: const Icon(Icons.save_rounded),
+                            label: const Text('ফোনে গোপনে সংরক্ষণ করুন'),
                             style: ElevatedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
                               backgroundColor: QalbePalette.violet,
                               foregroundColor: Colors.white,
-                              minimumSize: const Size.fromHeight(46),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                             ),
-                            onPressed: _addDiary,
-                            child: const Text('ফোনে গোপনে সংরক্ষণ করুন'),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 14),
-                    ...List.generate(_entries.length, (i) {
-                      final e = _entries[i];
-                      return Container(
+                    for (final e in _entries)
+                      Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: cardColor,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: borderColor),
-                        ),
+                        decoration: qalbeCardDecoration(isDark),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  toBnDigits(e['date'] ?? ''),
-                                  style: GoogleFonts.hindSiliguri(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: QalbePalette.cyan,
-                                  ),
+                                Expanded(
+                                  child: Text(e['title'] ?? '', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                                 ),
                                 IconButton(
-                                  icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                                  onPressed: () => _deleteDiary(i),
+                                  onPressed: () => _deleteEntry(e['id'] ?? ''),
+                                  icon: const Icon(Icons.delete_outline_rounded, size: 19, color: Colors.redAccent),
                                 ),
                               ],
                             ),
-                            Text(e['body'] ?? '', style: GoogleFonts.hindSiliguri(fontSize: 14)),
+                            Text(toBnDigits(e['date'] ?? ''), style: const TextStyle(fontSize: 11.5, color: QalbePalette.cyan)),
+                            const SizedBox(height: 6),
+                            Text(e['body'] ?? '', style: const TextStyle(height: 1.5)),
                           ],
                         ),
-                      );
-                    }),
+                      ),
                   ],
                 )
               : _tab == 1
                   ? ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                       itemCount: kEssentialDuas.length,
-                      itemBuilder: (_, i) {
-                        final d = kEssentialDuas[i];
+                      itemBuilder: (_, idx) {
+                        final d = kEssentialDuas[idx];
                         return Container(
                           margin: const EdgeInsets.only(bottom: 12),
                           padding: const EdgeInsets.all(18),
-                          decoration: BoxDecoration(
-                            color: cardColor,
-                            borderRadius: BorderRadius.circular(22),
-                            border: Border.all(color: borderColor),
-                          ),
+                          decoration: qalbeCardDecoration(isDark),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                '${d.categoryLabelBn} · ${d.source}',
-                                style: GoogleFonts.hindSiliguri(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: QalbePalette.violet,
-                                ),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      '${d.categoryLabelBn} · ${d.source}',
+                                      style: const TextStyle(color: QalbePalette.violet, fontSize: 12, fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      Clipboard.setData(ClipboardData(text: '${d.titleBn}\n${d.arabic}\n${d.meaningBn}'));
+                                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('দোয়া কপি হয়েছে')));
+                                    },
+                                    child: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.cyan),
+                                  ),
+                                ],
                               ),
                               const SizedBox(height: 6),
-                              Text(
-                                d.titleBn,
-                                style: GoogleFonts.hindSiliguri(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
+                              Text(d.titleBn, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+                              const SizedBox(height: 10),
                               Text(
                                 d.arabic,
                                 textAlign: TextAlign.right,
                                 style: GoogleFonts.amiriQuran(
-                                  fontSize: 22,
-                                  height: 2.0,
-                                  color: isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0A5C48),
+                                  fontSize: 23,
+                                  color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              Text(
-                                d.pronunciation,
-                                style: GoogleFonts.hindSiliguri(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: QalbePalette.cyan,
-                                ),
-                              ),
+                              Text(d.pronunciation, style: const TextStyle(color: QalbePalette.cyan, fontWeight: FontWeight.w600, fontSize: 13)),
                               const SizedBox(height: 6),
-                              Text(d.meaningBn, style: GoogleFonts.hindSiliguri(fontSize: 14)),
+                              Text(d.meaningBn, style: const TextStyle(height: 1.5)),
                             ],
                           ),
                         );
                       },
                     )
                   : ListView(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: cardColor,
-                            borderRadius: BorderRadius.circular(24),
-                            border: Border.all(color: borderColor),
-                          ),
+                          padding: const EdgeInsets.all(18),
+                          decoration: qalbeCardDecoration(isDark),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                'অ্যাপ লক (PIN ও ফিঙ্গারপ্রিন্ট)',
-                                style: GoogleFonts.hindSiliguri(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                'পিন চালু থাকলে আপনার ডায়েরি ও স্ট্রিক অন্য কেউ দেখতে পারবে না।',
-                                style: GoogleFonts.hindSiliguri(fontSize: 13),
-                              ),
-                              const SizedBox(height: 14),
+                              const Text('অ্যাপ লক (SHA-256 PIN ও বায়োমেট্রিক)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                              const SizedBox(height: 10),
                               TextField(
                                 controller: _pinCtrl,
                                 keyboardType: TextInputType.number,
                                 obscureText: true,
                                 maxLength: 4,
-                                decoration: const InputDecoration(
-                                  hintText: '৪ সংখ্যার পিন দিন',
-                                  border: OutlineInputBorder(),
-                                ),
+                                decoration: const InputDecoration(hintText: 'নতুন ৪ সংখ্যার পিন', border: OutlineInputBorder()),
                               ),
-                              const SizedBox(height: 8),
-                              ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: QalbePalette.royalBlue,
-                                  foregroundColor: Colors.white,
-                                  minimumSize: const Size.fromHeight(46),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(14),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: _savePin,
+                                      style: ElevatedButton.styleFrom(
+                                        minimumSize: const Size.fromHeight(46),
+                                        backgroundColor: QalbePalette.emerald,
+                                        foregroundColor: Colors.white,
+                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                                      ),
+                                      child: Text(_hasPin ? 'পিন পরিবর্তন' : 'পিন লক চালু করুন'),
+                                    ),
                                   ),
-                                ),
-                                onPressed: _savePin,
-                                child: Text(_hasPin ? 'পিন পরিবর্তন করুন' : 'পিন লক চালু করুন'),
+                                  if (_hasPin) ...[
+                                    const SizedBox(width: 10),
+                                    OutlinedButton(onPressed: _removePin, child: const Text('লক বন্ধ')),
+                                  ],
+                                ],
                               ),
-                              if (_hasPin) ...[
+                              if (_pinMsg.isNotEmpty) ...[
                                 const SizedBox(height: 8),
-                                OutlinedButton(
-                                  onPressed: _removePin,
-                                  child: const Text('লক বন্ধ করুন'),
-                                ),
+                                Text(_pinMsg, style: const TextStyle(color: QalbePalette.emerald, fontWeight: FontWeight.w700, fontSize: 12.5)),
                               ],
-                              if (_pinStatus.isNotEmpty) ...[
-                                const SizedBox(height: 10),
-                                Text(
-                                  _pinStatus,
-                                  style: GoogleFonts.hindSiliguri(
-                                    color: QalbePalette.emerald,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
+                              const Divider(height: 26),
+                              SwitchListTile(
+                                contentPadding: EdgeInsets.zero,
+                                value: _screenSecure,
+                                onChanged: _toggleScreenSecure,
+                                thumbColor: const WidgetStatePropertyAll(QalbePalette.emerald),
+                                title: const Text('স্ক্রিনশট সুরক্ষা (Native Java FLAG_SECURE)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                subtitle: const Text('চালু থাকলে কেউ আপনার ডায়েরির স্ক্রিনশট বা রেকর্ডিং নিতে পারবে না।', style: TextStyle(fontSize: 12)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Container(
+                          padding: const EdgeInsets.all(18),
+                          decoration: qalbeCardDecoration(isDark),
+                          child: const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('অ্যাপ ও ভেরিফাইড ইঞ্জিন তথ্য', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                              SizedBox(height: 10),
+                              Text('Package: ${QalbeBuildManifest.packageId}', style: TextStyle(fontSize: 13)),
+                              Text('Version: v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})', style: TextStyle(fontSize: 13)),
+                              Text('Native Core: QalbeNativeEngine.java + Python Audit Engine', style: TextStyle(fontSize: 13)),
+                              Text(
+                                'Offline Corpus: ${QalbeBuildManifest.totalAyats} Ayats · ${QalbeBuildManifest.totalHadiths} Hadiths · ${QalbeBuildManifest.totalAsmaulHusna} Names',
+                                style: TextStyle(fontSize: 13),
+                              ),
+                              Text('SHA-256 Digest: ${QalbeBuildManifest.corpusSha256Short}', style: TextStyle(fontSize: 12, color: QalbePalette.cyan)),
                             ],
                           ),
                         ),
@@ -345,35 +327,28 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     );
   }
 
-  Widget _tabBtn(String label, int idx, bool isDark) {
-    final active = _tab == idx;
+  Widget _tabBtn(String label, int index, bool isDark) {
+    final active = _tab == index;
     return Expanded(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: () => setState(() => _tab = idx),
+      child: GestureDetector(
+        onTap: () => setState(() => _tab = index),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 11),
-          alignment: Alignment.center,
           decoration: BoxDecoration(
             gradient: active ? QalbePalette.violetBtnGradient : null,
-            color: active
-                ? null
-                : (isDark ? QalbePalette.darkCard : QalbePalette.lightCard),
+            color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: active
-                  ? Colors.transparent
-                  : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+              color: active ? Colors.transparent : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
             ),
           ),
           child: Text(
             label,
-            style: GoogleFonts.hindSiliguri(
-              color: active
-                  ? Colors.white
-                  : (isDark ? QalbePalette.darkInk : QalbePalette.lightInk),
-              fontWeight: FontWeight.w700,
-              fontSize: 13,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w800,
+              color: active ? Colors.white : (isDark ? QalbePalette.darkMuted : QalbePalette.lightInk),
             ),
           ),
         ),

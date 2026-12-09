@@ -2,28 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class QalbePalette {
+  static const deepSapphire = Color(0xFF06204A);
   static const sapphire = Color(0xFF0B3A75);
-  static const royalBlue = Color(0xFF0B5ED7);
+  static const royalBlue = Color(0xFF1D4ED8);
+  static const skyBlue = Color(0xFF0284C7);
   static const cyan = Color(0xFF0891B2);
+  static const brightCyan = Color(0xFF22D3EE);
   static const emerald = Color(0xFF059669);
+  static const deepEmerald = Color(0xFF047857);
   static const violet = Color(0xFF6D28D9);
+  static const brightViolet = Color(0xFF8B5CF6);
 
-  static const lightBg = Color(0xFFF2F7FC);
+  static const lightBg = Color(0xFFEEF5FD);
   static const lightCard = Color(0xFFFFFFFF);
-  static const lightBorder = Color(0xFFDCE8F5);
-  static const lightInk = Color(0xFF0C213A);
-  static const lightMuted = Color(0xFF526D89);
+  static const lightBorder = Color(0xFFD0E3F7);
+  static const lightInk = Color(0xFF081D38);
+  static const lightMuted = Color(0xFF476586);
 
-  static const darkBg = Color(0xFF071326);
-  static const darkCard = Color(0xFF0D1F38);
-  static const darkBorder = Color(0xFF1B3559);
-  static const darkInk = Color(0xFFF4F8FC);
-  static const darkMuted = Color(0xFF9AB5D2);
+  static const darkBg = Color(0xFF040D1E);
+  static const darkCard = Color(0xFF0A1A34);
+  static const darkBorder = Color(0xFF1C3A66);
+  static const darkInk = Color(0xFFF5F9FF);
+  static const darkMuted = Color(0xFF9AB7D8);
 
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0B3A75), Color(0xFF09636E), Color(0xFF0A7B56)],
+    colors: [Color(0xFF072352), Color(0xFF0B5182), Color(0xFF067E66)],
+  );
+
+  static const sapphireGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF1D4ED8), Color(0xFF0284C7)],
   );
 
   static const primaryBtnGradient = LinearGradient(
@@ -36,6 +47,12 @@ class QalbePalette {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [Color(0xFF6D28D9), Color(0xFF2563EB)],
+  );
+
+  static const shieldBgGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF05132B), Color(0xFF09234A), Color(0xFF063D49)],
   );
 }
 
@@ -52,6 +69,65 @@ String toBnDigits(Object value) {
     }
   }
   return buf.toString();
+}
+
+class NextPrayerInfo {
+  final String nameBn;
+  final String timeStr;
+  final Duration remaining;
+  const NextPrayerInfo({
+    required this.nameBn,
+    required this.timeStr,
+    required this.remaining,
+  });
+}
+
+NextPrayerInfo computeNextPrayer(DateTime now) {
+  const schedule = [
+    ('ফজর', 4, 45),
+    ('যোহর', 13, 0),
+    ('আসর', 16, 30),
+    ('মাগরিব', 18, 15),
+    ('এশা', 19, 45),
+  ];
+  for (final item in schedule) {
+    final target = DateTime(now.year, now.month, now.day, item.$2, item.$3);
+    if (target.isAfter(now)) {
+      final hh = item.$2.toString().padLeft(2, '0');
+      final mm = item.$3.toString().padLeft(2, '0');
+      return NextPrayerInfo(
+        nameBn: item.$1,
+        timeStr: '$hh:$mm',
+        remaining: target.difference(now),
+      );
+    }
+  }
+  final tomorrowFajr = DateTime(now.year, now.month, now.day + 1, 4, 45);
+  return NextPrayerInfo(
+    nameBn: 'ফজর',
+    timeStr: '04:45',
+    remaining: tomorrowFajr.difference(now),
+  );
+}
+
+BoxDecoration qalbeCardDecoration(bool isDark, {Color? accentBorder}) {
+  return BoxDecoration(
+    color: isDark ? QalbePalette.darkCard : QalbePalette.lightCard,
+    borderRadius: BorderRadius.circular(24),
+    border: Border.all(
+      color: accentBorder ?? (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+      width: 1.2,
+    ),
+    boxShadow: [
+      BoxShadow(
+        color: isDark
+            ? Colors.black.withValues(alpha: 0.42)
+            : const Color(0xFF0B3A75).withValues(alpha: 0.08),
+        blurRadius: 22,
+        offset: const Offset(0, 10),
+      ),
+    ],
+  );
 }
 
 ThemeData buildQalbeLightTheme() {
@@ -85,7 +161,7 @@ ThemeData buildQalbeDarkTheme() {
       seedColor: QalbePalette.cyan,
       primary: QalbePalette.cyan,
       secondary: QalbePalette.emerald,
-      tertiary: QalbePalette.violet,
+      tertiary: QalbePalette.brightViolet,
       surface: QalbePalette.darkCard,
       brightness: Brightness.dark,
     ),

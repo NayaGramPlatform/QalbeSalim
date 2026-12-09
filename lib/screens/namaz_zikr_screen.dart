@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
+import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import 'qibla_compass_screen.dart';
 
 class NamazZikrScreen extends StatefulWidget {
   const NamazZikrScreen({super.key});
@@ -13,22 +14,22 @@ class NamazZikrScreen extends StatefulWidget {
 }
 
 class _NamazZikrScreenState extends State<NamazZikrScreen> {
-  static const _keys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-  static const _names = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
+  int _tasbihCount = 0;
+  int _presetIdx = 0;
+  String _period = 'morning';
+  final Map<String, int> _zikrCounts = {};
+
   static const _presets = [
     ('সুবহানাল্লাহ', 'سُبْحَانَ اللَّهِ', 33),
     ('আলহামদুলিল্লাহ', 'الْحَمْدُ لِلَّهِ', 33),
     ('আল্লাহু আকবার', 'اللَّهُ أَكْبَرُ', 34),
     ('আস্তাগফিরুল্লাহ', 'أَسْتَغْفِرُ اللَّهَ', 100),
+    ('লা ইলাহা ইল্লাল্লাহ', 'لَا إِلَٰهَ إِلَّا اللَّهُ', 100),
   ];
 
-  Map<String, bool> _namaz = {for (final k in _keys) k: false};
-  int _tasbih = 0;
-  int _presetIdx = 0;
-
-  String get _today {
-    final n = DateTime.now();
-    return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+  String get _todayKey {
+    final d = DateTime.now();
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -39,153 +40,211 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
+    final counts = <String, int>{};
+    for (final z in kMasnoonZikrs) {
+      counts[z.id] = p.getInt('qalbe_zikr_${_todayKey}_${z.id}') ?? 0;
+    }
     if (!mounted) return;
     setState(() {
-      _namaz = {for (final k in _keys) k: p.getBool('namaz_${_today}_$k') ?? false};
-      _tasbih = p.getInt('tasbih_count') ?? 0;
-      _presetIdx = p.getInt('tasbih_preset') ?? 0;
+      _tasbihCount = p.getInt('qalbe_tasbih_count') ?? 0;
+      _presetIdx = p.getInt('qalbe_tasbih_preset') ?? 0;
+      _zikrCounts.addAll(counts);
     });
   }
 
-  Future<void> _toggleNamaz(String k) async {
-    HapticFeedback.selectionClick();
-    final p = await SharedPreferences.getInstance();
-    final next = !(_namaz[k] ?? false);
-    await p.setBool('namaz_${_today}_$k', next);
-    setState(() => _namaz[k] = next);
-  }
-
   Future<void> _tapTasbih() async {
-    final target = _presets[_presetIdx % _presets.length].$3;
-    final next = _tasbih + 1;
-    if (next == target) {
-      HapticFeedback.heavyImpact();
-    } else {
-      HapticFeedback.lightImpact();
-    }
+    final preset = _presets[_presetIdx % _presets.length];
+    final next = _tasbihCount + 1;
+    QalbeNativeBridge.vibrate(next == preset.$3 ? 'tasbih_complete' : 'tasbih_tick');
     final p = await SharedPreferences.getInstance();
-    await p.setInt('tasbih_count', next);
-    setState(() => _tasbih = next);
+    await p.setInt('qalbe_tasbih_count', next);
+    setState(() => _tasbihCount = next);
   }
 
   Future<void> _resetTasbih() async {
-    HapticFeedback.selectionClick();
+    QalbeNativeBridge.vibrate('tasbih_tick');
     final p = await SharedPreferences.getInstance();
-    await p.setInt('tasbih_count', 0);
-    setState(() => _tasbih = 0);
+    await p.setInt('qalbe_tasbih_count', 0);
+    setState(() => _tasbihCount = 0);
+  }
+
+  Future<void> _incrementZikr(MasnoonZikr z) async {
+    final cur = _zikrCounts[z.id] ?? 0;
+    final next = cur >= z.targetCount ? 0 : cur + 1;
+    QalbeNativeBridge.vibrate(next == z.targetCount ? 'tasbih_complete' : 'tasbih_tick');
+    final p = await SharedPreferences.getInstance();
+    await p.setInt('qalbe_zikr_${_todayKey}_${z.id}', next);
+    setState(() => _zikrCounts[z.id] = next);
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardColor = isDark ? QalbePalette.darkCard : QalbePalette.lightCard;
-    final borderColor = isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder;
     final preset = _presets[_presetIdx % _presets.length];
+    final pct = (_tasbihCount / preset.$3).clamp(0.0, 1.0);
+    final visibleZikrs = kMasnoonZikrs.where((z) => z.period == 'both' || z.period == _period).toList();
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
-        // Digital Tasbih Card
+        Row(
+          children: [
+            Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  QalbeNativeBridge.vibrate('tasbih_tick');
+                  Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const QiblaCompassScreen()),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                  decoration: BoxDecoration(
+                    gradient: QalbePalette.primaryBtnGradient,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.explore_rounded, color: Colors.white, size: 20),
+                      SizedBox(width: 8),
+                      Text('কিবলা কম্পাস', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: GestureDetector(
+                onTap: () async {
+                  QalbeNativeBridge.vibrate('tasbih_tick');
+                  final ok = await QalbeNativeBridge.showLocalNotification(
+                    'ক্বালবে সালীম · নামাজের রিমাইন্ডার',
+                    'অজু করে প্রশান্ত হৃদয়ে নামাজ ও জিকির আদায় করুন।',
+                  );
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(ok
+                          ? 'নেটিভ নামাজ নোটিফিকেশন পাঠানো হয়েছে'
+                          : 'নোটিফিকেশন চালু করতে অ্যাপ পারমিশন দিন'),
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                  decoration: BoxDecoration(
+                    gradient: QalbePalette.sapphireGradient,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.notifications_active_rounded, color: Colors.white, size: 20),
+                      SizedBox(width: 8),
+                      Text('নামাজ এলার্ট', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: borderColor),
-          ),
+          decoration: qalbeCardDecoration(isDark),
           child: Column(
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'ডিজিটাল তাসবিহ কাউন্টার',
-                    style: GoogleFonts.hindSiliguri(fontSize: 17, fontWeight: FontWeight.w700),
-                  ),
+                  const Text('ডিজিটাল তাসবিহ কাউন্টার', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                   TextButton.icon(
                     onPressed: _resetTasbih,
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    icon: const Icon(Icons.refresh_rounded, size: 17),
                     label: const Text('রিসেট'),
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
               Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: List.generate(_presets.length, (i) {
-                  final active = i == _presetIdx % _presets.length;
-                  return ChoiceChip(
-                    selected: active,
-                    label: Text(_presets[i].$1),
-                    selectedColor: QalbePalette.royalBlue,
-                    labelStyle: GoogleFonts.hindSiliguri(
-                      color: active ? Colors.white : null,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (int i = 0; i < _presets.length; i++)
+                    ChoiceChip(
+                      label: Text(_presets[i].$1, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                      selected: i == _presetIdx,
+                      selectedColor: QalbePalette.royalBlue,
+                      labelStyle: TextStyle(
+                        color: i == _presetIdx ? Colors.white : (isDark ? Colors.white : QalbePalette.lightInk),
+                      ),
+                      onSelected: (_) async {
+                        final p = await SharedPreferences.getInstance();
+                        await p.setInt('qalbe_tasbih_preset', i);
+                        await p.setInt('qalbe_tasbih_count', 0);
+                        setState(() {
+                          _presetIdx = i;
+                          _tasbihCount = 0;
+                        });
+                      },
                     ),
-                    onSelected: (_) async {
-                      final p = await SharedPreferences.getInstance();
-                      await p.setInt('tasbih_preset', i);
-                      await p.setInt('tasbih_count', 0);
-                      setState(() {
-                        _presetIdx = i;
-                        _tasbih = 0;
-                      });
-                    },
-                  );
-                }),
+                ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               Text(
                 preset.$2,
                 style: GoogleFonts.amiriQuran(
                   fontSize: 30,
-                  color: isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0A5C48),
+                  color: isDark ? const Color(0xFF67E8F9) : QalbePalette.deepEmerald,
                 ),
               ),
               Text(
                 '${preset.$1} · লক্ষ্য ${toBnDigits(preset.$3)} বার',
-                style: GoogleFonts.hindSiliguri(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: QalbePalette.cyan,
-                ),
+                style: const TextStyle(color: QalbePalette.cyan, fontWeight: FontWeight.w700, fontSize: 13.5),
               ),
               const SizedBox(height: 18),
               GestureDetector(
                 onTap: _tapTasbih,
-                child: Container(
-                  width: 164,
-                  height: 164,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: QalbePalette.heroGradient,
-                    border: Border.all(color: const Color(0xFF67E8F9), width: 4),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x350891B2),
-                        blurRadius: 24,
-                        offset: Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                child: SizedBox(
+                  width: 178,
+                  height: 178,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Text(
-                        toBnDigits(_tasbih),
-                        style: GoogleFonts.poppins(
-                          color: Colors.white,
-                          fontSize: 44,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      CircularProgressIndicator(
+                        value: pct,
+                        strokeWidth: 9,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: isDark ? const Color(0xFF152E54) : const Color(0xFFDCEBFA),
+                        valueColor: const AlwaysStoppedAnimation<Color>(QalbePalette.emerald),
                       ),
-                      Text(
-                        'ট্যাপ করে গুনুন',
-                        style: GoogleFonts.hindSiliguri(
-                          color: const Color(0xFF67E8F9),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: QalbePalette.heroGradient,
+                            boxShadow: [
+                              BoxShadow(
+                                color: QalbePalette.cyan.withValues(alpha: 0.38),
+                                blurRadius: 24,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                toBnDigits(_tasbihCount),
+                                style: const TextStyle(color: Colors.white, fontSize: 44, fontWeight: FontWeight.w800),
+                              ),
+                              const Text('ট্যাপ করে গুনুন', style: TextStyle(color: Color(0xFFBAE6FD), fontSize: 12)),
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -195,78 +254,38 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 16),
-
-        // 5-Waqt Namaz Checklist
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: borderColor),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '৫ ওয়াক্ত নামাজ চেকলিস্ট',
-                style: GoogleFonts.hindSiliguri(fontSize: 17, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
-              ...List.generate(_keys.length, (i) {
-                final k = _keys[i];
-                final done = _namaz[k] ?? false;
-                return CheckboxListTile(
-                  value: done,
-                  activeColor: QalbePalette.emerald,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    _names[i],
-                    style: GoogleFonts.hindSiliguri(fontSize: 16, fontWeight: FontWeight.w700),
-                  ),
-                  subtitle: Text(done ? 'আলহামদুলিল্লাহ, আদায় হয়েছে' : 'আদায়ের পর টিক দিন'),
-                  onChanged: (_) => _toggleNamaz(k),
-                );
-              }),
-            ],
-          ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            const Expanded(
+              child: Text('সকাল-সন্ধ্যার মাসনুন জিকির', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+            ),
+            SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'morning', label: Text('সকাল')),
+                ButtonSegment(value: 'evening', label: Text('সন্ধ্যা')),
+              ],
+              selected: {_period},
+              onSelectionChanged: (s) => setState(() => _period = s.first),
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-
-        // Morning & Evening Masnoon Zikr
-        Text(
-          'সকাল-সন্ধ্যার মাসনুন জিকির',
-          style: GoogleFonts.hindSiliguri(fontSize: 17, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 10),
-        ...kMasnoonZikrs.map(
-          (z) => Container(
+        const SizedBox(height: 12),
+        for (final z in visibleZikrs) ...[
+          Container(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: cardColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: borderColor),
-            ),
+            decoration: qalbeCardDecoration(isDark),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: Text(
-                        z.titleBn,
-                        style: GoogleFonts.hindSiliguri(fontSize: 15, fontWeight: FontWeight.w700),
-                      ),
-                    ),
+                    Expanded(child: Text(z.titleBn, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
                     Text(
-                      '${toBnDigits(z.targetCount)} বার',
-                      style: GoogleFonts.hindSiliguri(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: QalbePalette.royalBlue,
-                      ),
+                      '${toBnDigits(_zikrCounts[z.id] ?? 0)} / ${toBnDigits(z.targetCount)}',
+                      style: const TextStyle(color: QalbePalette.cyan, fontWeight: FontWeight.w800),
                     ),
                   ],
                 ),
@@ -275,20 +294,34 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   z.arabic,
                   textAlign: TextAlign.right,
                   style: GoogleFonts.amiriQuran(
-                    fontSize: 20,
-                    height: 1.9,
-                    color: isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0A5C48),
+                    fontSize: 22,
+                    color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  z.meaningBn,
-                  style: GoogleFonts.hindSiliguri(fontSize: 13),
+                Text(z.pronunciation, style: const TextStyle(color: QalbePalette.royalBlue, fontWeight: FontWeight.w600, fontSize: 12.5)),
+                const SizedBox(height: 4),
+                Text(z.meaningBn, style: const TextStyle(fontSize: 13, height: 1.45)),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: () => _incrementZikr(z),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(44),
+                    backgroundColor: (_zikrCounts[z.id] ?? 0) >= z.targetCount ? QalbePalette.emerald : QalbePalette.royalBlue,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  child: Text(
+                    (_zikrCounts[z.id] ?? 0) >= z.targetCount
+                        ? 'সম্পন্ন হয়েছে — আলহামদুলিল্লাহ'
+                        : 'পড়েছি (+১) · বাকি ${toBnDigits(z.targetCount - (_zikrCounts[z.id] ?? 0))}',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ],
             ),
           ),
-        ),
+        ],
       ],
     );
   }

@@ -4,7 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
+import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
+import 'qibla_compass_screen.dart';
 import 'taqwa_shield_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,313 +19,392 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static const _keys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-  static const _names = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
-
   int _streakStartMs = DateTime.now().millisecondsSinceEpoch;
-  Duration _elapsed = Duration.zero;
-  Map<String, bool> _namaz = {for (final k in _keys) k: false};
-  String? _nightly;
+  int _bestDays = 0;
   int _victories = 0;
-  Timer? _ticker;
+  String? _nightlyStatus;
+  final Map<String, bool> _namaz = {
+    'fajr': false,
+    'dhuhr': false,
+    'asr': false,
+    'maghrib': false,
+    'isha': false,
+  };
+  Timer? _clock;
+  DateTime _now = DateTime.now();
 
   String get _todayKey {
-    final n = DateTime.now();
-    return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+    final d = DateTime.now();
+    return '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
   }
 
   @override
   void initState() {
     super.initState();
     _load();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (!mounted) return;
-      setState(() {
-        _elapsed = DateTime.now().difference(
-          DateTime.fromMillisecondsSinceEpoch(_streakStartMs),
-        );
-      });
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() => _now = DateTime.now());
     });
   }
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
-    final saved = p.getInt('streak_start_ms');
-    if (saved == null) {
-      await p.setInt('streak_start_ms', _streakStartMs);
-    } else {
-      _streakStartMs = saved;
+    final start = p.getInt('qalbe_streak_start') ?? DateTime.now().millisecondsSinceEpoch;
+    if (!p.containsKey('qalbe_streak_start')) {
+      await p.setInt('qalbe_streak_start', start);
+    }
+    final map = <String, bool>{};
+    for (final k in ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
+      map[k] = p.getBool('qalbe_namaz_${_todayKey}_$k') ?? false;
     }
     if (!mounted) return;
     setState(() {
-      _namaz = {for (final k in _keys) k: p.getBool('namaz_${_todayKey}_$k') ?? false};
-      _nightly = p.getString('nightly_$_todayKey');
-      _victories = p.getInt('taqwa_victories') ?? 0;
-      _elapsed = DateTime.now().difference(
-        DateTime.fromMillisecondsSinceEpoch(_streakStartMs),
-      );
+      _streakStartMs = start;
+      _bestDays = p.getInt('qalbe_best_days') ?? 0;
+      _victories = p.getInt('qalbe_victories') ?? 0;
+      _nightlyStatus = p.getString('qalbe_nightly_$_todayKey');
+      _namaz.addAll(map);
     });
   }
 
-  Future<void> _toggleNamaz(String k) async {
-    HapticFeedback.selectionClick();
+  Future<void> _toggleNamaz(String key) async {
+    QalbeNativeBridge.vibrate('tasbih_tick');
+    final next = !(_namaz[key] ?? false);
     final p = await SharedPreferences.getInstance();
-    final next = !(_namaz[k] ?? false);
-    await p.setBool('namaz_${_todayKey}_$k', next);
-    setState(() => _namaz[k] = next);
+    await p.setBool('qalbe_namaz_${_todayKey}_$key', next);
+    setState(() => _namaz[key] = next);
   }
 
   Future<void> _setNightly(String status) async {
-    HapticFeedback.lightImpact();
+    QalbeNativeBridge.vibrate(status == 'won' ? 'victory' : 'tasbih_tick');
     final p = await SharedPreferences.getInstance();
-    await p.setString('nightly_$_todayKey', status);
-    setState(() => _nightly = status);
+    await p.setString('qalbe_nightly_$_todayKey', status);
+    setState(() => _nightlyStatus = status);
   }
 
   Future<void> _resetStreak() async {
     final p = await SharedPreferences.getInstance();
-    final now = DateTime.now().millisecondsSinceEpoch;
-    await p.setInt('streak_start_ms', now);
+    final days = ((DateTime.now().millisecondsSinceEpoch - _streakStartMs) ~/ 86400000).clamp(0, 99999);
+    final best = days > _bestDays ? days : _bestDays;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    await p.setInt('qalbe_best_days', best);
+    await p.setInt('qalbe_streak_start', nowMs);
     setState(() {
-      _streakStartMs = now;
-      _elapsed = Duration.zero;
+      _bestDays = best;
+      _streakStartMs = nowMs;
     });
+  }
+
+  Future<void> _recordVictory() async {
+    final p = await SharedPreferences.getInstance();
+    final next = _victories + 1;
+    await p.setInt('qalbe_victories', next);
+    if (mounted) setState(() => _victories = next);
   }
 
   @override
   void dispose() {
-    _ticker?.cancel();
+    _clock?.cancel();
     super.dispose();
-  }
-
-  String _badgeForDays(int d) {
-    if (d >= 30) return '১ মাসের বিজয়ী';
-    if (d >= 23) return '২৩ দিনের দৃঢ় পথিক';
-    if (d >= 7) return '১ সপ্তাহের যোদ্ধা';
-    if (d >= 1) return 'প্রথম পদক্ষেপ';
-    return 'নতুন পবিত্র সূচনা';
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardColor = isDark ? QalbePalette.darkCard : QalbePalette.lightCard;
-    final borderColor = isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder;
-    final days = _elapsed.inDays;
-    final hrs = (_elapsed.inHours % 24).toString().padLeft(2, '0');
-    final mins = (_elapsed.inMinutes % 60).toString().padLeft(2, '0');
-    final secs = (_elapsed.inSeconds % 60).toString().padLeft(2, '0');
-    final dayIdx = DateTime.now().millisecondsSinceEpoch ~/ 86400000;
+    final elapsedSec = ((_now.millisecondsSinceEpoch - _streakStartMs) ~/ 1000).clamp(0, 999999999);
+    final days = elapsedSec ~/ 86400;
+    final hours = (elapsedSec % 86400) ~/ 3600;
+    final mins = (elapsedSec % 3600) ~/ 60;
+    final secs = elapsedSec % 60;
+
+    final badge = days >= 30
+        ? '১ মাসের বিজয়ী'
+        : days >= 23
+            ? '২৩ দিনের দৃঢ় পথিক'
+            : days >= 7
+                ? '১ সপ্তাহের যোদ্ধা'
+                : days >= 1
+                    ? 'প্রথম বিজয়ের পথে'
+                    : 'নতুন পবিত্র সূচনা';
+
+    final dayIdx = _now.millisecondsSinceEpoch ~/ 86400000;
     final miracle = kQuranMiracles[dayIdx % kQuranMiracles.length];
-    final doneNamaz = _namaz.values.where((v) => v).length;
+    final dailyAyat = kQuranAyats[dayIdx % kQuranAyats.length];
+    final completedNamaz = _namaz.values.where((v) => v).length;
+    final nextPrayer = computeNextPrayer(_now);
+    final npH = nextPrayer.remaining.inHours.toString().padLeft(2, '0');
+    final npM = (nextPrayer.remaining.inMinutes % 60).toString().padLeft(2, '0');
+    final npS = (nextPrayer.remaining.inSeconds % 60).toString().padLeft(2, '0');
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
-        // Flagship Sapphire-Cyan-Emerald Hero Card + Taqwa Shield Button
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
-            gradient: QalbePalette.heroGradient,
-            borderRadius: BorderRadius.circular(26),
-            boxShadow: const [
+            gradient: const LinearGradient(colors: [Color(0xFF0E3A7A), Color(0xFF0D6E7A)]),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
               BoxShadow(
-                color: Color(0x300B3A75),
-                blurRadius: 24,
-                offset: Offset(0, 12),
+                color: const Color(0xFF0B3A75).withValues(alpha: 0.22),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(14),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.mosque_rounded, color: Color(0xFF67E8F9), size: 20),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'পরবর্তী ওয়াক্ত: ${nextPrayer.nameBn} (${toBnDigits(nextPrayer.timeStr)})',
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13.5),
                     ),
-                    child: Image.asset('assets/images/qalbe_salim_logo.png'),
-                  ),
-                  const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'সূরা আশ-শুআরা · ২৬:৮৯',
-                        style: GoogleFonts.hindSiliguri(
-                          color: const Color(0xFF67E8F9),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        'প্রশান্ত হৃদয়ের সঙ্গী',
-                        style: GoogleFonts.hindSiliguri(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
-                textAlign: TextAlign.right,
-                style: GoogleFonts.amiriQuran(
-                  color: Colors.white,
-                  fontSize: 28,
-                  height: 2.0,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '“ইল্লা মান আতাল্লাহা বি ক্বালবিন সালীম”',
-                style: GoogleFonts.hindSiliguri(
-                  color: const Color(0xFF67E8F9),
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'সেদিন সফল হবে সে-ই, যে আল্লাহর কাছে প্রশান্ত হৃদয় নিয়ে আসবে।',
-                style: GoogleFonts.hindSiliguri(
-                  color: const Color(0xFFF0F9FF),
-                  fontSize: 15,
-                ),
-              ),
-              const SizedBox(height: 20),
-              // Dominant Focal CTA: Tactile White + Emerald-Blue Icon Taqwa Shield Button
-              Material(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                elevation: 4,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () async {
-                    HapticFeedback.heavyImpact();
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const TaqwaShieldScreen()),
-                    );
-                    _load();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            gradient: QalbePalette.primaryBtnGradient,
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: const Icon(Icons.shield_rounded, color: Colors.white, size: 28),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'তাকওয়া ঢাল - চাপুন',
-                                style: GoogleFonts.hindSiliguri(
-                                  color: QalbePalette.lightInk,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              Text(
-                                '১০ মিনিট টিকে থাকুন · আয়াত, হাদিস ও কবর স্মরণ',
-                                style: GoogleFonts.hindSiliguri(
-                                  color: QalbePalette.lightMuted,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFEAF4FF),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.chevron_right_rounded,
-                            color: QalbePalette.royalBlue,
-                          ),
-                        ),
-                      ],
+                    const Text(
+                      '১০০% অফলাইন · প্রশান্ত হৃদয়ের রুটিন',
+                      style: TextStyle(color: Color(0xFFBAE6FD), fontSize: 11),
                     ),
-                  ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '${toBnDigits(npH)}:${toBnDigits(npM)}:${toBnDigits(npS)}',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13),
                 ),
               ),
             ],
           ),
         ),
+        const SizedBox(height: 14),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(28),
+          child: Container(
+            decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+            child: CustomPaint(
+              painter: const IslamicGeometricPainter(),
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(15),
+                            boxShadow: [
+                              BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 10),
+                            ],
+                          ),
+                          child: Image.asset('assets/images/qalbe_salim_logo.png', fit: BoxFit.contain),
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'সূরা আশ-শুআরা · ২৬:৮৯',
+                                style: TextStyle(color: Color(0xFF67E8F9), fontSize: 12, fontWeight: FontWeight.w700),
+                              ),
+                              Text(
+                                'Qalbe Salim · প্রশান্ত হৃদয়ের সঙ্গী',
+                                style: TextStyle(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w700),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
+                      textAlign: TextAlign.right,
+                      style: GoogleFonts.amiriQuran(color: Colors.white, fontSize: 30, height: 1.95),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      '“ইল্লা মান আতাল্লাহা বি ক্বালবিন সালীম”',
+                      style: TextStyle(color: Color(0xFF67E8F9), fontSize: 13.5, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'সেদিন সফল হবে সে-ই, যে আল্লাহর কাছে প্রশান্ত ও পবিত্র হৃদয় নিয়ে আসবে।',
+                      style: TextStyle(color: Color(0xFFE0F2FE), fontSize: 13.5, height: 1.45),
+                    ),
+                    const SizedBox(height: 18),
+                    Material(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      elevation: 6,
+                      shadowColor: Colors.black.withValues(alpha: 0.3),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => TaqwaShieldScreen(
+                                totalVictories: _victories,
+                                onVictory: _recordVictory,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+                          child: Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  gradient: QalbePalette.primaryBtnGradient,
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                                child: const Icon(Icons.verified_user_rounded, color: Colors.white, size: 26),
+                              ),
+                              const SizedBox(width: 14),
+                              const Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'তাকওয়া ঢাল - চাপুন',
+                                      style: TextStyle(color: Color(0xFF06204A), fontSize: 19, fontWeight: FontWeight.w800),
+                                    ),
+                                    Text(
+                                      'তাড়না এলে সাথে সাথে চাপুন · ১০ মিনিটের সুরক্ষা',
+                                      style: TextStyle(color: Color(0xFF3B5B78), fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEAF4FF),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: const Icon(Icons.arrow_forward_ios_rounded, color: QalbePalette.royalBlue, size: 16),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
         const SizedBox(height: 16),
-
-        // Quick-Action Feature Grid
         GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: 2.35,
+          childAspectRatio: 2.15,
           children: [
-            _quickTile('৪১ আয়াত ও হাদিস', Icons.menu_book_rounded, QalbePalette.emerald,
-                () => widget.onJumpTab(1), cardColor, borderColor),
-            _quickTile('কোরআন মুজিযা', Icons.auto_awesome_rounded, QalbePalette.cyan,
-                () => widget.onJumpTab(1), cardColor, borderColor),
-            _quickTile('নামাজ ও তাসবিহ', Icons.nights_stay_rounded, QalbePalette.royalBlue,
-                () => widget.onJumpTab(2), cardColor, borderColor),
-            _quickTile('ডায়েরি ও দোয়া', Icons.lock_rounded, QalbePalette.violet,
-                () => widget.onJumpTab(3), cardColor, borderColor),
+            _quickTile(
+              title: 'কিবলা কম্পাস',
+              sub: 'Java সেন্সর · কাবা দিক',
+              icon: Icons.explore_rounded,
+              colors: const [Color(0xFF059669), Color(0xFF0891B2)],
+              isDark: isDark,
+              onTap: () {
+                QalbeNativeBridge.vibrate('tasbih_tick');
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const QiblaCompassScreen()),
+                );
+              },
+            ),
+            _quickTile(
+              title: '৯৯ নাম ও আয়াত',
+              sub: 'আসমাউল হুসনা ও হাদিস',
+              icon: Icons.auto_awesome_rounded,
+              colors: const [Color(0xFF1D4ED8), Color(0xFF0284C7)],
+              isDark: isDark,
+              onTap: () {
+                QalbeNativeBridge.vibrate('tasbih_tick');
+                widget.onJumpTab(1);
+              },
+            ),
+            _quickTile(
+              title: 'তাসবিহ ও জিকির',
+              sub: 'সকাল-সন্ধ্যার আমল',
+              icon: Icons.nights_stay_rounded,
+              colors: const [Color(0xFF0891B2), Color(0xFF0E7490)],
+              isDark: isDark,
+              onTap: () {
+                QalbeNativeBridge.vibrate('tasbih_tick');
+                widget.onJumpTab(2);
+              },
+            ),
+            _quickTile(
+              title: 'গোপন ডায়েরি ও লক',
+              sub: 'PIN + FLAG_SECURE',
+              icon: Icons.lock_rounded,
+              colors: const [Color(0xFF6D28D9), Color(0xFF2563EB)],
+              isDark: isDark,
+              onTap: () {
+                QalbeNativeBridge.vibrate('tasbih_tick');
+                widget.onJumpTab(3);
+              },
+            ),
           ],
         ),
         const SizedBox(height: 16),
-
-        // Live Per-Second Purity Streak Card
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: borderColor),
-          ),
+          decoration: qalbeCardDecoration(isDark),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'পবিত্র দিনের স্ট্রিক কাউন্টার',
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? const Color(0xFF67E8F9) : QalbePalette.royalBlue,
-                    ),
+                  const Row(
+                    children: [
+                      Icon(Icons.local_fire_department_rounded, color: QalbePalette.emerald, size: 20),
+                      SizedBox(width: 6),
+                      Text('পবিত্র দিনের স্ট্রিক', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                    ],
                   ),
-                  Text(
-                    _badgeForDays(days),
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? const Color(0xFFC4B5FD) : QalbePalette.violet,
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.violet.withValues(alpha: isDark ? 0.25 : 0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      badge,
+                      style: TextStyle(
+                        color: isDark ? const Color(0xFFC4B5FD) : QalbePalette.violet,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
@@ -332,106 +414,161 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   _unitBox(toBnDigits(days.toString().padLeft(2, '0')), 'দিন', QalbePalette.emerald, isDark),
                   const SizedBox(width: 8),
-                  _unitBox(toBnDigits(hrs), 'ঘণ্টা', QalbePalette.cyan, isDark),
+                  _unitBox(toBnDigits(hours.toString().padLeft(2, '0')), 'ঘণ্টা', QalbePalette.cyan, isDark),
                   const SizedBox(width: 8),
-                  _unitBox(toBnDigits(mins), 'মিনিট', QalbePalette.royalBlue, isDark),
+                  _unitBox(toBnDigits(mins.toString().padLeft(2, '0')), 'মিনিট', QalbePalette.royalBlue, isDark),
                   const SizedBox(width: 8),
-                  _unitBox(toBnDigits(secs), 'সেকেন্ড', QalbePalette.violet, isDark),
+                  _unitBox(toBnDigits(secs.toString().padLeft(2, '0')), 'সেকেন্ড', QalbePalette.violet, isDark),
                 ],
               ),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '৭ দিন: ১ সপ্তাহের যোদ্ধা · ৩০ দিন: ১ মাসের বিজয়ী',
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 11,
-                      color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                    ),
-                  ),
-                  Text(
-                    'বিজয়: ${toBnDigits(_victories)}',
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: QalbePalette.emerald,
-                    ),
-                  ),
-                ],
-              ),
-              const Divider(height: 24),
-              Text(
-                'আজকে আপনি কি জিতেছেন?',
-                style: GoogleFonts.hindSiliguri(fontSize: 15, fontWeight: FontWeight.w700),
-              ),
+              const SizedBox(height: 14),
+              const Text('আজকে আপনি কি জিতেছেন?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
               const SizedBox(height: 10),
               Row(
                 children: [
                   Expanded(
                     child: ElevatedButton(
+                      onPressed: () => _setNightly('won'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _nightly == 'won'
+                        minimumSize: const Size.fromHeight(44),
+                        backgroundColor: _nightlyStatus == 'won'
                             ? QalbePalette.emerald
-                            : (isDark ? const Color(0xFF132A4A) : const Color(0xFFF2F7FC)),
-                        foregroundColor: _nightly == 'won'
+                            : (isDark ? const Color(0xFF102546) : const Color(0xFFEEF5FD)),
+                        foregroundColor: _nightlyStatus == 'won'
                             ? Colors.white
                             : (isDark ? Colors.white : QalbePalette.lightInk),
                         elevation: 0,
-                        minimumSize: const Size.fromHeight(44),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       ),
-                      onPressed: () => _setNightly('won'),
-                      child: const Text('হ্যাঁ, আলহামদুলিল্লাহ'),
+                      child: const Text('হ্যাঁ, আলহামদুলিল্লাহ', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton(
+                      onPressed: () => _setNightly('trying'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _nightly == 'trying'
+                        minimumSize: const Size.fromHeight(44),
+                        backgroundColor: _nightlyStatus == 'trying'
                             ? QalbePalette.violet
-                            : (isDark ? const Color(0xFF132A4A) : const Color(0xFFF2F7FC)),
-                        foregroundColor: _nightly == 'trying'
+                            : (isDark ? const Color(0xFF102546) : const Color(0xFFEEF5FD)),
+                        foregroundColor: _nightlyStatus == 'trying'
                             ? Colors.white
                             : (isDark ? Colors.white : QalbePalette.lightInk),
                         elevation: 0,
-                        minimumSize: const Size.fromHeight(44),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                       ),
-                      onPressed: () => _setNightly('trying'),
-                      child: const Text('চেষ্টা করছি'),
+                      child: const Text('চেষ্টা করছি', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: _resetStreak,
-                  child: Text(
-                    'স্ট্রিক নতুন করে শুরু করুন',
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 12,
-                      color: isDark ? const Color(0xFF67E8F9) : QalbePalette.royalBlue,
-                    ),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'সর্বোচ্চ: ${toBnDigits(days > _bestDays ? days : _bestDays)} দিন · বিজয়: ${toBnDigits(_victories)}',
+                    style: TextStyle(fontSize: 12, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
                   ),
-                ),
+                  TextButton(
+                    onPressed: _resetStreak,
+                    child: const Text('রিসেট', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  ),
+                ],
               ),
             ],
           ),
         ),
         const SizedBox(height: 16),
-
-        // 5-Waqt Namaz Quick Strip
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: borderColor),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('আজকের ৫ ওয়াক্ত নামাজ', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                      Text(
+                        'আদায় হয়েছে: ${toBnDigits(completedNamaz)} / ৫ ওয়াক্ত',
+                        style: TextStyle(fontSize: 12, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                      ),
+                    ],
+                  ),
+                  TextButton(
+                    onPressed: () => widget.onJumpTab(2),
+                    child: const Text('তাসবিহ খুলুন', style: TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  for (final item in const [
+                    ('fajr', 'ফজর'),
+                    ('dhuhr', 'যোহর'),
+                    ('asr', 'আসর'),
+                    ('maghrib', 'মাগরিব'),
+                    ('isha', 'এশা'),
+                  ])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: GestureDetector(
+                          onTap: () => _toggleNamaz(item.$1),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            decoration: BoxDecoration(
+                              gradient: (_namaz[item.$1] ?? false) ? QalbePalette.primaryBtnGradient : null,
+                              color: (_namaz[item.$1] ?? false)
+                                  ? null
+                                  : (isDark ? const Color(0xFF0E2240) : const Color(0xFFF3F8FF)),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: (_namaz[item.$1] ?? false)
+                                    ? Colors.transparent
+                                    : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                              ),
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  (_namaz[item.$1] ?? false) ? Icons.check_circle_rounded : Icons.circle_outlined,
+                                  size: 20,
+                                  color: (_namaz[item.$1] ?? false) ? Colors.white : QalbePalette.cyan,
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  item.$2,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: (_namaz[item.$1] ?? false)
+                                        ? Colors.white
+                                        : (isDark ? Colors.white : QalbePalette.lightInk),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
           ),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(18),
+          decoration: qalbeCardDecoration(isDark),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -439,114 +576,72 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'আজকের ৫ ওয়াক্ত নামাজ',
-                    style: GoogleFonts.hindSiliguri(fontSize: 16, fontWeight: FontWeight.w700),
+                    'সকালের কোরআনের মুজিযা · ${miracle.surahRef}',
+                    style: const TextStyle(color: QalbePalette.cyan, fontSize: 12, fontWeight: FontWeight.w700),
                   ),
-                  Text(
-                    '${toBnDigits(doneNamaz)} / ৫ ওয়াক্ত',
-                    style: GoogleFonts.hindSiliguri(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: QalbePalette.emerald,
-                    ),
+                  IconButton(
+                    onPressed: () {
+                      Clipboard.setData(ClipboardData(text: '${miracle.titleBn}\n${miracle.arabic}\n${miracle.meaningBn}'));
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('মুজিযা কপি হয়েছে')));
+                    },
+                    icon: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.cyan),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: List.generate(_keys.length, (i) {
-                  final k = _keys[i];
-                  final done = _namaz[k] ?? false;
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: () => _toggleNamaz(k),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(
-                        gradient: done ? QalbePalette.primaryBtnGradient : null,
-                        color: done
-                            ? null
-                            : (isDark ? const Color(0xFF0A1A30) : const Color(0xFFF3F8FE)),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: done ? Colors.transparent : borderColor,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            done ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
-                            size: 18,
-                            color: done ? Colors.white : QalbePalette.cyan,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            _names[i],
-                            style: GoogleFonts.hindSiliguri(
-                              color: done
-                                  ? Colors.white
-                                  : (isDark ? Colors.white : QalbePalette.lightInk),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
+              Text(miracle.titleBn, style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  miracle.arabic,
+                  textAlign: TextAlign.right,
+                  style: GoogleFonts.amiriQuran(
+                    fontSize: 23,
+                    color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(miracle.meaningBn, style: const TextStyle(fontSize: 13.5, height: 1.5)),
+              const SizedBox(height: 6),
+              Text(
+                miracle.reflectionBn,
+                style: TextStyle(fontSize: 13, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted, height: 1.5),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
-
-        // Morning Quran Miracle Card
+        const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: borderColor),
-          ),
+          decoration: qalbeCardDecoration(isDark),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'সকালের কোরআনের মুজিযা · ${miracle.surahRef}',
-                style: GoogleFonts.hindSiliguri(
+                'আজকের তাদাব্বুর আয়াত · ${dailyAyat.surah}',
+                style: TextStyle(
+                  color: isDark ? const Color(0xFFC4B5FD) : QalbePalette.violet,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: QalbePalette.cyan,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  dailyAyat.arabic,
+                  textAlign: TextAlign.right,
+                  style: GoogleFonts.amiriQuran(
+                    fontSize: 23,
+                    color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
-                miracle.titleBn,
-                style: GoogleFonts.hindSiliguri(fontSize: 17, fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                miracle.arabic,
-                textAlign: TextAlign.right,
-                style: GoogleFonts.amiriQuran(
-                  fontSize: 23,
-                  height: 2.0,
-                  color: isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0A5C48),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(miracle.meaningBn, style: GoogleFonts.hindSiliguri(fontSize: 14)),
-              const SizedBox(height: 8),
-              Text(
-                miracle.reflectionBn,
-                style: GoogleFonts.hindSiliguri(
-                  fontSize: 13,
-                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                ),
-              ),
+              Text(dailyAyat.pronunciation, style: const TextStyle(color: QalbePalette.cyan, fontWeight: FontWeight.w700, fontSize: 13)),
+              const SizedBox(height: 4),
+              Text(dailyAyat.meaningBn, style: const TextStyle(fontSize: 13.5, height: 1.5)),
             ],
           ),
         ),
@@ -554,78 +649,72 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _quickTile(String label, IconData icon, Color color, VoidCallback onTap,
-      Color cardColor, Color borderColor) {
-    return Material(
-      color: cardColor,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: borderColor),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: Colors.white, size: 20),
+  Widget _quickTile({
+    required String title,
+    required String sub,
+    required IconData icon,
+    required List<Color> colors,
+    required bool isDark,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: qalbeCardDecoration(isDark),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: colors),
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.first.withValues(alpha: 0.3),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  label,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.hindSiliguri(fontSize: 13, fontWeight: FontWeight.w700),
-                ),
+              child: Icon(icon, color: Colors.white, size: 21),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                  Text(
+                    sub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10.5, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _unitBox(String value, String label, Color accent, bool isDark) {
+  Widget _unitBox(String val, String label, Color accent, bool isDark) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: isDark ? const Color(0xFF09182D) : const Color(0xFFF3F8FE),
+          color: isDark ? const Color(0xFF0E2240) : const Color(0xFFF3F8FF),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
-          ),
+          border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
         ),
         child: Column(
           children: [
-            Text(
-              value,
-              style: GoogleFonts.poppins(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: isDark ? Colors.white : accent,
-              ),
-            ),
-            Text(
-              label,
-              style: GoogleFonts.hindSiliguri(
-                fontSize: 11,
-                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-              ),
-            ),
+            Text(val, style: TextStyle(color: accent, fontSize: 22, fontWeight: FontWeight.w800)),
+            Text(label, style: TextStyle(fontSize: 11, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted)),
           ],
         ),
       ),
