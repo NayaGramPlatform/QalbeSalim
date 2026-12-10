@@ -4,6 +4,7 @@ import '../screens/islamic_quiz_screen.dart';
 import '../screens/qibla_compass_screen.dart';
 import '../screens/ramadan_calendar_screen.dart';
 import '../screens/taqwa_shield_screen.dart';
+import '../data/content_manifest.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -302,7 +303,7 @@ class QalbeDrawer extends StatelessWidget {
           Padding(
             padding: EdgeInsets.fromLTRB(16, 6, 16, MediaQuery.of(context).padding.bottom + 12),
             child: Text(
-              'v3.6.0 QS · ১০০% অফলাইন · শূন্য ট্র্যাকিং',
+              'v${QalbeBuildManifest.appVersion} · ১০০% অফলাইন · শূন্য ট্র্যাকিং',
               textAlign: TextAlign.center,
               style: qalbeBnStyle(
                 fontSize: 11,
