@@ -30,7 +30,7 @@ def audit_privacy_manifest() -> None:
 
 def audit_native_java() -> None:
     java_base = ROOT / "android/app/src/main/java/org/nayagram/qalbesalim"
-    required = ["MainActivity.java", "QalbeNativeEngine.java"]
+    required = ["MainActivity.java", "QalbeNativeEngine.java", "QalbeReminderReceiver.java"]
     for fname in required:
         fpath = java_base / fname
         if not fpath.exists():

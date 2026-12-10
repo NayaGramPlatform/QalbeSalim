@@ -7,14 +7,18 @@ class QalbeNativeBridge {
   static const MethodChannel _channel = MethodChannel('org.nayagram.qalbesalim/native');
   static const EventChannel _compassChannel = EventChannel('org.nayagram.qalbesalim/compass');
   static const String _soundPrefKey = 'qalbe_sound_enabled';
-
   static bool _soundEnabled = true;
+  static SharedPreferences? _cachedPrefs;
 
   static bool get isSoundEnabled => _soundEnabled;
 
+  static Future<SharedPreferences> getPrefs() async {
+    return _cachedPrefs ??= await SharedPreferences.getInstance();
+  }
+
   static Future<bool> initSoundPref() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = await getPrefs();
       _soundEnabled = prefs.getBool(_soundPrefKey) ?? true;
       await _channel.invokeMethod('setSoundEnabled', {'enabled': _soundEnabled});
     } catch (_) {}
@@ -24,7 +28,7 @@ class QalbeNativeBridge {
   static Future<void> setSoundEnabled(bool enabled) async {
     _soundEnabled = enabled;
     try {
-      final prefs = await SharedPreferences.getInstance();
+      final prefs = await getPrefs();
       await prefs.setBool(_soundPrefKey, enabled);
       await _channel.invokeMethod('setSoundEnabled', {'enabled': enabled});
     } catch (_) {}
@@ -94,12 +98,52 @@ class QalbeNativeBridge {
     return (math.atan2(y, x) * 180.0 / math.pi + 360.0) % 360.0;
   }
 
+  static Future<Map<String, dynamic>> getCompassDiagnostics() async {
+    try {
+      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('getCompassDiagnostics');
+      if (res != null) {
+        return res.map((k, v) => MapEntry(k.toString(), v));
+      }
+    } catch (_) {}
+    return {'hasHardwareCompass': false, 'activeSensor': 'none', 'accuracy': 0, 'declinationDeg': 0.0};
+  }
+
   static Future<bool> showLocalNotification(String title, String body) async {
     try {
       final res = await _channel.invokeMethod<bool>('showLocalNotification', {
         'title': title,
         'body': body,
       });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> scheduleDailyReminder({
+    required int id,
+    required int hour,
+    required int minute,
+    required String title,
+    required String body,
+  }) async {
+    try {
+      final res = await _channel.invokeMethod<bool>('scheduleDailyReminder', {
+        'id': id,
+        'hour': hour,
+        'minute': minute,
+        'title': title,
+        'body': body,
+      });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> cancelReminder(int id) async {
+    try {
+      final res = await _channel.invokeMethod<bool>('cancelReminder', {'id': id});
       return res ?? false;
     } catch (_) {
       return false;

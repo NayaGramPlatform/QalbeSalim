@@ -1,7 +1,6 @@
 package org.nayagram.qalbesalim;
 
 import androidx.annotation.NonNull;
-
 import io.flutter.embedding.android.FlutterFragmentActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.EventChannel;
@@ -10,7 +9,6 @@ import io.flutter.plugin.common.MethodChannel;
 public class MainActivity extends FlutterFragmentActivity {
     private static final String METHOD_CHANNEL = "org.nayagram.qalbesalim/native";
     private static final String COMPASS_CHANNEL = "org.nayagram.qalbesalim/compass";
-
     private QalbeNativeEngine nativeEngine;
     private volatile EventChannel.EventSink activeCompassSink;
 
@@ -65,10 +63,34 @@ public class MainActivity extends FlutterFragmentActivity {
                                 result.success(nativeEngine.computeQiblaBearing(latVal, lonVal));
                                 break;
                             }
+                            case "getCompassDiagnostics": {
+                                result.success(nativeEngine.getCompassDiagnostics());
+                                break;
+                            }
                             case "showLocalNotification": {
                                 String title = call.argument("title");
                                 String body = call.argument("body");
                                 result.success(nativeEngine.showLocalNotification(title, body));
+                                break;
+                            }
+                            case "scheduleDailyReminder": {
+                                Number id = call.argument("id");
+                                Number hour = call.argument("hour");
+                                Number minute = call.argument("minute");
+                                String title = call.argument("title");
+                                String body = call.argument("body");
+                                result.success(nativeEngine.scheduleDailyReminder(
+                                        id != null ? id.intValue() : 2001,
+                                        hour != null ? hour.intValue() : 5,
+                                        minute != null ? minute.intValue() : 0,
+                                        title,
+                                        body
+                                ));
+                                break;
+                            }
+                            case "cancelReminder": {
+                                Number id = call.argument("id");
+                                result.success(nativeEngine.cancelReminder(id != null ? id.intValue() : 2001));
                                 break;
                             }
                             case "getEngineInfo": {

@@ -2,11 +2,15 @@ package org.nayagram.qalbesalim;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.GeomagneticField;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -15,13 +19,16 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 import android.os.Build;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
 import android.view.SoundEffectConstants;
+import android.view.Surface;
 import android.view.View;
 import android.view.WindowManager;
 
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -30,7 +37,7 @@ import java.util.concurrent.Executors;
 public final class QalbeNativeEngine implements SensorEventListener {
     private static final double KAABA_LAT = 21.422487;
     private static final double KAABA_LON = 39.826206;
-    private static final String NAMAZ_CHANNEL_ID = "qalbe_salim_namaz_channel";
+    private static final String NAMAZ_CHANNEL_ID = QalbeReminderReceiver.CHANNEL_ID;
     private static final int REQ_POST_NOTIFICATIONS = 1042;
 
     private final Activity activity;
@@ -39,16 +46,28 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     private Sensor rotationSensor;
     private Sensor geomagneticRotationSensor;
+    private Sensor gravitySensor;
     private Sensor accelerometer;
     private Sensor magnetometer;
+    private Sensor magnetometerUncal;
+    private Sensor legacyOrientationSensor;
 
     private final float[] gravity = new float[3];
     private final float[] geomagnetic = new float[3];
+    private final float[] rotMat = new float[9];
+    private final float[] remappedMat = new float[9];
+    private final float[] orientAngles = new float[3];
+
     private boolean hasGravity = false;
     private boolean hasMagnetic = false;
-    private boolean hasRotationVectorData = false;
+    private long lastRotationVectorMs = 0L;
+    private long lastGeoRotMs = 0L;
+    private long lastAccelMagMs = 0L;
     private boolean hasSmoothedInit = false;
     private float smoothedAzimuth = 0f;
+    private int lastAccuracy = SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM;
+    private String activeSensorName = "none";
+    private float magneticDeclinationDeg = 0f;
 
     private boolean screenSecureEnabled = false;
     private volatile boolean soundEnabled = true;
@@ -59,6 +78,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     private volatile CompassListener compassListener;
 
+    @SuppressWarnings("deprecation")
     public QalbeNativeEngine(Activity activity) {
         this.activity = activity;
         SensorManager sm = null;
@@ -67,13 +87,33 @@ public final class QalbeNativeEngine implements SensorEventListener {
             if (sm != null) {
                 this.rotationSensor = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
                 this.geomagneticRotationSensor = sm.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
+                this.gravitySensor = sm.getDefaultSensor(Sensor.TYPE_GRAVITY);
                 this.accelerometer = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
                 this.magnetometer = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+                    this.magnetometerUncal = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED);
+                }
+                this.legacyOrientationSensor = sm.getDefaultSensor(Sensor.TYPE_ORIENTATION);
             }
         } catch (Throwable ignored) {
         }
         this.sensorManager = sm;
+        updateDeclination(23.8103, 90.4125);
         ensureNotificationChannel();
+    }
+
+    public void updateDeclination(double latDeg, double lonDeg) {
+        try {
+            GeomagneticField geo = new GeomagneticField(
+                    (float) latDeg,
+                    (float) lonDeg,
+                    0f,
+                    System.currentTimeMillis()
+            );
+            this.magneticDeclinationDeg = geo.getDeclination();
+        } catch (Throwable ignored) {
+            this.magneticDeclinationDeg = 0f;
+        }
     }
 
     public void setSoundEnabled(boolean enabled) {
@@ -105,116 +145,90 @@ public final class QalbeNativeEngine implements SensorEventListener {
     private void playProceduralTone(String type) {
         AudioTrack track = null;
         try {
-            final int sampleRate = 22050;
+            final int sampleRate = 24000;
             final double durationSec;
             final double fStart;
             final double fEnd;
-            final double secondFreq;
             final double gain;
 
-            switch (type) {
-                case "tasbih":
-                    durationSec = 0.048;
-                    fStart = 640.0;
-                    fEnd = 380.0;
-                    secondFreq = 0.0;
-                    gain = 0.36;
-                    break;
-                case "complete":
-                    durationSec = 0.22;
-                    fStart = 587.33;
-                    fEnd = 880.0;
-                    secondFreq = 1174.66;
-                    gain = 0.34;
-                    break;
-                case "qibla":
-                    durationSec = 0.16;
-                    fStart = 784.0;
-                    fEnd = 1046.5;
-                    secondFreq = 0.0;
-                    gain = 0.32;
-                    break;
-                case "toggle":
-                    durationSec = 0.04;
-                    fStart = 520.0;
-                    fEnd = 680.0;
-                    secondFreq = 0.0;
-                    gain = 0.28;
-                    break;
-                case "click":
-                default:
-                    durationSec = 0.032;
-                    fStart = 720.0;
-                    fEnd = 460.0;
-                    secondFreq = 0.0;
-                    gain = 0.28;
-                    break;
+            if ("tasbih".equals(type)) {
+                durationSec = 0.036;
+                fStart = 980.0;
+                fEnd = 740.0;
+                gain = 0.24;
+            } else if ("complete".equals(type) || "victory".equals(type)) {
+                durationSec = 0.16;
+                fStart = 660.0;
+                fEnd = 990.0;
+                gain = 0.28;
+            } else if ("qibla".equals(type)) {
+                durationSec = 0.13;
+                fStart = 880.0;
+                fEnd = 1175.0;
+                gain = 0.26;
+            } else if ("toggle".equals(type)) {
+                durationSec = 0.032;
+                fStart = 640.0;
+                fEnd = 860.0;
+                gain = 0.22;
+            } else {
+                durationSec = 0.026;
+                fStart = 760.0;
+                fEnd = 560.0;
+                gain = 0.20;
             }
 
-            int numSamples = Math.max(256, (int) (sampleRate * durationSec));
-            short[] buffer = new short[numSamples];
+            final int count = Math.max(256, (int) (sampleRate * durationSec));
+            final short[] pcm = new short[count];
             double phase = 0.0;
-            double phase2 = 0.0;
-            int splitSample = (int) (numSamples * 0.45);
-
-            for (int i = 0; i < numSamples; i++) {
-                double t = (double) i / (double) numSamples;
-                double env = Math.min(1.0, t * 28.0) * Math.exp(-t * (secondFreq > 0 ? 3.2 : 7.5));
-                double freq;
-                if ("complete".equals(type) || "qibla".equals(type)) {
-                    freq = i < splitSample ? fStart : fEnd;
-                } else {
-                    freq = fStart + (fEnd - fStart) * t;
-                }
+            for (int i = 0; i < count; i++) {
+                double t = (double) i / count;
+                double freq = fStart + (fEnd - fStart) * t;
                 phase += (2.0 * Math.PI * freq) / sampleRate;
-                double sample = Math.sin(phase);
-                if (secondFreq > 0 && i >= splitSample) {
-                    phase2 += (2.0 * Math.PI * secondFreq) / sampleRate;
-                    sample = (sample * 0.65) + (Math.sin(phase2) * 0.35);
-                }
-                double val = sample * env * gain;
-                buffer[i] = (short) Math.max(-32767, Math.min(32767, (int) (val * 32767.0)));
+                double attack = Math.min(1.0, i / 48.0);
+                double decay = Math.pow(1.0 - t, 1.85);
+                double wave = Math.sin(phase) + 0.22 * Math.sin(phase * 2.0);
+                double sample = wave * attack * decay * gain;
+                pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
             }
 
-            int byteSize = numSamples * 2;
-            int minBuf = AudioTrack.getMinBufferSize(
+            final int minBuf = AudioTrack.getMinBufferSize(
                     sampleRate,
                     AudioFormat.CHANNEL_OUT_MONO,
                     AudioFormat.ENCODING_PCM_16BIT
             );
-            int bufSize = Math.max(byteSize, Math.max(minBuf, 1024));
+            final int bufBytes = Math.max(minBuf, pcm.length * 2);
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                AudioAttributes attrs = new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build();
-                AudioFormat fmt = new AudioFormat.Builder()
-                        .setSampleRate(sampleRate)
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                        .build();
                 track = new AudioTrack.Builder()
-                        .setAudioAttributes(attrs)
-                        .setAudioFormat(fmt)
-                        .setBufferSizeInBytes(bufSize)
+                        .setAudioAttributes(new AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .build())
+                        .setAudioFormat(new AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build())
+                        .setBufferSizeInBytes(bufBytes)
                         .setTransferMode(AudioTrack.MODE_STATIC)
                         .build();
             } else {
-                //noinspection deprecation
                 track = new AudioTrack(
                         android.media.AudioManager.STREAM_SYSTEM,
                         sampleRate,
                         AudioFormat.CHANNEL_OUT_MONO,
                         AudioFormat.ENCODING_PCM_16BIT,
-                        bufSize,
+                        bufBytes,
                         AudioTrack.MODE_STATIC
                 );
             }
 
-            track.write(buffer, 0, numSamples);
-            track.play();
-            Thread.sleep((long) (durationSec * 1000.0) + 18L);
+            if (track.getState() == AudioTrack.STATE_INITIALIZED) {
+                track.write(pcm, 0, pcm.length);
+                track.play();
+                Thread.sleep((long) (durationSec * 1000.0) + 18L);
+            }
         } catch (Throwable ignored) {
         } finally {
             if (track != null) {
@@ -230,47 +244,27 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
-    public boolean triggerHapticPattern(String patternName) {
+    public boolean triggerHapticPattern(String pattern) {
         try {
-            Vibrator vibrator = resolveVibrator();
+            Vibrator vibrator = getVibrator();
             if (vibrator == null || !vibrator.hasVibrator()) {
                 return false;
             }
-            long[] timings;
-            int[] amplitudes;
-            long fallbackMs;
-            switch (patternName == null ? "" : patternName) {
-                case "taqwa_shield":
-                    timings = new long[]{0, 80, 55, 110, 55, 90};
-                    amplitudes = new int[]{0, 210, 0, 255, 0, 185};
-                    fallbackMs = 95;
-                    break;
-                case "tasbih_complete":
-                    timings = new long[]{0, 65, 45, 100};
-                    amplitudes = new int[]{0, 180, 0, 235};
-                    fallbackMs = 75;
-                    break;
-                case "victory":
-                    timings = new long[]{0, 65, 50, 65, 50, 145};
-                    amplitudes = new int[]{0, 180, 0, 210, 0, 255};
-                    fallbackMs = 110;
-                    break;
-                case "tasbih_tick":
-                default:
-                    timings = new long[]{0, 22};
-                    amplitudes = new int[]{0, 145};
-                    fallbackMs = 22;
-                    break;
-            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (vibrator.hasAmplitudeControl()) {
-                    vibrator.vibrate(VibrationEffect.createWaveform(timings, amplitudes, -1));
+                if ("tasbih_complete".equals(pattern)) {
+                    vibrator.vibrate(VibrationEffect.createWaveform(
+                            new long[]{0, 45, 70, 80}, new int[]{0, 180, 0, 240}, -1));
+                } else if ("taqwa_shield".equals(pattern)) {
+                    vibrator.vibrate(VibrationEffect.createWaveform(
+                            new long[]{0, 60, 80, 60, 80, 110}, new int[]{0, 200, 0, 220, 0, 255}, -1));
+                } else if ("victory".equals(pattern)) {
+                    vibrator.vibrate(VibrationEffect.createWaveform(
+                            new long[]{0, 50, 60, 95}, new int[]{0, 190, 0, 255}, -1));
                 } else {
-                    vibrator.vibrate(VibrationEffect.createOneShot(fallbackMs, VibrationEffect.DEFAULT_AMPLITUDE));
+                    vibrator.vibrate(VibrationEffect.createOneShot(18, 120));
                 }
             } else {
-                //noinspection deprecation
-                vibrator.vibrate(fallbackMs);
+                vibrator.vibrate("tasbih_tick".equals(pattern) ? 18 : 65);
             }
             return true;
         } catch (Throwable ignored) {
@@ -278,13 +272,12 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
-    private Vibrator resolveVibrator() {
+    private Vibrator getVibrator() {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 VibratorManager vm = (VibratorManager) activity.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
                 return vm != null ? vm.getDefaultVibrator() : null;
             }
-            //noinspection deprecation
             return (Vibrator) activity.getSystemService(Context.VIBRATOR_SERVICE);
         } catch (Throwable ignored) {
             return null;
@@ -292,17 +285,14 @@ public final class QalbeNativeEngine implements SensorEventListener {
     }
 
     public boolean setScreenSecure(boolean enabled) {
+        this.screenSecureEnabled = enabled;
         try {
-            screenSecureEnabled = enabled;
             activity.runOnUiThread(() -> {
-                try {
-                    if (activity.getWindow() == null) return;
-                    if (enabled) {
-                        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-                    } else {
-                        activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-                    }
-                } catch (Throwable ignored) {
+                if (activity.getWindow() == null) return;
+                if (enabled) {
+                    activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                } else {
+                    activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
                 }
             });
             return true;
@@ -312,6 +302,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     }
 
     public double computeQiblaBearing(double latDeg, double lonDeg) {
+        updateDeclination(latDeg, lonDeg);
         double lat1 = Math.toRadians(latDeg);
         double lat2 = Math.toRadians(KAABA_LAT);
         double dLon = Math.toRadians(KAABA_LON - lonDeg);
@@ -323,7 +314,9 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     public void startCompass(CompassListener listener) {
         this.compassListener = listener;
-        this.hasRotationVectorData = false;
+        this.lastRotationVectorMs = 0L;
+        this.lastGeoRotMs = 0L;
+        this.lastAccelMagMs = 0L;
         this.hasSmoothedInit = false;
         this.hasGravity = false;
         this.hasMagnetic = false;
@@ -332,15 +325,25 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
         try {
             sensorManager.unregisterListener(this);
+            // Register full sensor fusion chain at SENSOR_DELAY_GAME for instant, silky 60fps auto-tracking
             if (rotationSensor != null) {
-                sensorManager.registerListener(this, rotationSensor, SensorManager.SENSOR_DELAY_UI);
+                sensorManager.registerListener(this, rotationSensor, SensorManager.SENSOR_DELAY_GAME);
             }
             if (geomagneticRotationSensor != null) {
-                sensorManager.registerListener(this, geomagneticRotationSensor, SensorManager.SENSOR_DELAY_UI);
+                sensorManager.registerListener(this, geomagneticRotationSensor, SensorManager.SENSOR_DELAY_GAME);
             }
-            if (accelerometer != null && magnetometer != null) {
-                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
-                sensorManager.registerListener(this, magnetometer, SensorManager.SENSOR_DELAY_UI);
+            if (gravitySensor != null) {
+                sensorManager.registerListener(this, gravitySensor, SensorManager.SENSOR_DELAY_GAME);
+            } else if (accelerometer != null) {
+                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_GAME);
+            }
+            if (magnetometer != null) {
+                sensorManager.registerListener(this, magnetometer, SensorManager.SENSOR_DELAY_GAME);
+            } else if (magnetometerUncal != null) {
+                sensorManager.registerListener(this, magnetometerUncal, SensorManager.SENSOR_DELAY_GAME);
+            }
+            if (legacyOrientationSensor != null) {
+                sensorManager.registerListener(this, legacyOrientationSensor, SensorManager.SENSOR_DELAY_GAME);
             }
         } catch (Throwable ignored) {
         }
@@ -364,6 +367,50 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
+    private float extractTiltCompensatedAzimuth(float[] rMatrix) {
+        float[] useMat = rMatrix;
+        try {
+            // If phone is tilted upright (>45 deg pitch), remap Z to Y so compass stays rock-steady in hand!
+            SensorManager.getOrientation(rMatrix, orientAngles);
+            float pitchDeg = (float) Math.toDegrees(orientAngles[1]);
+            int axisX = SensorManager.AXIS_X;
+            int axisY = Math.abs(pitchDeg) > 45f ? SensorManager.AXIS_Z : SensorManager.AXIS_Y;
+
+            int rotation = Surface.ROTATION_0;
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && activity.getDisplay() != null) {
+                    rotation = activity.getDisplay().getRotation();
+                } else if (activity.getWindowManager() != null && activity.getWindowManager().getDefaultDisplay() != null) {
+                    rotation = activity.getWindowManager().getDefaultDisplay().getRotation();
+                }
+            } catch (Throwable ignored) {
+            }
+
+            if (rotation == Surface.ROTATION_90) {
+                int tmp = axisX;
+                axisX = axisY;
+                axisY = tmp | 0x80;
+            } else if (rotation == Surface.ROTATION_270) {
+                int tmp = axisX;
+                axisX = axisY | 0x80;
+                axisY = tmp;
+            } else if (rotation == Surface.ROTATION_180) {
+                axisX = axisX | 0x80;
+                axisY = axisY | 0x80;
+            }
+
+            if (SensorManager.remapCoordinateSystem(rMatrix, axisX, axisY, remappedMat)) {
+                useMat = remappedMat;
+            }
+            SensorManager.getOrientation(useMat, orientAngles);
+        } catch (Throwable ignored) {
+        }
+        float magneticAzimuth = (float) ((Math.toDegrees(orientAngles[0]) + 360.0) % 360.0);
+        // Apply True North geomagnetic declination
+        return (magneticAzimuth + magneticDeclinationDeg + 360.0f) % 360.0f;
+    }
+
+    @SuppressWarnings("deprecation")
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event == null || event.sensor == null || event.values == null) {
@@ -373,66 +420,72 @@ public final class QalbeNativeEngine implements SensorEventListener {
         if (listener == null) {
             return;
         }
+        final long now = SystemClock.uptimeMillis();
         try {
             int type = event.sensor.getType();
-            if (type == Sensor.TYPE_ROTATION_VECTOR) {
-                float[] rMat = new float[9];
-                float[] orient = new float[3];
+            if (type == Sensor.TYPE_ROTATION_VECTOR && event.values.length >= 3) {
                 float[] truncated = event.values.length > 4
                         ? new float[]{event.values[0], event.values[1], event.values[2], event.values[3]}
                         : event.values;
-                SensorManager.getRotationMatrixFromVector(rMat, truncated);
-                SensorManager.getOrientation(rMat, orient);
-                float azimuth = (float) ((Math.toDegrees(orient[0]) + 360.0) % 360.0);
+                SensorManager.getRotationMatrixFromVector(rotMat, truncated);
+                float azimuth = extractTiltCompensatedAzimuth(rotMat);
                 if (!Float.isNaN(azimuth) && !Float.isInfinite(azimuth)) {
-                    hasRotationVectorData = true;
+                    lastRotationVectorMs = now;
+                    activeSensorName = "rotation_vector";
                     emitSmoothed(azimuth, listener);
                 }
-            } else if (type == Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR) {
-                if (hasRotationVectorData) return;
-                float[] rMat = new float[9];
-                float[] orient = new float[3];
+            } else if (type == Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR && event.values.length >= 3) {
+                if (now - lastRotationVectorMs < 1800L) return;
                 float[] truncated = event.values.length > 4
                         ? new float[]{event.values[0], event.values[1], event.values[2], event.values[3]}
                         : event.values;
-                SensorManager.getRotationMatrixFromVector(rMat, truncated);
-                SensorManager.getOrientation(rMat, orient);
-                float azimuth = (float) ((Math.toDegrees(orient[0]) + 360.0) % 360.0);
+                SensorManager.getRotationMatrixFromVector(rotMat, truncated);
+                float azimuth = extractTiltCompensatedAzimuth(rotMat);
                 if (!Float.isNaN(azimuth) && !Float.isInfinite(azimuth)) {
+                    lastGeoRotMs = now;
+                    activeSensorName = "geomagnetic_rotation";
                     emitSmoothed(azimuth, listener);
                 }
-            } else if (type == Sensor.TYPE_ACCELEROMETER && event.values.length >= 3) {
-                final float alpha = 0.8f;
+            } else if ((type == Sensor.TYPE_GRAVITY || type == Sensor.TYPE_ACCELEROMETER) && event.values.length >= 3) {
+                final float alpha = type == Sensor.TYPE_GRAVITY ? 0.55f : 0.82f;
                 gravity[0] = alpha * gravity[0] + (1 - alpha) * event.values[0];
                 gravity[1] = alpha * gravity[1] + (1 - alpha) * event.values[1];
                 gravity[2] = alpha * gravity[2] + (1 - alpha) * event.values[2];
                 hasGravity = true;
-                if (!hasRotationVectorData) {
-                    tryComputeAccelMagAzimuth(listener);
+                if (now - lastRotationVectorMs >= 1800L && now - lastGeoRotMs >= 1800L) {
+                    tryComputeAccelMagAzimuth(listener, now);
                 }
-            } else if (type == Sensor.TYPE_MAGNETIC_FIELD && event.values.length >= 3) {
-                final float alpha = 0.8f;
+            } else if ((type == Sensor.TYPE_MAGNETIC_FIELD || type == Sensor.TYPE_MAGNETIC_FIELD_UNCALIBRATED) && event.values.length >= 3) {
+                final float alpha = 0.78f;
                 geomagnetic[0] = alpha * geomagnetic[0] + (1 - alpha) * event.values[0];
                 geomagnetic[1] = alpha * geomagnetic[1] + (1 - alpha) * event.values[1];
                 geomagnetic[2] = alpha * geomagnetic[2] + (1 - alpha) * event.values[2];
                 hasMagnetic = true;
-                if (!hasRotationVectorData) {
-                    tryComputeAccelMagAzimuth(listener);
+                if (now - lastRotationVectorMs >= 1800L && now - lastGeoRotMs >= 1800L) {
+                    tryComputeAccelMagAzimuth(listener, now);
+                }
+            } else if (type == Sensor.TYPE_ORIENTATION && event.values.length >= 1) {
+                if (now - lastRotationVectorMs < 1800L || now - lastGeoRotMs < 1800L || now - lastAccelMagMs < 1800L) {
+                    return;
+                }
+                float raw = (event.values[0] + magneticDeclinationDeg + 360.0f) % 360.0f;
+                if (!Float.isNaN(raw) && !Float.isInfinite(raw)) {
+                    activeSensorName = "orientation_hal";
+                    emitSmoothed(raw, listener);
                 }
             }
         } catch (Throwable ignored) {
         }
     }
 
-    private void tryComputeAccelMagAzimuth(CompassListener listener) {
+    private void tryComputeAccelMagAzimuth(CompassListener listener, long now) {
         if (!hasGravity || !hasMagnetic) return;
-        float[] rMat = new float[9];
         float[] iMat = new float[9];
-        if (SensorManager.getRotationMatrix(rMat, iMat, gravity, geomagnetic)) {
-            float[] orient = new float[3];
-            SensorManager.getOrientation(rMat, orient);
-            float azimuth = (float) ((Math.toDegrees(orient[0]) + 360.0) % 360.0);
+        if (SensorManager.getRotationMatrix(rotMat, iMat, gravity, geomagnetic)) {
+            float azimuth = extractTiltCompensatedAzimuth(rotMat);
             if (!Float.isNaN(azimuth) && !Float.isInfinite(azimuth)) {
+                lastAccelMagMs = now;
+                activeSensorName = "accel_mag_fused";
                 emitSmoothed(azimuth, listener);
             }
         }
@@ -444,13 +497,29 @@ public final class QalbeNativeEngine implements SensorEventListener {
             hasSmoothedInit = true;
         } else {
             float diff = ((rawAzimuth - smoothedAzimuth + 540f) % 360f) - 180f;
-            smoothedAzimuth = (smoothedAzimuth + diff * 0.22f + 360f) % 360f;
+            float factor = Math.abs(diff) > 25f ? 0.36f : 0.18f;
+            smoothedAzimuth = (smoothedAzimuth + diff * factor + 360f) % 360f;
         }
         listener.onAzimuthChanged(smoothedAzimuth);
     }
 
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {
+        if (sensor != null && (sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD
+                || sensor.getType() == Sensor.TYPE_ROTATION_VECTOR
+                || sensor.getType() == Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR)) {
+            this.lastAccuracy = accuracy;
+        }
+    }
+
+    public Map<String, Object> getCompassDiagnostics() {
+        Map<String, Object> map = new HashMap<>();
+        boolean hasMag = magnetometer != null || magnetometerUncal != null || rotationSensor != null || geomagneticRotationSensor != null || legacyOrientationSensor != null;
+        map.put("hasHardwareCompass", hasMag);
+        map.put("activeSensor", activeSensorName);
+        map.put("accuracy", lastAccuracy);
+        map.put("declinationDeg", magneticDeclinationDeg);
+        return map;
     }
 
     private void ensureNotificationChannel() {
@@ -461,9 +530,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
                     NotificationChannel ch = new NotificationChannel(
                             NAMAZ_CHANNEL_ID,
                             "Qalbe Salim Namaz & Zikr Reminders",
-                            NotificationManager.IMPORTANCE_DEFAULT
+                            NotificationManager.IMPORTANCE_HIGH
                     );
-                    ch.setDescription("Offline daily prayer and peaceful heart reminders");
+                    ch.setDescription("100% offline daily prayer, zikr and Jumuah reminders");
+                    ch.enableVibration(true);
                     nm.createNotificationChannel(ch);
                 }
             }
@@ -471,37 +541,105 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
+    public boolean requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                activity.runOnUiThread(() -> {
+                    try {
+                        activity.requestPermissions(
+                                new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                                REQ_POST_NOTIFICATIONS
+                        );
+                    } catch (Throwable ignored) {
+                    }
+                });
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean showLocalNotification(String title, String body) {
         try {
             ensureNotificationChannel();
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                    activity.runOnUiThread(() -> {
-                        try {
-                            activity.requestPermissions(
-                                    new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                                    REQ_POST_NOTIFICATIONS
-                            );
-                        } catch (Throwable ignored) {
-                        }
-                    });
-                    return false;
-                }
+            if (!requestNotificationPermissionIfNeeded()) {
+                return false;
             }
             NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !nm.areNotificationsEnabled()) {
                 return false;
             }
+            Intent openIntent = new Intent(activity, MainActivity.class);
+            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                flags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getActivity(activity, 1001, openIntent, flags);
+
             Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                     ? new Notification.Builder(activity, NAMAZ_CHANNEL_ID)
                     : new Notification.Builder(activity);
+            String t = title != null ? title : "ক্বালবে সালীম";
+            String b = body != null ? body : "প্রশান্ত হৃদয়ের রিমাইন্ডার";
             builder.setSmallIcon(R.mipmap.ic_launcher)
-                    .setContentTitle(title != null ? title : "ক্বালবে সালীম")
-                    .setContentText(body != null ? body : "প্রশান্ত হৃদয়ের রিমাইন্ডার")
+                    .setContentTitle(t)
+                    .setContentText(b)
+                    .setContentIntent(pi)
                     .setAutoCancel(true);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+                builder.setStyle(new Notification.BigTextStyle().bigText(b));
+            }
             nm.notify((int) (System.currentTimeMillis() % 100000), builder.build());
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public boolean scheduleDailyReminder(int id, int hour, int minute, String title, String body) {
+        try {
+            ensureNotificationChannel();
+            requestNotificationPermissionIfNeeded();
+            AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return false;
+            Intent intent = new Intent(activity, QalbeReminderReceiver.class);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_ID, id);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_TITLE, title);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_BODY, body);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                flags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getBroadcast(activity, id, intent, flags);
+            Calendar cal = Calendar.getInstance();
+            cal.set(Calendar.HOUR_OF_DAY, hour);
+            cal.set(Calendar.MINUTE, minute);
+            cal.set(Calendar.SECOND, 0);
+            cal.set(Calendar.MILLISECOND, 0);
+            if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+                cal.add(Calendar.DAY_OF_YEAR, 1);
+            }
+            am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public boolean cancelReminder(int id) {
+        try {
+            AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return false;
+            Intent intent = new Intent(activity, QalbeReminderReceiver.class);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                flags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent pi = PendingIntent.getBroadcast(activity, id, intent, flags);
+            am.cancel(pi);
             return true;
         } catch (Throwable ignored) {
             return false;
@@ -511,11 +649,13 @@ public final class QalbeNativeEngine implements SensorEventListener {
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.4.5 QS");
+        info.put("version", "3.5.0 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null
-                || (accelerometer != null && magnetometer != null));
+                || magnetometer != null
+                || magnetometerUncal != null
+                || legacyOrientationSensor != null);
         info.put("screenSecure", screenSecureEnabled);
         info.put("soundEnabled", soundEnabled);
         return info;
