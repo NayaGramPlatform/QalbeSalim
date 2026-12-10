@@ -181,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Stack(
           children: [
             const Positioned.fill(
-              child: IslamicPatternOverlay(opacity: 0.08, color: Colors.white),
+              child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x18FFFFFF))),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
