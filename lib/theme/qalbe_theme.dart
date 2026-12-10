@@ -2,59 +2,90 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class QalbePalette {
-  static const deepSapphire = Color(0xFF062C30);
-  static const sapphire = Color(0xFF0A4D68);
-  static const royalBlue = Color(0xFF0B6E75);
-  static const skyBlue = Color(0xFF0284C7);
+  // Brand Signature: Cyan, Blue, Green & Purple on Clean White / Midnight Sapphire
+  static const deepSapphire = Color(0xFF0A2E4D);
+  static const sapphire = Color(0xFF0B4F7C);
+  static const royalBlue = Color(0xFF0284C7);
+  static const skyBlue = Color(0xFF0EA5E9);
   static const cyan = Color(0xFF0891B2);
-  static const brightCyan = Color(0xFF2DD4BF);
+  static const brightCyan = Color(0xFF22D3EE);
   static const emerald = Color(0xFF059669);
   static const deepEmerald = Color(0xFF047857);
-  static const violet = Color(0xFF6D28D9);
-  static const brightViolet = Color(0xFF8B5CF6);
+  static const violet = Color(0xFF7C3AED);
+  static const brightViolet = Color(0xFFA78BFA);
   static const gold = Color(0xFFD97706);
   static const softGold = Color(0xFFF59E0B);
 
-  static const lightBg = Color(0xFFF2F7F6);
+  static const lightBg = Color(0xFFF5F9FC);
   static const lightCard = Color(0xFFFFFFFF);
-  static const lightBorder = Color(0xFFDCE8E6);
-  static const lightInk = Color(0xFF0D2129);
-  static const lightMuted = Color(0xFF56707A);
+  static const lightBorder = Color(0xFFE0ECF4);
+  static const lightInk = Color(0xFF0D2136);
+  static const lightMuted = Color(0xFF566E82);
 
-  static const darkBg = Color(0xFF061117);
-  static const darkCard = Color(0xFF0E1E28);
-  static const darkBorder = Color(0xFF1B3646);
-  static const darkInk = Color(0xFFF3FAF9);
-  static const darkMuted = Color(0xFF93B3BF);
+  static const darkBg = Color(0xFF06111B);
+  static const darkCard = Color(0xFF0D1E2E);
+  static const darkBorder = Color(0xFF1B364E);
+  static const darkInk = Color(0xFFF1F7FC);
+  static const darkMuted = Color(0xFF94B2C9);
 
+  // Blue -> Cyan -> Emerald flagship hero gradient
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF053B3F), Color(0xFF0A5C6B), Color(0xFF094067)],
+    colors: [Color(0xFF0A3B66), Color(0xFF087498), Color(0xFF068A73)],
   );
 
+  // Cyan -> Blue sapphire card gradient
   static const sapphireGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0A4D68), Color(0xFF088395)],
+    colors: [Color(0xFF0284C7), Color(0xFF0891B2)],
   );
 
+  // Primary Button: Blue -> Cyan gradient
   static const primaryBtnGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0284C7), Color(0xFF06B6D4)],
+  );
+
+  // Purple -> Blue royal accent gradient
+  static const violetBtnGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF6D28D9), Color(0xFF0284C7)],
+  );
+
+  // Emerald -> Cyan tranquil gradient
+  static const emeraldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [Color(0xFF059669), Color(0xFF0891B2)],
   );
 
-  static const violetBtnGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF5B21B6), Color(0xFF0B6E75)],
-  );
-
   static const shieldBgGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF04141C), Color(0xFF072B36), Color(0xFF064446)],
+    colors: [Color(0xFF051322), Color(0xFF0B2B46), Color(0xFF1E1B4B)],
+  );
+}
+
+BoxDecoration qalbeCardDecoration(bool isDark, {Color? accentBorder}) {
+  return BoxDecoration(
+    color: isDark ? QalbePalette.darkCard : QalbePalette.lightCard,
+    borderRadius: BorderRadius.circular(22),
+    border: Border.all(
+      color: accentBorder ?? (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+    ),
+    boxShadow: isDark
+        ? const []
+        : const [
+            BoxShadow(
+              color: Color(0x0A0A2E4D),
+              blurRadius: 16,
+              offset: Offset(0, 6),
+            ),
+          ],
   );
 }
 
@@ -78,6 +109,7 @@ class PrayerWaqt {
   final String nameBn;
   final int hour;
   final int minute;
+
   const PrayerWaqt({
     required this.key,
     required this.nameBn,
@@ -91,13 +123,42 @@ class PrayerWaqt {
     return '${toBnDigits(h12)}:${toBnDigits(mm)}';
   }
 
+  String get formatted12hEn {
+    final h12 = hour % 12 == 0 ? 12 : hour % 12;
+    final mm = minute.toString().padLeft(2, '0');
+    final suffix = hour >= 12 ? 'PM' : 'AM';
+    return '$h12:$mm $suffix';
+  }
+
   String get formatted24h {
     return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
   }
 }
 
-/// 100% Offline Astronomical Prayer Time Engine (Karachi / Hanafi standard for Bangladesh)
-List<PrayerWaqt> computeDailyPrayers(
+class SunDaySchedule {
+  final PrayerWaqt sehriEnd;
+  final PrayerWaqt fajr;
+  final PrayerWaqt sunrise;
+  final PrayerWaqt dhuhr;
+  final PrayerWaqt asr;
+  final PrayerWaqt maghrib; // Iftar time
+  final PrayerWaqt isha;
+
+  const SunDaySchedule({
+    required this.sehriEnd,
+    required this.fajr,
+    required this.sunrise,
+    required this.dhuhr,
+    required this.asr,
+    required this.maghrib,
+    required this.isha,
+  });
+
+  List<PrayerWaqt> get fiveWaqts => [fajr, dhuhr, asr, maghrib, isha];
+}
+
+/// 100% Offline Astronomical Prayer & Ramadan Schedule (Karachi / Hanafi standard for Bangladesh)
+SunDaySchedule computeFullDaySchedule(
   DateTime date, {
   double lat = 23.8103,
   double lon = 90.4125,
@@ -132,10 +193,10 @@ List<PrayerWaqt> computeDailyPrayers(
     return r2d(math.acos(cosH)) / 15.0;
   }
 
-  // Hanafi Asr shadow factor = 2
   final double asrAlt = r2d(math.atan(1.0 / (2.0 + math.tan((d2r(lat) - decl).abs()))));
-
   final double fajrH = solarNoon - hourAngleForAlt(-18.0);
+  final double sehriH = fajrH - (6.0 / 60.0); // Standard 6-min precautionary margin before Fajr
+  final double sunriseH = solarNoon - hourAngleForAlt(-0.833);
   final double dhuhrH = solarNoon + (2.0 / 60.0);
   final double asrH = solarNoon + hourAngleForAlt(asrAlt);
   final double maghribH = solarNoon + hourAngleForAlt(-0.833) + (2.0 / 60.0);
@@ -152,19 +213,31 @@ List<PrayerWaqt> computeDailyPrayers(
     );
   }
 
-  return [
-    toWaqt('fajr', 'ফজর', fajrH),
-    toWaqt('dhuhr', 'যোহর', dhuhrH),
-    toWaqt('asr', 'আসর', asrH),
-    toWaqt('maghrib', 'মাগরিব', maghribH),
-    toWaqt('isha', 'এশা', ishaH),
-  ];
+  return SunDaySchedule(
+    sehriEnd: toWaqt('sehri', 'সাহরি শেষ', sehriH),
+    fajr: toWaqt('fajr', 'ফজর', fajrH),
+    sunrise: toWaqt('sunrise', 'সূর্যোদয়', sunriseH),
+    dhuhr: toWaqt('dhuhr', 'যোহর', dhuhrH),
+    asr: toWaqt('asr', 'আসর', asrH),
+    maghrib: toWaqt('maghrib', 'মাগরিব', maghribH),
+    isha: toWaqt('isha', 'এশা', ishaH),
+  );
+}
+
+List<PrayerWaqt> computeDailyPrayers(
+  DateTime date, {
+  double lat = 23.8103,
+  double lon = 90.4125,
+  double tz = 6.0,
+}) {
+  return computeFullDaySchedule(date, lat: lat, lon: lon, tz: tz).fiveWaqts;
 }
 
 class NextPrayerInfo {
   final String nameBn;
   final String timeStr;
   final Duration remaining;
+
   const NextPrayerInfo({
     required this.nameBn,
     required this.timeStr,
@@ -200,36 +273,16 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
   );
 }
 
-BoxDecoration qalbeCardDecoration(bool isDark, {Color? accentBorder}) {
-  return BoxDecoration(
-    color: isDark ? QalbePalette.darkCard : QalbePalette.lightCard,
-    borderRadius: BorderRadius.circular(20),
-    border: Border.all(
-      color: accentBorder ?? (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
-      width: 1.0,
-    ),
-    boxShadow: [
-      BoxShadow(
-        color: isDark
-            ? Colors.black.withValues(alpha: 0.30)
-            : const Color(0xFF0A4D68).withValues(alpha: 0.055),
-        blurRadius: 16,
-        offset: const Offset(0, 6),
-      ),
-    ],
-  );
-}
-
 ThemeData buildQalbeLightTheme() {
   final base = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
     scaffoldBackgroundColor: QalbePalette.lightBg,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: QalbePalette.emerald,
+      seedColor: QalbePalette.royalBlue,
       primary: QalbePalette.royalBlue,
       secondary: QalbePalette.emerald,
-      tertiary: QalbePalette.gold,
+      tertiary: QalbePalette.violet,
       surface: QalbePalette.lightCard,
       brightness: Brightness.light,
     ),
@@ -256,7 +309,7 @@ ThemeData buildQalbeDarkTheme() {
       seedColor: QalbePalette.brightCyan,
       primary: QalbePalette.brightCyan,
       secondary: QalbePalette.emerald,
-      tertiary: QalbePalette.softGold,
+      tertiary: QalbePalette.brightViolet,
       surface: QalbePalette.darkCard,
       brightness: Brightness.dark,
     ),

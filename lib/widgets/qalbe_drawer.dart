@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import '../screens/bookmarks_screen.dart';
+import '../screens/islamic_quiz_screen.dart';
 import '../screens/qibla_compass_screen.dart';
+import '../screens/ramadan_calendar_screen.dart';
 import '../screens/taqwa_shield_screen.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import 'notification_center_sheet.dart';
@@ -27,21 +31,23 @@ class QalbeDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final hijri = computeHijriDateBn(DateTime.now());
     return Drawer(
-      backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
+      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.horizontal(right: Radius.circular(24)),
+        borderRadius: BorderRadius.horizontal(right: Radius.circular(28)),
       ),
       child: Column(
         children: [
           Container(
             width: double.infinity,
-            padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 20, 20, 20),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              MediaQuery.of(context).padding.top + 20,
+              18,
+              18,
+            ),
             decoration: const BoxDecoration(
               gradient: QalbePalette.heroGradient,
-              borderRadius: BorderRadius.only(
-                topRight: Radius.circular(24),
-                bottomRight: Radius.circular(24),
-              ),
+              borderRadius: BorderRadius.only(bottomRight: Radius.circular(28)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,16 +55,16 @@ class QalbeDrawer extends StatelessWidget {
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.all(3),
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      padding: const EdgeInsets.all(2.5),
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
+                        border: Border.all(color: const Color(0x99FFFFFF), width: 2),
                       ),
                       child: ClipOval(
                         child: Image.asset(
                           'assets/images/qalbe_salim_logo.png',
-                          width: 56,
-                          height: 56,
+                          width: 54,
+                          height: 54,
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -74,38 +80,58 @@ class QalbeDrawer extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Text(
+                      'Qalbe Salim',
+                      style: qalbeBnStyle(
+                        color: Colors.white,
+                        fontSize: 19,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'قلب سليم',
+                      style: qalbeArabicStyle(
+                        color: const Color(0xFFFDE68A),
+                        fontSize: 18,
+                        height: 1.2,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
                 Text(
-                  'ক্বালবে সালীম',
+                  'Knowledge • Faith • Technology',
                   style: qalbeBnStyle(
-                    color: Colors.white,
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
+                    color: const Color(0xFFBAE6FD),
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 Text(
                   hijri,
                   style: qalbeBnStyle(
                     color: const Color(0xFFCCFBF1),
-                    fontSize: 12.5,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                  child: Text(
-                    'v3.5.0 QS · ১০০% অফলাইন ও বিজ্ঞাপনমুক্ত',
-                    style: qalbeBnStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                    ),
+                // Live 3-Language Switcher Pill
+                ValueListenableBuilder<String>(
+                  valueListenable: QalbeLocaleService.langNotifier,
+                  builder: (_, lang, __) => Row(
+                    children: [
+                      _langChip('bn', 'বাংলা', lang == 'bn'),
+                      const SizedBox(width: 6),
+                      _langChip('en', 'English', lang == 'en'),
+                      const SizedBox(width: 6),
+                      _langChip('ar', 'العربية', lang == 'ar'),
+                    ],
                   ),
                 ),
               ],
@@ -118,8 +144,8 @@ class QalbeDrawer extends StatelessWidget {
                 _item(
                   context,
                   icon: Icons.home_rounded,
-                  color: QalbePalette.emerald,
-                  title: 'হোম ড্যাশবোর্ড',
+                  color: QalbePalette.royalBlue,
+                  title: QalbeLocaleService.t('nav_home'),
                   selected: currentTab == 0,
                   onTap: () {
                     Navigator.pop(context);
@@ -129,8 +155,8 @@ class QalbeDrawer extends StatelessWidget {
                 _item(
                   context,
                   icon: Icons.menu_book_rounded,
-                  color: QalbePalette.royalBlue,
-                  title: 'কোরআন, হাদিস ও ৯৯ নাম',
+                  color: QalbePalette.cyan,
+                  title: 'কোরআন, হাদিস, ৯৯ নাম ও বিজ্ঞান',
                   selected: currentTab == 1,
                   onTap: () {
                     Navigator.pop(context);
@@ -139,8 +165,8 @@ class QalbeDrawer extends StatelessWidget {
                 ),
                 _item(
                   context,
-                  icon: Icons.nights_stay_rounded,
-                  color: QalbePalette.cyan,
+                  icon: Icons.mosque_rounded,
+                  color: QalbePalette.emerald,
                   title: 'নামাজ, তাসবিহ ও মাসনূন যিকির',
                   selected: currentTab == 2,
                   onTap: () {
@@ -152,7 +178,7 @@ class QalbeDrawer extends StatelessWidget {
                   context,
                   icon: Icons.explore_rounded,
                   color: QalbePalette.gold,
-                  title: 'ক্বিবলা কম্পাস (অটো সেন্সর)',
+                  title: QalbeLocaleService.t('qibla_compass'),
                   selected: false,
                   onTap: () {
                     QalbeNativeBridge.playSound('click');
@@ -165,9 +191,76 @@ class QalbeDrawer extends StatelessWidget {
                 ),
                 _item(
                   context,
+                  icon: Icons.nights_stay_rounded,
+                  color: QalbePalette.violet,
+                  title: QalbeLocaleService.t('ramadan_mode'),
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
+                    );
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.quiz_rounded,
+                  color: QalbePalette.skyBlue,
+                  title: QalbeLocaleService.t('islamic_quiz'),
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const IslamicQuizScreen()),
+                    );
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.bookmark_rounded,
+                  color: const Color(0xFFE11D48),
+                  title: QalbeLocaleService.t('bookmarks'),
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const BookmarksScreen()),
+                    );
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.school_rounded,
+                  color: QalbePalette.emerald,
+                  title: 'ইসলাম শিক্ষা, সন্তানের নাম ও পরিবার',
+                  selected: currentTab == 3,
+                  onTap: () {
+                    Navigator.pop(context);
+                    onSelectTab(3);
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.person_rounded,
+                  color: QalbePalette.sapphire,
+                  title: 'প্রোফাইল, দোয়া, ডায়েরি ও লক',
+                  selected: currentTab == 4,
+                  onTap: () {
+                    Navigator.pop(context);
+                    onSelectTab(4);
+                  },
+                ),
+                _item(
+                  context,
                   icon: Icons.shield_rounded,
                   color: QalbePalette.violet,
-                  title: 'তাকওয়া ঢাল (জরুরি সুরক্ষা)',
+                  title: 'জরুরি তাকওয়া শিল্ড',
                   selected: false,
                   onTap: () {
                     QalbeNativeBridge.playSound('click');
@@ -180,33 +273,11 @@ class QalbeDrawer extends StatelessWidget {
                     );
                   },
                 ),
-                _item(
-                  context,
-                  icon: Icons.favorite_rounded,
-                  color: const Color(0xFFE11D48),
-                  title: 'পরিবার, শিশুর নাম ও সুন্নাহ',
-                  selected: currentTab == 3,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(3);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.lock_rounded,
-                  color: QalbePalette.sapphire,
-                  title: 'গোপন ডায়েরি ও অ্যাপ লক',
-                  selected: currentTab == 4,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(4);
-                  },
-                ),
-                const Divider(height: 22),
+                const Divider(height: 20),
                 _item(
                   context,
                   icon: Icons.notifications_active_rounded,
-                  color: QalbePalette.emerald,
+                  color: QalbePalette.royalBlue,
                   title: 'নামাজ ও যিকির নোটিফিকেশন',
                   selected: false,
                   onTap: () {
@@ -221,7 +292,7 @@ class QalbeDrawer extends StatelessWidget {
                     soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
                     color: soundEnabled ? QalbePalette.emerald : QalbePalette.lightMuted,
                   ),
-                  title: Text('বাটন ক্লিক সাউন্ড', style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                  title: Text('বাটন ক্লিক সাউন্ড', style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
                   value: soundEnabled,
                   onChanged: (_) => onToggleSound(),
                 ),
@@ -229,17 +300,43 @@ class QalbeDrawer extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(16, 6, 16, MediaQuery.of(context).padding.bottom + 14),
+            padding: EdgeInsets.fromLTRB(16, 6, 16, MediaQuery.of(context).padding.bottom + 12),
             child: Text(
-              'NayaGram Labs · শূন্য ট্র্যাকিং · আপনার ডেটা শুধুই আপনার ফোনে',
+              'v3.6.0 QS · ১০০% অফলাইন · শূন্য ট্র্যাকিং',
               textAlign: TextAlign.center,
               style: qalbeBnStyle(
                 fontSize: 11,
+                fontWeight: FontWeight.w600,
                 color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _langChip(String code, String label, bool active) {
+    return InkWell(
+      onTap: () {
+        QalbeNativeBridge.playSound('toggle');
+        QalbeLocaleService.setLang(code);
+      },
+      borderRadius: BorderRadius.circular(99),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: active ? Colors.white : Colors.white.withValues(alpha: 0.16),
+          borderRadius: BorderRadius.circular(99),
+        ),
+        child: Text(
+          label,
+          style: qalbeBnStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            color: active ? QalbePalette.deepSapphire : Colors.white,
+          ),
+        ),
       ),
     );
   }
@@ -253,7 +350,7 @@ class QalbeDrawer extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.only(bottom: 3),
       child: ListTile(
         dense: true,
         selected: selected,
@@ -271,7 +368,7 @@ class QalbeDrawer extends StatelessWidget {
         title: Text(
           title,
           style: qalbeBnStyle(
-            fontSize: 14,
+            fontSize: 13.5,
             fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
           ),
         ),

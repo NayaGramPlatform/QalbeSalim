@@ -3,7 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/notification_center_sheet.dart';
+import '../widgets/qalbe_components.dart';
 import 'qibla_compass_screen.dart';
+import 'ramadan_calendar_screen.dart';
 
 class NamazZikrScreen extends StatefulWidget {
   const NamazZikrScreen({super.key});
@@ -86,9 +89,100 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
     final pct = (_tasbihCount / preset.$3).clamp(0.0, 1.0);
     final visibleZikrs = kMasnoonZikrs.where((z) => z.period == 'both' || z.period == _period).toList();
 
+    final fullSched = computeFullDaySchedule(DateTime.now());
+    final nextWaqt = computeNextPrayer(DateTime.now()).nameBn;
+
     return ListView(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
+        // Elegant Astronomical Prayer Times Dashboard
+        Container(
+          margin: const EdgeInsets.only(bottom: 14),
+          padding: const EdgeInsets.all(16),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              QalbeSectionHeader(
+                icon: Icons.mosque_rounded,
+                color: QalbePalette.royalBlue,
+                title: 'আজকের নামাজের সময়সূচি (ঢাকা)',
+                trailingLabel: 'রমজান মোড',
+                onTrailingTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+              for (final w in [
+                fullSched.sehriEnd,
+                fullSched.fajr,
+                fullSched.sunrise,
+                fullSched.dhuhr,
+                fullSched.asr,
+                fullSched.maghrib,
+                fullSched.isha,
+              ])
+                Container(
+                  margin: const EdgeInsets.only(bottom: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    gradient: w.nameBn == nextWaqt ? QalbePalette.primaryBtnGradient : null,
+                    color: w.nameBn == nextWaqt
+                        ? null
+                        : (isDark ? const Color(0xFF13283B) : const Color(0xFFF5F9FC)),
+                    borderRadius: BorderRadius.circular(13),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        w.nameBn == nextWaqt
+                            ? Icons.notifications_active_rounded
+                            : Icons.schedule_rounded,
+                        size: 16,
+                        color: w.nameBn == nextWaqt ? Colors.white : QalbePalette.cyan,
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          w.key == 'maghrib' ? '${w.nameBn} (ইফতার)' : w.nameBn,
+                          style: qalbeBnStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: w.nameBn == nextWaqt ? Colors.white : null,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        w.formatted12hBn,
+                        style: qalbeBnStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          color: w.nameBn == nextWaqt
+                              ? const Color(0xFFFDE68A)
+                              : (isDark ? QalbePalette.brightCyan : QalbePalette.sapphire),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 6),
+              QalbeSecondaryButton(
+                label: 'নামাজ ও যিকির নোটিফিকেশন সেটিংস',
+                icon: Icons.notifications_active_outlined,
+                color: QalbePalette.emerald,
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  showNotificationCenterSheet(context);
+                },
+              ),
+            ],
+          ),
+        ),
         Row(
           children: [
             Expanded(

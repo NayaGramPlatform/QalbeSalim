@@ -87,10 +87,10 @@ jobs:
         run: |
           set -euo pipefail
           flutter build appbundle --release \
-            --build-name="3.5.0" \
+            --build-name="3.6.0" \
             --build-number="${{ steps.meta.outputs.version_code }}"
           flutter build apk --release \
-            --build-name="3.5.0" \
+            --build-name="3.6.0" \
             --build-number="${{ steps.meta.outputs.version_code }}"
 
           mkdir -p release_out

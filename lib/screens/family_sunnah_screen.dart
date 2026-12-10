@@ -3,6 +3,9 @@ import 'package:flutter/services.dart';
 import '../data/family_sunnah_library.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import 'bookmarks_screen.dart';
+import 'islamic_quiz_screen.dart';
+import 'ramadan_calendar_screen.dart';
 
 class FamilySunnahScreen extends StatefulWidget {
   const FamilySunnahScreen({super.key});
@@ -218,6 +221,87 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
+                  },
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    decoration: BoxDecoration(
+                      gradient: QalbePalette.primaryBtnGradient,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.quiz_rounded, color: Colors.white, size: 17),
+                        const SizedBox(width: 6),
+                        Text('কুইজ', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()));
+                  },
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    decoration: BoxDecoration(
+                      gradient: QalbePalette.violetBtnGradient,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.nights_stay_rounded, color: Colors.white, size: 17),
+                        const SizedBox(width: 6),
+                        Text('রমজান', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: InkWell(
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
+                  },
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    decoration: BoxDecoration(
+                      gradient: QalbePalette.emeraldGradient,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.bookmark_rounded, color: Colors.white, size: 17),
+                        const SizedBox(width: 6),
+                        Text('বুকমার্ক', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
         Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(

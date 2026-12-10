@@ -6,7 +6,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/content_manifest.dart';
 import '../data/offline_library.dart';
 import '../services/native_bridge.dart';
+import '../services/bookmark_service.dart';
+import '../services/locale_service.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/notification_center_sheet.dart';
+import 'bookmarks_screen.dart';
 
 class DiaryDuaScreen extends StatefulWidget {
   final VoidCallback onLockUpdated;
@@ -133,6 +137,147 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
+        // Personal Islamic Profile & Quick Settings Banner
+        Container(
+          margin: const EdgeInsets.only(bottom: 14),
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            gradient: QalbePalette.heroGradient,
+            borderRadius: BorderRadius.all(Radius.circular(22)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  ClipOval(
+                    child: Image.asset(
+                      'assets/images/qalbe_salim_logo.png',
+                      width: 44,
+                      height: 44,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Qalbe Salim · قلب سليم',
+                          style: qalbeBnStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+                        ),
+                        Text(
+                          'Knowledge • Faith • Technology',
+                          style: qalbeBnStyle(color: const Color(0xFFBAE6FD), fontSize: 11.5, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              ValueListenableBuilder<String>(
+                valueListenable: QalbeLocaleService.langNotifier,
+                builder: (_, lang, __) => Row(
+                  children: [
+                    for (final item in const [('bn', 'বাংলা'), ('en', 'English'), ('ar', 'العربية')])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: InkWell(
+                          onTap: () {
+                            QalbeNativeBridge.playSound('toggle');
+                            QalbeLocaleService.setLang(item.$1);
+                          },
+                          borderRadius: BorderRadius.circular(99),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: lang == item.$1
+                                  ? Colors.white
+                                  : Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                            child: Text(
+                              item.$2,
+                              style: qalbeBnStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w800,
+                                color: lang == item.$1 ? QalbePalette.deepSapphire : Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: ValueListenableBuilder<List<QalbeBookmark>>(
+                      valueListenable: QalbeBookmarkService.notifier,
+                      builder: (_, list, __) => InkWell(
+                        onTap: () {
+                          QalbeNativeBridge.playSound('click');
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
+                        },
+                        borderRadius: BorderRadius.circular(13),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.bookmark_rounded, color: Color(0xFFFDE68A), size: 16),
+                              const SizedBox(width: 6),
+                              Text(
+                                'বুকমার্ক (${toBnDigits(list.length)})',
+                                style: qalbeBnStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        QalbeNativeBridge.playSound('click');
+                        showNotificationCenterSheet(context);
+                      },
+                      borderRadius: BorderRadius.circular(13),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.notifications_active_rounded, color: Color(0xFF99F6E4), size: 16),
+                            const SizedBox(width: 6),
+                            Text(
+                              'নোটিফিকেশন',
+                              style: qalbeBnStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Row(

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
+import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/qalbe_components.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -13,273 +15,564 @@ class LibraryScreen extends StatefulWidget {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  int _tab = 0;
-  String _query = '';
+  int _tab = 0; // 0=Quran, 1=Hadith, 2=99 Names, 3=Science & Islam, 4=Akhirah
+  String _search = '';
+  double _arabicSize = 23;
+  final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final q = _query.trim().toLowerCase();
-
-    final ayats = kQuranAyats.where((a) {
-      if (q.isEmpty) return true;
-      return a.surah.toLowerCase().contains(q) || a.meaningBn.toLowerCase().contains(q) || a.pronunciation.toLowerCase().contains(q);
-    }).toList();
-
-    final hadiths = kSahihHadiths.where((h) {
-      if (q.isEmpty) return true;
-      return h.titleBn.toLowerCase().contains(q) || h.textBn.toLowerCase().contains(q) || h.source.toLowerCase().contains(q);
-    }).toList();
-
-    final names = kAsmaulHusna.where((n) {
-      if (q.isEmpty) return true;
-      return n.bnName.toLowerCase().contains(q) || n.meaningBn.toLowerCase().contains(q) || n.arabic.contains(q);
-    }).toList();
+    final q = _search.trim().toLowerCase();
 
     return Column(
       children: [
+        // Top Smart Search + Arabic Font Size Controls
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-          child: Column(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          child: Row(
             children: [
-              Row(
-                children: [
-                  _segBtn('৪১ আয়াত', 0, isDark),
-                  const SizedBox(width: 6),
-                  _segBtn('২৪ হাদিস', 1, isDark),
-                  const SizedBox(width: 6),
-                  _segBtn('মুজিযা', 2, isDark),
-                  const SizedBox(width: 6),
-                  _segBtn('৯৯ নাম', 3, isDark),
-                ],
-              ),
-              if (_tab != 2) ...[
-                const SizedBox(height: 10),
-                TextField(
-                  onChanged: (v) => setState(() => _query = v),
+              Expanded(
+                child: TextField(
+                  controller: _searchCtrl,
+                  onChanged: (v) => setState(() => _search = v),
+                  style: qalbeBnStyle(fontSize: 13.5),
                   decoration: InputDecoration(
-                    hintText: _tab == 3 ? 'আল্লাহর নাম বা অর্থ খুঁজুন...' : 'সূরা, হাদিস বা অর্থ খুঁজুন...',
-                    prefixIcon: const Icon(Icons.search_rounded, color: QalbePalette.cyan),
+                    isDense: true,
+                    hintText: 'সূরা, আয়াত, হাদিস, ৯৯ নাম বা বিজ্ঞান খুঁজুন...',
+                    hintStyle: qalbeBnStyle(
+                      fontSize: 12.5,
+                      color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                    ),
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20, color: QalbePalette.cyan),
+                    suffixIcon: _search.isNotEmpty
+                        ? IconButton(
+                            icon: const Icon(Icons.close_rounded, size: 18),
+                            onPressed: () {
+                              _searchCtrl.clear();
+                              setState(() => _search = '');
+                            },
+                          )
+                        : null,
                     filled: true,
                     fillColor: isDark ? QalbePalette.darkCard : Colors.white,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
-                      borderSide: BorderSide(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide(
+                        color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                      ),
                     ),
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 8),
+              Container(
+                decoration: BoxDecoration(
+                  color: isDark ? QalbePalette.darkCard : Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'আরবি ছোট করুন',
+                      onPressed: () {
+                        QalbeNativeBridge.playSound('click');
+                        setState(() => _arabicSize = (_arabicSize - 2).clamp(18, 32));
+                      },
+                      icon: const Icon(Icons.text_decrease_rounded, size: 18),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'আরবি বড় করুন',
+                      onPressed: () {
+                        QalbeNativeBridge.playSound('click');
+                        setState(() => _arabicSize = (_arabicSize + 2).clamp(18, 32));
+                      },
+                      icon: const Icon(Icons.text_increase_rounded, size: 18),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
+
+        // Horizontal Category Tabs
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Row(
+            children: [
+              _tabBtn(isDark, 0, 'আল-কুরআন (${toBnDigits(kQuranAyats.length)})', Icons.menu_book_rounded),
+              _tabBtn(isDark, 1, 'সহীহ হাদিস (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
+              _tabBtn(isDark, 2, '৯৯ নাম', Icons.auto_awesome_rounded),
+              _tabBtn(isDark, 3, 'বিজ্ঞান ও ইসলাম', Icons.science_rounded),
+              _tabBtn(isDark, 4, 'আখিরাত ও হৃদয়', Icons.hourglass_bottom_rounded),
+            ],
+          ),
+        ),
+
         Expanded(
-          child: _tab == 3
-              ? GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 0.98,
-                  ),
-                  itemCount: names.length,
-                  itemBuilder: (_, idx) {
-                    final n = names[idx];
-                    return GestureDetector(
-                      onTap: () {
-                        QalbeNativeBridge.vibrate('tasbih_tick');
-                        Clipboard.setData(ClipboardData(text: '${n.arabic} — ${n.bnName} (${n.meaningBn})'));
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('${n.bnName} কপি হয়েছে')),
-                        );
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: qalbeCardDecoration(isDark),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    gradient: QalbePalette.primaryBtnGradient,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    toBnDigits(n.number),
-                                    style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800),
-                                  ),
-                                ),
-                                Icon(Icons.copy_rounded, size: 15, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
-                              ],
-                            ),
-                            Text(
-                              n.arabic,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: qalbeArabicStyle(
-                                fontSize: 26,
-                                color: isDark ? const Color(0xFF67E8F9) : QalbePalette.deepSapphire,
-                              ),
-                            ),
-                            Column(
-                              children: [
-                                Text(
-                                  n.bnName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
-                                ),
-                                Text(
-                                  n.meaningBn,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                )
-              : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                  itemCount: _tab == 0 ? ayats.length : (_tab == 1 ? hadiths.length : kQuranMiracles.length),
-                  itemBuilder: (_, idx) {
-                    if (_tab == 0) {
-                      final a = ayats[idx];
-                      return _card(
-                        isDark: isDark,
-                        header: '${toBnDigits(a.id)}. ${a.surah}',
-                        arabic: a.arabic,
-                        sub: a.pronunciation,
-                        body: '${a.meaningBn}\n\nসহজ শিক্ষা: ${a.lessonBn}',
-                        copyText: '${a.arabic}\n${a.meaningBn} (${a.surah})',
-                      );
-                    }
-                    if (_tab == 1) {
-                      final h = hadiths[idx];
-                      return _card(
-                        isDark: isDark,
-                        header: 'হাদিস ${toBnDigits(h.id)} · ${h.source}',
-                        title: h.titleBn,
-                        arabic: h.arabic,
-                        body: h.textBn,
-                        copyText: '${h.titleBn}\n${h.textBn} (${h.source})',
-                      );
-                    }
-                    final m = kQuranMiracles[idx];
-                    return _card(
-                      isDark: isDark,
-                      header: 'মুজিযা ${toBnDigits(idx + 1)} · ${m.surahRef}',
-                      title: m.titleBn,
-                      arabic: m.arabic,
-                      sub: m.pronunciation,
-                      body: '${m.meaningBn}\n\nবিজ্ঞান ও নিদর্শন: ${m.scienceNoteBn}\n\nহৃদয়ের শিক্ষা: ${m.reflectionBn}',
-                      copyText: '${m.titleBn}\n${m.arabic}\n${m.meaningBn}',
-                    );
-                  },
-                ),
+          child: ValueListenableBuilder<List<QalbeBookmark>>(
+            valueListenable: QalbeBookmarkService.notifier,
+            builder: (_, __, ___) {
+              if (_tab == 0) return _buildQuranList(isDark, q);
+              if (_tab == 1) return _buildHadithList(isDark, q);
+              if (_tab == 2) return _buildNamesList(isDark, q);
+              if (_tab == 3) return _buildScienceList(isDark, q);
+              return _buildGraveList(isDark, q);
+            },
+          ),
         ),
       ],
     );
   }
 
-  Widget _segBtn(String label, int index, bool isDark) {
+  Widget _buildQuranList(bool isDark, String q) {
+    final items = q.isEmpty
+        ? kQuranAyats
+        : kQuranAyats
+            .where((a) =>
+                a.surah.toLowerCase().contains(q) ||
+                a.meaningBn.toLowerCase().contains(q) ||
+                a.lessonBn.toLowerCase().contains(q))
+            .toList();
+    if (items.isEmpty) {
+      return const QalbeEmptyState(
+        icon: Icons.search_off_rounded,
+        title: 'কোনো আয়াত পাওয়া যায়নি',
+        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+      );
+    }
+    return ListView.builder(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      itemCount: items.length,
+      itemBuilder: (_, i) {
+        final a = items[i];
+        return _readingCard(
+          isDark: isDark,
+          bookmarkId: 'quran_${a.id}',
+          bookmarkType: 'quran',
+          header: a.surah,
+          badgeColor: QalbePalette.royalBlue,
+          arabic: a.arabic,
+          pronunciation: a.pronunciation,
+          body: a.meaningBn,
+          noteLabel: 'তাফসির ও শিক্ষা',
+          noteText: a.lessonBn,
+          copyText: '${a.arabic}\n${a.meaningBn}\n— ${a.surah}',
+        );
+      },
+    );
+  }
+
+  Widget _buildHadithList(bool isDark, String q) {
+    final items = q.isEmpty
+        ? kSahihHadiths
+        : kSahihHadiths
+            .where((h) =>
+                h.titleBn.toLowerCase().contains(q) ||
+                h.textBn.toLowerCase().contains(q) ||
+                h.source.toLowerCase().contains(q))
+            .toList();
+    if (items.isEmpty) {
+      return const QalbeEmptyState(
+        icon: Icons.search_off_rounded,
+        title: 'কোনো হাদিস পাওয়া যায়নি',
+        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+      );
+    }
+    return ListView.builder(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      itemCount: items.length,
+      itemBuilder: (_, i) {
+        final h = items[i];
+        return _readingCard(
+          isDark: isDark,
+          bookmarkId: 'hadith_${h.id}',
+          bookmarkType: 'hadith',
+          header: 'সূত্র: ${h.source}',
+          badgeColor: QalbePalette.emerald,
+          title: h.titleBn,
+          arabic: h.arabic,
+          body: h.textBn,
+          copyText: '${h.titleBn}\n${h.arabic}\n${h.textBn}\n— ${h.source}',
+        );
+      },
+    );
+  }
+
+  Widget _buildNamesList(bool isDark, String q) {
+    final items = q.isEmpty
+        ? kAsmaulHusna
+        : kAsmaulHusna
+            .where((n) =>
+                n.bnName.toLowerCase().contains(q) ||
+                n.meaningBn.toLowerCase().contains(q))
+            .toList();
+    if (items.isEmpty) {
+      return const QalbeEmptyState(
+        icon: Icons.search_off_rounded,
+        title: 'কোনো নাম পাওয়া যায়নি',
+        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+      );
+    }
+    return GridView.builder(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      itemCount: items.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        childAspectRatio: 1.05,
+      ),
+      itemBuilder: (_, i) {
+        final n = items[i];
+        return Container(
+          padding: const EdgeInsets.all(14),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: QalbePalette.cyan.withValues(alpha: isDark ? 0.22 : 0.12),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  toBnDigits(n.number),
+                  style: qalbeBnStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: QalbePalette.cyan,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                n.arabic,
+                textAlign: TextAlign.center,
+                style: qalbeArabicStyle(
+                  fontSize: 22,
+                  height: 1.4,
+                  color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                n.bnName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                n.meaningBn,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: qalbeBnStyle(
+                  fontSize: 11,
+                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildScienceList(bool isDark, String q) {
+    final items = q.isEmpty
+        ? kQuranMiracles
+        : kQuranMiracles
+            .where((m) =>
+                m.titleBn.toLowerCase().contains(q) ||
+                m.scienceNoteBn.toLowerCase().contains(q) ||
+                m.meaningBn.toLowerCase().contains(q))
+            .toList();
+    return ListView(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: QalbePalette.violet.withValues(alpha: isDark ? 0.18 : 0.08),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.30)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.verified_outlined, color: QalbePalette.violet, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  'বিজ্ঞান ও কুরআন নীতিমালা: কুরআন হলো হেদায়াতের কিতাব—বিজ্ঞানগ্রন্থ নয়। এখানে প্রতিটি আয়াতের প্রাসঙ্গিক প্রকৃতি ও মহাকাশ ভাবনা নির্ভরযোগ্য বৈজ্ঞানিক তথ্যের সাথে ভারসাম্যপূর্ণভাবে তুলে ধরা হয়েছে।',
+                  style: qalbeBnStyle(fontSize: 12, height: 1.48),
+                ),
+              ),
+            ],
+          ),
+        ),
+        for (final m in items)
+          _readingCard(
+            isDark: isDark,
+            bookmarkId: 'science_${m.id}',
+            bookmarkType: 'science',
+            header: m.surahRef,
+            badgeColor: QalbePalette.violet,
+            title: m.titleBn,
+            arabic: m.arabic,
+            pronunciation: m.pronunciation,
+            body: '${m.meaningBn}\n\n${m.reflectionBn}',
+            noteLabel: 'বৈজ্ঞানিক প্রেক্ষাপট',
+            noteText: m.scienceNoteBn,
+            copyText: '${m.titleBn} (${m.surahRef})\n${m.arabic}\n${m.meaningBn}\n${m.scienceNoteBn}',
+          ),
+      ],
+    );
+  }
+
+  Widget _buildGraveList(bool isDark, String q) {
+    final items = q.isEmpty
+        ? kGraveReminders
+        : kGraveReminders
+            .where((g) => g.titleBn.toLowerCase().contains(q) || g.bodyBn.toLowerCase().contains(q))
+            .toList();
+    return ListView.builder(
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      itemCount: items.length,
+      itemBuilder: (_, i) {
+        final g = items[i];
+        return Container(
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(16),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(g.titleBn, style: qalbeBnStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              Text(g.bodyBn, style: qalbeBnStyle(fontSize: 13.5, height: 1.58)),
+              const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: QalbePalette.cyan.withValues(alpha: isDark ? 0.16 : 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  g.closingBn,
+                  style: qalbeBnStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? QalbePalette.brightCyan : QalbePalette.sapphire,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _tabBtn(bool isDark, int index, String label, IconData icon) {
     final active = _tab == index;
-    return Expanded(
-      child: GestureDetector(
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: InkWell(
         onTap: () {
           QalbeNativeBridge.playSound('click');
           setState(() => _tab = index);
         },
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(vertical: 11),
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
             gradient: active ? QalbePalette.primaryBtnGradient : null,
             color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: active ? Colors.transparent : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+              color: active
+                  ? Colors.transparent
+                  : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
             ),
           ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              color: active ? Colors.white : (isDark ? QalbePalette.darkMuted : QalbePalette.lightInk),
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: active ? Colors.white : QalbePalette.royalBlue,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: qalbeBnStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: active
+                      ? Colors.white
+                      : (isDark ? QalbePalette.darkInk : QalbePalette.lightInk),
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Widget _card({
+  Widget _readingCard({
     required bool isDark,
+    required String bookmarkId,
+    required String bookmarkType,
     required String header,
+    required Color badgeColor,
     String? title,
     required String arabic,
-    String? sub,
+    String? pronunciation,
     required String body,
+    String? noteLabel,
+    String? noteText,
     required String copyText,
   }) {
+    final saved = QalbeBookmarkService.isBookmarked(bookmarkId);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       decoration: qalbeCardDecoration(isDark),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(header, style: const TextStyle(color: QalbePalette.cyan, fontSize: 12, fontWeight: FontWeight.w700)),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: badgeColor.withValues(alpha: isDark ? 0.22 : 0.11),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  header,
+                  style: qalbeBnStyle(
+                    color: badgeColor,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
-              InkWell(
-                onTap: () {
-                  Clipboard.setData(ClipboardData(text: copyText));
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ক্লিপবোর্ডে কপি হয়েছে')));
+              const Spacer(),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: 'বুকমার্ক',
+                onPressed: () {
+                  QalbeNativeBridge.playSound('click');
+                  QalbeBookmarkService.toggle(
+                    QalbeBookmark(
+                      id: bookmarkId,
+                      type: bookmarkType,
+                      title: title ?? header,
+                      subtitle: title != null ? header : (noteText ?? ''),
+                      arabic: arabic,
+                      body: body,
+                      savedAtMs: DateTime.now().millisecondsSinceEpoch,
+                    ),
+                  );
                 },
-                child: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.royalBlue),
+                icon: Icon(
+                  saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                  size: 20,
+                  color: saved ? badgeColor : null,
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: 'কপি করুন',
+                onPressed: () {
+                  QalbeNativeBridge.playSound('click');
+                  Clipboard.setData(ClipboardData(text: copyText));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('ক্লিপবোর্ডে কপি হয়েছে', style: qalbeBnStyle())),
+                  );
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
               ),
             ],
           ),
           if (title != null) ...[
             const SizedBox(height: 6),
-            Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            Text(title, style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w800)),
           ],
-          const SizedBox(height: 10),
-          Text(
-            arabic,
-            textAlign: TextAlign.right,
-            style: qalbeArabicStyle(
-              fontSize: 24,
-              height: 2.0,
-              color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepEmerald,
+          if (arabic.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text(
+              arabic,
+              textAlign: TextAlign.right,
+              textDirection: TextDirection.rtl,
+              style: qalbeArabicStyle(
+                fontSize: _arabicSize,
+                height: 2.0,
+                color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+              ),
             ),
-          ),
-          if (sub != null) ...[
+          ],
+          if (pronunciation != null && pronunciation.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(sub, style: const TextStyle(color: QalbePalette.royalBlue, fontWeight: FontWeight.w700, fontSize: 13)),
+            Text(
+              pronunciation,
+              style: qalbeBnStyle(
+                color: QalbePalette.cyan,
+                fontWeight: FontWeight.w700,
+                fontSize: 12.5,
+              ),
+            ),
           ],
           const SizedBox(height: 8),
-          Text(body, style: const TextStyle(fontSize: 13.5, height: 1.55)),
+          Text(body, style: qalbeBnStyle(fontSize: 13.8, height: 1.58)),
+          if (noteText != null && noteText.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: badgeColor.withValues(alpha: isDark ? 0.16 : 0.07),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                '${noteLabel ?? "ব্যাখ্যা"}: $noteText',
+                style: qalbeBnStyle(fontSize: 12.5, height: 1.48),
+              ),
+            ),
+          ],
         ],
       ),
     );
