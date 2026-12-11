@@ -109,10 +109,10 @@ jobs:
         run: |
           set -euo pipefail
           flutter build appbundle --release \
-            --build-name="3.4.11" \
+            --build-name="3.4.12" \
             --build-number="${{ steps.meta.outputs.version_code }}"
           flutter build apk --release \
-            --build-name="3.4.11" \
+            --build-name="3.4.12" \
             --build-number="${{ steps.meta.outputs.version_code }}"
 
           mkdir -p release_out
@@ -121,6 +121,7 @@ jobs:
 
           jarsigner -verify "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.aab"
           jarsigner -verify "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.apk"
+          python3 tools/verify_aab_metadata.py "release_out/QalbeSalim-v${{ steps.meta.outputs.version_slug }}-Release.aab"
           ls -lh release_out/
 
       - name: Upload Signed Release Artifacts (AAB + APK)

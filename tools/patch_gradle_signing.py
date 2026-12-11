@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Configures android/app/build.gradle.kts release signingConfigs using
-Gradle project properties (-P) or environment variables:
+Configures android/app/build.gradle.kts release signingConfigs, R8 minification
+(so proguard.map is bundled for 0 Play Console warnings), resource shrinking,
+and NDK SYMBOL_TABLE debug symbols using Gradle project properties (-P) or
+environment variables:
   - RELEASE_STORE_FILE
   - RELEASE_KEY_ALIAS
   - RELEASE_STORE_PASSWORD
   - RELEASE_KEY_PASSWORD
-Applies release signingConfig only if the keystore file exists.
 """
 import pathlib
 import re
@@ -43,8 +44,15 @@ signing_block = '''    val releaseStoreFilePath = (project.findProperty("RELEASE
             if (hasReleaseKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
         }
     }'''
 
@@ -54,4 +62,4 @@ if count == 0:
     raise RuntimeError("Could not locate debug signingConfig block in android/app/build.gradle.kts")
 
 kts.write_text(updated, encoding="utf-8")
-print("  [PASS] Configured env/-P release signingConfig in android/app/build.gradle.kts")
+print("  [PASS] Configured release signingConfig + R8 proguard.map + SYMBOL_TABLE in android/app/build.gradle.kts")
