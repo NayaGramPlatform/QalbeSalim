@@ -147,49 +147,91 @@ public final class QalbeNativeEngine implements SensorEventListener {
         try {
             final int sampleRate = 24000;
             final double durationSec;
-            final double fStart;
-            final double fEnd;
-            final double gain;
-
-            if ("tasbih".equals(type)) {
-                durationSec = 0.036;
-                fStart = 980.0;
-                fEnd = 740.0;
-                gain = 0.24;
-            } else if ("complete".equals(type) || "victory".equals(type)) {
-                durationSec = 0.16;
-                fStart = 660.0;
-                fEnd = 990.0;
-                gain = 0.28;
+            if ("tasbih".equals(type) || "tasbih_bead".equals(type)) {
+                durationSec = 0.048;
+            } else if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) {
+                durationSec = 0.30;
             } else if ("qibla".equals(type)) {
-                durationSec = 0.13;
-                fStart = 880.0;
-                fEnd = 1175.0;
-                gain = 0.26;
+                durationSec = 0.17;
             } else if ("toggle".equals(type)) {
-                durationSec = 0.032;
-                fStart = 640.0;
-                fEnd = 860.0;
-                gain = 0.22;
+                durationSec = 0.028;
             } else {
-                durationSec = 0.026;
-                fStart = 760.0;
-                fEnd = 560.0;
-                gain = 0.20;
+                durationSec = 0.022;
             }
 
             final int count = Math.max(256, (int) (sampleRate * durationSec));
             final short[] pcm = new short[count];
-            double phase = 0.0;
-            for (int i = 0; i < count; i++) {
-                double t = (double) i / count;
-                double freq = fStart + (fEnd - fStart) * t;
-                phase += (2.0 * Math.PI * freq) / sampleRate;
-                double attack = Math.min(1.0, i / 48.0);
-                double decay = Math.pow(1.0 - t, 1.85);
-                double wave = Math.sin(phase) + 0.22 * Math.sin(phase * 2.0);
-                double sample = wave * attack * decay * gain;
-                pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
+
+            if ("tasbih".equals(type) || "tasbih_bead".equals(type)) {
+                // Authentic physical wooden/agate Tasbih bead click ("tok")
+                double p1 = 0.0;
+                double p2 = 0.0;
+                for (int i = 0; i < count; i++) {
+                    double sec = (double) i / sampleRate;
+                    double f1 = 490.0 - 110.0 * Math.min(1.0, sec / 0.02);
+                    double f2 = 1240.0 - 260.0 * Math.min(1.0, sec / 0.015);
+                    p1 += (2.0 * Math.PI * f1) / sampleRate;
+                    p2 += (2.0 * Math.PI * f2) / sampleRate;
+                    double envBody = Math.exp(-sec * 82.0);
+                    double envClick = Math.exp(-sec * 420.0);
+                    double attack = Math.min(1.0, i / 18.0);
+                    double wave = (0.72 * Math.sin(p1) * envBody)
+                            + (0.38 * Math.sin(p2) * envClick)
+                            + (0.14 * Math.sin(p1 * 2.0) * envClick);
+                    double sample = wave * attack * 0.44;
+                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
+                }
+            } else if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) {
+                // Warm 3-note serene harmonic chime (C5 -> E5 -> G5)
+                final double[] notes = new double[]{523.25, 659.25, 783.99};
+                for (int i = 0; i < count; i++) {
+                    double sec = (double) i / sampleRate;
+                    double mix = 0.0;
+                    for (int n = 0; n < notes.length; n++) {
+                        double start = n * 0.055;
+                        if (sec >= start) {
+                            double dt = sec - start;
+                            double env = Math.min(1.0, dt / 0.008) * Math.exp(-dt * 12.5);
+                            double w = Math.sin(2.0 * Math.PI * notes[n] * dt)
+                                    + 0.25 * Math.sin(4.0 * Math.PI * notes[n] * dt);
+                            mix += w * env * 0.22;
+                        }
+                    }
+                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (mix * 32767.0)));
+                }
+            } else if ("qibla".equals(type)) {
+                for (int i = 0; i < count; i++) {
+                    double sec = (double) i / sampleRate;
+                    double env = Math.min(1.0, sec / 0.006) * Math.exp(-sec * 18.0);
+                    double wave = 0.7 * Math.sin(2.0 * Math.PI * 880.0 * sec)
+                            + 0.3 * Math.sin(2.0 * Math.PI * 1320.0 * sec);
+                    double sample = wave * env * 0.30;
+                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
+                }
+            } else if ("toggle".equals(type)) {
+                double phase = 0.0;
+                for (int i = 0; i < count; i++) {
+                    double t = (double) i / count;
+                    double sec = (double) i / sampleRate;
+                    double freq = 620.0 + 260.0 * t;
+                    phase += (2.0 * Math.PI * freq) / sampleRate;
+                    double env = Math.min(1.0, i / 16.0) * Math.exp(-sec * 120.0);
+                    double sample = (Math.sin(phase) + 0.18 * Math.sin(phase * 2.0)) * env * 0.26;
+                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
+                }
+            } else {
+                // Refined physical platform click (crisp tactile warm tap, not a synthetic beep)
+                double phase = 0.0;
+                for (int i = 0; i < count; i++) {
+                    double t = (double) i / count;
+                    double sec = (double) i / sampleRate;
+                    double freq = 610.0 - 290.0 * t;
+                    phase += (2.0 * Math.PI * freq) / sampleRate;
+                    double env = Math.min(1.0, i / 14.0) * Math.exp(-sec * 155.0);
+                    double wave = 0.80 * Math.sin(phase) + 0.24 * Math.sin(phase * 2.4);
+                    double sample = wave * env * 0.30;
+                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
+                }
             }
 
             final int minBuf = AudioTrack.getMinBufferSize(

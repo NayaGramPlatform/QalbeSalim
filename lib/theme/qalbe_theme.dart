@@ -73,17 +73,29 @@ class QalbePalette {
 BoxDecoration qalbeCardDecoration(bool isDark, {Color? accentBorder}) {
   return BoxDecoration(
     color: isDark ? QalbePalette.darkCard : QalbePalette.lightCard,
-    borderRadius: BorderRadius.circular(22),
+    borderRadius: BorderRadius.circular(20),
     border: Border.all(
-      color: accentBorder ?? (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+      color: accentBorder ?? (isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0)),
+      width: 1.0,
     ),
     boxShadow: isDark
-        ? const []
+        ? const [
+            BoxShadow(
+              color: Color(0x33000000),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ]
         : const [
             BoxShadow(
-              color: Color(0x0A0A2E4D),
+              color: Color(0x0E0A2E4D),
               blurRadius: 16,
               offset: Offset(0, 6),
+            ),
+            BoxShadow(
+              color: Color(0x080A2E4D),
+              blurRadius: 3,
+              offset: Offset(0, 1),
             ),
           ],
   );

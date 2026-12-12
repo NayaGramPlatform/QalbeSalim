@@ -6,6 +6,7 @@ import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/qalbe_components.dart';
+import 'janazah_guide_screen.dart';
 import 'surah_reader_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -421,9 +422,78 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-      itemCount: items.length,
-      itemBuilder: (_, i) {
-        final g = items[i];
+      itemCount: items.length + 1,
+      itemBuilder: (ctx, i) {
+        if (i == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF0A2A43), Color(0xFF0F4C5C), Color(0xFF0B5D51)],
+                ),
+                borderRadius: BorderRadius.circular(20),
+                border: Border(
+                  top: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
+                  bottom: BorderSide(color: Colors.black.withValues(alpha: 0.30), width: 3),
+                ),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x280A2A43), blurRadius: 14, offset: Offset(0, 6)),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(13),
+                          border: Border.all(color: const Color(0x66FDE68A)),
+                        ),
+                        child: const Icon(Icons.mosque_rounded, color: Color(0xFFFDE68A), size: 23),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'জানাজার নামাজ ও কবর যিয়ারত গাইড',
+                              style: qalbeBnStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '৪ তাকবীর, প্রাপ্তবয়স্ক ও শিশুর দোয়া এবং দাফনের সুন্নত',
+                              style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  QalbePrimaryButton(
+                    label: 'জানাজার নামাজের পূর্ণ নিয়ম দেখুন',
+                    icon: Icons.auto_stories_rounded,
+                    gradient: const LinearGradient(colors: [Color(0xFFD97706), Color(0xFFB45309)]),
+                    onTap: () => Navigator.push(
+                      ctx,
+                      MaterialPageRoute(builder: (_) => const JanazahGuideScreen()),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        final g = items[i - 1];
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(16),

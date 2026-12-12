@@ -14,6 +14,7 @@ import 'islamic_quiz_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
 import 'islamic_stories_screen.dart';
+import 'janazah_guide_screen.dart';
 import 'namaz_guide_screen.dart';
 import 'surah_reader_screen.dart';
 import 'taqwa_shield_screen.dart';
@@ -556,6 +557,23 @@ class _HomeScreenState extends State<HomeScreen> {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
         },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.hourglass_bottom_rounded,
+        color: const Color(0xFFB45309),
+        title: 'জানাজার নামাজ',
+        subtitle: '৪ তাকবীর, দোয়া ও কবর যিয়ারত',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.lock_rounded,
+        color: QalbePalette.sapphire,
+        title: 'গোপন ডায়েরি ও লক',
+        subtitle: 'পিন ও বায়োমেট্রিক নিরাপত্তা',
+        onTap: () => widget.onJumpTab(4),
       ),
       QalbeFeatureTile(
         icon: Icons.explore_rounded,

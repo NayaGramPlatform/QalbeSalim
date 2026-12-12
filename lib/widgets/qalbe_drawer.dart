@@ -4,6 +4,7 @@ import '../screens/islamic_quiz_screen.dart';
 import '../screens/qibla_compass_screen.dart';
 import '../screens/ramadan_calendar_screen.dart';
 import '../screens/islamic_stories_screen.dart';
+import '../screens/janazah_guide_screen.dart';
 import '../screens/namaz_guide_screen.dart';
 import '../screens/surah_reader_screen.dart';
 import '../screens/taqwa_shield_screen.dart';
@@ -283,6 +284,18 @@ class QalbeDrawer extends StatelessWidget {
                     QalbeNativeBridge.playSound('click');
                     Navigator.pop(context);
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.hourglass_bottom_rounded,
+                  color: const Color(0xFFB45309),
+                  title: 'জানাজার নামাজ ও কবর যিয়ারত',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
                   },
                 ),
                 _item(
