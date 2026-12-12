@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/qalbe_components.dart';
 
 class NamazGuideScreen extends StatefulWidget {
   const NamazGuideScreen({super.key});
@@ -84,17 +85,11 @@ class _NamazGuideScreenState extends State<NamazGuideScreen> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: SegmentedButton<int>(
-              segments: [
-                ButtonSegment(value: 0, label: Text('ওযু ও গোসল', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-                ButtonSegment(value: 1, label: Text('রাকাত তালিকা', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-                ButtonSegment(value: 2, label: Text('নামাজের দোয়া', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-              ],
-              selected: {_section},
-              onSelectionChanged: (s) {
-                QalbeNativeBridge.playSound('click');
-                setState(() => _section = s.first);
-              },
+            child: QalbeSegmentedBar(
+              labels: const ['ওযু ও গোসল', 'রাকাত তালিকা', 'নামাজের দোয়া'],
+              selectedIndex: _section,
+              activeColor: QalbePalette.emerald,
+              onChanged: (i) => setState(() => _section = i),
             ),
           ),
           const SizedBox(height: 6),

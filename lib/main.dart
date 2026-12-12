@@ -9,6 +9,7 @@ import 'screens/namaz_zikr_screen.dart';
 import 'services/bookmark_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
+import 'services/tajweed_engine.dart';
 import 'theme/qalbe_theme.dart';
 import 'widgets/notification_center_sheet.dart';
 import 'widgets/qalbe_drawer.dart';
@@ -58,6 +59,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     final soundOn = await QalbeNativeBridge.initSoundPref();
     await QalbeLocaleService.init();
     await QalbeBookmarkService.init();
+    await QalbeReadingPrefs.init();
     if (!mounted) return;
     setState(() {
       _themeMode = dark ? ThemeMode.dark : ThemeMode.light;
@@ -230,14 +232,17 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                                         color: isDark ? Colors.white : QalbePalette.deepSapphire,
                                       ),
                                     ),
-                                    Text(
-                                      QalbeLocaleService.t('tagline'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: qalbeBnStyle(
-                                        fontSize: 9.8,
-                                        fontWeight: FontWeight.w700,
-                                        color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        QalbeLocaleService.t('tagline'),
+                                        maxLines: 1,
+                                        style: qalbeBnStyle(
+                                          fontSize: 9.6,
+                                          fontWeight: FontWeight.w700,
+                                          color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                                        ),
                                       ),
                                     ),
                                   ],

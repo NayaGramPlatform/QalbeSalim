@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/qalbe_components.dart';
 
 class JanazahGuideScreen extends StatefulWidget {
   const JanazahGuideScreen({super.key});
@@ -92,17 +93,11 @@ class _JanazahGuideScreenState extends State<JanazahGuideScreen> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: SegmentedButton<int>(
-              segments: [
-                ButtonSegment(value: 0, label: Text('৪ তাকবীর ও নিয়ম', style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800))),
-                ButtonSegment(value: 1, label: Text('জানাজার দোয়া', style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800))),
-                ButtonSegment(value: 2, label: Text('কবর যিয়ারত', style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800))),
-              ],
-              selected: {_tab},
-              onSelectionChanged: (s) {
-                QalbeNativeBridge.playSound('toggle');
-                setState(() => _tab = s.first);
-              },
+            child: QalbeSegmentedBar(
+              labels: const ['৪ তাকবীর ও নিয়ম', 'জানাজার দোয়া', 'কবর যিয়ারত'],
+              selectedIndex: _tab,
+              activeColor: QalbePalette.royalBlue,
+              onChanged: (i) => setState(() => _tab = i),
             ),
           ),
           const SizedBox(height: 6),

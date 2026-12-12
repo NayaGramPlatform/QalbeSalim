@@ -5,6 +5,7 @@ import '../data/offline_library.dart';
 import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
+import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/notification_center_sheet.dart';
@@ -236,7 +237,65 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           // 2. Pillars / Muslim Day Prayer Times Hero Card
+          // 1b. Quick Search Bar (Offline Search across Quran, Hadith, Surahs & Duas)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: GestureDetector(
+              onTap: () {
+                QalbeNativeBridge.playSound('click');
+                widget.onJumpTab(1);
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                decoration: BoxDecoration(
+                  color: isDark ? QalbePalette.darkCard : Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.search_rounded, size: 19, color: QalbePalette.cyan),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        'সূরা, আয়াত, হাদিস, ৯৯ নাম বা দোয়া খুঁজুন...',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: qalbeBnStyle(
+                          fontSize: 12.5,
+                          color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: QalbePalette.emerald.withValues(alpha: isDark ? 0.22 : 0.10),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        'অফলাইন',
+                        style: qalbeBnStyle(
+                          fontSize: 10.2,
+                          fontWeight: FontWeight.w800,
+                          color: QalbePalette.emerald,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // 2. Pillars / Muslim Day Prayer Times Hero Card
           _buildPrayerHeroCard(context, fullSchedule),
+          const SizedBox(height: 12),
+
+          // 2b. Personal Ibadah Dashboard Strip + Last Reading Resume
+          _buildPersonalDashboardCard(context, isDark, completedNamaz),
 
           const SizedBox(height: 18),
 
@@ -516,6 +575,101 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildPersonalDashboardCard(BuildContext context, bool isDark, int completedNamaz) {
+    final sunnahDone = _sunnah.values.where((v) => v).length;
+    return ValueListenableBuilder<int>(
+      valueListenable: QalbeReadingPrefs.notifier,
+      builder: (_, __, ___) => ValueListenableBuilder<List<QalbeBookmark>>(
+        valueListenable: QalbeBookmarkService.notifier,
+        builder: (_, bms, ___) => Container(
+          padding: const EdgeInsets.all(13),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  _miniStat(isDark, 'নামাজ', '${toBnDigits(completedNamaz)}/৫', QalbePalette.emerald),
+                  const SizedBox(width: 8),
+                  _miniStat(isDark, 'সুন্নাহ', '${toBnDigits(sunnahDone)}/৫', QalbePalette.violet),
+                  const SizedBox(width: 8),
+                  _miniStat(isDark, 'বুকমার্ক', toBnDigits(bms.length), QalbePalette.gold),
+                ],
+              ),
+              const SizedBox(height: 10),
+              GestureDetector(
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => SurahReaderScreen(
+                        initialSurahNumber: QalbeReadingPrefs.lastSurahNumber,
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.07),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.menu_book_rounded, size: 17, color: QalbePalette.royalBlue),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'সর্বশেষ পাঠ: ${QalbeReadingPrefs.lastSurahNameBn} (আয়াত ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)})',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: qalbeBnStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
+                          ),
+                        ),
+                      ),
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: QalbePalette.royalBlue),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _miniStat(bool isDark, String label, String val, Color color) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: isDark ? 0.14 : 0.07),
+          borderRadius: BorderRadius.circular(11),
+        ),
+        child: Column(
+          children: [
+            Text(
+              val,
+              style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: color),
+            ),
+            Text(
+              label,
+              style: qalbeBnStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildFeatureGrid(BuildContext context) {
     final tiles = [
       QalbeFeatureTile(
@@ -664,7 +818,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 2.28,
+        childAspectRatio: 1.52,
       ),
       itemBuilder: (_, i) => tiles[i],
     );

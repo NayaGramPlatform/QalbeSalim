@@ -4,6 +4,7 @@ import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
 import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
+import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/qalbe_components.dart';
 import 'janazah_guide_screen.dart';
@@ -659,14 +660,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ],
           if (arabic.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Text(
-              arabic,
-              textAlign: TextAlign.right,
+            Directionality(
               textDirection: TextDirection.rtl,
-              style: qalbeArabicStyle(
-                fontSize: _arabicSize,
-                height: 2.0,
-                color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+              child: RichText(
+                textAlign: TextAlign.right,
+                text: buildTajweedTextSpan(
+                  arabic: arabic,
+                  baseStyle: qalbeArabicStyle(
+                    fontSize: _arabicSize,
+                    height: 2.0,
+                    color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                  ),
+                  enabled: bookmarkType == 'quran' && QalbeReadingPrefs.tajweedEnabled,
+                  isDark: isDark,
+                ),
               ),
             ),
           ],
@@ -682,7 +689,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
           ],
           const SizedBox(height: 8),
-          Text(body, style: qalbeBnStyle(fontSize: 13.8, height: 1.58)),
+          Text(body, style: qalbeBnStyle(fontSize: QalbeReadingPrefs.bodySize, height: QalbeReadingPrefs.lineSpacing)),
           if (noteText != null && noteText.isNotEmpty) ...[
             const SizedBox(height: 10),
             Container(

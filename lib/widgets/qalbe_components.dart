@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/native_bridge.dart';
+import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 
 class QalbeSectionHeader extends StatelessWidget {
@@ -24,19 +25,21 @@ class QalbeSectionHeader extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 34,
-          height: 34,
+          width: 32,
+          height: 32,
           decoration: BoxDecoration(
-            color: isDark ? color.withValues(alpha: 0.20) : color.withValues(alpha: 0.11),
-            borderRadius: BorderRadius.circular(11),
-            border: Border.all(color: color.withValues(alpha: isDark ? 0.36 : 0.24)),
+            color: color.withValues(alpha: isDark ? 0.20 : 0.10),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: color.withValues(alpha: isDark ? 0.34 : 0.22)),
           ),
-          child: Icon(icon, size: 18, color: color),
+          child: Icon(icon, size: 17, color: color),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: qalbeBnStyle(
               fontSize: 15.5,
               fontWeight: FontWeight.w800,
@@ -53,25 +56,16 @@ class QalbeSectionHeader extends StatelessWidget {
                     onTrailingTap!();
                   },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: isDark ? color.withValues(alpha: 0.18) : Colors.white,
+                color: isDark ? color.withValues(alpha: 0.16) : color.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: color.withValues(alpha: isDark ? 0.40 : 0.30)),
-                boxShadow: isDark
-                    ? const []
-                    : [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.08),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
+                border: Border.all(color: color.withValues(alpha: isDark ? 0.36 : 0.24)),
               ),
               child: Text(
                 trailingLabel!,
                 style: qalbeBnStyle(
-                  fontSize: 11.5,
+                  fontSize: 11.2,
                   fontWeight: FontWeight.w800,
                   color: color,
                 ),
@@ -83,12 +77,223 @@ class QalbeSectionHeader extends StatelessWidget {
   }
 }
 
-/// Handcrafted 3D Tactile Primary Button with realistic bevel lip & press physics
+/// Clean, overflow-proof custom Segmented Tab Bar (no squeezed checkmarks, zero awkward line wrapping)
+class QalbeSegmentedBar extends StatelessWidget {
+  final List<String> labels;
+  final int selectedIndex;
+  final ValueChanged<int> onChanged;
+  final Color activeColor;
+
+  const QalbeSegmentedBar({
+    super.key,
+    required this.labels,
+    required this.selectedIndex,
+    required this.onChanged,
+    this.activeColor = QalbePalette.royalBlue,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF0B1C2B) : const Color(0xFFEDF3F8),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0),
+        ),
+      ),
+      child: Row(
+        children: List.generate(labels.length, (i) {
+          final active = i == selectedIndex;
+          return Expanded(
+            child: GestureDetector(
+              onTap: () {
+                if (active) return;
+                QalbeNativeBridge.playSound('toggle');
+                onChanged(i);
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
+                curve: Curves.easeOut,
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+                decoration: BoxDecoration(
+                  color: active ? (isDark ? activeColor : Colors.white) : Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: active && !isDark
+                      ? const [
+                          BoxShadow(
+                            color: Color(0x140A2E4D),
+                            blurRadius: 6,
+                            offset: Offset(0, 2),
+                          ),
+                        ]
+                      : const [],
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    labels[i],
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: qalbeBnStyle(
+                      fontSize: 12.2,
+                      fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                      color: active
+                          ? (isDark ? Colors.white : activeColor)
+                          : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+/// Thin sleek live Reading Progress Indicator bar for articles, Quran & learning screens
+class QalbeReadingProgressBar extends StatelessWidget {
+  final double progress;
+  final Color color;
+
+  const QalbeReadingProgressBar({
+    super.key,
+    required this.progress,
+    this.color = QalbePalette.emerald,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return SizedBox(
+      height: 3.5,
+      child: LinearProgressIndicator(
+        value: progress.clamp(0.0, 1.0),
+        backgroundColor: isDark ? const Color(0xFF13283B) : const Color(0xFFE4EEF5),
+        valueColor: AlwaysStoppedAnimation<Color>(color),
+      ),
+    );
+  }
+}
+
+/// Dynamic Typography & Reading Preferences Bottom Sheet (Font Size + Line Spacing + Tajweed + Reading Mode)
+void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle = true}) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) {
+      return ValueListenableBuilder<int>(
+        valueListenable: QalbeReadingPrefs.notifier,
+        builder: (_, __, ___) => Padding(
+          padding: EdgeInsets.fromLTRB(20, 16, 20, MediaQuery.of(ctx).padding.bottom + 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: isDark ? QalbePalette.darkBorder : const Color(0xFFD0DCE6),
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'রিডিং ও ফন্ট সেটিংস',
+                style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Text('আরবি ফন্ট সাইজ', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  Text('${toBnDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
+                ],
+              ),
+              Slider(
+                min: 18,
+                max: 36,
+                divisions: 9,
+                value: QalbeReadingPrefs.arabicSize,
+                onChanged: (v) => QalbeReadingPrefs.setArabicSize(v),
+              ),
+              Row(
+                children: [
+                  Text('বাংলা ও ইংরেজি ফন্ট সাইজ', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  Text('${toBnDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+                ],
+              ),
+              Slider(
+                min: 12,
+                max: 19,
+                divisions: 7,
+                value: QalbeReadingPrefs.bodySize,
+                onChanged: (v) => QalbeReadingPrefs.setBodySize(v),
+              ),
+              Row(
+                children: [
+                  Text('লাইন স্পেসিং (Line Spacing)', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  const Spacer(),
+                  Text(QalbeReadingPrefs.lineSpacing.toStringAsFixed(2), style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.violet)),
+                ],
+              ),
+              Slider(
+                min: 1.35,
+                max: 2.15,
+                divisions: 8,
+                value: QalbeReadingPrefs.lineSpacing,
+                onChanged: (v) => QalbeReadingPrefs.setLineSpacing(v),
+              ),
+              if (showTajweedToggle)
+                SwitchListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('তাজবীদ কালার হাইলাইট', style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                  subtitle: Text('গুন্নাহ, কলকলাহ ও মাদ্দ রঙিন করে দেখাবে', style: qalbeBnStyle(fontSize: 11.5)),
+                  value: QalbeReadingPrefs.tajweedEnabled,
+                  onChanged: (v) {
+                    QalbeNativeBridge.playSound('toggle');
+                    QalbeReadingPrefs.setTajweed(v);
+                  },
+                ),
+              SwitchListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                title: Text('ফোকাসড রিডিং মোড', style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                subtitle: Text('অপ্রয়োজনীয় ব্যানার লুকিয়ে নিরিবিলি পড়ার পরিবেশ', style: qalbeBnStyle(fontSize: 11.5)),
+                value: QalbeReadingPrefs.readingMode,
+                onChanged: (v) {
+                  QalbeNativeBridge.playSound('toggle');
+                  QalbeReadingPrefs.setReadingMode(v);
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// Handcrafted Tactile Primary Button with subtle physical depth & press feedback
 class QalbePrimaryButton extends StatefulWidget {
   final String label;
   final IconData icon;
   final VoidCallback onTap;
   final Gradient? gradient;
+  final bool isLoading;
 
   const QalbePrimaryButton({
     super.key,
@@ -96,6 +301,7 @@ class QalbePrimaryButton extends StatefulWidget {
     required this.icon,
     required this.onTap,
     this.gradient,
+    this.isLoading = false,
   });
 
   @override
@@ -108,66 +314,64 @@ class _QalbePrimaryButtonState extends State<QalbePrimaryButton> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) {
-        setState(() => _pressed = false);
-        QalbeNativeBridge.playSound('click');
-        widget.onTap();
-      },
+      onTapDown: widget.isLoading ? null : (_) => setState(() => _pressed = true),
+      onTapUp: widget.isLoading
+          ? null
+          : (_) {
+              setState(() => _pressed = false);
+              QalbeNativeBridge.playSound('click');
+              widget.onTap();
+            },
       onTapCancel: () => setState(() => _pressed = false),
       child: AnimatedScale(
-        scale: _pressed ? 0.968 : 1.0,
-        duration: const Duration(milliseconds: 95),
+        scale: _pressed ? 0.972 : 1.0,
+        duration: const Duration(milliseconds: 90),
         curve: Curves.easeOut,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 95),
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: _pressed ? 13 : 12,
-            bottom: _pressed ? 11 : 12,
-          ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
           decoration: BoxDecoration(
             gradient: widget.gradient ?? QalbePalette.primaryBtnGradient,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(14),
             border: Border(
-              top: BorderSide(color: Colors.white.withValues(alpha: 0.28), width: 1.0),
-              left: BorderSide(color: Colors.white.withValues(alpha: 0.14), width: 0.8),
-              right: BorderSide(color: Colors.white.withValues(alpha: 0.14), width: 0.8),
+              top: BorderSide(color: Colors.white.withValues(alpha: 0.25), width: 1.0),
               bottom: BorderSide(
-                color: Colors.black.withValues(alpha: _pressed ? 0.16 : 0.28),
-                width: _pressed ? 1.2 : 3.2,
+                color: Colors.black.withValues(alpha: _pressed ? 0.14 : 0.26),
+                width: _pressed ? 1.0 : 2.8,
               ),
             ),
             boxShadow: _pressed
                 ? const []
                 : const [
                     BoxShadow(
-                      color: Color(0x2A0A3B66),
-                      blurRadius: 10,
-                      offset: Offset(0, 4),
-                    ),
-                    BoxShadow(
-                      color: Color(0x140A3B66),
-                      blurRadius: 2,
-                      offset: Offset(0, 1),
+                      color: Color(0x220A3B66),
+                      blurRadius: 8,
+                      offset: Offset(0, 3),
                     ),
                   ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(widget.icon, color: Colors.white, size: 19),
+              if (widget.isLoading)
+                const SizedBox(
+                  width: 17,
+                  height: 17,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                )
+              else
+                Icon(widget.icon, color: Colors.white, size: 18),
               const SizedBox(width: 8),
               Flexible(
-                child: Text(
-                  widget.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: qalbeBnStyle(
-                    color: Colors.white,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w800,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    style: qalbeBnStyle(
+                      color: Colors.white,
+                      fontSize: 13.2,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
@@ -179,7 +383,7 @@ class _QalbePrimaryButtonState extends State<QalbePrimaryButton> {
   }
 }
 
-/// Handcrafted Tactile Secondary Button with realistic physical rim & subtle shadow
+/// Handcrafted Tactile Secondary Button with clean hairline border & press feedback
 class QalbeSecondaryButton extends StatefulWidget {
   final String label;
   final IconData icon;
@@ -213,47 +417,40 @@ class _QalbeSecondaryButtonState extends State<QalbeSecondaryButton> {
       },
       onTapCancel: () => setState(() => _pressed = false),
       child: AnimatedScale(
-        scale: _pressed ? 0.968 : 1.0,
-        duration: const Duration(milliseconds: 95),
+        scale: _pressed ? 0.972 : 1.0,
+        duration: const Duration(milliseconds: 90),
         curve: Curves.easeOut,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF102436) : Colors.white,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(14),
             border: Border(
-              top: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.35 : 0.28), width: 1),
-              left: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.35 : 0.28), width: 1),
-              right: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.35 : 0.28), width: 1),
+              top: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.34 : 0.28)),
+              left: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.34 : 0.28)),
+              right: BorderSide(color: widget.color.withValues(alpha: isDark ? 0.34 : 0.28)),
               bottom: BorderSide(
-                color: widget.color.withValues(alpha: isDark ? 0.65 : 0.50),
-                width: _pressed ? 1.2 : 2.8,
+                color: widget.color.withValues(alpha: isDark ? 0.62 : 0.46),
+                width: _pressed ? 1.0 : 2.5,
               ),
             ),
-            boxShadow: isDark || _pressed
-                ? const []
-                : [
-                    BoxShadow(
-                      color: widget.color.withValues(alpha: 0.08),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(widget.icon, color: widget.color, size: 18),
+              Icon(widget.icon, color: widget.color, size: 17),
               const SizedBox(width: 7),
               Flexible(
-                child: Text(
-                  widget.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: qalbeBnStyle(
-                    color: isDark ? Colors.white : widget.color,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.label,
+                    maxLines: 1,
+                    style: qalbeBnStyle(
+                      color: isDark ? Colors.white : widget.color,
+                      fontSize: 12.8,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
               ),
@@ -265,7 +462,7 @@ class _QalbeSecondaryButtonState extends State<QalbeSecondaryButton> {
   }
 }
 
-/// Editorial Handcrafted Feature Tile — Physical depth, crisp medallion icon & press bounce
+/// Editorial Zero-Crop Feature Tile — Top medallion + crisp full Bengali title (NEVER cuts off!)
 class QalbeFeatureTile extends StatefulWidget {
   final IconData icon;
   final Color color;
@@ -301,98 +498,80 @@ class _QalbeFeatureTileState extends State<QalbeFeatureTile> {
       },
       onTapCancel: () => setState(() => _pressed = false),
       child: AnimatedScale(
-        scale: _pressed ? 0.965 : 1.0,
-        duration: const Duration(milliseconds: 95),
+        scale: _pressed ? 0.968 : 1.0,
+        duration: const Duration(milliseconds: 90),
         curve: Curves.easeOut,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+          padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF0F2233) : Colors.white,
+            color: isDark ? const Color(0xFF0E2030) : Colors.white,
             borderRadius: BorderRadius.circular(16),
             border: Border(
-              top: BorderSide(
-                color: isDark ? QalbePalette.darkBorder : const Color(0xFFE3ECF3),
-                width: 1.0,
-              ),
-              left: BorderSide(
-                color: isDark ? QalbePalette.darkBorder : const Color(0xFFE3ECF3),
-                width: 1.0,
-              ),
-              right: BorderSide(
-                color: isDark ? QalbePalette.darkBorder : const Color(0xFFE3ECF3),
-                width: 1.0,
-              ),
+              top: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
+              left: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
+              right: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
               bottom: BorderSide(
-                color: c.withValues(alpha: isDark ? 0.55 : 0.42),
-                width: _pressed ? 1.2 : 2.8,
+                color: c.withValues(alpha: isDark ? 0.54 : 0.38),
+                width: _pressed ? 1.0 : 2.6,
               ),
             ),
             boxShadow: isDark || _pressed
                 ? const []
                 : const [
                     BoxShadow(
-                      color: Color(0x0D0A2E4D),
-                      blurRadius: 10,
-                      offset: Offset(0, 4),
-                    ),
-                    BoxShadow(
-                      color: Color(0x080A2E4D),
-                      blurRadius: 2,
-                      offset: Offset(0, 1),
+                      color: Color(0x0A0A2E4D),
+                      blurRadius: 8,
+                      offset: Offset(0, 3),
                     ),
                   ],
           ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Sculpted physical icon medallion with subtle inner specular rim
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: c,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border(
-                    top: BorderSide(color: Colors.white.withValues(alpha: 0.35), width: 1.0),
-                    bottom: BorderSide(color: Colors.black.withValues(alpha: 0.24), width: 2.2),
+              Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: c,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border(
+                        top: BorderSide(color: Colors.white.withValues(alpha: 0.30)),
+                        bottom: BorderSide(color: Colors.black.withValues(alpha: 0.22), width: 2.0),
+                      ),
+                    ),
+                    child: Icon(widget.icon, color: Colors.white, size: 19),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: c.withValues(alpha: 0.24),
-                      blurRadius: 6,
-                      offset: const Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Icon(widget.icon, color: Colors.white, size: 20),
+                  const Spacer(),
+                  Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 12,
+                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF9FB4C5),
+                  ),
+                ],
               ),
-              const SizedBox(width: 9),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      widget.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: qalbeBnStyle(
-                        fontSize: 13.0,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      widget.subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: qalbeBnStyle(
-                        fontSize: 10.6,
-                        fontWeight: FontWeight.w500,
-                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                      ),
-                    ),
-                  ],
+              const SizedBox(height: 8),
+              Text(
+                widget.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(
+                  fontSize: 13.4,
+                  fontWeight: FontWeight.w800,
+                  color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                widget.subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(
+                  fontSize: 10.8,
+                  fontWeight: FontWeight.w500,
+                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 ),
               ),
             ],
@@ -425,13 +604,13 @@ class QalbeEmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 68,
-              height: 68,
+              width: 64,
+              height: 64,
               decoration: BoxDecoration(
-                color: QalbePalette.cyan.withValues(alpha: isDark ? 0.20 : 0.12),
+                color: QalbePalette.cyan.withValues(alpha: isDark ? 0.20 : 0.10),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 34, color: QalbePalette.cyan),
+              child: Icon(icon, size: 32, color: QalbePalette.cyan),
             ),
             const SizedBox(height: 14),
             Text(

@@ -353,7 +353,7 @@ TextStyle qalbeBnStyle({
     fontWeight: fontWeight,
     height: height,
     letterSpacing: letterSpacing,
-    fontFamilyFallback: const ['Noto Sans Bengali', 'Roboto', 'sans-serif'],
+    fontFamilyFallback: const ['Noto Sans Bengali', 'Inter', 'Roboto', 'sans-serif'],
   );
 }
 
@@ -370,7 +370,7 @@ TextStyle qalbeArabicStyle({
     fontWeight: fontWeight ?? FontWeight.w500,
     height: height ?? 2.0,
     fontFamily: 'serif',
-    fontFamilyFallback: const ['Noto Naskh Arabic', 'Droid Arabic Naskh', 'serif'],
+    fontFamilyFallback: const ['Amiri', 'Noto Naskh Arabic', 'Droid Arabic Naskh', 'serif'],
   );
 }
 
