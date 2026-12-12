@@ -7,7 +7,10 @@ import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/notification_center_sheet.dart';
 import '../widgets/qalbe_components.dart';
+import '../services/global_prayer_service.dart';
+import 'munajat_duas_screen.dart';
 import 'namaz_guide_screen.dart';
+import 'world_prayer_settings_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
 
@@ -177,10 +180,14 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
     final completedRounds = roundVal ~/ preset.target;
     final pct = (cyclePos / preset.target).clamp(0.0, 1.0);
     final visibleZikrs = kMasnoonZikrs.where((z) => z.period == 'both' || z.period == _period).toList();
-    final fullSched = computeFullDaySchedule(DateTime.now());
-    final nextWaqt = computeNextPrayer(DateTime.now()).nameBn;
-
-    return ListView(
+    return ValueListenableBuilder<int>(
+      valueListenable: GlobalPrayerService.notifier,
+      builder: (_, __, ___) {
+        final localNow = GlobalPrayerService.cityNow();
+        final activeCity = GlobalPrayerService.currentCity;
+        final fullSched = computeFullDaySchedule(localNow);
+        final nextWaqt = computeNextPrayer(DateTime.now()).nameBn;
+        return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
@@ -195,7 +202,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
               QalbeSectionHeader(
                 icon: Icons.mosque_rounded,
                 color: QalbePalette.royalBlue,
-                title: 'আজকের নামাজের সময়সূচি (ঢাকা)',
+                title: 'নামাজের সময়সূচি (${activeCity.cityBn})',
                 trailingLabel: 'রমজান মোড',
                 onTrailingTap: () {
                   Navigator.push(
@@ -282,6 +289,34 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(builder: (_) => const NamazGuideScreen()),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: QalbeSecondaryButton(
+                      label: 'দোয়া কুনুত ও মুনাজাত',
+                      icon: Icons.volunteer_activism_rounded,
+                      color: QalbePalette.violet,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const MunajatDuasScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: QalbeSecondaryButton(
+                      label: 'শহর ও টাইমজোন',
+                      icon: Icons.public_rounded,
+                      color: QalbePalette.cyan,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
                       ),
                     ),
                   ),
@@ -749,6 +784,8 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
           ),
         ],
       ],
+        );
+      },
     );
   }
 

@@ -634,3 +634,6 @@ class QalbeEmptyState extends StatelessWidget {
     );
   }
 }
+
+
+void showReadingControlsSheet(BuildContext context) => showQalbeReadingSettingsSheet(context);

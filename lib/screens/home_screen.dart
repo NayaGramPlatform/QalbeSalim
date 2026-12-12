@@ -17,7 +17,10 @@ import 'ramadan_calendar_screen.dart';
 import 'islamic_stories_screen.dart';
 import 'janazah_guide_screen.dart';
 import 'namaz_guide_screen.dart';
+import '../services/global_prayer_service.dart';
+import 'munajat_duas_screen.dart';
 import 'surah_reader_screen.dart';
+import 'world_prayer_settings_screen.dart';
 import 'taqwa_shield_screen.dart';
 import 'zakat_calculator_screen.dart';
 
@@ -157,10 +160,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final dailyAyat = kQuranAyats[daySeed % kQuranAyats.length];
     final dailyHadith = kSahihHadiths[daySeed % kSahihHadiths.length];
     final dailyDua = kEssentialDuas[daySeed % kEssentialDuas.length];
-    final fullSchedule = computeFullDaySchedule(today);
     final completedNamaz = _namaz.values.where((v) => v).length;
 
-    return ValueListenableBuilder<String>(
+    return ValueListenableBuilder<int>(
+      valueListenable: GlobalPrayerService.notifier,
+      builder: (_, __, ___) {
+        final localToday = GlobalPrayerService.cityNow(today);
+        final activeCity = GlobalPrayerService.currentCity;
+        final fullSchedule = computeFullDaySchedule(localToday);
+        return ValueListenableBuilder<String>(
       valueListenable: QalbeLocaleService.langNotifier,
       builder: (_, __, ___) => ListView(
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
@@ -184,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       Text(
-                        '${computeHijriDateBn(today)} · قلب سليم',
+                        '${computeHijriDateBn(localToday)} · ${activeCity.cityBn} (${activeCity.utcLabel})',
                         style: qalbeBnStyle(
                           fontSize: 11.5,
                           color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -352,6 +360,8 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildDailyDuaCard(context, isDark, dailyDua),
         ],
       ),
+        );
+      },
     );
   }
 
@@ -675,11 +685,31 @@ class _HomeScreenState extends State<HomeScreen> {
       QalbeFeatureTile(
         icon: Icons.menu_book_rounded,
         color: QalbePalette.royalBlue,
-        title: 'পূর্ণাঙ্গ সূরা পাঠ',
-        subtitle: 'ফাতিহা, কুরসী ও ১৩ সূরা',
+        title: 'আল-কোরআন ও সূরা',
+        subtitle: '১১৪ সূরা ও ১৮ নামাজ সূরা',
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.volunteer_activism_rounded,
+        color: const Color(0xFF059669),
+        title: 'দোয়া কুনুত ও মুনাজাত',
+        subtitle: 'বিতর কুনুত ও ১৮টি মুনাজাত',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.public_rounded,
+        color: const Color(0xFF0284C7),
+        title: 'বিশ্ব শহর ও টাইমজোন',
+        subtitle: '৬৫+ শহর, মাযহাব ও হিজরি',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
         },
       ),
       QalbeFeatureTile(

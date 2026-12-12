@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../services/global_prayer_service.dart';
 
 class QalbePalette {
   // Brand Signature: Cyan, Blue, Green & Purple on Clean White / Midnight Sapphire
@@ -169,13 +170,22 @@ class SunDaySchedule {
   List<PrayerWaqt> get fiveWaqts => [fajr, dhuhr, asr, maghrib, isha];
 }
 
-/// 100% Offline Astronomical Prayer & Ramadan Schedule (Karachi / Hanafi standard for Bangladesh)
+/// 100% Offline Global Astronomical Prayer & Ramadan Schedule
+/// Dynamically respects selected world city, IANA UTC timezone, Calculation Method & Hanafi/Shafi Asr Madhhab.
 SunDaySchedule computeFullDaySchedule(
   DateTime date, {
-  double lat = 23.8103,
-  double lon = 90.4125,
-  double tz = 6.0,
+  double? lat,
+  double? lon,
+  double? tz,
+  PrayerCalcMethod? method,
+  bool? hanafiAsr,
 }) {
+  final double useLat = lat ?? GlobalPrayerService.currentCity.lat;
+  final double useLon = lon ?? GlobalPrayerService.currentCity.lon;
+  final double useTz = tz ?? GlobalPrayerService.effectiveTzHours;
+  final PrayerMethodSpec spec = kPrayerMethodSpecs[method ?? GlobalPrayerService.method]!;
+  final bool useHanafi = hanafiAsr ?? GlobalPrayerService.hanafiAsr;
+
   double d2r(double d) => d * math.pi / 180.0;
   double r2d(double r) => r * 180.0 / math.pi;
 
@@ -195,24 +205,27 @@ SunDaySchedule computeFullDaySchedule(
       0.002697 * math.cos(3 * gamma) +
       0.00148 * math.sin(3 * gamma);
 
-  final double solarNoon = 12.0 + tz - (lon / 15.0) - (eqTime / 60.0);
+  final double solarNoon = 12.0 + useTz - (useLon / 15.0) - (eqTime / 60.0);
 
   double hourAngleForAlt(double altDeg) {
-    final double latR = d2r(lat);
+    final double latR = d2r(useLat);
     final double num = math.sin(d2r(altDeg)) - math.sin(latR) * math.sin(decl);
     final double den = math.cos(latR) * math.cos(decl);
     final double cosH = (num / den).clamp(-1.0, 1.0);
     return r2d(math.acos(cosH)) / 15.0;
   }
 
-  final double asrAlt = r2d(math.atan(1.0 / (2.0 + math.tan((d2r(lat) - decl).abs()))));
-  final double fajrH = solarNoon - hourAngleForAlt(-18.0);
+  final double shadowFactor = useHanafi ? 2.0 : 1.0;
+  final double asrAlt = r2d(math.atan(1.0 / (shadowFactor + math.tan((d2r(useLat) - decl).abs()))));
+  final double fajrH = solarNoon - hourAngleForAlt(-spec.fajrAngle);
   final double sehriH = fajrH - (6.0 / 60.0); // Standard 6-min precautionary margin before Fajr
   final double sunriseH = solarNoon - hourAngleForAlt(-0.833);
   final double dhuhrH = solarNoon + (2.0 / 60.0);
   final double asrH = solarNoon + hourAngleForAlt(asrAlt);
   final double maghribH = solarNoon + hourAngleForAlt(-0.833) + (2.0 / 60.0);
-  final double ishaH = solarNoon + hourAngleForAlt(-18.0);
+  final double ishaH = spec.ishaMinutesAfterMaghrib > 0
+      ? maghribH + (spec.ishaMinutesAfterMaghrib / 60.0)
+      : solarNoon + hourAngleForAlt(-spec.ishaAngle);
 
   PrayerWaqt toWaqt(String key, String nameBn, double hFloat) {
     final normalized = (hFloat + 24.0) % 24.0;
@@ -238,9 +251,9 @@ SunDaySchedule computeFullDaySchedule(
 
 List<PrayerWaqt> computeDailyPrayers(
   DateTime date, {
-  double lat = 23.8103,
-  double lon = 90.4125,
-  double tz = 6.0,
+  double? lat,
+  double? lon,
+  double? tz,
 }) {
   return computeFullDaySchedule(date, lat: lat, lon: lon, tz: tz).fiveWaqts;
 }
@@ -258,18 +271,19 @@ class NextPrayerInfo {
 }
 
 NextPrayerInfo computeNextPrayer(DateTime now) {
-  final schedule = computeDailyPrayers(now);
+  final localNow = GlobalPrayerService.cityNow(now);
+  final schedule = computeDailyPrayers(localNow);
   for (final item in schedule) {
-    final target = DateTime(now.year, now.month, now.day, item.hour, item.minute);
-    if (target.isAfter(now)) {
+    final target = DateTime(localNow.year, localNow.month, localNow.day, item.hour, item.minute);
+    if (target.isAfter(localNow)) {
       return NextPrayerInfo(
         nameBn: item.nameBn,
         timeStr: item.formatted12hBn,
-        remaining: target.difference(now),
+        remaining: target.difference(localNow),
       );
     }
   }
-  final tomorrow = now.add(const Duration(days: 1));
+  final tomorrow = localNow.add(const Duration(days: 1));
   final tomorrowFajrWaqt = computeDailyPrayers(tomorrow).first;
   final tomorrowFajr = DateTime(
     tomorrow.year,
@@ -281,7 +295,7 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
   return NextPrayerInfo(
     nameBn: tomorrowFajrWaqt.nameBn,
     timeStr: tomorrowFajrWaqt.formatted12hBn,
-    remaining: tomorrowFajr.difference(now),
+    remaining: tomorrowFajr.difference(localNow),
   );
 }
 
@@ -375,7 +389,8 @@ TextStyle qalbeArabicStyle({
 }
 
 /// 100% Offline Tabular Islamic (Hijri) Calendar Date in Bengali
-String computeHijriDateBn(DateTime date) {
+String computeHijriDateBn(DateTime date, {int? dayOffset}) {
+  final adjustedDate = date.add(Duration(days: dayOffset ?? GlobalPrayerService.hijriDayOffset));
   const monthsBn = [
     'মুহাররম',
     'সফর',
@@ -390,9 +405,9 @@ String computeHijriDateBn(DateTime date) {
     'জিলকদ',
     'জিলহজ',
   ];
-  int day = date.day;
-  int month = date.month;
-  int year = date.year;
+  int day = adjustedDate.day;
+  int month = adjustedDate.month;
+  int year = adjustedDate.year;
   if (month < 3) {
     year -= 1;
     month += 12;

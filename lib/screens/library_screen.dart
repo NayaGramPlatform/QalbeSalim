@@ -203,7 +203,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'পূর্ণাঙ্গ সূরা পাঠ করুন (১৩টি সূরা ও আয়াতুল কুরসী)',
+                              'সম্পূর্ণ আল-কোরআন (১১৪ সূরা ও ১৮ নামাজ সূরা)',
                               style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13.8),
                             ),
                             const SizedBox(height: 2),

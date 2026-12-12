@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/native_bridge.dart';
+import '../services/global_prayer_service.dart';
 import '../theme/qalbe_theme.dart';
+import 'world_prayer_settings_screen.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/qalbe_components.dart';
 
@@ -47,16 +49,30 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final today = DateTime.now();
-    final todaySchedule = computeFullDaySchedule(today);
-    final hijri = computeHijriDateBn(today);
-
-    return Scaffold(
+    return ValueListenableBuilder<int>(
+      valueListenable: GlobalPrayerService.notifier,
+      builder: (_, __, ___) {
+        final today = GlobalPrayerService.cityNow();
+        final todaySchedule = computeFullDaySchedule(today);
+        final hijri = computeHijriDateBn(today);
+        return Scaffold(
       appBar: AppBar(
         title: Text(
-          'রমজান মোড ও হিজরি ক্যালেন্ডার',
-          style: qalbeBnStyle(fontWeight: FontWeight.w800),
+          'রমজান ও হিজরি · ${GlobalPrayerService.currentCity.cityBn}',
+          style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15.5),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'শহর ও হিজরি তারিখ সমন্বয়',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
+              );
+            },
+            icon: const Icon(Icons.public_rounded, color: QalbePalette.royalBlue),
+          ),
+        ],
       ),
       body: ListView(
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
@@ -207,7 +223,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                   const QalbeSectionHeader(
                     icon: Icons.table_chart_rounded,
                     color: QalbePalette.cyan,
-                    title: 'আগামী ৩০ দিনের সময়সূচি (ঢাকা)',
+                    title: 'আগামী ৩০ দিনের সময়সূচি (${GlobalPrayerService.currentCity.cityBn})',
                   ),
                   const SizedBox(height: 12),
                   for (int i = 0; i < 30; i++) _buildDayRow(isDark, today.add(Duration(days: i)), i == 0),
@@ -264,6 +280,8 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
             ),
         ],
       ),
+        );
+      },
     );
   }
 

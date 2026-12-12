@@ -9,6 +9,7 @@ import 'screens/namaz_zikr_screen.dart';
 import 'services/bookmark_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
+import 'services/global_prayer_service.dart';
 import 'services/tajweed_engine.dart';
 import 'theme/qalbe_theme.dart';
 import 'widgets/notification_center_sheet.dart';
@@ -60,6 +61,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await QalbeLocaleService.init();
     await QalbeBookmarkService.init();
     await QalbeReadingPrefs.init();
+    await GlobalPrayerService.init();
     if (!mounted) return;
     setState(() {
       _themeMode = dark ? ThemeMode.dark : ThemeMode.light;

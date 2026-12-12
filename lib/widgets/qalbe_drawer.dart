@@ -6,7 +6,10 @@ import '../screens/ramadan_calendar_screen.dart';
 import '../screens/islamic_stories_screen.dart';
 import '../screens/janazah_guide_screen.dart';
 import '../screens/namaz_guide_screen.dart';
+import '../screens/munajat_duas_screen.dart';
 import '../screens/surah_reader_screen.dart';
+import '../screens/world_prayer_settings_screen.dart';
+import '../services/global_prayer_service.dart';
 import '../screens/taqwa_shield_screen.dart';
 import '../screens/zakat_calculator_screen.dart';
 import '../data/content_manifest.dart';
@@ -35,7 +38,7 @@ class QalbeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hijri = computeHijriDateBn(DateTime.now());
+    final hijri = '${computeHijriDateBn(GlobalPrayerService.cityNow())} · ${GlobalPrayerService.currentCity.cityBn}';
     return Drawer(
       backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
       shape: const RoundedRectangleBorder(
@@ -266,12 +269,36 @@ class QalbeDrawer extends StatelessWidget {
                   context,
                   icon: Icons.menu_book_rounded,
                   color: QalbePalette.royalBlue,
-                  title: 'পূর্ণাঙ্গ সূরা পাঠ (১৩টি সূরা)',
+                  title: 'আল-কোরআন (১১৪ সূরা ও ১৮ নামাজ সূরা)',
                   selected: false,
                   onTap: () {
                     QalbeNativeBridge.playSound('click');
                     Navigator.pop(context);
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.volunteer_activism_rounded,
+                  color: const Color(0xFF059669),
+                  title: 'দোয়া কুনুত ও মুনাজাত (১৮টি)',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.public_rounded,
+                  color: QalbePalette.cyan,
+                  title: 'বিশ্ব শহর, টাইমজোন ও হিজরি',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
                   },
                 ),
                 _item(
