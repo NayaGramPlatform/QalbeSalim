@@ -389,7 +389,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                     Text(dailyAyat.meaningBn, style: qalbeBnStyle(fontSize: 13.2, height: 1.5)),
                     const SizedBox(height: 6),
                     Text(
-                      'সূত্র: ${dailyAyat.surahRef}',
+                      'সূত্র: ${dailyAyat.surah}',
                       style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w700, color: QalbePalette.royalBlue),
                     ),
                   ],
@@ -490,7 +490,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                     Text(dailyZikr.meaningBn, style: qalbeBnStyle(fontSize: 13, height: 1.5)),
                     const SizedBox(height: 5),
                     Text(
-                      'সূত্র: ${dailyZikr.source}',
+                      'ফজিলত: ${dailyZikr.virtueBn}',
                       style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w700, color: QalbePalette.emerald),
                     ),
                   ],
