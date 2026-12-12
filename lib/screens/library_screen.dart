@@ -6,6 +6,7 @@ import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/qalbe_components.dart';
+import 'surah_reader_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -164,9 +165,62 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-      itemCount: items.length,
-      itemBuilder: (_, i) {
-        final a = items[i];
+      itemCount: items.length + 1,
+      itemBuilder: (ctx, i) {
+        if (i == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  Navigator.push(ctx, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+                },
+                child: Ink(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    gradient: QalbePalette.heroGradient,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 24),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'পূর্ণাঙ্গ সূরা পাঠ করুন (১৩টি সূরা ও আয়াতুল কুরসী)',
+                              style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13.8),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'আরবি, বাংলা উচ্চারণ ও অর্থসহ নামাজের প্রয়োজনীয় সূরা',
+                              style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 16),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        }
+        final a = items[i - 1];
         return _readingCard(
           isDark: isDark,
           bookmarkId: 'quran_${a.id}',

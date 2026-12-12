@@ -3,7 +3,11 @@ import '../screens/bookmarks_screen.dart';
 import '../screens/islamic_quiz_screen.dart';
 import '../screens/qibla_compass_screen.dart';
 import '../screens/ramadan_calendar_screen.dart';
+import '../screens/islamic_stories_screen.dart';
+import '../screens/namaz_guide_screen.dart';
+import '../screens/surah_reader_screen.dart';
 import '../screens/taqwa_shield_screen.dart';
+import '../screens/zakat_calculator_screen.dart';
 import '../data/content_manifest.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
@@ -259,8 +263,56 @@ class QalbeDrawer extends StatelessWidget {
                 ),
                 _item(
                   context,
-                  icon: Icons.shield_rounded,
+                  icon: Icons.menu_book_rounded,
+                  color: QalbePalette.royalBlue,
+                  title: 'পূর্ণাঙ্গ সূরা পাঠ (১৩টি সূরা)',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.mosque_rounded,
+                  color: QalbePalette.emerald,
+                  title: 'নামাজ ও ওযু শিক্ষা গাইড',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.calculate_rounded,
+                  color: QalbePalette.gold,
+                  title: 'যাকাত ক্যালকুলেটর (২.৫%)',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.auto_stories_rounded,
                   color: QalbePalette.violet,
+                  title: 'নবী-রাসূল ও সাহাবীদের জীবনী',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.shield_rounded,
+                  color: const Color(0xFFE11D48),
                   title: 'জরুরি তাকওয়া শিল্ড',
                   selected: false,
                   onTap: () {

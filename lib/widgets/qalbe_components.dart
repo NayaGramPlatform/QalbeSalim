@@ -205,20 +205,26 @@ class QalbeFeatureTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
         child: Ink(
-          padding: const EdgeInsets.all(13),
+          padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: isDark ? const Color(0xFF102436) : Colors.white,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: isDark
+                  ? [const Color(0xFF102436), color.withValues(alpha: 0.14)]
+                  : [Colors.white, color.withValues(alpha: 0.06)],
+            ),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+              color: color.withValues(alpha: isDark ? 0.30 : 0.22),
             ),
             boxShadow: isDark
                 ? const []
-                : const [
+                : [
                     BoxShadow(
-                      color: Color(0x080A2E4D),
-                      blurRadius: 10,
-                      offset: Offset(0, 4),
+                      color: color.withValues(alpha: 0.08),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
                     ),
                   ],
           ),
@@ -228,10 +234,21 @@ class QalbeFeatureTile extends StatelessWidget {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: isDark ? 0.22 : 0.12),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [color, color.withValues(alpha: 0.78)],
+                  ),
                   borderRadius: BorderRadius.circular(13),
+                  boxShadow: [
+                    BoxShadow(
+                      color: color.withValues(alpha: 0.28),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
-                child: Icon(icon, color: color, size: 22),
+                child: Icon(icon, color: Colors.white, size: 21),
               ),
               const SizedBox(width: 10),
               Expanded(

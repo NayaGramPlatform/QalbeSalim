@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'screens/app_lock_screen.dart';
 import 'screens/diary_dua_screen.dart';
 import 'screens/family_sunnah_screen.dart';
@@ -11,6 +12,7 @@ import 'services/native_bridge.dart';
 import 'theme/qalbe_theme.dart';
 import 'widgets/notification_center_sheet.dart';
 import 'widgets/qalbe_drawer.dart';
+import 'widgets/qalbe_splash.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,11 +33,17 @@ class QalbeSalimApp extends StatefulWidget {
 }
 
 class _QalbeSalimAppState extends State<QalbeSalimApp> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldMessengerState> _messengerKey = GlobalKey<ScaffoldMessengerState>();
+  final List<int> _tabHistory = <int>[0];
+
   ThemeMode _themeMode = ThemeMode.light;
   int _tab = 0;
   String? _pinHash;
   bool _locked = false;
   bool _soundEnabled = true;
+  bool _showSplash = true;
+  DateTime? _lastBackPress;
 
   @override
   void initState() {
@@ -78,7 +86,65 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
   void _selectTab(int idx) {
     if (idx == _tab) return;
     QalbeNativeBridge.playSound('click');
-    setState(() => _tab = idx);
+    setState(() {
+      _tabHistory.remove(idx);
+      _tabHistory.add(idx);
+      if (_tabHistory.length > 8) {
+        _tabHistory.removeAt(0);
+      }
+      _tab = idx;
+    });
+  }
+
+  void _handleRootBack() {
+    // 1. If navigation drawer is open, close it first
+    if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
+      _scaffoldKey.currentState?.closeDrawer();
+      return;
+    }
+
+    // 2. If there is previous tab history, step back to the previous tab
+    if (_tabHistory.length > 1) {
+      QalbeNativeBridge.playSound('click');
+      setState(() {
+        _tabHistory.removeLast();
+        _tab = _tabHistory.last;
+      });
+      return;
+    }
+
+    // 3. If not on Home tab, jump back to Home tab
+    if (_tab != 0) {
+      QalbeNativeBridge.playSound('click');
+      setState(() {
+        _tab = 0;
+        _tabHistory
+          ..clear()
+          ..add(0);
+      });
+      return;
+    }
+
+    // 4. Already on Home tab: require double-tap Back within 2 seconds to exit
+    final now = DateTime.now();
+    if (_lastBackPress == null || now.difference(_lastBackPress!) > const Duration(seconds: 2)) {
+      _lastBackPress = now;
+      _messengerKey.currentState?.hideCurrentSnackBar();
+      _messengerKey.currentState?.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: QalbePalette.deepSapphire,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          content: Text(
+            'অ্যাপ থেকে বের হতে আবার ব্যাক বাটনে চাপুন',
+            style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13),
+          ),
+        ),
+      );
+      return;
+    }
+    SystemNavigator.pop();
   }
 
   @override
@@ -88,163 +154,177 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
       valueListenable: QalbeLocaleService.langNotifier,
       builder: (_, __, ___) => MaterialApp(
         title: 'Qalbe Salim - ক্বালবে সালীম',
+        scaffoldMessengerKey: _messengerKey,
         debugShowCheckedModeBanner: false,
         theme: buildQalbeLightTheme(),
         darkTheme: buildQalbeDarkTheme(),
         themeMode: _themeMode,
-        home: _locked && _pinHash != null
-            ? AppLockScreen(
-                pinHash: _pinHash!,
-                onUnlocked: () {
-                  QalbeNativeBridge.playSound('complete');
-                  setState(() => _locked = false);
+        home: _showSplash
+            ? QalbeSplashScreen(
+                onFinished: () {
+                  if (mounted) setState(() => _showSplash = false);
                 },
               )
-            : Builder(
-                builder: (shellCtx) => Scaffold(
-                  drawer: QalbeDrawer(
-                    currentTab: _tab,
-                    isDark: isDark,
-                    soundEnabled: _soundEnabled,
-                    onSelectTab: _selectTab,
-                    onToggleTheme: _toggleTheme,
-                    onToggleSound: _toggleSound,
-                  ),
-                  appBar: AppBar(
-                    elevation: 0,
-                    scrolledUnderElevation: 0.5,
-                    backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
-                    leading: IconButton(
-                      tooltip: 'মেনু',
-                      onPressed: () {
-                        QalbeNativeBridge.playSound('click');
-                        Scaffold.of(shellCtx).openDrawer();
-                      },
-                      icon: Icon(
-                        Icons.menu_rounded,
-                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
-                      ),
-                    ),
-                    titleSpacing: 0,
-                    title: Row(
-                      children: [
-                        ClipOval(
-                          child: Image.asset(
-                            'assets/images/qalbe_salim_logo.png',
-                            width: 32,
-                            height: 32,
-                            fit: BoxFit.cover,
-                          ),
+            : (_locked && _pinHash != null
+                ? AppLockScreen(
+                    pinHash: _pinHash!,
+                    onUnlocked: () {
+                      QalbeNativeBridge.playSound('complete');
+                      setState(() => _locked = false);
+                    },
+                  )
+                : PopScope(
+                    canPop: false,
+                    onPopInvokedWithResult: (didPop, _) {
+                      if (!didPop) _handleRootBack();
+                    },
+                    child: Builder(
+                      builder: (shellCtx) => Scaffold(
+                        key: _scaffoldKey,
+                        drawer: QalbeDrawer(
+                          currentTab: _tab,
+                          isDark: isDark,
+                          soundEnabled: _soundEnabled,
+                          onSelectTab: _selectTab,
+                          onToggleTheme: _toggleTheme,
+                          onToggleSound: _toggleSound,
                         ),
-                        const SizedBox(width: 9),
-                        Flexible(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        appBar: AppBar(
+                          elevation: 0,
+                          scrolledUnderElevation: 0.5,
+                          backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
+                          leading: IconButton(
+                            tooltip: 'মেনু',
+                            onPressed: () {
+                              QalbeNativeBridge.playSound('click');
+                              _scaffoldKey.currentState?.openDrawer();
+                            },
+                            icon: Icon(
+                              Icons.menu_rounded,
+                              color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                            ),
+                          ),
+                          titleSpacing: 0,
+                          title: Row(
                             children: [
-                              Text(
-                                QalbeLocaleService.t('app_title'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w900,
-                                  color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                              ClipOval(
+                                child: Image.asset(
+                                  'assets/images/qalbe_salim_logo.png',
+                                  width: 34,
+                                  height: 34,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
-                              Text(
-                                QalbeLocaleService.t('tagline'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(
-                                  fontSize: 9.8,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                              const SizedBox(width: 9),
+                              Flexible(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      QalbeLocaleService.t('app_title'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w900,
+                                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                                      ),
+                                    ),
+                                    Text(
+                                      QalbeLocaleService.t('tagline'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 9.8,
+                                        fontWeight: FontWeight.w700,
+                                        color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
                           ),
+                          actions: [
+                            IconButton(
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
+                                showNotificationCenterSheet(shellCtx);
+                              },
+                              tooltip: 'নামাজ ও যিকির নোটিফিকেশন',
+                              icon: Icon(
+                                Icons.notifications_active_outlined,
+                                color: isDark ? QalbePalette.softGold : QalbePalette.gold,
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: _toggleSound,
+                              tooltip: _soundEnabled ? 'ক্লিক সাউন্ড বন্ধ করুন' : 'ক্লিক সাউন্ড চালু করুন',
+                              icon: Icon(
+                                _soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                                color: _soundEnabled
+                                    ? (isDark ? const Color(0xFF6EE7B7) : QalbePalette.emerald)
+                                    : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: _toggleTheme,
+                              tooltip: isDark ? 'লাইট মোড' : 'ডার্ক মোড',
+                              icon: Icon(
+                                isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                                color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                        body: IndexedStack(
+                          index: _tab,
+                          children: [
+                            HomeScreen(onJumpTab: _selectTab),
+                            const LibraryScreen(),
+                            const NamazZikrScreen(),
+                            const FamilySunnahScreen(),
+                            DiaryDuaScreen(onLockUpdated: _initPrefs),
+                          ],
+                        ),
+                        bottomNavigationBar: NavigationBar(
+                          selectedIndex: _tab,
+                          onDestinationSelected: _selectTab,
+                          height: 66,
+                          backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
+                          indicatorColor: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.14),
+                          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                          destinations: [
+                            NavigationDestination(
+                              icon: const Icon(Icons.home_outlined),
+                              selectedIcon: const Icon(Icons.home_rounded, color: QalbePalette.royalBlue),
+                              label: QalbeLocaleService.t('nav_home'),
+                            ),
+                            NavigationDestination(
+                              icon: const Icon(Icons.menu_book_outlined),
+                              selectedIcon: const Icon(Icons.menu_book_rounded, color: QalbePalette.cyan),
+                              label: QalbeLocaleService.t('nav_quran'),
+                            ),
+                            NavigationDestination(
+                              icon: const Icon(Icons.mosque_outlined),
+                              selectedIcon: const Icon(Icons.mosque_rounded, color: QalbePalette.emerald),
+                              label: QalbeLocaleService.t('nav_prayer'),
+                            ),
+                            NavigationDestination(
+                              icon: const Icon(Icons.school_outlined),
+                              selectedIcon: const Icon(Icons.school_rounded, color: QalbePalette.violet),
+                              label: QalbeLocaleService.t('nav_learn'),
+                            ),
+                            NavigationDestination(
+                              icon: const Icon(Icons.person_outline_rounded),
+                              selectedIcon: const Icon(Icons.person_rounded, color: QalbePalette.royalBlue),
+                              label: QalbeLocaleService.t('nav_profile'),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    actions: [
-                      IconButton(
-                        onPressed: () {
-                          QalbeNativeBridge.playSound('click');
-                          showNotificationCenterSheet(shellCtx);
-                        },
-                        tooltip: 'নামাজ ও যিকির নোটিফিকেশন',
-                        icon: Icon(
-                          Icons.notifications_active_outlined,
-                          color: isDark ? QalbePalette.softGold : QalbePalette.gold,
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: _toggleSound,
-                        tooltip: _soundEnabled ? 'ক্লিক সাউন্ড বন্ধ করুন' : 'ক্লিক সাউন্ড চালু করুন',
-                        icon: Icon(
-                          _soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                          color: _soundEnabled
-                              ? (isDark ? const Color(0xFF6EE7B7) : QalbePalette.emerald)
-                              : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: _toggleTheme,
-                        tooltip: isDark ? 'লাইট মোড' : 'ডার্ক মোড',
-                        icon: Icon(
-                          isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
-                        ),
-                      ),
-                    ],
-                  ),
-                  body: IndexedStack(
-                    index: _tab,
-                    children: [
-                      HomeScreen(onJumpTab: _selectTab),
-                      const LibraryScreen(),
-                      const NamazZikrScreen(),
-                      const FamilySunnahScreen(),
-                      DiaryDuaScreen(onLockUpdated: _initPrefs),
-                    ],
-                  ),
-                  bottomNavigationBar: NavigationBar(
-                    selectedIndex: _tab,
-                    onDestinationSelected: _selectTab,
-                    height: 66,
-                    backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
-                    indicatorColor: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.14),
-                    labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-                    destinations: [
-                      NavigationDestination(
-                        icon: const Icon(Icons.home_outlined),
-                        selectedIcon: const Icon(Icons.home_rounded, color: QalbePalette.royalBlue),
-                        label: QalbeLocaleService.t('nav_home'),
-                      ),
-                      NavigationDestination(
-                        icon: const Icon(Icons.menu_book_outlined),
-                        selectedIcon: const Icon(Icons.menu_book_rounded, color: QalbePalette.cyan),
-                        label: QalbeLocaleService.t('nav_quran'),
-                      ),
-                      NavigationDestination(
-                        icon: const Icon(Icons.mosque_outlined),
-                        selectedIcon: const Icon(Icons.mosque_rounded, color: QalbePalette.emerald),
-                        label: QalbeLocaleService.t('nav_prayer'),
-                      ),
-                      NavigationDestination(
-                        icon: const Icon(Icons.school_outlined),
-                        selectedIcon: const Icon(Icons.school_rounded, color: QalbePalette.violet),
-                        label: QalbeLocaleService.t('nav_learn'),
-                      ),
-                      NavigationDestination(
-                        icon: const Icon(Icons.person_outline_rounded),
-                        selectedIcon: const Icon(Icons.person_rounded, color: QalbePalette.royalBlue),
-                        label: QalbeLocaleService.t('nav_profile'),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                  )),
       ),
     );
   }

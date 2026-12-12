@@ -13,7 +13,11 @@ import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
+import 'islamic_stories_screen.dart';
+import 'namaz_guide_screen.dart';
+import 'surah_reader_screen.dart';
 import 'taqwa_shield_screen.dart';
+import 'zakat_calculator_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -40,6 +44,13 @@ class _HomeScreenState extends State<HomeScreen> {
     'maghrib': false,
     'isha': false,
   };
+  final Map<String, bool> _sunnah = {
+    'zikr': false,
+    'surah': false,
+    'durood': false,
+    'parents': false,
+    'sadaqah': false,
+  };
 
   String get _todayKey {
     final d = DateTime.now();
@@ -65,6 +76,10 @@ class _HomeScreenState extends State<HomeScreen> {
     for (final k in const ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       map[k] = p.getBool('qalbe_namaz_${_todayKey}_$k') ?? false;
     }
+    final sMap = <String, bool>{};
+    for (final k in const ['zikr', 'surah', 'durood', 'parents', 'sadaqah']) {
+      sMap[k] = p.getBool('qalbe_sunnah_${_todayKey}_$k') ?? false;
+    }
     if (!mounted) return;
     setState(() {
       _streakStartMs = start;
@@ -72,6 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _victories = p.getInt('qalbe_victories') ?? 0;
       _nightlyStatus = p.getString('qalbe_nightly_$_todayKey');
       _namaz.addAll(map);
+      _sunnah.addAll(sMap);
     });
   }
 
@@ -82,6 +98,16 @@ class _HomeScreenState extends State<HomeScreen> {
     await p.setBool('qalbe_namaz_${_todayKey}_$key', next);
     if (!mounted) return;
     setState(() => _namaz[key] = next);
+  }
+
+  Future<void> _toggleSunnah(String key) async {
+    QalbeNativeBridge.playSound('click');
+    QalbeNativeBridge.vibrate('tasbih_tick');
+    final next = !(_sunnah[key] ?? false);
+    final p = await QalbeNativeBridge.getPrefs();
+    await p.setBool('qalbe_sunnah_${_todayKey}_$key', next);
+    if (!mounted) return;
+    setState(() => _sunnah[key] = next);
   }
 
   Future<void> _setNightly(String status) async {
@@ -241,6 +267,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 10),
           _buildNamazTrackerCard(isDark, fullSchedule.fiveWaqts, completedNamaz),
+          const SizedBox(height: 14),
+          _buildSunnahChecklistCard(isDark),
 
           const SizedBox(height: 14),
           _buildPurityStreakCard(context, isDark),
@@ -490,6 +518,46 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildFeatureGrid(BuildContext context) {
     final tiles = [
       QalbeFeatureTile(
+        icon: Icons.menu_book_rounded,
+        color: QalbePalette.royalBlue,
+        title: 'পূর্ণাঙ্গ সূরা পাঠ',
+        subtitle: 'ফাতিহা, কুরসী ও ১৩ সূরা',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.mosque_rounded,
+        color: QalbePalette.emerald,
+        title: 'নামাজ ও ওযু শিক্ষা',
+        subtitle: 'রাকাত, ওযু ও নামাজের দোয়া',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.calculate_rounded,
+        color: const Color(0xFF0D9488),
+        title: 'যাকাত ক্যালকুলেটর',
+        subtitle: 'নিসাব ও ২.৫% হিসাব',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.auto_stories_rounded,
+        color: const Color(0xFF9333EA),
+        title: 'নবী ও সাহাবী জীবনী',
+        subtitle: 'ঈমান জাগানিয়া সত্য ঘটনা',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+        },
+      ),
+      QalbeFeatureTile(
         icon: Icons.explore_rounded,
         color: QalbePalette.gold,
         title: 'ক্বিবলা কম্পাস',
@@ -581,6 +649,100 @@ class _HomeScreenState extends State<HomeScreen> {
         childAspectRatio: 2.28,
       ),
       itemBuilder: (_, i) => tiles[i],
+    );
+  }
+
+  Widget _buildSunnahChecklistCard(bool isDark) {
+    const items = [
+      ('zikr', 'সকাল-সন্ধ্যার মাসনূন যিকির'),
+      ('surah', 'আয়াতুল কুরসী / সূরা পাঠ'),
+      ('durood', 'দরুদ শরীফ ও ইস্তিগফার'),
+      ('parents', 'মাতা-পিতার খোঁজ ও দোয়া'),
+      ('sadaqah', 'গোপন সদকা বা ভালো কাজ'),
+    ];
+    final done = _sunnah.values.where((v) => v).length;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: qalbeCardDecoration(isDark),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.checklist_rounded, color: QalbePalette.violet, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'আজকের সুন্নাহ আমল',
+                  style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                decoration: BoxDecoration(
+                  color: QalbePalette.violet.withValues(alpha: isDark ? 0.24 : 0.12),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(
+                  '${toBnDigits(done)}/৫ সম্পন্ন',
+                  style: qalbeBnStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: items.map((it) {
+              final checked = _sunnah[it.$1] ?? false;
+              return InkWell(
+                onTap: () => _toggleSunnah(it.$1),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                  decoration: BoxDecoration(
+                    color: checked
+                        ? QalbePalette.emerald.withValues(alpha: isDark ? 0.25 : 0.12)
+                        : (isDark ? const Color(0xFF0A1926) : const Color(0xFFF5F9FC)),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: checked
+                          ? QalbePalette.emerald
+                          : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        checked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        size: 16,
+                        color: checked ? QalbePalette.emerald : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        it.$2,
+                        style: qalbeBnStyle(
+                          fontSize: 12,
+                          fontWeight: checked ? FontWeight.w800 : FontWeight.w600,
+                          color: checked
+                              ? (isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald)
+                              : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
     );
   }
 
