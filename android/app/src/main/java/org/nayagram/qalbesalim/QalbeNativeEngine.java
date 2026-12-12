@@ -71,6 +71,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     private boolean screenSecureEnabled = false;
     private volatile boolean soundEnabled = true;
+    private volatile float soundVolume = 0.85f;
 
     public interface CompassListener {
         void onAzimuthChanged(double degrees);
@@ -118,6 +119,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     public void setSoundEnabled(boolean enabled) {
         this.soundEnabled = enabled;
+    }
+
+    public void setSoundVolume(float volume) {
+        this.soundVolume = Math.max(0.0f, Math.min(1.0f, volume));
     }
 
     public boolean playSound(String type) {
@@ -268,6 +273,9 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
             if (track.getState() == AudioTrack.STATE_INITIALIZED) {
                 track.write(pcm, 0, pcm.length);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    track.setVolume(soundVolume);
+                }
                 track.play();
                 Thread.sleep((long) (durationSec * 1000.0) + 18L);
             }

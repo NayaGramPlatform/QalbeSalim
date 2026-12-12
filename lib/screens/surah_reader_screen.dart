@@ -5,6 +5,7 @@ import '../data/surah_library.dart';
 import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
 import '../services/quran_114_service.dart';
+import '../services/quran_audio_service.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
@@ -25,7 +26,6 @@ class SurahReaderScreen extends StatefulWidget {
 }
 
 class _SurahReaderScreenState extends State<SurahReaderScreen> {
-  // 'all114' or 'namaz18'
   late String _libraryMode;
   String _searchQuery = '';
   bool _loading114 = false;
@@ -37,6 +37,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     super.initState();
     _libraryMode = widget.startInAll114 ? 'all114' : 'namaz18';
     _ensure114Loaded();
+    unawaited(QuranAudioService.init());
 
     if (widget.initialSurahNumber != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -61,7 +62,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         _all114 = list;
         _loading114 = false;
       });
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _loading114 = false;
@@ -125,10 +126,18 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'আল-কোরআন · ১১৪ সূরা ও ১৮ নামাজ সূরা',
+          'আল-কোরআন · ১১৪ সূরা ও অডিও',
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5),
         ),
         actions: [
+          IconButton(
+            tooltip: 'ক্বারী নির্বাচন ও অডিও উৎস',
+            onPressed: () {
+              QalbeNativeBridge.playSound('click');
+              showReciterPickerSheet(context);
+            },
+            icon: const Icon(Icons.headphones_rounded, color: QalbePalette.emerald),
+          ),
           IconButton(
             tooltip: 'তাজবীদ রঙ নির্দেশিকা',
             onPressed: () {
@@ -149,7 +158,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       ),
       body: Column(
         children: [
-          // Resume Last Reading Banner
           ValueListenableBuilder<int>(
             valueListenable: QalbeReadingPrefs.notifier,
             builder: (_, __, ___) {
@@ -185,10 +193,10 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'সর্বশেষ পাঠ চালিয়ে যান · ৬,২৩৬ আয়াত অফলাইন',
+                                    'সর্বশেষ পাঠ · ৬,২৩৬ আয়াত ও আসল ক্বারী তিলাওয়াত',
                                     style: qalbeBnStyle(
                                       color: const Color(0xFFCCFBF1),
-                                      fontSize: 10.5,
+                                      fontSize: 10.2,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -231,7 +239,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             },
           ),
 
-          // Mode Switcher: 114 Complete Surahs vs 18 Essential Namaz Surahs
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
             child: QalbeSegmentedBar(
@@ -246,7 +253,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             ),
           ),
 
-          // Search Box
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: TextField(
@@ -272,7 +278,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             ),
           ),
 
-          // Surah List
           Expanded(
             child: _libraryMode == 'namaz18'
                 ? ListView.builder(
@@ -285,7 +290,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                         number: s.number,
                         nameBn: s.nameBn,
                         nameAr: s.nameAr,
-                        subtitle: '${s.typeBn} · বাংলা উচ্চারণ, তাফসীর ও শব্দে শব্দে',
+                        subtitle: '${s.typeBn} · উচ্চারণ, শব্দে শব্দে ও ক্বারী অডিও',
                         badgeColor: QalbePalette.emerald,
                         onTap: () {
                           QalbeNativeBridge.playSound('click');
@@ -311,7 +316,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                             children: [
                               ...filtered114.map((s) {
-                                final enriched = kCompleteSurahs.where((c) => c.number == s.number && c.number != 2).toList();
+                                final enriched =
+                                    kCompleteSurahs.where((c) => c.number == s.number && c.number != 2).toList();
                                 final hasPron = enriched.isNotEmpty;
                                 return _surahListTile(
                                   isDark: isDark,
@@ -353,7 +359,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                         },
                                         title: Text(
                                           '${hit.surahNameBn} · আয়াত ${toBnDigits(hit.ayahNumber)}',
-                                          style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13, color: QalbePalette.royalBlue),
+                                          style: qalbeBnStyle(
+                                              fontWeight: FontWeight.w800, fontSize: 13, color: QalbePalette.royalBlue),
                                         ),
                                         subtitle: Text(
                                           hit.meaningBn,
@@ -534,15 +541,17 @@ class _SurahDetailScreen extends StatefulWidget {
 class _SurahDetailScreenState extends State<_SurahDetailScreen> {
   final ScrollController _scrollController = ScrollController();
 
-  // 'translation' | 'word' | 'mushaf'
   String _viewMode = 'translation';
   bool _showEnglish = true;
   int _activeAyahIdx = 0;
-  bool _isPlaying = false;
-  int _repeatMode = 1; // 1 = normal, 3 = repeat ayah 3x, 0 = loop ayah
-  int _currentAyahRepeatDone = 0;
-  double _playbackSpeed = 1.0; // 0.75, 1.0, 1.25, 1.5
-  Timer? _autoTimer;
+
+  // Repeat mode: 0 = normal surah play, 1 = repeat ayah 3x, 2 = loop ayah, 3 = loop surah
+  int _repeatMode = 0;
+  int _ayahRepeatCount = 0;
+  double _playbackSpeed = QuranAudioService.speed;
+  SurahAudioCacheStatus? _cacheStatus;
+  String? _audioErrorBanner;
+  bool _handledCompletionForCurrent = false;
 
   @override
   void initState() {
@@ -550,13 +559,93 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     final idx = widget.surah.ayahs.indexWhere((a) => a.number == widget.initialAyahNumber);
     _activeAyahIdx = idx >= 0 ? idx : 0;
     _saveLast(_activeAyahIdx);
+    QuranAudioService.playbackNotifier.addListener(_onAudioEvent);
+    QuranAudioService.downloadNotifier.addListener(_onDownloadEvent);
+    QuranAudioService.reciterIdNotifier.addListener(_refreshCacheStatus);
+    _refreshCacheStatus();
   }
 
   @override
   void dispose() {
-    _autoTimer?.cancel();
+    QuranAudioService.playbackNotifier.removeListener(_onAudioEvent);
+    QuranAudioService.downloadNotifier.removeListener(_onDownloadEvent);
+    QuranAudioService.reciterIdNotifier.removeListener(_refreshCacheStatus);
     _scrollController.dispose();
+    // Intentionally NOT stopping QuranAudioService so Background Playback continues seamlessly!
     super.dispose();
+  }
+
+  Future<void> _refreshCacheStatus() async {
+    final st = await QuranAudioService.getSurahStatus(
+      surah: widget.surah.number,
+      totalAyahs: widget.surah.ayahs.length,
+    );
+    if (!mounted) return;
+    setState(() => _cacheStatus = st);
+  }
+
+  void _onDownloadEvent() {
+    final dl = QuranAudioService.downloadNotifier.value;
+    if (dl == null || dl.surah != widget.surah.number) return;
+    if (dl.errorCode != null) {
+      setState(() => _audioErrorBanner = QuranAudioService.errorMessageBn(dl.errorCode));
+    } else if (dl.done) {
+      setState(() => _audioErrorBanner = null);
+      _refreshCacheStatus();
+    }
+  }
+
+  void _onAudioEvent() {
+    final pb = QuranAudioService.playbackNotifier.value;
+    if (pb.surah != widget.surah.number) return;
+
+    if (pb.state == 'error') {
+      if (mounted) {
+        setState(() => _audioErrorBanner = QuranAudioService.errorMessageBn(pb.errorCode));
+      }
+      return;
+    }
+
+    if (pb.state == 'playing' || pb.state == 'loading') {
+      _handledCompletionForCurrent = false;
+      if (_audioErrorBanner != null && mounted) {
+        setState(() => _audioErrorBanner = null);
+      }
+      return;
+    }
+
+    if (pb.state == 'completed' && !_handledCompletionForCurrent) {
+      _handledCompletionForCurrent = true;
+      _refreshCacheStatus();
+      _handleAyahCompleted();
+    }
+  }
+
+  void _handleAyahCompleted() {
+    if (!mounted) return;
+    if (_repeatMode == 2) {
+      // Loop current ayah
+      _playAyahAtIndex(_activeAyahIdx);
+      return;
+    }
+    if (_repeatMode == 1 && _ayahRepeatCount < 2) {
+      // Repeat ayah 3x
+      _ayahRepeatCount++;
+      _playAyahAtIndex(_activeAyahIdx);
+      return;
+    }
+    _ayahRepeatCount = 0;
+
+    if (_activeAyahIdx + 1 < widget.surah.ayahs.length) {
+      setState(() => _activeAyahIdx++);
+      _saveLast(_activeAyahIdx);
+      _playAyahAtIndex(_activeAyahIdx);
+    } else if (_repeatMode == 3) {
+      // Loop entire Surah
+      setState(() => _activeAyahIdx = 0);
+      _saveLast(0);
+      _playAyahAtIndex(0);
+    }
   }
 
   void _saveLast(int idx) {
@@ -568,71 +657,67 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     );
   }
 
-  void _cycleSpeed() {
-    QalbeNativeBridge.playSound('toggle');
-    const speeds = [0.75, 1.0, 1.25, 1.5];
-    final nextIdx = (speeds.indexOf(_playbackSpeed) + 1) % speeds.length;
-    setState(() => _playbackSpeed = speeds[nextIdx]);
-    if (_isPlaying) {
-      _scheduleNextTick();
-    }
-  }
-
-  void _cycleRepeatMode() {
-    QalbeNativeBridge.playSound('toggle');
+  void _playAyahAtIndex(int idx) {
+    if (idx < 0 || idx >= widget.surah.ayahs.length) return;
     setState(() {
-      if (_repeatMode == 1) {
-        _repeatMode = 3;
-      } else if (_repeatMode == 3) {
-        _repeatMode = 0;
-      } else {
-        _repeatMode = 1;
-      }
-      _currentAyahRepeatDone = 0;
+      _activeAyahIdx = idx;
+      _audioErrorBanner = null;
     });
+    _saveLast(idx);
+    final ayahNum = widget.surah.ayahs[idx].number;
+    unawaited(QuranAudioService.playAyah(surah: widget.surah.number, ayah: ayahNum));
   }
 
-  void _togglePlay() {
-    setState(() => _isPlaying = !_isPlaying);
-    if (_isPlaying) {
-      _currentAyahRepeatDone = 0;
-      _scheduleNextTick();
+  void _togglePlayPause() {
+    final pb = QuranAudioService.playbackNotifier.value;
+    final currentAyahNum = widget.surah.ayahs[_activeAyahIdx].number;
+    final sameAyah = pb.surah == widget.surah.number &&
+        pb.ayah == currentAyahNum &&
+        pb.reciterId == QuranAudioService.reciterIdNotifier.value;
+
+    if (sameAyah && pb.isPlaying) {
+      unawaited(QuranAudioService.pause());
+    } else if (sameAyah && pb.isPaused) {
+      unawaited(QuranAudioService.resume());
     } else {
-      _autoTimer?.cancel();
+      _ayahRepeatCount = 0;
+      _playAyahAtIndex(_activeAyahIdx);
     }
   }
 
-  void _scheduleNextTick() {
-    _autoTimer?.cancel();
-    if (!_isPlaying) return;
-    final currentAyah = widget.surah.ayahs[_activeAyahIdx];
-    final wordCount = currentAyah.arabic.split(' ').length.clamp(3, 40);
-    final baseMs = (wordCount * 780).clamp(2600, 16000);
-    final scaledMs = (baseMs / _playbackSpeed).round();
-    _autoTimer = Timer(Duration(milliseconds: scaledMs), () {
-      if (!mounted || !_isPlaying) return;
-      if (_repeatMode == 0) {
-        // Loop current ayah quietly (subtle haptic only, no audio effect over Quran)
-        HapticFeedback.selectionClick();
-        _scheduleNextTick();
-        return;
-      }
-      if (_repeatMode == 3 && _currentAyahRepeatDone < 2) {
-        _currentAyahRepeatDone++;
-        HapticFeedback.selectionClick();
-        _scheduleNextTick();
-        return;
-      }
-      _currentAyahRepeatDone = 0;
-      if (_activeAyahIdx + 1 < widget.surah.ayahs.length) {
-        setState(() => _activeAyahIdx++);
-        _saveLast(_activeAyahIdx);
-        HapticFeedback.selectionClick();
-        _scheduleNextTick();
-      } else {
-        setState(() => _isPlaying = false);
-      }
+  void _cycleSpeed() {
+    const speeds = [0.75, 1.0, 1.25, 1.5];
+    final idx = speeds.indexOf(_playbackSpeed);
+    final next = speeds[(idx + 1) % speeds.length];
+    setState(() => _playbackSpeed = next);
+    unawaited(QuranAudioService.setSpeed(next));
+  }
+
+  void _cycleRepeat() {
+    setState(() {
+      _repeatMode = (_repeatMode + 1) % 4;
+      _ayahRepeatCount = 0;
     });
+  }
+
+  String get _repeatLabel {
+    switch (_repeatMode) {
+      case 1:
+        return '৩x';
+      case 2:
+        return 'আয়াত';
+      case 3:
+        return 'সূরা';
+      default:
+        return '১x';
+    }
+  }
+
+  String _fmtMs(int ms) {
+    final totalSec = (ms / 1000).floor().clamp(0, 36000);
+    final m = totalSec ~/ 60;
+    final s = totalSec % 60;
+    return '${toBnDigits(m)}:${toBnDigits(s.toString().padLeft(2, '0'))}';
   }
 
   void _showAyahJumpDialog() {
@@ -650,10 +735,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text('বাতিল', style: qalbeBnStyle()),
-          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('বাতিল', style: qalbeBnStyle())),
           ElevatedButton(
             onPressed: () {
               final n = int.tryParse(controller.text.trim());
@@ -677,7 +759,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final s = widget.surah;
-    final progress = (s.ayahs.isEmpty) ? 0.0 : (_activeAyahIdx + 1) / s.ayahs.length;
+    final progress = s.ayahs.isEmpty ? 0.0 : (_activeAyahIdx + 1) / s.ayahs.length;
 
     return ValueListenableBuilder<int>(
       valueListenable: QalbeReadingPrefs.notifier,
@@ -687,10 +769,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  s.nameBn,
-                  style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5),
-                ),
+                Text(s.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
                 Text(
                   s.typeBn,
                   style: qalbeBnStyle(
@@ -701,41 +780,192 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               ],
             ),
             actions: [
+              IconButton(
+                tooltip: 'ক্বারী নির্বাচন',
+                onPressed: () => showReciterPickerSheet(context),
+                icon: const Icon(Icons.headphones_rounded, color: QalbePalette.emerald),
+              ),
               if (s.ayahs.length > 10)
                 IconButton(
                   tooltip: 'আয়াতে যান',
                   onPressed: _showAyahJumpDialog,
-                  icon: const Icon(Icons.low_priority_rounded, color: QalbePalette.emerald),
+                  icon: const Icon(Icons.low_priority_rounded, color: QalbePalette.cyan),
                 ),
               IconButton(
-                tooltip: 'তাজবীদ রঙ নির্দেশিকা',
-                onPressed: () {
-                  QalbeNativeBridge.playSound('click');
-                  showTajweedLegendSheet(context);
-                },
+                tooltip: 'তাজবীদ রঙ',
+                onPressed: () => showTajweedLegendSheet(context),
                 icon: const Icon(Icons.palette_outlined, color: QalbePalette.violet),
               ),
               IconButton(
-                tooltip: 'ফন্ট ও তাজবীদ সেটিংস',
-                onPressed: () {
-                  QalbeNativeBridge.playSound('click');
-                  showReadingControlsSheet(context);
-                },
+                tooltip: 'ফন্ট সেটিংস',
+                onPressed: () => showReadingControlsSheet(context),
                 icon: const Icon(Icons.text_fields_rounded, color: QalbePalette.royalBlue),
               ),
             ],
           ),
           body: Column(
             children: [
-              // Reading Progress Bar
-              QalbeReadingProgressBar(
-                progress: progress,
-                color: QalbePalette.emerald,
+              QalbeReadingProgressBar(progress: progress, color: QalbePalette.emerald),
+
+              // Reciter & Offline Download Status Strip
+              ValueListenableBuilder<String>(
+                valueListenable: QuranAudioService.reciterIdNotifier,
+                builder: (_, __, ___) {
+                  final reciter = QuranAudioService.currentReciter;
+                  return ValueListenableBuilder<SurahDownloadProgress?>(
+                    valueListenable: QuranAudioService.downloadNotifier,
+                    builder: (_, dl, __) {
+                      final isDownloadingThis = dl != null &&
+                          dl.surah == s.number &&
+                          dl.reciterId == reciter.id &&
+                          dl.active;
+                      final isComplete = _cacheStatus?.isComplete ?? false;
+
+                      return Container(
+                        margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: isDark ? QalbePalette.darkCard : Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: isDark ? QalbePalette.darkBorder : const Color(0xFFD8E6F2),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () => showReciterPickerSheet(context),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.record_voice_over_rounded, size: 17, color: QalbePalette.royalBlue),
+                                  const SizedBox(width: 6),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(maxWidth: 160),
+                                    child: Text(
+                                      reciter.nameBn,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
+                                    ),
+                                  ),
+                                  const Icon(Icons.keyboard_arrow_down_rounded, size: 17),
+                                ],
+                              ),
+                            ),
+                            const Spacer(),
+                            if (isDownloadingThis) ...[
+                              Text(
+                                '${toBnDigits(dl.downloaded)}/${toBnDigits(dl.total)}',
+                                style: qalbeBnStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: QalbePalette.cyan,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              GestureDetector(
+                                onTap: () => QuranAudioService.cancelDownload(),
+                                child: const Icon(Icons.cancel_rounded, size: 19, color: Color(0xFFE11D48)),
+                              ),
+                            ] else if (isComplete) ...[
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: QalbePalette.emerald.withValues(alpha: 0.13),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  'অফলাইন প্রস্তুত (${_cacheStatus!.sizeLabel})',
+                                  style: qalbeBnStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: QalbePalette.emerald,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              GestureDetector(
+                                onTap: () async {
+                                  await QuranAudioService.deleteSurahAudio(
+                                    surah: s.number,
+                                    totalAyahs: s.ayahs.length,
+                                  );
+                                  await _refreshCacheStatus();
+                                },
+                                child: const Icon(Icons.delete_outline_rounded, size: 18, color: QalbePalette.lightMuted),
+                              ),
+                            ] else
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() => _audioErrorBanner = null);
+                                  QuranAudioService.downloadSurah(
+                                    surah: s.number,
+                                    totalAyahs: s.ayahs.length,
+                                  );
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.11),
+                                    borderRadius: BorderRadius.circular(9),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(Icons.download_for_offline_rounded,
+                                          size: 15, color: QalbePalette.royalBlue),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        'অফলাইন ডাউনলোড',
+                                        style: qalbeBnStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          color: QalbePalette.royalBlue,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
 
-              // View Mode Bar (Translation / Word-by-Word / Clean Mushaf)
+              if (_audioErrorBanner != null)
+                Container(
+                  margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE11D48).withValues(alpha: 0.11),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE11D48).withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.wifi_off_rounded, size: 17, color: Color(0xFFE11D48)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _audioErrorBanner!,
+                          style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: const Color(0xFFBE123C)),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => setState(() => _audioErrorBanner = null),
+                        child: const Icon(Icons.close_rounded, size: 16, color: Color(0xFFBE123C)),
+                      ),
+                    ],
+                  ),
+                ),
+
+              // View Mode Bar
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
                 child: QalbeSegmentedBar(
                   labels: const ['অনুবাদ ও তাফসীর', 'শব্দে শব্দে', 'মুসহাফ মোড'],
                   selectedIndex: const ['translation', 'word', 'mushaf'].indexOf(_viewMode).clamp(0, 2),
@@ -750,9 +980,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
                   itemCount: s.ayahs.length + 1,
                   itemBuilder: (_, index) {
-                    if (index == 0) {
-                      return _buildSurahHeaderCard(s, isDark);
-                    }
+                    if (index == 0) return _buildSurahHeaderCard(s, isDark);
                     final ayIdx = index - 1;
                     final ayah = s.ayahs[ayIdx];
                     final isActive = ayIdx == _activeAyahIdx;
@@ -761,129 +989,178 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                 ),
               ),
 
-              // Docked Offline Hifz Auto-Guide, Speed & Repeat Control Bar
-              Container(
-                padding: EdgeInsets.fromLTRB(12, 8, 12, MediaQuery.of(context).padding.bottom + 8),
-                decoration: BoxDecoration(
-                  color: isDark ? QalbePalette.darkCard : Colors.white,
-                  border: Border(
-                    top: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0)),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    // Speed Button (0.75x / 1.0x / 1.25x / 1.5x)
-                    GestureDetector(
-                      onTap: _cycleSpeed,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-                        decoration: BoxDecoration(
-                          color: QalbePalette.cyan.withValues(alpha: isDark ? 0.22 : 0.11),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          '${_playbackSpeed}x',
-                          style: qalbeBnStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w900,
-                            color: QalbePalette.cyan,
-                          ),
-                        ),
+              // Docked Real Quran Recitation Audio Player Bar (Online + Offline + Seekbar + Background)
+              ValueListenableBuilder<QuranAudioPlaybackState>(
+                valueListenable: QuranAudioService.playbackNotifier,
+                builder: (_, pb, __) {
+                  final isThisSurah = pb.surah == s.number;
+                  final playing = isThisSurah && pb.isPlaying;
+                  final loading = isThisSurah && pb.isLoading;
+                  final durMs = isThisSurah ? pb.durationMs : 0;
+                  final posMs = isThisSurah ? pb.positionMs.clamp(0, durMs > 0 ? durMs : 1) : 0;
+
+                  return Container(
+                    padding: EdgeInsets.fromLTRB(12, 6, 12, MediaQuery.of(context).padding.bottom + 8),
+                    decoration: BoxDecoration(
+                      color: isDark ? QalbePalette.darkCard : Colors.white,
+                      border: Border(
+                        top: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0)),
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    // Repeat Mode Toggle (1x / 3x / Loop)
-                    GestureDetector(
-                      onTap: _cycleRepeatMode,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-                        decoration: BoxDecoration(
-                          color: _repeatMode != 1
-                              ? QalbePalette.violet.withValues(alpha: isDark ? 0.24 : 0.12)
-                              : (isDark ? const Color(0xFF13283B) : const Color(0xFFF1F5F9)),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (durMs > 0)
+                          Row(
+                            children: [
+                              Text(_fmtMs(posMs), style: qalbeBnStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+                              Expanded(
+                                child: SliderTheme(
+                                  data: SliderTheme.of(context).copyWith(
+                                    trackHeight: 3,
+                                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
+                                  ),
+                                  child: Slider(
+                                    value: posMs.toDouble(),
+                                    min: 0,
+                                    max: durMs.toDouble(),
+                                    activeColor: QalbePalette.emerald,
+                                    onChanged: (v) => QuranAudioService.seekTo(v.round()),
+                                  ),
+                                ),
+                              ),
+                              Text(_fmtMs(durMs), style: qalbeBnStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+                            ],
+                          ),
+                        Row(
                           children: [
-                            Icon(
-                              _repeatMode == 0 ? Icons.repeat_one_rounded : Icons.repeat_rounded,
-                              size: 15,
-                              color: _repeatMode != 1 ? QalbePalette.violet : QalbePalette.lightMuted,
-                            ),
-                            const SizedBox(width: 3),
-                            Text(
-                              _repeatMode == 0 ? 'লুপ' : '${toBnDigits(_repeatMode)}x',
-                              style: qalbeBnStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: _repeatMode != 1 ? QalbePalette.violet : null,
+                            // Speed control
+                            GestureDetector(
+                              onTap: _cycleSpeed,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: QalbePalette.cyan.withValues(alpha: isDark ? 0.22 : 0.11),
+                                  borderRadius: BorderRadius.circular(9),
+                                ),
+                                child: Text(
+                                  '${_playbackSpeed}x',
+                                  style: qalbeBnStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w900,
+                                    color: QalbePalette.cyan,
+                                  ),
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 5),
+                            // Repeat mode (Normal / 3x Ayah / Loop Ayah / Loop Surah)
+                            GestureDetector(
+                              onTap: _cycleRepeat,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: _repeatMode != 0
+                                      ? QalbePalette.violet.withValues(alpha: isDark ? 0.24 : 0.12)
+                                      : (isDark ? const Color(0xFF13283B) : const Color(0xFFF1F5F9)),
+                                  borderRadius: BorderRadius.circular(9),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      _repeatMode == 2 ? Icons.repeat_one_rounded : Icons.repeat_rounded,
+                                      size: 14,
+                                      color: _repeatMode != 0 ? QalbePalette.violet : QalbePalette.lightMuted,
+                                    ),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      _repeatLabel,
+                                      style: qalbeBnStyle(
+                                        fontSize: 10.5,
+                                        fontWeight: FontWeight.w800,
+                                        color: _repeatMode != 0 ? QalbePalette.violet : null,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    'আয়াত ${toBnDigits(s.ayahs[_activeAyahIdx].number)} / ${toBnDigits(s.ayahs.length)}',
+                                    style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w900),
+                                  ),
+                                  Text(
+                                    loading
+                                        ? 'তিলাওয়াত লোড হচ্ছে...'
+                                        : playing
+                                            ? (pb.isOffline ? 'অফলাইন তিলাওয়াত চলছে' : 'আসল ক্বারী তিলাওয়াত চলছে')
+                                            : 'আসল ক্বারী অডিও প্লেয়ার',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: qalbeBnStyle(
+                                      fontSize: 10.2,
+                                      color: playing
+                                          ? QalbePalette.emerald
+                                          : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.skip_previous_rounded),
+                              onPressed: _activeAyahIdx > 0 ? () => _playAyahAtIndex(_activeAyahIdx - 1) : null,
+                            ),
+                            GestureDetector(
+                              onTap: _togglePlayPause,
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: playing ? QalbePalette.emerald : QalbePalette.royalBlue,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: loading
+                                    ? const Padding(
+                                        padding: EdgeInsets.all(10),
+                                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.2),
+                                      )
+                                    : Icon(
+                                        playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                        color: Colors.white,
+                                        size: 23,
+                                      ),
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.skip_next_rounded),
+                              onPressed: _activeAyahIdx + 1 < s.ayahs.length
+                                  ? () => _playAyahAtIndex(_activeAyahIdx + 1)
+                                  : null,
+                            ),
+                            if (playing || (isThisSurah && pb.isPaused))
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: 'বন্ধ করুন',
+                                icon: const Icon(Icons.stop_rounded, size: 20, color: Color(0xFFE11D48)),
+                                onPressed: () => QuranAudioService.stop(),
+                              ),
                           ],
                         ),
-                      ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'আয়াত ${toBnDigits(s.ayahs[_activeAyahIdx].number)} / ${toBnDigits(s.ayahs.length)}',
-                            style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w900),
-                          ),
-                          Text(
-                            _isPlaying ? 'অফলাইন হিফজ অটো-গাইড চালু' : 'হিফজ অটো-স্ক্রল গাইড (অফলাইন)',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: qalbeBnStyle(
-                              fontSize: 10.2,
-                              color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.skip_previous_rounded),
-                      onPressed: _activeAyahIdx > 0
-                          ? () {
-                              setState(() => _activeAyahIdx--);
-                              _saveLast(_activeAyahIdx);
-                            }
-                          : null,
-                    ),
-                    GestureDetector(
-                      onTap: _togglePlay,
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: _isPlaying ? QalbePalette.emerald : QalbePalette.royalBlue,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                          color: Colors.white,
-                          size: 23,
-                        ),
-                      ),
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.skip_next_rounded),
-                      onPressed: _activeAyahIdx + 1 < s.ayahs.length
-                          ? () {
-                              setState(() => _activeAyahIdx++);
-                              _saveLast(_activeAyahIdx);
-                            }
-                          : null,
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
             ],
           ),
@@ -968,7 +1245,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Top Meta Row
             Row(
               children: [
                 Container(
@@ -984,6 +1260,29 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                       fontSize: 11.5,
                       fontWeight: FontWeight.w900,
                       color: isActive ? QalbePalette.royalBlue : QalbePalette.cyan,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                // Direct Play Ayah Button
+                GestureDetector(
+                  onTap: () => _playAyahAtIndex(ayIdx),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.emerald.withValues(alpha: isDark ? 0.22 : 0.11),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.play_arrow_rounded, size: 14, color: QalbePalette.emerald),
+                        const SizedBox(width: 2),
+                        Text(
+                          'শুনুন',
+                          style: qalbeBnStyle(fontSize: 10.8, fontWeight: FontWeight.w800, color: QalbePalette.emerald),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -1035,7 +1334,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
             ),
             const SizedBox(height: 8),
 
-            // Arabic Uthmani Text with Tajweed Color Coding
             Directionality(
               textDirection: TextDirection.rtl,
               child: SelectableText.rich(
@@ -1053,7 +1351,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               ),
             ),
 
-            // Word-by-Word Interactive Chips
             if (_viewMode == 'word') ...[
               const SizedBox(height: 12),
               Directionality(
@@ -1106,7 +1403,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               ),
             ],
 
-            // Translation & Pronunciation (hidden in pure Mushaf mode)
             if (_viewMode != 'mushaf') ...[
               if (ayah.pronunciationBn != null && ayah.pronunciationBn!.isNotEmpty) ...[
                 const SizedBox(height: 10),
@@ -1153,6 +1449,112 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
   }
 }
 
+void showReciterPickerSheet(BuildContext context) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  showModalBottomSheet(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) {
+      return ValueListenableBuilder<String>(
+        valueListenable: QuranAudioService.reciterIdNotifier,
+        builder: (_, activeId, __) {
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'বিশ্বস্ত ক্বারী নির্বাচন করুন',
+                    style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'একবার ডাউনলোড বা প্লে করলে অডিও ফোনে সংরক্ষিত হয় — পরে ইন্টারনেট ছাড়াই শুনতে পারবেন।',
+                    style: qalbeBnStyle(
+                      fontSize: 11.8,
+                      color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  ...kVerifiedReciters.map((r) {
+                    final selected = r.id == activeId;
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? QalbePalette.emerald.withValues(alpha: isDark ? 0.22 : 0.10)
+                            : (isDark ? const Color(0xFF0F2438) : const Color(0xFFF6FAFD)),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: selected
+                              ? QalbePalette.emerald
+                              : (isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0)),
+                        ),
+                      ),
+                      child: ListTile(
+                        dense: true,
+                        onTap: () async {
+                          await QuranAudioService.selectReciter(r.id);
+                          if (ctx.mounted) Navigator.pop(ctx);
+                        },
+                        leading: CircleAvatar(
+                          backgroundColor: (selected ? QalbePalette.emerald : QalbePalette.royalBlue)
+                              .withValues(alpha: 0.16),
+                          child: Icon(
+                            selected ? Icons.check_circle_rounded : Icons.record_voice_over_rounded,
+                            color: selected ? QalbePalette.emerald : QalbePalette.royalBlue,
+                            size: 20,
+                          ),
+                        ),
+                        title: Text(r.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                        subtitle: Text(
+                          '${r.styleBn} · ${r.countryBn} · ${r.bitrateLabel}',
+                          style: qalbeBnStyle(fontSize: 11),
+                        ),
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0D2134) : const Color(0xFFF1F7FC),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.verified_user_rounded, size: 16, color: QalbePalette.cyan),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'অডিও উৎস ও লাইসেন্স: EveryAyah.com ওপেন কুরআনী শিক্ষামূলক আর্কাইভ (HTTPS)। প্রতিটি রেকর্ডিং আসল প্রখ্যাত ক্বারীদের—কোনো নকল বা AI কণ্ঠ নয়।',
+                            style: qalbeBnStyle(
+                              fontSize: 11,
+                              height: 1.4,
+                              color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    },
+  );
+}
+
 void showTajweedLegendSheet(BuildContext context) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
   showModalBottomSheet(
@@ -1189,7 +1591,10 @@ void showTajweedLegendSheet(BuildContext context) {
                         Container(
                           width: 14,
                           height: 14,
-                          decoration: BoxDecoration(color: isDark ? r.darkColor : r.lightColor, shape: BoxShape.circle),
+                          decoration: BoxDecoration(
+                            color: isDark ? r.darkColor : r.lightColor,
+                            shape: BoxShape.circle,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(

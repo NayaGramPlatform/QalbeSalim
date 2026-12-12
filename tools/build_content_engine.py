@@ -23,14 +23,22 @@ def read_version_properties() -> dict:
 
 def audit_privacy_manifest() -> None:
     manifest = (ROOT / "android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
-    if "android.permission.INTERNET" in manifest:
-        raise RuntimeError("PRIVACY VIOLATION: android.permission.INTERNET must NOT be declared!")
-    print("  [PASS] AndroidManifest.xml verified: ZERO INTERNET permission (100% Offline)")
+    forbidden = [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.READ_CONTACTS",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "com.google.android.gms.permission.AD_ID",
+    ]
+    for perm in forbidden:
+        if perm in manifest:
+            raise RuntimeError(f"PRIVACY VIOLATION: Forbidden permission declared: {perm}")
+    print("  [PASS] AndroidManifest.xml verified: ZERO Ads/Tracker/Location/Contacts permissions (Scoped Quran Audio only)")
 
 
 def audit_native_java() -> None:
     java_base = ROOT / "android/app/src/main/java/org/nayagram/qalbesalim"
-    required = ["MainActivity.java", "QalbeNativeEngine.java", "QalbeReminderReceiver.java"]
+    required = ["MainActivity.java", "QalbeNativeEngine.java", "QuranAudioEngine.java", "QalbeReminderReceiver.java"]
     for fname in required:
         fpath = java_base / fname
         if not fpath.exists():

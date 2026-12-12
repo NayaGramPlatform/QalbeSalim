@@ -8,6 +8,7 @@ import '../widgets/islamic_pattern.dart';
 import '../widgets/notification_center_sheet.dart';
 import '../widgets/qalbe_components.dart';
 import '../services/global_prayer_service.dart';
+import 'digital_tasbih_screen.dart';
 import 'munajat_duas_screen.dart';
 import 'namaz_guide_screen.dart';
 import 'world_prayer_settings_screen.dart';
@@ -399,6 +400,14 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 color: _tasbihAudioOn ? const Color(0xFFFDE68A) : Colors.white70,
                                 size: 21,
                               ),
+                            ),
+                            IconButton(
+                              tooltip: 'পূর্ণাঙ্গ ডিজিটাল তাসবিহ পেজ খুলুন',
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
+                                Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
+                              },
+                              icon: const Icon(Icons.open_in_full_rounded, color: Color(0xFFFDE68A), size: 20),
                             ),
                             IconButton(
                               tooltip: 'বর্তমান রাউন্ড রিসেট করুন',

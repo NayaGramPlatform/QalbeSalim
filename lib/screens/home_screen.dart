@@ -18,7 +18,9 @@ import 'islamic_stories_screen.dart';
 import 'janazah_guide_screen.dart';
 import 'namaz_guide_screen.dart';
 import '../services/global_prayer_service.dart';
+import 'digital_tasbih_screen.dart';
 import 'munajat_duas_screen.dart';
+import 'muslim_day_screen.dart';
 import 'surah_reader_screen.dart';
 import 'world_prayer_settings_screen.dart';
 import 'taqwa_shield_screen.dart';
@@ -783,8 +785,21 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.fingerprint_rounded,
         color: QalbePalette.emerald,
         title: 'ডিজিটাল তাসবিহ',
-        subtitle: 'মাসনূন যিকির ও কাউন্টার',
-        onTap: () => widget.onJumpTab(2),
+        subtitle: 'ভিজুয়াল ভাইভ, কাস্টম ও ইতিহাস',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.wb_sunny_rounded,
+        color: const Color(0xFFD97706),
+        title: 'মুসলিম ডে ড্যাশবোর্ড',
+        subtitle: 'আমল ট্র্যাকার, হাদিস ও দিবস',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
+        },
       ),
       QalbeFeatureTile(
         icon: Icons.quiz_rounded,

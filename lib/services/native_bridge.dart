@@ -7,10 +7,16 @@ class QalbeNativeBridge {
   static const MethodChannel _channel = MethodChannel('org.nayagram.qalbesalim/native');
   static const EventChannel _compassChannel = EventChannel('org.nayagram.qalbesalim/compass');
   static const String _soundPrefKey = 'qalbe_sound_enabled';
+  static const String _volumePrefKey = 'qalbe_sound_volume';
+  static const String _vibPrefKey = 'qalbe_vibration_enabled';
   static bool _soundEnabled = true;
+  static bool _vibrationEnabled = true;
+  static double _soundVolume = 0.85;
   static SharedPreferences? _cachedPrefs;
 
   static bool get isSoundEnabled => _soundEnabled;
+  static bool get isVibrationEnabled => _vibrationEnabled;
+  static double get soundVolume => _soundVolume;
 
   static Future<SharedPreferences> getPrefs() async {
     return _cachedPrefs ??= await SharedPreferences.getInstance();
@@ -20,7 +26,10 @@ class QalbeNativeBridge {
     try {
       final prefs = await getPrefs();
       _soundEnabled = prefs.getBool(_soundPrefKey) ?? true;
+      _vibrationEnabled = prefs.getBool(_vibPrefKey) ?? true;
+      _soundVolume = (prefs.getDouble(_volumePrefKey) ?? 0.85).clamp(0.0, 1.0);
       await _channel.invokeMethod('setSoundEnabled', {'enabled': _soundEnabled});
+      await _channel.invokeMethod('setSoundVolume', {'volume': _soundVolume});
     } catch (_) {}
     return _soundEnabled;
   }
@@ -34,6 +43,36 @@ class QalbeNativeBridge {
     } catch (_) {}
     if (enabled) {
       await playSound('toggle');
+    }
+  }
+
+  static Future<void> setSoundVolume(double volume) async {
+    _soundVolume = volume.clamp(0.0, 1.0);
+    try {
+      final prefs = await getPrefs();
+      await prefs.setDouble(_volumePrefKey, _soundVolume);
+      await _channel.invokeMethod('setSoundVolume', {'volume': _soundVolume});
+    } catch (_) {}
+  }
+
+  static Future<void> setVibrationEnabled(bool enabled) async {
+    _vibrationEnabled = enabled;
+    try {
+      final prefs = await getPrefs();
+      await prefs.setBool(_vibPrefKey, enabled);
+    } catch (_) {}
+  }
+
+  static Future<void> vibrateOnly(String pattern) async {
+    if (!_vibrationEnabled) return;
+    try {
+      await _channel.invokeMethod('vibratePattern', {'pattern': pattern});
+    } catch (_) {
+      if (pattern == 'tasbih_complete' || pattern == 'taqwa_shield' || pattern == 'victory') {
+        await HapticFeedback.heavyImpact();
+      } else {
+        await HapticFeedback.lightImpact();
+      }
     }
   }
 

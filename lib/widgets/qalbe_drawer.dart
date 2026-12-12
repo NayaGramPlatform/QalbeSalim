@@ -6,7 +6,9 @@ import '../screens/ramadan_calendar_screen.dart';
 import '../screens/islamic_stories_screen.dart';
 import '../screens/janazah_guide_screen.dart';
 import '../screens/namaz_guide_screen.dart';
+import '../screens/digital_tasbih_screen.dart';
 import '../screens/munajat_duas_screen.dart';
+import '../screens/muslim_day_screen.dart';
 import '../screens/surah_reader_screen.dart';
 import '../screens/world_prayer_settings_screen.dart';
 import '../services/global_prayer_service.dart';
@@ -275,6 +277,30 @@ class QalbeDrawer extends StatelessWidget {
                     QalbeNativeBridge.playSound('click');
                     Navigator.pop(context);
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.fingerprint_rounded,
+                  color: QalbePalette.emerald,
+                  title: 'ডিজিটাল তাসবিহ (পূর্ণাঙ্গ পেজ)',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.wb_sunny_rounded,
+                  color: QalbePalette.gold,
+                  title: 'মুসলিম ডে ড্যাশবোর্ড',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
                   },
                 ),
                 _item(

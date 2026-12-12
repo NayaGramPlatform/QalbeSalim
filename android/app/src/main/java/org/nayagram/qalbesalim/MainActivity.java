@@ -9,8 +9,11 @@ import io.flutter.plugin.common.MethodChannel;
 public class MainActivity extends FlutterFragmentActivity {
     private static final String METHOD_CHANNEL = "org.nayagram.qalbesalim/native";
     private static final String COMPASS_CHANNEL = "org.nayagram.qalbesalim/compass";
+    private static final String QURAN_AUDIO_CHANNEL = "org.nayagram.qalbesalim/quran_audio";
     private QalbeNativeEngine nativeEngine;
+    private QuranAudioEngine quranAudioEngine;
     private volatile EventChannel.EventSink activeCompassSink;
+    private volatile EventChannel.EventSink activeAudioSink;
 
     private void attachCompassStream(EventChannel.EventSink events) {
         if (nativeEngine == null || events == null) return;
@@ -29,6 +32,7 @@ public class MainActivity extends FlutterFragmentActivity {
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         nativeEngine = new QalbeNativeEngine(this);
+        quranAudioEngine = new QuranAudioEngine(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), METHOD_CHANNEL)
                 .setMethodCallHandler((call, result) -> {
@@ -48,6 +52,95 @@ public class MainActivity extends FlutterFragmentActivity {
                                 Boolean enabled = call.argument("enabled");
                                 nativeEngine.setSoundEnabled(enabled == null || enabled);
                                 result.success(true);
+                                break;
+                            }
+                            case "setSoundVolume": {
+                                Number vol = call.argument("volume");
+                                nativeEngine.setSoundVolume(vol != null ? vol.floatValue() : 0.85f);
+                                result.success(true);
+                                break;
+                            }
+                            case "quranPlayAyah": {
+                                String reciter = call.argument("reciterId");
+                                Number surah = call.argument("surah");
+                                Number ayah = call.argument("ayah");
+                                Number speed = call.argument("speed");
+                                Number vol = call.argument("volume");
+                                result.success(quranAudioEngine.playAyah(
+                                        reciter,
+                                        surah != null ? surah.intValue() : 1,
+                                        ayah != null ? ayah.intValue() : 1,
+                                        speed != null ? speed.floatValue() : 1.0f,
+                                        vol != null ? vol.floatValue() : 1.0f
+                                ));
+                                break;
+                            }
+                            case "quranPause": {
+                                result.success(quranAudioEngine.pause());
+                                break;
+                            }
+                            case "quranResume": {
+                                result.success(quranAudioEngine.resume());
+                                break;
+                            }
+                            case "quranStop": {
+                                result.success(quranAudioEngine.stop());
+                                break;
+                            }
+                            case "quranSeekTo": {
+                                Number pos = call.argument("positionMs");
+                                result.success(quranAudioEngine.seekTo(pos != null ? pos.intValue() : 0));
+                                break;
+                            }
+                            case "quranSetSpeed": {
+                                Number speed = call.argument("speed");
+                                result.success(quranAudioEngine.setSpeed(speed != null ? speed.floatValue() : 1.0f));
+                                break;
+                            }
+                            case "quranSetVolume": {
+                                Number vol = call.argument("volume");
+                                result.success(quranAudioEngine.setVolume(vol != null ? vol.floatValue() : 1.0f));
+                                break;
+                            }
+                            case "quranDownloadSurah": {
+                                String reciter = call.argument("reciterId");
+                                Number surah = call.argument("surah");
+                                Number totalAyahs = call.argument("totalAyahs");
+                                result.success(quranAudioEngine.downloadSurah(
+                                        reciter,
+                                        surah != null ? surah.intValue() : 1,
+                                        totalAyahs != null ? totalAyahs.intValue() : 7
+                                ));
+                                break;
+                            }
+                            case "quranCancelDownload": {
+                                result.success(quranAudioEngine.cancelSurahDownload());
+                                break;
+                            }
+                            case "quranGetSurahStatus": {
+                                String reciter = call.argument("reciterId");
+                                Number surah = call.argument("surah");
+                                Number totalAyahs = call.argument("totalAyahs");
+                                result.success(quranAudioEngine.getSurahAudioStatus(
+                                        reciter,
+                                        surah != null ? surah.intValue() : 1,
+                                        totalAyahs != null ? totalAyahs.intValue() : 7
+                                ));
+                                break;
+                            }
+                            case "quranDeleteSurah": {
+                                String reciter = call.argument("reciterId");
+                                Number surah = call.argument("surah");
+                                Number totalAyahs = call.argument("totalAyahs");
+                                result.success(quranAudioEngine.deleteSurahAudio(
+                                        reciter,
+                                        surah != null ? surah.intValue() : 1,
+                                        totalAyahs != null ? totalAyahs.intValue() : 7
+                                ));
+                                break;
+                            }
+                            case "quranGetTotalCacheBytes": {
+                                result.success(quranAudioEngine.getTotalAudioCacheBytes());
                                 break;
                             }
                             case "setScreenSecure": {
@@ -125,6 +218,33 @@ public class MainActivity extends FlutterFragmentActivity {
                         }
                     }
                 });
+
+        new EventChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), QURAN_AUDIO_CHANNEL)
+                .setStreamHandler(new EventChannel.StreamHandler() {
+                    @Override
+                    public void onListen(Object arguments, EventChannel.EventSink events) {
+                        activeAudioSink = events;
+                        if (quranAudioEngine != null) {
+                            quranAudioEngine.setEventListener(ev -> {
+                                EventChannel.EventSink sink = activeAudioSink;
+                                if (sink == events && sink != null && !isFinishing() && !isDestroyed()) {
+                                    try {
+                                        sink.success(ev);
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+                            });
+                        }
+                    }
+
+                    @Override
+                    public void onCancel(Object arguments) {
+                        activeAudioSink = null;
+                        if (quranAudioEngine != null) {
+                            quranAudioEngine.setEventListener(null);
+                        }
+                    }
+                });
     }
 
     @Override
@@ -148,6 +268,10 @@ public class MainActivity extends FlutterFragmentActivity {
         activeCompassSink = null;
         if (nativeEngine != null) {
             nativeEngine.shutdown();
+        }
+        activeAudioSink = null;
+        if (quranAudioEngine != null) {
+            quranAudioEngine.shutdown();
         }
         super.onDestroy();
     }
