@@ -19,6 +19,7 @@ import android.os.Looper;
 
 import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -33,6 +34,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+/**
+ * Qalbe Salim Native Quran Audio Engine v2 (Dual-CDN + Redirect + MIUI-Safe MediaPlayer).
+ * Primary CDN: everyayah.com | Automatic Fallback CDN: cdn.islamic.network (Cloudflare).
+ */
 public final class QuranAudioEngine {
 
     public interface AudioEventListener {
@@ -40,23 +45,38 @@ public final class QuranAudioEngine {
     }
 
     private static final String BASE_URL = "https://everyayah.com/data/";
+    private static final String FALLBACK_CDN = "https://cdn.islamic.network/quran/audio/128/";
+
     private static final Set<String> ALLOWED_RECITERS = new HashSet<>(Arrays.asList(
             "Alafasy_128kbps",
-            "Husary_128kbps",
             "Abdul_Basit_Murattal_192kbps",
-            "MaherAlMuaiqly128kbps"
+            "Abdurrahmaan_As-Sudais_192kbps",
+            "Husary_128kbps",
+            "Minshawy_Murattal_128kbps"
     ));
+
+    private static final Map<String, String> ISLAMIC_NET_MAP = new HashMap<>();
+    static {
+        ISLAMIC_NET_MAP.put("Alafasy_128kbps", "ar.alafasy");
+        ISLAMIC_NET_MAP.put("Abdul_Basit_Murattal_192kbps", "ar.abdulbasitmurattal");
+        ISLAMIC_NET_MAP.put("Abdurrahmaan_As-Sudais_192kbps", "ar.abdurrahmaansudais");
+        ISLAMIC_NET_MAP.put("Husary_128kbps", "ar.husary");
+        ISLAMIC_NET_MAP.put("Minshawy_Murattal_128kbps", "ar.minshawi");
+    }
+
+    // 1-indexed cumulative ayah offsets across all 114 Surahs (sum = 6,236)
+    private static final int[] SURAH_OFFSETS = new int[]{0, 0, 7, 293, 493, 669, 789, 954, 1160, 1235, 1364, 1473, 1596, 1707, 1750, 1802, 1901, 2029, 2140, 2250, 2348, 2483, 2595, 2673, 2791, 2855, 2932, 3159, 3252, 3340, 3409, 3469, 3503, 3533, 3606, 3660, 3705, 3788, 3970, 4058, 4133, 4218, 4272, 4325, 4414, 4473, 4510, 4545, 4583, 4612, 4630, 4675, 4735, 4784, 4846, 4901, 4979, 5075, 5104, 5126, 5150, 5163, 5177, 5188, 5199, 5217, 5229, 5241, 5271, 5323, 5375, 5419, 5447, 5475, 5495, 5551, 5591, 5622, 5672, 5712, 5758, 5800, 5829, 5848, 5884, 5909, 5931, 5948, 5967, 5993, 6023, 6043, 6058, 6079, 6090, 6098, 6106, 6125, 6130, 6138, 6146, 6157, 6168, 6176, 6179, 6188, 6193, 6197, 6204, 6207, 6213, 6216, 6221, 6225, 6230};
 
     private final Context appContext;
     private final AudioManager audioManager;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
-    private final AtomicBoolean cancelDownloadFlag = new AtomicBoolean(false);
     private final AtomicBoolean isDownloadingSurah = new AtomicBoolean(false);
+    private final AtomicBoolean cancelDownloadFlag = new AtomicBoolean(false);
 
     private volatile AudioEventListener listener;
-    private MediaPlayer mediaPlayer;
+    private volatile MediaPlayer mediaPlayer;
     private AudioFocusRequest focusRequest;
     private boolean noisyReceiverRegistered = false;
 
@@ -132,6 +152,11 @@ public final class QuranAudioEngine {
         return "Alafasy_128kbps";
     }
 
+    private int toGlobalAyahNumber(int surah, int ayah) {
+        if (surah < 1 || surah > 114 || ayah < 1) return 1;
+        return SURAH_OFFSETS[surah] + ayah;
+    }
+
     private File audioFileFor(String reciterId, int surah, int ayah) {
         File dir = new File(new File(appContext.getFilesDir(), "quran_audio"), sanitizeReciter(reciterId));
         if (!dir.exists()) {
@@ -144,21 +169,23 @@ public final class QuranAudioEngine {
 
     public boolean isAyahCached(String reciterId, int surah, int ayah) {
         File f = audioFileFor(reciterId, surah, ayah);
-        return f.exists() && f.length() > 4096L;
+        return f.exists() && f.length() > 2048L;
     }
 
     @SuppressWarnings("deprecation")
     public boolean isNetworkAvailable() {
         try {
             ConnectivityManager cm = (ConnectivityManager) appContext.getSystemService(Context.CONNECTIVITY_SERVICE);
-            if (cm == null) return false;
+            if (cm == null) return true;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 Network net = cm.getActiveNetwork();
                 if (net == null) return false;
                 NetworkCapabilities caps = cm.getNetworkCapabilities(net);
                 return caps != null && (
-                        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                                || caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
                                 || caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+                                || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
                                 || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
                 );
             } else {
@@ -166,71 +193,108 @@ public final class QuranAudioEngine {
                 return info != null && info.isConnected();
             }
         } catch (Throwable ignored) {
-            return false;
+            return true;
         }
+    }
+
+    private boolean fetchUrlToFile(String initialUrl, File tmp) {
+        String currentUrl = initialUrl;
+        for (int hop = 0; hop < 4; hop++) {
+            HttpURLConnection conn = null;
+            try {
+                URL url = new URL(currentUrl);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setInstanceFollowRedirects(false);
+                conn.setConnectTimeout(12000);
+                conn.setReadTimeout(22000);
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) QalbeSalim/3.4.17");
+                conn.setRequestProperty("Accept", "audio/mpeg, audio/*;q=0.9, */*;q=0.5");
+                conn.connect();
+                int code = conn.getResponseCode();
+                if (code == HttpURLConnection.HTTP_MOVED_PERM
+                        || code == HttpURLConnection.HTTP_MOVED_TEMP
+                        || code == HttpURLConnection.HTTP_SEE_OTHER
+                        || code == 307
+                        || code == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    if (loc == null || loc.isEmpty()) return false;
+                    URL resolved = new URL(url, loc);
+                    currentUrl = resolved.toString();
+                    continue;
+                }
+                if (code != HttpURLConnection.HTTP_OK) {
+                    return false;
+                }
+                try (InputStream in = new BufferedInputStream(conn.getInputStream());
+                     FileOutputStream out = new FileOutputStream(tmp)) {
+                    byte[] buf = new byte[8192];
+                    int n;
+                    long total = 0L;
+                    while ((n = in.read(buf)) != -1) {
+                        out.write(buf, 0, n);
+                        total += n;
+                    }
+                    out.flush();
+                    if (total < 2048L) {
+                        //noinspection ResultOfMethodCallIgnored
+                        tmp.delete();
+                        return false;
+                    }
+                }
+                return true;
+            } catch (Throwable ignored) {
+                try {
+                    if (tmp.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        tmp.delete();
+                    }
+                } catch (Throwable ignored2) {
+                }
+                return false;
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.disconnect();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private boolean downloadAyahFile(String reciterId, int surah, int ayah) {
         String safeReciter = sanitizeReciter(reciterId);
         File target = audioFileFor(safeReciter, surah, ayah);
-        if (target.exists() && target.length() > 4096L) {
+        if (target.exists() && target.length() > 2048L) {
             return true;
         }
         if (!isNetworkAvailable()) {
             return false;
         }
         File tmp = new File(target.getParentFile(), target.getName() + ".tmp");
-        HttpURLConnection conn = null;
-        try {
-            String urlStr = BASE_URL + safeReciter + "/" + String.format(Locale.US, "%03d%03d.mp3", surah, ayah);
-            URL url = new URL(urlStr);
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setConnectTimeout(12000);
-            conn.setReadTimeout(20000);
-            conn.setRequestProperty("User-Agent", "QalbeSalim-Android/3.4.16");
-            conn.connect();
-            int code = conn.getResponseCode();
-            if (code != HttpURLConnection.HTTP_OK) {
-                return false;
-            }
-            try (InputStream in = new BufferedInputStream(conn.getInputStream());
-                 FileOutputStream out = new FileOutputStream(tmp)) {
-                byte[] buf = new byte[8192];
-                int n;
-                long total = 0L;
-                while ((n = in.read(buf)) != -1) {
-                    out.write(buf, 0, n);
-                    total += n;
-                }
-                out.flush();
-                if (total < 4096L) {
+        int globalAyah = toGlobalAyahNumber(surah, ayah);
+        String islamicNetReciter = ISLAMIC_NET_MAP.get(safeReciter);
+        if (islamicNetReciter == null) islamicNetReciter = "ar.alafasy";
+
+        String[] candidateUrls = new String[]{
+                BASE_URL + safeReciter + "/" + String.format(Locale.US, "%03d%03d.mp3", surah, ayah),
+                FALLBACK_CDN + islamicNetReciter + "/" + globalAyah + ".mp3",
+                FALLBACK_CDN + "ar.alafasy/" + globalAyah + ".mp3"
+        };
+
+        for (String urlStr : candidateUrls) {
+            if (fetchUrlToFile(urlStr, tmp)) {
+                if (target.exists()) {
                     //noinspection ResultOfMethodCallIgnored
-                    tmp.delete();
-                    return false;
+                    target.delete();
                 }
-            }
-            if (target.exists()) {
-                //noinspection ResultOfMethodCallIgnored
-                target.delete();
-            }
-            return tmp.renameTo(target);
-        } catch (Throwable ignored) {
-            try {
-                if (tmp.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    tmp.delete();
-                }
-            } catch (Throwable ignored2) {
-            }
-            return false;
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.disconnect();
-                } catch (Throwable ignored) {
+                if (tmp.renameTo(target)) {
+                    return true;
                 }
             }
         }
+        return false;
     }
 
     public boolean playAyah(String reciterId, int surah, int ayah, float speed, float volume) {
@@ -251,7 +315,7 @@ public final class QuranAudioEngine {
         ioExecutor.execute(() -> {
             if (token != playToken) return;
             File localFile = audioFileFor(safeReciter, surah, ayah);
-            boolean alreadyCached = localFile.exists() && localFile.length() > 4096L;
+            boolean alreadyCached = localFile.exists() && localFile.length() > 2048L;
             if (!alreadyCached) {
                 if (!isNetworkAvailable()) {
                     emitPlayback("error", 0, 0, "NO_INTERNET");
@@ -272,16 +336,27 @@ public final class QuranAudioEngine {
 
     private void startMediaPlayer(File file, long token) {
         if (token != playToken) return;
+        FileInputStream fis = null;
         try {
             requestAudioFocus();
             registerNoisyReceiver();
 
             MediaPlayer mp = new MediaPlayer();
-            mp.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build());
-            mp.setDataSource(file.getAbsolutePath());
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build());
+            } else {
+                //noinspection deprecation
+                mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            }
+
+            fis = new FileInputStream(file);
+            mp.setDataSource(fis.getFD());
+            fis.close();
+            fis = null;
+
             mp.setVolume(currentVolume, currentVolume);
             mp.setOnPreparedListener(player -> {
                 if (token != playToken) {
@@ -291,11 +366,19 @@ public final class QuranAudioEngine {
                     }
                     return;
                 }
-                applySpeed(player, currentSpeed);
-                player.start();
-                emitPlayback("playing", 0, player.getDuration(), null);
-                mainHandler.removeCallbacks(progressTicker);
-                mainHandler.postDelayed(progressTicker, 240L);
+                try {
+                    player.setVolume(currentVolume, currentVolume);
+                    player.start();
+                    // Only invoke setPlaybackParams if non-1.0 speed (avoids MIUI/Android 10-14 MediaPlayer bug)
+                    if (Math.abs(currentSpeed - 1.0f) > 0.01f) {
+                        applySpeed(player, currentSpeed);
+                    }
+                    emitPlayback("playing", 0, player.getDuration(), null);
+                    mainHandler.removeCallbacks(progressTicker);
+                    mainHandler.postDelayed(progressTicker, 240L);
+                } catch (Throwable t) {
+                    emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
+                }
             });
             mp.setOnCompletionListener(player -> {
                 mainHandler.removeCallbacks(progressTicker);
@@ -308,12 +391,32 @@ public final class QuranAudioEngine {
             });
             mp.setOnErrorListener((player, what, extra) -> {
                 mainHandler.removeCallbacks(progressTicker);
+                try {
+                    if (file.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        file.delete();
+                    }
+                } catch (Throwable ignored) {
+                }
                 emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
                 return true;
             });
             mediaPlayer = mp;
             mp.prepareAsync();
         } catch (Throwable t) {
+            if (fis != null) {
+                try {
+                    fis.close();
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                if (file.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    file.delete();
+                }
+            } catch (Throwable ignored) {
+            }
             emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
         }
     }
@@ -352,8 +455,11 @@ public final class QuranAudioEngine {
             try {
                 if (!mp.isPlaying()) {
                     requestAudioFocus();
-                    applySpeed(mp, currentSpeed);
+                    mp.setVolume(currentVolume, currentVolume);
                     mp.start();
+                    if (Math.abs(currentSpeed - 1.0f) > 0.01f) {
+                        applySpeed(mp, currentSpeed);
+                    }
                     emitPlayback("playing", mp.getCurrentPosition(), mp.getDuration(), null);
                     mainHandler.removeCallbacks(progressTicker);
                     mainHandler.postDelayed(progressTicker, 240L);
@@ -497,7 +603,7 @@ public final class QuranAudioEngine {
         long bytes = 0L;
         for (int a = 1; a <= totalAyahs; a++) {
             File f = audioFileFor(safeReciter, surah, a);
-            if (f.exists() && f.length() > 4096L) {
+            if (f.exists() && f.length() > 2048L) {
                 count++;
                 bytes += f.length();
             }
@@ -552,7 +658,7 @@ public final class QuranAudioEngine {
                     focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
                             .setAudioAttributes(new AudioAttributes.Builder()
                                     .setUsage(AudioAttributes.USAGE_MEDIA)
-                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                                     .build())
                             .setOnAudioFocusChangeListener(focusChangeListener)
                             .build();

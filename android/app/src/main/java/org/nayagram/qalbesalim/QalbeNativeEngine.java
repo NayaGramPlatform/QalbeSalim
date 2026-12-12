@@ -17,7 +17,12 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
+import android.media.AudioManager;
 import android.media.AudioTrack;
+import android.media.SoundPool;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.concurrent.ConcurrentHashMap;
 import android.os.Build;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
@@ -71,7 +76,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     private boolean screenSecureEnabled = false;
     private volatile boolean soundEnabled = true;
-    private volatile float soundVolume = 0.85f;
+    private volatile float soundVolume = 0.90f;
+    private volatile SoundPool soundPool;
+    private final Map<String, Integer> soundIds = new ConcurrentHashMap<>();
+    private final Map<Integer, Boolean> loadedSounds = new ConcurrentHashMap<>();
 
     public interface CompassListener {
         void onAzimuthChanged(double degrees);
@@ -101,6 +109,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
         this.sensorManager = sm;
         updateDeclination(23.8103, 90.4125);
         ensureNotificationChannel();
+        initSoundPoolAsync();
     }
 
     public void updateDeclination(double latDeg, double lonDeg) {
@@ -125,119 +134,226 @@ public final class QalbeNativeEngine implements SensorEventListener {
         this.soundVolume = Math.max(0.0f, Math.min(1.0f, volume));
     }
 
+    private void initSoundPoolAsync() {
+        soundExecutor.execute(() -> {
+            try {
+                AudioAttributes attrs = new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build();
+                SoundPool sp = new SoundPool.Builder()
+                        .setMaxStreams(6)
+                        .setAudioAttributes(attrs)
+                        .build();
+                sp.setOnLoadCompleteListener((pool, sampleId, status) -> {
+                    if (status == 0) {
+                        loadedSounds.put(sampleId, true);
+                    }
+                });
+                File dir = new File(activity.getCacheDir(), "qalbe_sfx_v2");
+                if (!dir.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    dir.mkdirs();
+                }
+                String[] keys = new String[]{"tasbih_bead", "tasbih_complete", "qibla", "toggle", "click"};
+                for (String key : keys) {
+                    File wav = new File(dir, key + ".wav");
+                    if (!wav.exists() || wav.length() < 256L) {
+                        short[] pcm = synthesizePcm(key, 44100);
+                        writeWavFile(wav, pcm, 44100);
+                    }
+                    int sid = sp.load(wav.getAbsolutePath(), 1);
+                    if (sid > 0) {
+                        soundIds.put(key, sid);
+                    }
+                }
+                soundPool = sp;
+            } catch (Throwable ignored) {
+            }
+        });
+    }
+
+    private String normalizeSoundKey(String type) {
+        if ("tasbih".equals(type) || "tasbih_bead".equals(type)) return "tasbih_bead";
+        if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) return "tasbih_complete";
+        if ("qibla".equals(type)) return "qibla";
+        if ("toggle".equals(type)) return "toggle";
+        return "click";
+    }
+
     public boolean playSound(String type) {
         if (!soundEnabled) {
             return false;
         }
-        final String soundType = type == null ? "click" : type;
+        final String key = normalizeSoundKey(type == null ? "click" : type);
+        final float vol = Math.max(0.18f, Math.min(1.0f, soundVolume));
         try {
-            soundExecutor.execute(() -> playProceduralTone(soundType));
+            SoundPool sp = soundPool;
+            Integer sid = soundIds.get(key);
+            if (sp != null && sid != null && Boolean.TRUE.equals(loadedSounds.get(sid))) {
+                int streamId = sp.play(sid, vol, vol, 1, 0, 1.0f);
+                if (streamId != 0) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            soundExecutor.execute(() -> playProceduralToneFallback(key, vol));
             return true;
         } catch (Throwable ignored) {
-            try {
-                activity.runOnUiThread(() -> {
-                    View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
-                    if (decor != null) {
-                        decor.playSoundEffect(SoundEffectConstants.CLICK);
-                    }
-                });
-            } catch (Throwable ignored2) {
-            }
             return false;
         }
     }
 
-    private void playProceduralTone(String type) {
+    private short[] synthesizePcm(String key, int sampleRate) {
+        final double durationSec;
+        if ("tasbih_bead".equals(key)) {
+            durationSec = 0.078;
+        } else if ("tasbih_complete".equals(key)) {
+            durationSec = 0.42;
+        } else if ("qibla".equals(key)) {
+            durationSec = 0.22;
+        } else if ("toggle".equals(key)) {
+            durationSec = 0.042;
+        } else {
+            durationSec = 0.036;
+        }
+        final int count = Math.max(512, (int) (sampleRate * durationSec));
+        final short[] pcm = new short[count];
+
+        if ("tasbih_bead".equals(key)) {
+            // Warm, resonant physical wooden/agate Tasbih bead click ("tok"), clearly audible on all speakers
+            double p1 = 0.0;
+            double p2 = 0.0;
+            double p3 = 0.0;
+            for (int i = 0; i < count; i++) {
+                double sec = (double) i / sampleRate;
+                double f1 = 560.0 - 140.0 * Math.min(1.0, sec / 0.025);
+                double f2 = 1480.0 - 340.0 * Math.min(1.0, sec / 0.018);
+                double f3 = 2650.0 - 500.0 * Math.min(1.0, sec / 0.010);
+                p1 += (2.0 * Math.PI * f1) / sampleRate;
+                p2 += (2.0 * Math.PI * f2) / sampleRate;
+                p3 += (2.0 * Math.PI * f3) / sampleRate;
+                double envBody = Math.exp(-sec * 52.0);
+                double envClick = Math.exp(-sec * 210.0);
+                double envSnap = Math.exp(-sec * 420.0);
+                double attack = Math.min(1.0, i / 20.0);
+                double wave = (0.72 * Math.sin(p1) * envBody)
+                        + (0.48 * Math.sin(p2) * envClick)
+                        + (0.28 * Math.sin(p3) * envSnap);
+                double sample = Math.max(-1.0, Math.min(1.0, wave * attack * 0.92));
+                pcm[i] = (short) (sample * 32767.0);
+            }
+        } else if ("tasbih_complete".equals(key)) {
+            // Serene 3-note Islamic harmonic chime (C5 -> E5 -> G5)
+            final double[] notes = new double[]{523.25, 659.25, 783.99};
+            for (int i = 0; i < count; i++) {
+                double sec = (double) i / sampleRate;
+                double mix = 0.0;
+                for (int n = 0; n < notes.length; n++) {
+                    double start = n * 0.068;
+                    if (sec >= start) {
+                        double dt = sec - start;
+                        double env = Math.min(1.0, dt / 0.008) * Math.exp(-dt * 9.5);
+                        double w = Math.sin(2.0 * Math.PI * notes[n] * dt)
+                                + 0.30 * Math.sin(4.0 * Math.PI * notes[n] * dt);
+                        mix += w * env * 0.44;
+                    }
+                }
+                double sample = Math.max(-1.0, Math.min(1.0, mix));
+                pcm[i] = (short) (sample * 32767.0);
+            }
+        } else if ("qibla".equals(key)) {
+            for (int i = 0; i < count; i++) {
+                double sec = (double) i / sampleRate;
+                double env = Math.min(1.0, sec / 0.006) * Math.exp(-sec * 14.0);
+                double wave = 0.72 * Math.sin(2.0 * Math.PI * 880.0 * sec)
+                        + 0.32 * Math.sin(2.0 * Math.PI * 1320.0 * sec);
+                double sample = Math.max(-1.0, Math.min(1.0, wave * env * 0.65));
+                pcm[i] = (short) (sample * 32767.0);
+            }
+        } else if ("toggle".equals(key)) {
+            double phase = 0.0;
+            for (int i = 0; i < count; i++) {
+                double t = (double) i / count;
+                double sec = (double) i / sampleRate;
+                double freq = 660.0 + 280.0 * t;
+                phase += (2.0 * Math.PI * freq) / sampleRate;
+                double env = Math.min(1.0, i / 18.0) * Math.exp(-sec * 85.0);
+                double sample = Math.max(-1.0, Math.min(1.0, (Math.sin(phase) + 0.22 * Math.sin(phase * 2.0)) * env * 0.58));
+                pcm[i] = (short) (sample * 32767.0);
+            }
+        } else {
+            // Crisp tactile physical tap
+            double phase = 0.0;
+            for (int i = 0; i < count; i++) {
+                double t = (double) i / count;
+                double sec = (double) i / sampleRate;
+                double freq = 680.0 - 260.0 * t;
+                phase += (2.0 * Math.PI * freq) / sampleRate;
+                double env = Math.min(1.0, i / 16.0) * Math.exp(-sec * 105.0);
+                double wave = 0.80 * Math.sin(phase) + 0.28 * Math.sin(phase * 2.3);
+                double sample = Math.max(-1.0, Math.min(1.0, wave * env * 0.60));
+                pcm[i] = (short) (sample * 32767.0);
+            }
+        }
+        return pcm;
+    }
+
+    private void writeWavFile(File file, short[] pcm, int sampleRate) throws Exception {
+        int dataLen = pcm.length * 2;
+        int totalLen = 36 + dataLen;
+        byte[] header = new byte[44];
+        header[0] = 'R'; header[1] = 'I'; header[2] = 'F'; header[3] = 'F';
+        header[4] = (byte) (totalLen & 0xff);
+        header[5] = (byte) ((totalLen >> 8) & 0xff);
+        header[6] = (byte) ((totalLen >> 16) & 0xff);
+        header[7] = (byte) ((totalLen >> 24) & 0xff);
+        header[8] = 'W'; header[9] = 'A'; header[10] = 'V'; header[11] = 'E';
+        header[12] = 'f'; header[13] = 'm'; header[14] = 't'; header[15] = ' ';
+        header[16] = 16; header[17] = 0; header[18] = 0; header[19] = 0;
+        header[20] = 1; header[21] = 0; // PCM
+        header[22] = 1; header[23] = 0; // Mono
+        header[24] = (byte) (sampleRate & 0xff);
+        header[25] = (byte) ((sampleRate >> 8) & 0xff);
+        header[26] = (byte) ((sampleRate >> 16) & 0xff);
+        header[27] = (byte) ((sampleRate >> 24) & 0xff);
+        int byteRate = sampleRate * 2;
+        header[28] = (byte) (byteRate & 0xff);
+        header[29] = (byte) ((byteRate >> 8) & 0xff);
+        header[30] = (byte) ((byteRate >> 16) & 0xff);
+        header[31] = (byte) ((byteRate >> 24) & 0xff);
+        header[32] = 2; header[33] = 0; // block align
+        header[34] = 16; header[35] = 0; // 16-bit
+        header[36] = 'd'; header[37] = 'a'; header[38] = 't'; header[39] = 'a';
+        header[40] = (byte) (dataLen & 0xff);
+        header[41] = (byte) ((dataLen >> 8) & 0xff);
+        header[42] = (byte) ((dataLen >> 16) & 0xff);
+        header[43] = (byte) ((dataLen >> 24) & 0xff);
+
+        byte[] body = new byte[dataLen];
+        for (int i = 0; i < pcm.length; i++) {
+            short s = pcm[i];
+            body[i * 2] = (byte) (s & 0xff);
+            body[i * 2 + 1] = (byte) ((s >> 8) & 0xff);
+        }
+        try (FileOutputStream fos = new FileOutputStream(file)) {
+            fos.write(header);
+            fos.write(body);
+            fos.flush();
+        }
+    }
+
+    private void playProceduralToneFallback(String key, float vol) {
         AudioTrack track = null;
         try {
-            final int sampleRate = 24000;
-            final double durationSec;
-            if ("tasbih".equals(type) || "tasbih_bead".equals(type)) {
-                durationSec = 0.048;
-            } else if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) {
-                durationSec = 0.30;
-            } else if ("qibla".equals(type)) {
-                durationSec = 0.17;
-            } else if ("toggle".equals(type)) {
-                durationSec = 0.028;
-            } else {
-                durationSec = 0.022;
-            }
-
-            final int count = Math.max(256, (int) (sampleRate * durationSec));
-            final short[] pcm = new short[count];
-
-            if ("tasbih".equals(type) || "tasbih_bead".equals(type)) {
-                // Authentic physical wooden/agate Tasbih bead click ("tok")
-                double p1 = 0.0;
-                double p2 = 0.0;
-                for (int i = 0; i < count; i++) {
-                    double sec = (double) i / sampleRate;
-                    double f1 = 490.0 - 110.0 * Math.min(1.0, sec / 0.02);
-                    double f2 = 1240.0 - 260.0 * Math.min(1.0, sec / 0.015);
-                    p1 += (2.0 * Math.PI * f1) / sampleRate;
-                    p2 += (2.0 * Math.PI * f2) / sampleRate;
-                    double envBody = Math.exp(-sec * 82.0);
-                    double envClick = Math.exp(-sec * 420.0);
-                    double attack = Math.min(1.0, i / 18.0);
-                    double wave = (0.72 * Math.sin(p1) * envBody)
-                            + (0.38 * Math.sin(p2) * envClick)
-                            + (0.14 * Math.sin(p1 * 2.0) * envClick);
-                    double sample = wave * attack * 0.44;
-                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
-                }
-            } else if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) {
-                // Warm 3-note serene harmonic chime (C5 -> E5 -> G5)
-                final double[] notes = new double[]{523.25, 659.25, 783.99};
-                for (int i = 0; i < count; i++) {
-                    double sec = (double) i / sampleRate;
-                    double mix = 0.0;
-                    for (int n = 0; n < notes.length; n++) {
-                        double start = n * 0.055;
-                        if (sec >= start) {
-                            double dt = sec - start;
-                            double env = Math.min(1.0, dt / 0.008) * Math.exp(-dt * 12.5);
-                            double w = Math.sin(2.0 * Math.PI * notes[n] * dt)
-                                    + 0.25 * Math.sin(4.0 * Math.PI * notes[n] * dt);
-                            mix += w * env * 0.22;
-                        }
-                    }
-                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (mix * 32767.0)));
-                }
-            } else if ("qibla".equals(type)) {
-                for (int i = 0; i < count; i++) {
-                    double sec = (double) i / sampleRate;
-                    double env = Math.min(1.0, sec / 0.006) * Math.exp(-sec * 18.0);
-                    double wave = 0.7 * Math.sin(2.0 * Math.PI * 880.0 * sec)
-                            + 0.3 * Math.sin(2.0 * Math.PI * 1320.0 * sec);
-                    double sample = wave * env * 0.30;
-                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
-                }
-            } else if ("toggle".equals(type)) {
-                double phase = 0.0;
-                for (int i = 0; i < count; i++) {
-                    double t = (double) i / count;
-                    double sec = (double) i / sampleRate;
-                    double freq = 620.0 + 260.0 * t;
-                    phase += (2.0 * Math.PI * freq) / sampleRate;
-                    double env = Math.min(1.0, i / 16.0) * Math.exp(-sec * 120.0);
-                    double sample = (Math.sin(phase) + 0.18 * Math.sin(phase * 2.0)) * env * 0.26;
-                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
-                }
-            } else {
-                // Refined physical platform click (crisp tactile warm tap, not a synthetic beep)
-                double phase = 0.0;
-                for (int i = 0; i < count; i++) {
-                    double t = (double) i / count;
-                    double sec = (double) i / sampleRate;
-                    double freq = 610.0 - 290.0 * t;
-                    phase += (2.0 * Math.PI * freq) / sampleRate;
-                    double env = Math.min(1.0, i / 14.0) * Math.exp(-sec * 155.0);
-                    double wave = 0.80 * Math.sin(phase) + 0.24 * Math.sin(phase * 2.4);
-                    double sample = wave * env * 0.30;
-                    pcm[i] = (short) Math.max(-32767, Math.min(32767, (int) (sample * 32767.0)));
-                }
-            }
+            final int sampleRate = 44100;
+            final short[] core = synthesizePcm(key, sampleRate);
+            // Append 180ms trailing silence so AudioFlinger drains completely before stop()
+            final int pad = (int) (sampleRate * 0.18);
+            final short[] pcm = new short[core.length + pad];
+            System.arraycopy(core, 0, pcm, 0, core.length);
 
             final int minBuf = AudioTrack.getMinBufferSize(
                     sampleRate,
@@ -245,11 +361,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
                     AudioFormat.ENCODING_PCM_16BIT
             );
             final int bufBytes = Math.max(minBuf, pcm.length * 2);
-
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 track = new AudioTrack.Builder()
                         .setAudioAttributes(new AudioAttributes.Builder()
-                                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
                                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                                 .build())
                         .setAudioFormat(new AudioFormat.Builder()
@@ -258,38 +373,32 @@ public final class QalbeNativeEngine implements SensorEventListener {
                                 .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
                                 .build())
                         .setBufferSizeInBytes(bufBytes)
-                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .setTransferMode(AudioTrack.MODE_STREAM)
                         .build();
             } else {
+                //noinspection deprecation
                 track = new AudioTrack(
-                        android.media.AudioManager.STREAM_SYSTEM,
+                        AudioManager.STREAM_MUSIC,
                         sampleRate,
                         AudioFormat.CHANNEL_OUT_MONO,
                         AudioFormat.ENCODING_PCM_16BIT,
                         bufBytes,
-                        AudioTrack.MODE_STATIC
+                        AudioTrack.MODE_STREAM
                 );
             }
-
             if (track.getState() == AudioTrack.STATE_INITIALIZED) {
-                track.write(pcm, 0, pcm.length);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                    track.setVolume(soundVolume);
+                    track.setVolume(vol);
                 }
                 track.play();
-                Thread.sleep((long) (durationSec * 1000.0) + 18L);
+                track.write(pcm, 0, pcm.length);
+                Thread.sleep((long) ((pcm.length * 1000L) / sampleRate) + 40L);
             }
         } catch (Throwable ignored) {
         } finally {
             if (track != null) {
-                try {
-                    track.stop();
-                } catch (Throwable ignored) {
-                }
-                try {
-                    track.release();
-                } catch (Throwable ignored) {
-                }
+                try { track.stop(); } catch (Throwable ignored) {}
+                try { track.release(); } catch (Throwable ignored) {}
             }
         }
     }
@@ -412,6 +521,11 @@ public final class QalbeNativeEngine implements SensorEventListener {
         stopCompass();
         this.compassListener = null;
         try {
+            SoundPool sp = soundPool;
+            soundPool = null;
+            if (sp != null) {
+                sp.release();
+            }
             soundExecutor.shutdownNow();
         } catch (Throwable ignored) {
         }

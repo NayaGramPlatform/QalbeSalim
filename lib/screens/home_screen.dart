@@ -16,6 +16,7 @@ import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
 import 'islamic_stories_screen.dart';
 import 'janazah_guide_screen.dart';
+import 'madhhab_guide_screen.dart';
 import 'namaz_guide_screen.dart';
 import '../services/global_prayer_service.dart';
 import 'digital_tasbih_screen.dart';
@@ -802,10 +803,20 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       QalbeFeatureTile(
+        icon: Icons.balance_rounded,
+        color: const Color(0xFF0E7490),
+        title: 'মাজহাব ও ফিকহ গাইড',
+        subtitle: 'হানাফী, শাফেয়ী, মালিকী ও হাম্বলী',
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const MadhhabGuideScreen()));
+        },
+      ),
+      QalbeFeatureTile(
         icon: Icons.quiz_rounded,
         color: QalbePalette.royalBlue,
         title: 'ইসলামিক কুইজ',
-        subtitle: 'সূত্রসহ জ্ঞান যাচাই',
+        subtitle: '৫ ক্যাটাগরি · ১২৫+ প্রশ্ন ও পুরস্কার',
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));

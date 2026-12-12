@@ -9,6 +9,7 @@ import 'screens/namaz_zikr_screen.dart';
 import 'services/bookmark_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
+import 'data/madhhab_library.dart';
 import 'services/global_prayer_service.dart';
 import 'services/quran_audio_service.dart';
 import 'services/tajweed_engine.dart';
@@ -63,6 +64,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await QalbeBookmarkService.init();
     await QalbeReadingPrefs.init();
     await GlobalPrayerService.init();
+    await QalbeMadhhabService.init();
     await QuranAudioService.init();
     if (!mounted) return;
     setState(() {

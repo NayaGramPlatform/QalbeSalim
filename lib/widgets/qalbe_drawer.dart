@@ -5,6 +5,7 @@ import '../screens/qibla_compass_screen.dart';
 import '../screens/ramadan_calendar_screen.dart';
 import '../screens/islamic_stories_screen.dart';
 import '../screens/janazah_guide_screen.dart';
+import '../screens/madhhab_guide_screen.dart';
 import '../screens/namaz_guide_screen.dart';
 import '../screens/digital_tasbih_screen.dart';
 import '../screens/munajat_duas_screen.dart';
@@ -325,6 +326,18 @@ class QalbeDrawer extends StatelessWidget {
                     QalbeNativeBridge.playSound('click');
                     Navigator.pop(context);
                     Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
+                  },
+                ),
+                _item(
+                  context,
+                  icon: Icons.balance_rounded,
+                  color: const Color(0xFF0E7490),
+                  title: 'মাজহাব ও ফিকহ গাইড (৪ মাজহাব)',
+                  selected: false,
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.pop(context);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MadhhabGuideScreen()));
                   },
                 ),
                 _item(
