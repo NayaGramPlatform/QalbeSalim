@@ -220,7 +220,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const QalbeSectionHeader(
+                  QalbeSectionHeader(
                     icon: Icons.table_chart_rounded,
                     color: QalbePalette.cyan,
                     title: 'আগামী ৩০ দিনের সময়সূচি (${GlobalPrayerService.currentCity.cityBn})',

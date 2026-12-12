@@ -10,5 +10,5 @@ class QalbeBuildManifest {
   static const int totalAsmaulHusna = 99;
   static const int totalDuas = 8;
   static const int totalZikrs = 6;
-  static const String corpusSha256Short = 'C69E96CDFB2B9F77';
+  static const String corpusSha256Short = 'D3A40655D33EB591';
 }

@@ -211,14 +211,11 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
                       style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 6),
-                    QalbeSegmentedBar<bool>(
-                      selected: GlobalPrayerService.hanafiAsr,
-                      accentColor: QalbePalette.emerald,
-                      onChanged: (v) => GlobalPrayerService.setHanafiAsr(v),
-                      items: const [
-                        QalbeSegmentItem(value: true, label: 'হানাফী (দ্বিগুণ ছায়া)'),
-                        QalbeSegmentItem(value: false, label: 'শাফেয়ী / জমহুর (১x ছায়া)'),
-                      ],
+                    QalbeSegmentedBar(
+                      labels: const ['হানাফী (২x ছায়া)', 'শাফেয়ী / জমহুর (১x)'],
+                      selectedIndex: GlobalPrayerService.hanafiAsr ? 0 : 1,
+                      activeColor: QalbePalette.emerald,
+                      onChanged: (i) => GlobalPrayerService.setHanafiAsr(i == 0),
                     ),
                     const SizedBox(height: 12),
 
@@ -246,17 +243,11 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    QalbeSegmentedBar<int>(
-                      selected: GlobalPrayerService.hijriDayOffset,
-                      accentColor: QalbePalette.violet,
-                      onChanged: (v) => GlobalPrayerService.setHijriOffset(v),
-                      items: const [
-                        QalbeSegmentItem(value: -2, label: '-২ দিন'),
-                        QalbeSegmentItem(value: -1, label: '-১ দিন'),
-                        QalbeSegmentItem(value: 0, label: 'স্বাভাবিক'),
-                        QalbeSegmentItem(value: 1, label: '+১ দিন'),
-                        QalbeSegmentItem(value: 2, label: '+২ দিন'),
-                      ],
+                    QalbeSegmentedBar(
+                      labels: const ['-২', '-১', 'স্বাভাবিক', '+১', '+২'],
+                      selectedIndex: (GlobalPrayerService.hijriDayOffset + 2).clamp(0, 4),
+                      activeColor: QalbePalette.violet,
+                      onChanged: (i) => GlobalPrayerService.setHijriOffset(i - 2),
                     ),
                     const SizedBox(height: 8),
 

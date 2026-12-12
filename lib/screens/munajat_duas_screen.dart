@@ -161,16 +161,11 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
               const SizedBox(height: 12),
 
               // Clean Category Bar
-              QalbeSegmentedBar<String>(
-                selected: _category,
-                accentColor: QalbePalette.royalBlue,
-                onChanged: (v) => setState(() => _category = v),
-                items: const [
-                  QalbeSegmentItem(value: 'all', label: 'সব (১৮)'),
-                  QalbeSegmentItem(value: 'qunoot', label: 'দোয়া কুনুত'),
-                  QalbeSegmentItem(value: 'rabbana', label: 'রব্বানা মুনাজাত'),
-                  QalbeSegmentItem(value: 'namaz', label: 'নামাজের দোয়া'),
-                ],
+              QalbeSegmentedBar(
+                labels: const ['সব (১৮)', 'দোয়া কুনুত', 'রব্বানা', 'নামাজের দোয়া'],
+                selectedIndex: const ['all', 'qunoot', 'rabbana', 'namaz'].indexOf(_category).clamp(0, 3),
+                activeColor: QalbePalette.royalBlue,
+                onChanged: (i) => setState(() => _category = const ['all', 'qunoot', 'rabbana', 'namaz'][i]),
               ),
               const SizedBox(height: 12),
 
@@ -270,10 +265,10 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
                     ],
                   ),
                 ),
-                ValueListenableBuilder<int>(
+                ValueListenableBuilder<List<QalbeBookmark>>(
                   valueListenable: QalbeBookmarkService.notifier,
                   builder: (_, __, ___) {
-                    final saved = QalbeBookmarkService.isSaved(d.id);
+                    final saved = QalbeBookmarkService.isBookmarked(d.id);
                     return IconButton(
                       visualDensity: VisualDensity.compact,
                       tooltip: saved ? 'বুকমার্ক সরান' : 'বুকমার্ক করুন',

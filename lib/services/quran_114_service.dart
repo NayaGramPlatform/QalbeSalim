@@ -94,7 +94,7 @@ class Quran114Service {
     final list = <QuranSurahEntry>[];
     for (final item in decoded) {
       final m = item as Map<String, dynamic>;
-      final num = (m['n'] as num).toInt();
+      final surahNum = (m['n'] as num).toInt();
       final ar = (m['ar'] as String).trim();
       final en = (m['en'] as String).trim();
       final tr = (m['tr'] as String).trim();
@@ -112,12 +112,12 @@ class Quran114Service {
         ));
       }
 
-      final bnName = (num >= 1 && num <= kSurahNamesBn.length)
-          ? kSurahNamesBn[num - 1]
+      final bnName = (surahNum >= 1 && surahNum <= kSurahNamesBn.length)
+          ? kSurahNamesBn[surahNum - 1]
           : 'সূরা $en';
 
       list.add(QuranSurahEntry(
-        number: num,
+        number: surahNum,
         nameAr: ar,
         nameBn: bnName,
         nameEn: en,

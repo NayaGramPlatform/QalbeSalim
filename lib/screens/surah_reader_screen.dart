@@ -234,17 +234,15 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
           // Mode Switcher: 114 Complete Surahs vs 18 Essential Namaz Surahs
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
-            child: QalbeSegmentedBar<String>(
-              selected: _libraryMode,
-              accentColor: QalbePalette.royalBlue,
-              onChanged: (v) {
+            child: QalbeSegmentedBar(
+              labels: const ['সম্পূর্ণ ১১৪ সূরা (৬,২৩৬)', '১৮টি নামাজ সূরা'],
+              selectedIndex: _libraryMode == 'all114' ? 0 : 1,
+              activeColor: QalbePalette.royalBlue,
+              onChanged: (i) {
+                final v = i == 0 ? 'all114' : 'namaz18';
                 setState(() => _libraryMode = v);
                 if (v == 'all114' && _all114.isEmpty) _ensure114Loaded();
               },
-              items: const [
-                QalbeSegmentItem(value: 'all114', label: 'সম্পূর্ণ ১১৪ সূরা (৬,২৩৬ আয়াত)'),
-                QalbeSegmentItem(value: 'namaz18', label: '১৮টি নামাজের সূরা (উচ্চারণসহ)'),
-              ],
             ),
           ),
 
@@ -738,15 +736,11 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               // View Mode Bar (Translation / Word-by-Word / Clean Mushaf)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                child: QalbeSegmentedBar<String>(
-                  selected: _viewMode,
-                  accentColor: QalbePalette.royalBlue,
-                  onChanged: (v) => setState(() => _viewMode = v),
-                  items: const [
-                    QalbeSegmentItem(value: 'translation', label: 'অনুবাদ ও তাফসীর'),
-                    QalbeSegmentItem(value: 'word', label: 'শব্দে শব্দে'),
-                    QalbeSegmentItem(value: 'mushaf', label: 'মুসহাফ মোড'),
-                  ],
+                child: QalbeSegmentedBar(
+                  labels: const ['অনুবাদ ও তাফসীর', 'শব্দে শব্দে', 'মুসহাফ মোড'],
+                  selectedIndex: const ['translation', 'word', 'mushaf'].indexOf(_viewMode).clamp(0, 2),
+                  activeColor: QalbePalette.royalBlue,
+                  onChanged: (i) => setState(() => _viewMode = const ['translation', 'word', 'mushaf'][i]),
                 ),
               ),
 
@@ -994,10 +988,10 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                   ),
                 ),
                 const Spacer(),
-                ValueListenableBuilder<int>(
+                ValueListenableBuilder<List<QalbeBookmark>>(
                   valueListenable: QalbeBookmarkService.notifier,
                   builder: (_, __, ___) {
-                    final saved = QalbeBookmarkService.isSaved(bookmarkId);
+                    final saved = QalbeBookmarkService.isBookmarked(bookmarkId);
                     return IconButton(
                       visualDensity: VisualDensity.compact,
                       tooltip: saved ? 'বুকমার্ক সরান' : 'আয়াত বুকমার্ক করুন',
