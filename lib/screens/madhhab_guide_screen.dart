@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../data/madhhab_library.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
-import '../widgets/qalbe_components.dart';
 
 class MadhhabGuideScreen extends StatefulWidget {
   const MadhhabGuideScreen({super.key});
