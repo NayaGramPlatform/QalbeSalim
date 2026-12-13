@@ -14,7 +14,7 @@ class QalbeFloatingAudioBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return ValueListenableBuilder<QuranPlaybackState>(
+    return ValueListenableBuilder<QuranAudioPlaybackState>(
       valueListenable: QuranAudioService.playbackNotifier,
       builder: (_, pb, __) {
         final visible = pb.isPlaying || pb.isPaused || pb.isLoading;
@@ -36,8 +36,8 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (_) => QuranAudioPlayerScreen(
-                      initialSurah: pb.surah,
-                      initialAyah: pb.ayah,
+                      initialSurahNumber: pb.surah,
+                      initialAyahNumber: pb.ayah,
                     ),
                   ),
                 );

@@ -81,7 +81,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
           valueListenable: QalbeReadingPrefs.notifier,
           builder: (_, __, ___) {
             final lang = QalbeLocaleService.activeMeta;
-            final city = GlobalPrayerService.activeCity;
+            final city = GlobalPrayerService.currentCity;
             final totalBytes = _quranCacheBytes + AzanManagerService.totalStorageBytes;
 
             return Scaffold(

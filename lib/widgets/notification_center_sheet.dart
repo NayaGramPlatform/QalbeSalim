@@ -93,7 +93,7 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
     final p = await QalbeNativeBridge.getPrefs();
     final today = GlobalPrayerService.cityNow(DateTime.now());
     final waqts = computeDailyPrayers(today);
-    final cityName = GlobalPrayerService.activeCity.displayName;
+    final cityName = GlobalPrayerService.currentCity.displayName;
     bool anyOn = false;
 
     for (int i = 0; i < waqts.length; i++) {
@@ -399,7 +399,7 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
                         style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900),
                       ),
                       Text(
-                        '${GlobalPrayerService.activeCity.displayName} (${GlobalPrayerService.activeCity.utcLabel}) · ${QalbeLocaleService.t('rem_center_sub')}',
+                        '${GlobalPrayerService.currentCity.displayName} (${GlobalPrayerService.currentCity.utcLabel}) · ${QalbeLocaleService.t('rem_center_sub')}',
                         style: qalbeBnStyle(
                           fontSize: 11.2,
                           color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,

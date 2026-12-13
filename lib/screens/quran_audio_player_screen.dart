@@ -1073,12 +1073,12 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                   separatorBuilder: (_, __) => const SizedBox(width: 6),
                                   itemBuilder: (_, idx) {
                                     final aNum = idx + 1;
-                                    final isCur = aNum == _ayahNumber;
+                                    final isCur = aNum == _ayahNum;
                                     return InkWell(
                                       borderRadius: BorderRadius.circular(10),
                                       onTap: () {
                                         QalbeNativeBridge.playSound('click');
-                                        setState(() => _ayahNumber = aNum);
+                                        setState(() => _ayahNum = aNum);
                                         unawaited(_playCurrent());
                                       },
                                       child: AnimatedContainer(
@@ -1349,6 +1349,73 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// Subtle animated audio-wave indicator synchronized with active Quran recitation.
+class _AudioWaveBars extends StatefulWidget {
+  final bool active;
+  const _AudioWaveBars({required this.active});
+
+  @override
+  State<_AudioWaveBars> createState() => _AudioWaveBarsState();
+}
+
+class _AudioWaveBarsState extends State<_AudioWaveBars> with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+    if (widget.active) {
+      _ctrl.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _AudioWaveBars oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !_ctrl.isAnimating) {
+      _ctrl.repeat(reverse: true);
+    } else if (!widget.active && _ctrl.isAnimating) {
+      _ctrl.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const colors = [QalbePalette.royalBlue, QalbePalette.cyan, QalbePalette.emerald, QalbePalette.violet, QalbePalette.royalBlue];
+    return AnimatedBuilder(
+      animation: _ctrl,
+      builder: (_, __) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: List.generate(5, (i) {
+            final phase = ((_ctrl.value + i * 0.19) % 1.0);
+            final wave = phase < 0.5 ? (phase * 2.0) : ((1.0 - phase) * 2.0);
+            final h = widget.active ? (6.0 + wave * 14.0) : 6.0;
+            return Container(
+              width: 3.2,
+              height: h,
+              margin: const EdgeInsets.symmetric(horizontal: 1.5),
+              decoration: BoxDecoration(
+                color: colors[i],
+                borderRadius: BorderRadius.circular(99),
+              ),
+            );
+          }),
+        );
+      },
     );
   }
 }

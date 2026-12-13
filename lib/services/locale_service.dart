@@ -75,6 +75,8 @@ class QalbeLocaleService {
   static bool get isRtl => currentMeta.isRtl;
   static Set<String> get missingKeys => Set.unmodifiable(_missingKeysLog);
 
+  static QalbeLanguageMeta get activeMeta => currentMeta;
+
   static QalbeLanguageMeta get currentMeta {
     final code = _normalizeCode(langNotifier.value);
     for (final m in _languages) {

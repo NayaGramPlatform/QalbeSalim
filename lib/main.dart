@@ -81,7 +81,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
       final next = computeNextPrayer(now);
       await QalbeNativeBridge.syncHomeWidget(
         brand: QalbeLocaleService.t('app_title'),
-        subtitle: '${GlobalPrayerService.activeCity.displayName} · ${computeHijriDateBn(local)}',
+        subtitle: '${GlobalPrayerService.currentCity.displayName} · ${computeHijriDateBn(local)}',
         nextLabel: QalbeLocaleService.t('next_prayer'),
         nextName: next.localizedName,
         nextTime: next.timeStr,
