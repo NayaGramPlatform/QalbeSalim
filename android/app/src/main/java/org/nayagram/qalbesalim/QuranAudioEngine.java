@@ -354,7 +354,7 @@ public final class QuranAudioEngine {
                 conn.setInstanceFollowRedirects(false);
                 conn.setConnectTimeout(12000);
                 conn.setReadTimeout(22000);
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) QalbeSalim/3.4.18");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) QalbeSalim/3.4.19");
                 conn.setRequestProperty("Accept", "audio/mpeg, audio/*;q=0.9, */*;q=0.5");
                 conn.connect();
                 int code = conn.getResponseCode();
