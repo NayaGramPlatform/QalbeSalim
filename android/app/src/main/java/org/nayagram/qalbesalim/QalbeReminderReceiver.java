@@ -171,7 +171,7 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             String richBody = dateStamp.isEmpty() ? body : (dateStamp + "\n" + body);
 
             Intent openIntent = new Intent(context, MainActivity.class);
-            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_SINGLE_TOP);
+            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             openIntent.putExtra(EXTRA_ID, id);
             openIntent.putExtra(EXTRA_TITLE, title);
             openIntent.putExtra(EXTRA_BODY, body);
