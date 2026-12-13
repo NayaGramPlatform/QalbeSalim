@@ -397,7 +397,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 760),
                             child: IndexedStack(
-                              key: ValueKey<String>('qalbe_tabs_${QalbeLocaleService.currentCode}'),
+                              key: ValueKey<String>('qalbe_tabs_${QalbeLocaleService.current}'),
                               index: _tab,
                               children: [
                                 HomeScreen(onJumpTab: _selectTab),
