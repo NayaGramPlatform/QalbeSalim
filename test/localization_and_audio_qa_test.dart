@@ -9,7 +9,6 @@ import 'package:qalbe_salim/theme/qalbe_theme.dart';
 import 'package:qalbe_salim/data/azan_library.dart';
 import 'package:qalbe_salim/services/quran_audio_service.dart';
 import 'package:qalbe_salim/services/tajweed_engine.dart';
-import 'package:qalbe_salim/theme/qalbe_theme.dart';
 
 void main() {
   final bengaliRegex = RegExp(r'[\u0980-\u09FF]');
