@@ -218,7 +218,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
         ),
         home: _showSplash
             ? QalbeSplashScreen(
-                onDone: () {
+                onFinished: () {
                   if (!mounted) return;
                   setState(() => _showSplash = false);
                   if (!_locked) _flushQueuedNotification();
@@ -226,7 +226,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
               )
             : (_locked && _pinHash != null
                 ? AppLockScreen(
-                    expectedPinHash: _pinHash!,
+                    pinHash: _pinHash!,
                     onUnlocked: () {
                       setState(() => _locked = false);
                       _flushQueuedNotification();

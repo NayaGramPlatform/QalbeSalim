@@ -1525,7 +1525,7 @@ void showReciterPickerSheet(BuildContext context) {
                             size: 20,
                           ),
                         ),
-                        title: Text(r.displayName, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                        title: Text(r.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
                         subtitle: Text(
                           '${r.displayStyle} · ${r.displayCountry} · ${r.bitrateLabel}',
                           style: qalbeBnStyle(fontSize: 11),
@@ -1614,7 +1614,7 @@ void showTajweedLegendSheet(BuildContext context) {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(r.displayName, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                              Text(r.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
                               Text(
                                 r.ruleBn,
                                 style: qalbeBnStyle(
