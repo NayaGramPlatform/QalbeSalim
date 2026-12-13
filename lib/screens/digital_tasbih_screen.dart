@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
@@ -584,7 +585,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'ডিজিটাল তাসবিহ',
+              QalbeLocaleService.t('tasbih_title'),
               style: qalbeBnStyle(
                 fontWeight: FontWeight.w900,
                 fontSize: 16.5,
@@ -816,7 +817,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
               _targetPill('৯৯ বার', target == 99, () => _setTarget(99), isDark, cardColor, borderColor),
               const SizedBox(width: 8),
               _targetPill(
-                (target != 33 && target != 99) ? 'কাস্টম (${toBnDigits(target)})' : 'কাস্টম',
+                (target != 33 && target != 99) ? 'কাস্টম (${toBnDigits(target)})' : QalbeLocaleService.t('tasbih_custom'),
                 target != 33 && target != 99,
                 _showCustomTargetDialog,
                 isDark,
@@ -1022,7 +1023,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
                         ),
                         icon: const Icon(Icons.refresh_rounded, size: 18),
-                        label: Text('রিসেট', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+                        label: Text(QalbeLocaleService.t('tasbih_reset'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -1047,7 +1048,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
                         ),
                         icon: const Icon(Icons.save_rounded, size: 18),
-                        label: Text('সেভ', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+                        label: Text(QalbeLocaleService.t('tasbih_save'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                       ),
                     ),
                   ],

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/global_prayer_service.dart';
+import '../services/locale_service.dart';
 
 class QalbePalette {
   // Brand Signature: Cyan, Blue, Green & Purple on Clean White / Midnight Sapphire
@@ -103,18 +104,7 @@ BoxDecoration qalbeCardDecoration(bool isDark, {Color? accentBorder}) {
 }
 
 String toBnDigits(Object value) {
-  const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-  final s = value.toString();
-  final buf = StringBuffer();
-  for (final ch in s.split('')) {
-    final code = ch.codeUnitAt(0);
-    if (code >= 48 && code <= 57) {
-      buf.write(bn[code - 48]);
-    } else {
-      buf.write(ch);
-    }
-  }
-  return buf.toString();
+  return QalbeLocaleService.formatDigits(value);
 }
 
 class PrayerWaqt {
@@ -129,6 +119,8 @@ class PrayerWaqt {
     required this.hour,
     required this.minute,
   });
+
+  String get localizedName => QalbeLocaleService.prayerName(key);
 
   String get formatted12hBn {
     final h12 = hour % 12 == 0 ? 12 : hour % 12;
@@ -259,15 +251,19 @@ List<PrayerWaqt> computeDailyPrayers(
 }
 
 class NextPrayerInfo {
+  final String key;
   final String nameBn;
   final String timeStr;
   final Duration remaining;
 
   const NextPrayerInfo({
+    this.key = '',
     required this.nameBn,
     required this.timeStr,
     required this.remaining,
   });
+
+  String get localizedName => key.isNotEmpty ? QalbeLocaleService.prayerName(key) : nameBn;
 }
 
 NextPrayerInfo computeNextPrayer(DateTime now) {
@@ -277,7 +273,8 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
     final target = DateTime(localNow.year, localNow.month, localNow.day, item.hour, item.minute);
     if (target.isAfter(localNow)) {
       return NextPrayerInfo(
-        nameBn: item.nameBn,
+        key: item.key,
+        nameBn: item.localizedName,
         timeStr: item.formatted12hBn,
         remaining: target.difference(localNow),
       );
@@ -293,7 +290,8 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
     tomorrowFajrWaqt.minute,
   );
   return NextPrayerInfo(
-    nameBn: tomorrowFajrWaqt.nameBn,
+    key: tomorrowFajrWaqt.key,
+    nameBn: tomorrowFajrWaqt.localizedName,
     timeStr: tomorrowFajrWaqt.formatted12hBn,
     remaining: tomorrowFajr.difference(localNow),
   );
@@ -431,6 +429,22 @@ String computeHijriDateBn(DateTime date, {int? dayOffset}) {
   final int hMonth = (24 * l) ~/ 709;
   final int hDay = l - (709 * hMonth) ~/ 24;
   final int hYear = 30 * n + j - 30;
-  final String mName = monthsBn[(hMonth - 1).clamp(0, 11)];
-  return '${toBnDigits(hDay)} $mName ${toBnDigits(hYear)} হিজরি';
+  const monthsEn = [
+    'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
+    'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Shaban',
+    'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah',
+  ];
+  const monthsAr = [
+    'محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني',
+    'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان',
+    'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة',
+  ];
+  final idx = (hMonth - 1).clamp(0, 11);
+  if (QalbeLocaleService.isBengali) {
+    return '${toBnDigits(hDay)} ${monthsBn[idx]} ${toBnDigits(hYear)} হিজরি';
+  }
+  if (QalbeLocaleService.current == 'ar') {
+    return '${toBnDigits(hDay)} ${monthsAr[idx]} ${toBnDigits(hYear)} هـ';
+  }
+  return '${toBnDigits(hDay)} ${monthsEn[idx]} ${toBnDigits(hYear)} AH';
 }

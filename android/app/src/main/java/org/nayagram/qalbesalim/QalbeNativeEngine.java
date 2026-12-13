@@ -3,7 +3,12 @@ package org.nayagram.qalbesalim;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlarmManager;
+import android.app.LocaleManager;
 import android.app.Notification;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.LocaleList;
+import androidx.core.app.NotificationCompat;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -724,7 +729,22 @@ public final class QalbeNativeEngine implements SensorEventListener {
         return true;
     }
 
-    public boolean showLocalNotification(String title, String body) {
+    public boolean setAppLocale(String bcp47) {
+        try {
+            if (Build.VERSION.SDK_INT >= 33 && bcp47 != null && !bcp47.trim().isEmpty()) {
+                LocaleManager lm = (LocaleManager) activity.getSystemService(Context.LOCALE_SERVICE);
+                if (lm != null) {
+                    lm.setApplicationLocales(LocaleList.forLanguageTags(bcp47.trim()));
+                    return true;
+                }
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public boolean showLocalNotification(String title, String body, String route) {
         try {
             ensureNotificationChannel();
             if (!requestNotificationPermissionIfNeeded()) {
@@ -735,44 +755,71 @@ public final class QalbeNativeEngine implements SensorEventListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !nm.areNotificationsEnabled()) {
                 return false;
             }
+
+            long nowMs = System.currentTimeMillis();
+            int notifId = (int) (nowMs % 100000);
+            String t = (title != null && !title.isEmpty()) ? title : "Qalbe Salim";
+            String b = (body != null && !body.isEmpty()) ? body : "Peaceful Heart Reminder";
+            String r = (route != null && !route.isEmpty()) ? route : "reminder_detail";
+            String dateStamp = QalbeReminderReceiver.formatTimestamp(nowMs);
+            String richBody = dateStamp.isEmpty() ? b : (dateStamp + "
+" + b);
+
             Intent openIntent = new Intent(activity, MainActivity.class);
-            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            openIntent.putExtra(QalbeReminderReceiver.EXTRA_ID, notifId);
+            openIntent.putExtra(QalbeReminderReceiver.EXTRA_TITLE, t);
+            openIntent.putExtra(QalbeReminderReceiver.EXTRA_BODY, b);
+            openIntent.putExtra(QalbeReminderReceiver.EXTRA_TIME_MS, nowMs);
+            openIntent.putExtra(QalbeReminderReceiver.EXTRA_ROUTE, r);
+
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 flags |= PendingIntent.FLAG_IMMUTABLE;
             }
-            PendingIntent pi = PendingIntent.getActivity(activity, 1001, openIntent, flags);
+            PendingIntent pi = PendingIntent.getActivity(activity, notifId + 20000, openIntent, flags);
 
-            Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                    ? new Notification.Builder(activity, NAMAZ_CHANNEL_ID)
-                    : new Notification.Builder(activity);
-            String t = title != null ? title : "ক্বালবে সালীম";
-            String b = body != null ? body : "প্রশান্ত হৃদয়ের রিমাইন্ডার";
-            builder.setSmallIcon(R.mipmap.ic_launcher)
+            Bitmap largeIcon = null;
+            try {
+                largeIcon = BitmapFactory.decodeResource(activity.getResources(), R.mipmap.ic_launcher);
+            } catch (Throwable ignored) {
+            }
+
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(activity, NAMAZ_CHANNEL_ID)
+                    .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
+                    .setColor(0xFF0E9F6E)
                     .setContentTitle(t)
                     .setContentText(b)
+                    .setSubText(dateStamp)
+                    .setWhen(nowMs)
+                    .setShowWhen(true)
                     .setContentIntent(pi)
-                    .setAutoCancel(true);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-                builder.setStyle(new Notification.BigTextStyle().bigText(b));
+                    .setAutoCancel(true)
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setCategory(NotificationCompat.CATEGORY_REMINDER)
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(richBody));
+            if (largeIcon != null) {
+                builder.setLargeIcon(largeIcon);
             }
-            nm.notify((int) (System.currentTimeMillis() % 100000), builder.build());
+            nm.notify(notifId, builder.build());
             return true;
         } catch (Throwable ignored) {
             return false;
         }
     }
 
-    public boolean scheduleDailyReminder(int id, int hour, int minute, String title, String body) {
+    public boolean scheduleDailyReminder(int id, int hour, int minute, String title, String body, String route) {
         try {
             ensureNotificationChannel();
             requestNotificationPermissionIfNeeded();
             AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return false;
+
             Intent intent = new Intent(activity, QalbeReminderReceiver.class);
             intent.putExtra(QalbeReminderReceiver.EXTRA_ID, id);
             intent.putExtra(QalbeReminderReceiver.EXTRA_TITLE, title);
             intent.putExtra(QalbeReminderReceiver.EXTRA_BODY, body);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_ROUTE, route != null ? route : "reminder_detail");
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 flags |= PendingIntent.FLAG_IMMUTABLE;
@@ -813,7 +860,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.5.0 QS");
+        info.put("version", "3.4.18 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

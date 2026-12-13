@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../data/munajat_library.dart';
 import '../services/bookmark_service.dart';
@@ -52,7 +53,7 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              'দোয়া কুনুত ও মুনাজাত (১৮টি)',
+              QalbeLocaleService.t('munajat_title'),
               style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
             ),
             actions: [

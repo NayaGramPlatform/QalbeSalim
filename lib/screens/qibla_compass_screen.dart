@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -234,7 +235,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'ক্বিবলা কম্পাস',
+          QalbeLocaleService.t('qibla_compass'),
           style: qalbeBnStyle(fontWeight: FontWeight.w800),
         ),
         actions: [

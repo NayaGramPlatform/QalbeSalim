@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -21,7 +22,7 @@ class _NamazGuideScreenState extends State<NamazGuideScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'নামাজ ও ওযু শিক্ষা',
+          QalbeLocaleService.t('namaz_guide_title'),
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 17),
         ),
       ),

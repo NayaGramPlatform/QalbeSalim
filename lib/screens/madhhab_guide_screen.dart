@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../data/madhhab_library.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -45,7 +46,7 @@ class _MadhhabGuideScreenState extends State<MadhhabGuideScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'মাজহাব ও ফিকহ গাইড',
+          QalbeLocaleService.t('madhhab_title'),
           style: qalbeBnStyle(fontSize: 18, fontWeight: FontWeight.w800),
         ),
         actions: [

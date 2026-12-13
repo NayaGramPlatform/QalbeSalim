@@ -12,6 +12,8 @@ import '../widgets/notification_center_sheet.dart';
 import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
+import 'language_selector_screen.dart';
+import 'quran_audio_player_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
 import 'islamic_stories_screen.dart';
@@ -195,7 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       Text(
-                        '${computeHijriDateBn(localToday)} · ${activeCity.cityBn} (${activeCity.utcLabel})',
+                        '${computeHijriDateBn(localToday)} · ${activeCity.displayName} (${activeCity.utcLabel})',
                         style: qalbeBnStyle(
                           fontSize: 11.5,
                           color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -232,7 +234,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          'ইফতার ${fullSchedule.maghrib.formatted12hBn}',
+                          '${QalbeLocaleService.t('prayer_iftar')} ${fullSchedule.maghrib.formatted12hBn}',
                           style: qalbeBnStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
@@ -271,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(width: 9),
                     Expanded(
                       child: Text(
-                        'সূরা, আয়াত, হাদিস, ৯৯ নাম বা দোয়া খুঁজুন...',
+                        QalbeLocaleService.t('search_surah'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: qalbeBnStyle(
@@ -287,7 +289,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        'অফলাইন',
+                        QalbeLocaleService.t('offline_ready'),
                         style: qalbeBnStyle(
                           fontSize: 10.2,
                           fontWeight: FontWeight.w800,
@@ -315,7 +317,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.grid_view_rounded,
             color: QalbePalette.royalBlue,
             title: QalbeLocaleService.t('features_title'),
-            trailingLabel: 'রমজান মোড',
+            trailingLabel: QalbeLocaleService.t('ramadan_mode'),
             onTrailingTap: () {
               QalbeNativeBridge.playSound('click');
               Navigator.push(
@@ -334,7 +336,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.auto_awesome_rounded,
             color: QalbePalette.emerald,
             title: QalbeLocaleService.t('muslim_day_title'),
-            trailingLabel: '${toBnDigits(completedNamaz)}/৫ ওয়াক্ত',
+            trailingLabel: '${toBnDigits(completedNamaz)}/${toBnDigits(5)}',
           ),
           const SizedBox(height: 10),
           _buildNamazTrackerCard(isDark, fullSchedule.fiveWaqts, completedNamaz),
@@ -471,7 +473,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   textBaseline: TextBaseline.alphabetic,
                                   children: [
                                     Text(
-                                      next.nameBn,
+                                      next.localizedName,
                                       style: qalbeBnStyle(
                                         color: Colors.white,
                                         fontSize: 28,
@@ -539,7 +541,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Row(
                           children: full.fiveWaqts.map((w) {
-                            final isNext = w.nameBn == nextName;
+                            final isNext = w.localizedName == nextName;
                             return Expanded(
                               child: Container(
                                 padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 2),
@@ -552,7 +554,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 child: Column(
                                   children: [
                                     Text(
-                                      w.nameBn,
+                                      w.localizedName,
                                       style: qalbeBnStyle(
                                         color: isNext
                                             ? const Color(0xFFFDE68A)
@@ -601,11 +603,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Row(
                 children: [
-                  _miniStat(isDark, 'নামাজ', '${toBnDigits(completedNamaz)}/৫', QalbePalette.emerald),
+                  _miniStat(isDark, QalbeLocaleService.t('nav_prayer'), '${toBnDigits(completedNamaz)}/${toBnDigits(5)}', QalbePalette.emerald),
                   const SizedBox(width: 8),
-                  _miniStat(isDark, 'সুন্নাহ', '${toBnDigits(sunnahDone)}/৫', QalbePalette.violet),
+                  _miniStat(isDark, QalbeLocaleService.tr('সুন্নাহ', 'Sunnah'), '${toBnDigits(sunnahDone)}/${toBnDigits(5)}', QalbePalette.violet),
                   const SizedBox(width: 8),
-                  _miniStat(isDark, 'বুকমার্ক', toBnDigits(bms.length), QalbePalette.gold),
+                  _miniStat(isDark, QalbeLocaleService.t('bookmarks'), toBnDigits(bms.length), QalbePalette.gold),
                 ],
               ),
               const SizedBox(height: 10),
@@ -633,7 +635,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'সর্বশেষ পাঠ: ${QalbeReadingPrefs.lastSurahNameBn} (আয়াত ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)})',
+                          '${QalbeLocaleService.t('continue_reading')}: ${QalbeLocaleService.isBengali ? QalbeReadingPrefs.lastSurahNameBn : "${QalbeLocaleService.t('surah_label')} ${QalbeLocaleService.formatDigits(QalbeReadingPrefs.lastSurahNumber)}"} (${QalbeLocaleService.t('ayah_label')} ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)})',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: qalbeBnStyle(
@@ -686,87 +688,60 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildFeatureGrid(BuildContext context) {
     final tiles = [
       QalbeFeatureTile(
-        icon: Icons.menu_book_rounded,
-        color: QalbePalette.royalBlue,
-        title: 'আল-কোরআন ও সূরা',
-        subtitle: '১১৪ সূরা ও ১৮ নামাজ সূরা',
+        icon: Icons.auto_stories_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.t('quran_114_title'),
+        subtitle: QalbeLocaleService.t('quran_114_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.volunteer_activism_rounded,
-        color: const Color(0xFF059669),
-        title: 'দোয়া কুনুত ও মুনাজাত',
-        subtitle: 'বিতর কুনুত ও ১৮টি মুনাজাত',
+        icon: Icons.headphones_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.t('quran_audio_title'),
+        subtitle: QalbeLocaleService.t('quran_audio_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.fingerprint_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.t('tasbih_title'),
+        subtitle: QalbeLocaleService.t('tasbih_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.translate_rounded,
+        color: QalbePalette.cyan,
+        title: QalbeLocaleService.t('language_title'),
+        subtitle: QalbeLocaleService.t('language_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()));
         },
       ),
       QalbeFeatureTile(
         icon: Icons.public_rounded,
-        color: const Color(0xFF0284C7),
-        title: 'বিশ্ব শহর ও টাইমজোন',
-        subtitle: '৬৫+ শহর, মাযহাব ও হিজরি',
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.t('world_prayer_title'),
+        subtitle: QalbeLocaleService.t('world_prayer_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.mosque_rounded,
-        color: QalbePalette.emerald,
-        title: 'নামাজ ও ওযু শিক্ষা',
-        subtitle: 'রাকাত, ওযু ও নামাজের দোয়া',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
-        },
-      ),
-      QalbeFeatureTile(
-        icon: Icons.calculate_rounded,
-        color: const Color(0xFF0D9488),
-        title: 'যাকাত ক্যালকুলেটর',
-        subtitle: 'নিসাব ও ২.৫% হিসাব',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
-        },
-      ),
-      QalbeFeatureTile(
-        icon: Icons.auto_stories_rounded,
-        color: const Color(0xFF9333EA),
-        title: 'নবী ও সাহাবী জীবনী',
-        subtitle: 'ঈমান জাগানিয়া সত্য ঘটনা',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
-        },
-      ),
-      QalbeFeatureTile(
-        icon: Icons.hourglass_bottom_rounded,
-        color: const Color(0xFFB45309),
-        title: 'জানাজার নামাজ',
-        subtitle: '৪ তাকবীর, দোয়া ও কবর যিয়ারত',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
-        },
-      ),
-      QalbeFeatureTile(
-        icon: Icons.lock_rounded,
-        color: QalbePalette.sapphire,
-        title: 'গোপন ডায়েরি ও লক',
-        subtitle: 'পিন ও বায়োমেট্রিক নিরাপত্তা',
-        onTap: () => widget.onJumpTab(4),
-      ),
-      QalbeFeatureTile(
         icon: Icons.explore_rounded,
         color: QalbePalette.gold,
-        title: 'ক্বিবলা কম্পাস',
-        subtitle: 'অটো সেন্সর ও সূর্য গাইড',
+        title: QalbeLocaleService.t('qibla_compass'),
+        subtitle: QalbeLocaleService.t('qibla_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaCompassScreen()));
@@ -775,38 +750,18 @@ class _HomeScreenState extends State<HomeScreen> {
       QalbeFeatureTile(
         icon: Icons.nights_stay_rounded,
         color: QalbePalette.violet,
-        title: 'রমজান ও হিজরি',
-        subtitle: 'সাহরি, ইফতার ও ক্যালেন্ডার',
+        title: QalbeLocaleService.t('ramadan_mode'),
+        subtitle: QalbeLocaleService.t('ramadan_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()));
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.fingerprint_rounded,
-        color: QalbePalette.emerald,
-        title: 'ডিজিটাল তাসবিহ',
-        subtitle: 'ভিজুয়াল ভাইভ, কাস্টম ও ইতিহাস',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
-        },
-      ),
-      QalbeFeatureTile(
-        icon: Icons.wb_sunny_rounded,
-        color: const Color(0xFFD97706),
-        title: 'মুসলিম ডে ড্যাশবোর্ড',
-        subtitle: 'আমল ট্র্যাকার, হাদিস ও দিবস',
-        onTap: () {
-          QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
-        },
-      ),
-      QalbeFeatureTile(
         icon: Icons.balance_rounded,
         color: const Color(0xFF0E7490),
-        title: 'মাজহাব ও ফিকহ গাইড',
-        subtitle: 'হানাফী, শাফেয়ী, মালিকী ও হাম্বলী',
+        title: QalbeLocaleService.t('madhhab_title'),
+        subtitle: QalbeLocaleService.t('madhhab_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const MadhhabGuideScreen()));
@@ -815,25 +770,85 @@ class _HomeScreenState extends State<HomeScreen> {
       QalbeFeatureTile(
         icon: Icons.quiz_rounded,
         color: QalbePalette.royalBlue,
-        title: 'ইসলামিক কুইজ',
-        subtitle: '৫ ক্যাটাগরি · ১২৫+ প্রশ্ন ও পুরস্কার',
+        title: QalbeLocaleService.t('islamic_quiz'),
+        subtitle: QalbeLocaleService.t('quiz_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
         },
       ),
       QalbeFeatureTile(
+        icon: Icons.wb_sunny_rounded,
+        color: const Color(0xFFD97706),
+        title: QalbeLocaleService.t('muslim_day_title'),
+        subtitle: QalbeLocaleService.t('muslim_day_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.volunteer_activism_rounded,
+        color: QalbePalette.violet,
+        title: QalbeLocaleService.t('munajat_title'),
+        subtitle: QalbeLocaleService.t('munajat_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.mosque_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.t('namaz_guide_title'),
+        subtitle: QalbeLocaleService.t('namaz_guide_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.auto_awesome_rounded,
+        color: QalbePalette.deepSapphire,
+        title: QalbeLocaleService.t('janazah_title'),
+        subtitle: QalbeLocaleService.t('janazah_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.calculate_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.t('zakat_title'),
+        subtitle: QalbeLocaleService.t('zakat_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.history_edu_rounded,
+        color: QalbePalette.cyan,
+        title: QalbeLocaleService.t('stories_title'),
+        subtitle: QalbeLocaleService.t('stories_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+        },
+      ),
+      QalbeFeatureTile(
         icon: Icons.science_rounded,
         color: QalbePalette.cyan,
-        title: 'কোরআন ও বিজ্ঞান',
-        subtitle: 'আয়াত, হাদিস ও ৯৯ নাম',
+        title: QalbeLocaleService.t('science_title'),
+        subtitle: QalbeLocaleService.t('science_sub'),
         onTap: () => widget.onJumpTab(1),
       ),
       QalbeFeatureTile(
         icon: Icons.bookmark_rounded,
         color: const Color(0xFFE11D48),
-        title: 'বুকমার্কস',
-        subtitle: 'সংরক্ষিত আয়াত ও দোয়া',
+        title: QalbeLocaleService.t('bookmarks'),
+        subtitle: QalbeLocaleService.t('bookmarks_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
@@ -842,15 +857,15 @@ class _HomeScreenState extends State<HomeScreen> {
       QalbeFeatureTile(
         icon: Icons.school_rounded,
         color: QalbePalette.emerald,
-        title: 'ইসলাম শিক্ষা',
-        subtitle: 'সন্তানের নাম ও সুন্নাহ',
+        title: QalbeLocaleService.t('family_sunnah_title'),
+        subtitle: QalbeLocaleService.t('family_sunnah_sub'),
         onTap: () => widget.onJumpTab(3),
       ),
       QalbeFeatureTile(
         icon: Icons.shield_rounded,
         color: QalbePalette.violet,
-        title: 'তাকওয়া শিল্ড',
-        subtitle: 'গুনাহ থেকে বাঁচার ঢাল',
+        title: QalbeLocaleService.t('taqwa_shield_title'),
+        subtitle: QalbeLocaleService.t('taqwa_shield_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(
@@ -863,6 +878,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           );
         },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.lock_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.t('diary_title'),
+        subtitle: QalbeLocaleService.t('diary_sub'),
+        onTap: () => widget.onJumpTab(4),
       ),
     ];
 
@@ -881,12 +903,12 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildSunnahChecklistCard(bool isDark) {
-    const items = [
-      ('zikr', 'সকাল-সন্ধ্যার মাসনূন যিকির'),
-      ('surah', 'আয়াতুল কুরসী / সূরা পাঠ'),
-      ('durood', 'দরুদ শরীফ ও ইস্তিগফার'),
-      ('parents', 'মাতা-পিতার খোঁজ ও দোয়া'),
-      ('sadaqah', 'গোপন সদকা বা ভালো কাজ'),
+    final items = [
+      ('zikr', QalbeLocaleService.tr('সকাল-সন্ধ্যার মাসনূন যিকির', 'Morning & Evening Adhkar')),
+      ('surah', QalbeLocaleService.tr('আয়াতুল কুরসী / সূরা পাঠ', 'Ayatul Kursi / Daily Surah')),
+      ('durood', QalbeLocaleService.tr('দরুদ শরীফ ও ইস্তিগফার', 'Durood & Istighfar')),
+      ('parents', QalbeLocaleService.tr('মাতা-পিতার খোঁজ ও দোয়া', 'Dua & Care for Parents')),
+      ('sadaqah', QalbeLocaleService.tr('গোপন সদকা বা ভালো কাজ', 'Secret Charity / Good Deed')),
     ];
     final done = _sunnah.values.where((v) => v).length;
     return Container(
@@ -901,7 +923,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'আজকের সুন্নাহ আমল',
+                  QalbeLocaleService.tr('আজকের সুন্নাহ আমল', 'Daily Sunnah Checklist'),
                   style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
                 ),
               ),
@@ -912,7 +934,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(99),
                 ),
                 child: Text(
-                  '${toBnDigits(done)}/৫ সম্পন্ন',
+                  '${toBnDigits(done)}/${toBnDigits(5)}',
                   style: qalbeBnStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1027,7 +1049,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            w.nameBn,
+                            w.localizedName,
                             style: qalbeBnStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w800,

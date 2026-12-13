@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Crescent Moon (top-left) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.6,2.2C8.4,2.4 5.9,5.1 5.9,8.4c0,3.4 2.8,6.2 6.2,6.2c1.7,0 3.3,-0.7 4.4,-1.8c-0.6,0.2 -1.2,0.3 -1.9,0.3c-3.1,0 -5.6,-2.5 -5.6,-5.6C9.0,5.2 10.1,3.3 11.6,2.2z" />
+    <!-- Five-point Islamic Star (top-right) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16.4,3.2l0.7,1.5l1.6,0.2l-1.2,1.1l0.3,1.6l-1.4,-0.8l-1.4,0.8l0.3,-1.6l-1.2,-1.1l1.6,-0.2z" />
+    <!-- Open Holy Quran Book (bottom) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.2,15.3c2.8,-0.6 5.8,0.1 8.1,1.6v4.6c-2.3,-1.3 -5.1,-1.9 -8.1,-1.4V15.3zM20.8,15.3v4.8c-3.0,-0.5 -5.8,0.1 -8.1,1.4v-4.6C15.0,15.4 18.0,14.7 20.8,15.3z" />
+</vector>

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../data/islamic_stories_data.dart';
 import '../services/bookmark_service.dart';
@@ -54,7 +55,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
       builder: (_, __, ___) => Scaffold(
         appBar: AppBar(
           title: Text(
-            'নবী-রাসূল ও সাহাবীদের জীবনী',
+            QalbeLocaleService.t('stories_title'),
             style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
           ),
           actions: [

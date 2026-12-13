@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
@@ -80,7 +81,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'যাকাত ক্যালকুলেটর',
+          QalbeLocaleService.t('zakat_title'),
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 17),
         ),
         actions: [

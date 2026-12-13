@@ -1,16 +1,20 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'data/madhhab_library.dart';
 import 'screens/app_lock_screen.dart';
 import 'screens/diary_dua_screen.dart';
 import 'screens/family_sunnah_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/language_selector_screen.dart';
 import 'screens/library_screen.dart';
 import 'screens/namaz_zikr_screen.dart';
+import 'screens/quran_audio_player_screen.dart';
+import 'screens/reminder_detail_screen.dart';
 import 'services/bookmark_service.dart';
+import 'services/global_prayer_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
-import 'data/madhhab_library.dart';
-import 'services/global_prayer_service.dart';
 import 'services/quran_audio_service.dart';
 import 'services/tajweed_engine.dart';
 import 'theme/qalbe_theme.dart';
@@ -39,7 +43,10 @@ class QalbeSalimApp extends StatefulWidget {
 class _QalbeSalimAppState extends State<QalbeSalimApp> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final GlobalKey<ScaffoldMessengerState> _messengerKey = GlobalKey<ScaffoldMessengerState>();
+  final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
   final List<int> _tabHistory = <int>[0];
+  StreamSubscription<QalbeNotificationPayload>? _notifSub;
+  QalbeNotificationPayload? _queuedNotification;
 
   ThemeMode _themeMode = ThemeMode.light;
   int _tab = 0;
@@ -53,6 +60,13 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
   void initState() {
     super.initState();
     _initPrefs();
+    _notifSub = QalbeNativeBridge.notificationTapStream().listen(_handleNotificationTap);
+  }
+
+  @override
+  void dispose() {
+    _notifSub?.cancel();
+    super.dispose();
   }
 
   Future<void> _initPrefs() async {
@@ -66,13 +80,50 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await GlobalPrayerService.init();
     await QalbeMadhhabService.init();
     await QuranAudioService.init();
+    final initialNotif = await QalbeNativeBridge.getInitialNotificationPayload();
     if (!mounted) return;
     setState(() {
       _themeMode = dark ? ThemeMode.dark : ThemeMode.light;
       _pinHash = hash;
       _locked = hash != null && hash.isNotEmpty;
       _soundEnabled = soundOn;
+      if (initialNotif != null) {
+        _queuedNotification = initialNotif;
+      }
     });
+    if (initialNotif != null && !_showSplash && !_locked) {
+      _flushQueuedNotification();
+    }
+  }
+
+  void _handleNotificationTap(QalbeNotificationPayload payload) {
+    if (_showSplash || _locked) {
+      _queuedNotification = payload;
+      return;
+    }
+    _openNotificationDestination(payload);
+  }
+
+  void _flushQueuedNotification() {
+    final p = _queuedNotification;
+    if (p == null) return;
+    _queuedNotification = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openNotificationDestination(p);
+    });
+  }
+
+  void _openNotificationDestination(QalbeNotificationPayload payload) {
+    final nav = _navKey.currentState;
+    if (nav == null) {
+      _queuedNotification = payload;
+      return;
+    }
+    if (payload.route == 'audio_player') {
+      nav.push(MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()));
+    } else {
+      nav.push(MaterialPageRoute(builder: (_) => ReminderDetailScreen(payload: payload)));
+    }
   }
 
   Future<void> _toggleTheme() async {
@@ -105,13 +156,10 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
   }
 
   void _handleRootBack() {
-    // 1. If navigation drawer is open, close it first
     if (_scaffoldKey.currentState?.isDrawerOpen ?? false) {
       _scaffoldKey.currentState?.closeDrawer();
       return;
     }
-
-    // 2. If there is previous tab history, step back to the previous tab
     if (_tabHistory.length > 1) {
       QalbeNativeBridge.playSound('click');
       setState(() {
@@ -120,8 +168,6 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
       });
       return;
     }
-
-    // 3. If not on Home tab, jump back to Home tab
     if (_tab != 0) {
       QalbeNativeBridge.playSound('click');
       setState(() {
@@ -132,8 +178,6 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
       });
       return;
     }
-
-    // 4. Already on Home tab: require double-tap Back within 2 seconds to exit
     final now = DateTime.now();
     if (_lastBackPress == null || now.difference(_lastBackPress!) > const Duration(seconds: 2)) {
       _lastBackPress = now;
@@ -145,7 +189,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
           backgroundColor: QalbePalette.deepSapphire,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           content: Text(
-            'অ্যাপ থেকে বের হতে আবার ব্যাক বাটনে চাপুন',
+            QalbeLocaleService.t('back_exit_hint'),
             style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13),
           ),
         ),
@@ -161,30 +205,39 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     return ValueListenableBuilder<String>(
       valueListenable: QalbeLocaleService.langNotifier,
       builder: (_, __, ___) => MaterialApp(
-        title: 'Qalbe Salim - ক্বালবে সালীম',
+        title: QalbeLocaleService.t('app_title'),
+        navigatorKey: _navKey,
         scaffoldMessengerKey: _messengerKey,
         debugShowCheckedModeBanner: false,
         theme: buildQalbeLightTheme(),
         darkTheme: buildQalbeDarkTheme(),
         themeMode: _themeMode,
+        builder: (ctx, child) => Directionality(
+          textDirection: QalbeLocaleService.isRtl ? TextDirection.rtl : TextDirection.ltr,
+          child: child ?? const SizedBox.shrink(),
+        ),
         home: _showSplash
             ? QalbeSplashScreen(
-                onFinished: () {
-                  if (mounted) setState(() => _showSplash = false);
+                onDone: () {
+                  if (!mounted) return;
+                  setState(() => _showSplash = false);
+                  if (!_locked) _flushQueuedNotification();
                 },
               )
             : (_locked && _pinHash != null
                 ? AppLockScreen(
-                    pinHash: _pinHash!,
+                    expectedPinHash: _pinHash!,
                     onUnlocked: () {
-                      QalbeNativeBridge.playSound('complete');
                       setState(() => _locked = false);
+                      _flushQueuedNotification();
                     },
                   )
                 : PopScope(
                     canPop: false,
                     onPopInvokedWithResult: (didPop, _) {
-                      if (!didPop) _handleRootBack();
+                      if (!didPop) {
+                        _handleRootBack();
+                      }
                     },
                     child: Builder(
                       builder: (shellCtx) => Scaffold(
@@ -202,7 +255,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                           scrolledUnderElevation: 0.5,
                           backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
                           leading: IconButton(
-                            tooltip: 'মেনু',
+                            tooltip: QalbeLocaleService.tr('মেনু', 'Menu'),
                             onPressed: () {
                               QalbeNativeBridge.playSound('click');
                               _scaffoldKey.currentState?.openDrawer();
@@ -260,9 +313,24 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             IconButton(
                               onPressed: () {
                                 QalbeNativeBridge.playSound('click');
+                                Navigator.push(
+                                  shellCtx,
+                                  MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()),
+                                );
+                              },
+                              tooltip: QalbeLocaleService.t('language_title'),
+                              icon: Icon(
+                                Icons.translate_rounded,
+                                size: 21,
+                                color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
                                 showNotificationCenterSheet(shellCtx);
                               },
-                              tooltip: 'নামাজ ও যিকির নোটিফিকেশন',
+                              tooltip: QalbeLocaleService.t('notifications'),
                               icon: Icon(
                                 Icons.notifications_active_outlined,
                                 color: isDark ? QalbePalette.softGold : QalbePalette.gold,
@@ -270,7 +338,9 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             ),
                             IconButton(
                               onPressed: _toggleSound,
-                              tooltip: _soundEnabled ? 'ক্লিক সাউন্ড বন্ধ করুন' : 'ক্লিক সাউন্ড চালু করুন',
+                              tooltip: _soundEnabled
+                                  ? QalbeLocaleService.t('sound_on')
+                                  : QalbeLocaleService.t('sound_off'),
                               icon: Icon(
                                 _soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
                                 color: _soundEnabled
@@ -280,7 +350,9 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             ),
                             IconButton(
                               onPressed: _toggleTheme,
-                              tooltip: isDark ? 'লাইট মোড' : 'ডার্ক মোড',
+                              tooltip: isDark
+                                  ? QalbeLocaleService.t('light_mode')
+                                  : QalbeLocaleService.t('dark_mode'),
                               icon: Icon(
                                 isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                                 color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,

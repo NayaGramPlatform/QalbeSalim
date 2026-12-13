@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'locale_service.dart';
 import 'native_bridge.dart';
 
 enum PrayerCalcMethod {
@@ -52,7 +53,8 @@ class WorldPrayerCity {
     required this.recommendedMethod,
   });
 
-  String get displayLabelBn => '$cityBn, $countryBn';
+  String get displayLabelBn => QalbeLocaleService.isBengali ? '$cityBn, $countryBn' : '$cityEn ($ianaZone)';
+  String get displayName => QalbeLocaleService.isBengali ? cityBn : cityEn;
 
   String get utcLabel {
     final sign = utcOffsetHours >= 0 ? '+' : '-';

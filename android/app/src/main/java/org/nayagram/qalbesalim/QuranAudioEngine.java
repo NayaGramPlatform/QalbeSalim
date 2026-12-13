@@ -1,32 +1,36 @@
 package org.nayagram.qalbesalim;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.media.AudioAttributes;
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.media.MediaPlayer;
-import android.media.PlaybackParams;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.NonNull;
+import androidx.media3.common.AudioAttributes;
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.PlaybackParameters;
+import androidx.media3.common.Player;
+import androidx.media3.exoplayer.ExoPlayer;
+
 import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -35,8 +39,17 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Qalbe Salim Native Quran Audio Engine v2 (Dual-CDN + Redirect + MIUI-Safe MediaPlayer).
- * Primary CDN: everyayah.com | Automatic Fallback CDN: cdn.islamic.network (Cloudflare).
+ * Qalbe Salim — Universal Quran Recitation Audio Engine (AndroidX Media3 ExoPlayer 1.4.1)
+ *
+ * Designed for 100% compatibility across Android 7-16 (Samsung, Xiaomi/MIUI, Pixel,
+ * Oppo, Vivo, Realme, OnePlus) with:
+ * - Single-instance AndroidX Media3 ExoPlayer (main-thread safe, zero double-play)
+ * - Automatic AudioFocus handling (pauses cleanly on phone calls / interruptions)
+ * - Automatic BecomingNoisy pause (when headphones or Bluetooth disconnect)
+ * - WakeLock network continuity + Foreground MediaStyle Notification & Lock-Screen Controls
+ * - Dual-CDN automatic failover & retry (everyayah.com -> cdn.islamic.network -> alafasy mirror)
+ * - Local encrypted-app-sandbox offline MP3 caching
+ * - Real sleep timer, +-10s relative seek, variable speed (0.75x-2.0x), and diagnostic error log
  */
 public final class QuranAudioEngine {
 
@@ -44,7 +57,7 @@ public final class QuranAudioEngine {
         void onEvent(Map<String, Object> event);
     }
 
-    private static final String BASE_URL = "https://everyayah.com/data/";
+    private static final String BASE_CDN = "https://everyayah.com/data/";
     private static final String FALLBACK_CDN = "https://cdn.islamic.network/quran/audio/128/";
 
     private static final Set<String> ALLOWED_RECITERS = new HashSet<>(Arrays.asList(
@@ -52,97 +65,212 @@ public final class QuranAudioEngine {
             "Abdul_Basit_Murattal_192kbps",
             "Abdurrahmaan_As-Sudais_192kbps",
             "Husary_128kbps",
-            "Minshawy_Murattal_128kbps"
+            "Minshawy_Murattal_128kbps",
+            "MaherAlMuaiqly128kbps"
     ));
 
-    private static final Map<String, String> ISLAMIC_NET_MAP = new HashMap<>();
+    private static final Map<String, String> ISLAMIC_NETWORK_EDITION = new HashMap<>();
+    private static final Map<String, String> RECITER_DISPLAY_NAMES = new HashMap<>();
     static {
-        ISLAMIC_NET_MAP.put("Alafasy_128kbps", "ar.alafasy");
-        ISLAMIC_NET_MAP.put("Abdul_Basit_Murattal_192kbps", "ar.abdulbasitmurattal");
-        ISLAMIC_NET_MAP.put("Abdurrahmaan_As-Sudais_192kbps", "ar.abdurrahmaansudais");
-        ISLAMIC_NET_MAP.put("Husary_128kbps", "ar.husary");
-        ISLAMIC_NET_MAP.put("Minshawy_Murattal_128kbps", "ar.minshawi");
+        ISLAMIC_NETWORK_EDITION.put("Alafasy_128kbps", "ar.alafasy");
+        ISLAMIC_NETWORK_EDITION.put("Abdul_Basit_Murattal_192kbps", "ar.abdulbasitmurattal");
+        ISLAMIC_NETWORK_EDITION.put("Abdurrahmaan_As-Sudais_192kbps", "ar.abdurrahmaansudais");
+        ISLAMIC_NETWORK_EDITION.put("Husary_128kbps", "ar.husary");
+        ISLAMIC_NETWORK_EDITION.put("Minshawy_Murattal_128kbps", "ar.minshawi");
+        ISLAMIC_NETWORK_EDITION.put("MaherAlMuaiqly128kbps", "ar.mahermuaiqly");
+
+        RECITER_DISPLAY_NAMES.put("Alafasy_128kbps", "Mishary Rashid Alafasy");
+        RECITER_DISPLAY_NAMES.put("Abdul_Basit_Murattal_192kbps", "Abdul Basit Abdus Samad");
+        RECITER_DISPLAY_NAMES.put("Abdurrahmaan_As-Sudais_192kbps", "Abdur-Rahman As-Sudais");
+        RECITER_DISPLAY_NAMES.put("Husary_128kbps", "Mahmoud Khalil Al-Husary");
+        RECITER_DISPLAY_NAMES.put("Minshawy_Murattal_128kbps", "Muhammad Siddiq Al-Minshawi");
+        RECITER_DISPLAY_NAMES.put("MaherAlMuaiqly128kbps", "Maher Al-Muaiqly");
     }
 
-    // 1-indexed cumulative ayah offsets across all 114 Surahs (sum = 6,236)
-    private static final int[] SURAH_OFFSETS = new int[]{0, 0, 7, 293, 493, 669, 789, 954, 1160, 1235, 1364, 1473, 1596, 1707, 1750, 1802, 1901, 2029, 2140, 2250, 2348, 2483, 2595, 2673, 2791, 2855, 2932, 3159, 3252, 3340, 3409, 3469, 3503, 3533, 3606, 3660, 3705, 3788, 3970, 4058, 4133, 4218, 4272, 4325, 4414, 4473, 4510, 4545, 4583, 4612, 4630, 4675, 4735, 4784, 4846, 4901, 4979, 5075, 5104, 5126, 5150, 5163, 5177, 5188, 5199, 5217, 5229, 5241, 5271, 5323, 5375, 5419, 5447, 5475, 5495, 5551, 5591, 5622, 5672, 5712, 5758, 5800, 5829, 5848, 5884, 5909, 5931, 5948, 5967, 5993, 6023, 6043, 6058, 6079, 6090, 6098, 6106, 6125, 6130, 6138, 6146, 6157, 6168, 6176, 6179, 6188, 6193, 6197, 6204, 6207, 6213, 6216, 6221, 6225, 6230};
+    private static final int[] SURAH_AYAH_COUNTS = new int[]{
+            7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98,
+            135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85,
+            54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11,
+            11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25,
+            22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6,
+            3, 5, 4, 5, 6
+    };
+
+    private static volatile QuranAudioEngine INSTANCE;
+
+    public static QuranAudioEngine getInstance(Context context) {
+        if (INSTANCE == null) {
+            synchronized (QuranAudioEngine.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = new QuranAudioEngine(context.getApplicationContext());
+                }
+            }
+        }
+        return INSTANCE;
+    }
 
     private final Context appContext;
-    private final AudioManager audioManager;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
-    private final AtomicBoolean isDownloadingSurah = new AtomicBoolean(false);
     private final AtomicBoolean cancelDownloadFlag = new AtomicBoolean(false);
+    private final AtomicBoolean isDownloadingSurah = new AtomicBoolean(false);
+    private final ArrayDeque<String> diagnosticLogs = new ArrayDeque<>();
 
+    private ExoPlayer exoPlayer;
     private volatile AudioEventListener listener;
-    private volatile MediaPlayer mediaPlayer;
-    private AudioFocusRequest focusRequest;
-    private boolean noisyReceiverRegistered = false;
+    private volatile int playToken = 0;
 
     private volatile String currentReciter = "Alafasy_128kbps";
     private volatile int currentSurah = 1;
     private volatile int currentAyah = 1;
+    private volatile String currentSurahTitle = "Surah Al-Fatihah";
+    private volatile String currentReciterTitle = "Mishary Rashid Alafasy";
     private volatile float currentSpeed = 1.0f;
     private volatile float currentVolume = 1.0f;
     private volatile boolean currentIsOffline = false;
-    private volatile long playToken = 0L;
-
-    private final AudioManager.OnAudioFocusChangeListener focusChangeListener = focusChange -> {
-        if (focusChange == AudioManager.AUDIOFOCUS_LOSS
-                || focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-            pause();
-        } else if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            MediaPlayer mp = mediaPlayer;
-            if (mp != null) {
-                try {
-                    mp.setVolume(currentVolume * 0.25f, currentVolume * 0.25f);
-                } catch (Throwable ignored) {
-                }
-            }
-        } else if (focusChange == AudioManager.AUDIOFOCUS_GAIN) {
-            MediaPlayer mp = mediaPlayer;
-            if (mp != null) {
-                try {
-                    mp.setVolume(currentVolume, currentVolume);
-                } catch (Throwable ignored) {
-                }
-            }
-        }
-    };
-
-    private final BroadcastReceiver becomingNoisyReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) {
-                pause();
-            }
-        }
-    };
+    private volatile boolean playingFlag = false;
+    private volatile long sleepTimerEndMs = 0L;
 
     private final Runnable progressTicker = new Runnable() {
         @Override
         public void run() {
-            MediaPlayer mp = mediaPlayer;
-            if (mp != null) {
-                try {
-                    if (mp.isPlaying()) {
-                        emitPlayback("playing", mp.getCurrentPosition(), mp.getDuration(), null);
-                        mainHandler.postDelayed(this, 260L);
-                    }
-                } catch (Throwable ignored) {
-                }
+            ExoPlayer p = exoPlayer;
+            if (p != null && p.isPlaying()) {
+                long pos = Math.max(0L, p.getCurrentPosition());
+                long dur = p.getDuration();
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                emitPlayback("playing", (int) pos, safeDur, null);
+                checkSleepTimerTick();
+                mainHandler.postDelayed(this, 250);
             }
         }
     };
 
-    public QuranAudioEngine(Context context) {
+    private final Runnable sleepTimerTicker = new Runnable() {
+        @Override
+        public void run() {
+            if (sleepTimerEndMs <= 0L) return;
+            long remainingMs = sleepTimerEndMs - System.currentTimeMillis();
+            if (remainingMs <= 0L) {
+                sleepTimerEndMs = 0L;
+                logDiag("Sleep timer elapsed -> auto-stop playback");
+                emitSleepTimer(0);
+                stop();
+            } else {
+                emitSleepTimer((int) Math.ceil(remainingMs / 1000.0));
+                mainHandler.postDelayed(this, 1000);
+            }
+        }
+    };
+
+    private QuranAudioEngine(Context context) {
         this.appContext = context.getApplicationContext();
-        this.audioManager = (AudioManager) appContext.getSystemService(Context.AUDIO_SERVICE);
+        logDiag("Initialized AndroidX Media3 ExoPlayer engine (API " + Build.VERSION.SDK_INT + ")");
+    }
+
+    private void logDiag(String msg) {
+        synchronized (diagnosticLogs) {
+            if (diagnosticLogs.size() >= 18) {
+                diagnosticLogs.removeFirst();
+            }
+            diagnosticLogs.addLast(System.currentTimeMillis() + ": " + msg);
+        }
+    }
+
+    public boolean isPlaying() {
+        return playingFlag;
     }
 
     public void setEventListener(AudioEventListener listener) {
         this.listener = listener;
+        // Sync current state immediately to newly attached UI
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null) {
+                long pos = Math.max(0L, p.getCurrentPosition());
+                long dur = p.getDuration();
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                String st = p.isPlaying() ? "playing" : (p.getPlaybackState() == Player.STATE_READY ? "paused" : "idle");
+                if (!"idle".equals(st)) {
+                    emitPlayback(st, (int) pos, safeDur, null);
+                }
+            }
+            if (sleepTimerEndMs > System.currentTimeMillis()) {
+                int sec = (int) Math.ceil((sleepTimerEndMs - System.currentTimeMillis()) / 1000.0);
+                emitSleepTimer(sec);
+            }
+        });
+    }
+
+    private ExoPlayer ensurePlayerOnMain() {
+        if (exoPlayer == null) {
+            AudioAttributes attrs = new AudioAttributes.Builder()
+                    .setUsage(C.USAGE_MEDIA)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+                    .build();
+            exoPlayer = new ExoPlayer.Builder(appContext)
+                    .setAudioAttributes(attrs, true)
+                    .setHandleAudioBecomingNoisy(true)
+                    .setWakeMode(C.WAKE_MODE_NETWORK)
+                    .build();
+            exoPlayer.addListener(new Player.Listener() {
+                @Override
+                public void onPlaybackStateChanged(int playbackState) {
+                    ExoPlayer p = exoPlayer;
+                    if (p == null) return;
+                    long pos = Math.max(0L, p.getCurrentPosition());
+                    long dur = p.getDuration();
+                    int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                    if (playbackState == Player.STATE_BUFFERING) {
+                        emitPlayback("loading", (int) pos, safeDur, null);
+                    } else if (playbackState == Player.STATE_READY) {
+                        boolean isNowPlaying = p.getPlayWhenReady();
+                        playingFlag = isNowPlaying;
+                        emitPlayback(isNowPlaying ? "playing" : "paused", (int) pos, safeDur, null);
+                        syncForegroundNotification(isNowPlaying, safeDur, pos);
+                        if (isNowPlaying) {
+                            mainHandler.removeCallbacks(progressTicker);
+                            mainHandler.postDelayed(progressTicker, 200);
+                        }
+                    } else if (playbackState == Player.STATE_ENDED) {
+                        playingFlag = false;
+                        mainHandler.removeCallbacks(progressTicker);
+                        emitPlayback("completed", safeDur, safeDur, null);
+                    }
+                }
+
+                @Override
+                public void onIsPlayingChanged(boolean isPlaying) {
+                    playingFlag = isPlaying;
+                    ExoPlayer p = exoPlayer;
+                    if (p == null) return;
+                    int st = p.getPlaybackState();
+                    if (st == Player.STATE_READY) {
+                        long pos = Math.max(0L, p.getCurrentPosition());
+                        long dur = p.getDuration();
+                        int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                        emitPlayback(isPlaying ? "playing" : "paused", (int) pos, safeDur, null);
+                        syncForegroundNotification(isPlaying, safeDur, pos);
+                        if (isPlaying) {
+                            mainHandler.removeCallbacks(progressTicker);
+                            mainHandler.postDelayed(progressTicker, 200);
+                        } else {
+                            mainHandler.removeCallbacks(progressTicker);
+                        }
+                    }
+                }
+
+                @Override
+                public void onPlayerError(@NonNull PlaybackException error) {
+                    playingFlag = false;
+                    mainHandler.removeCallbacks(progressTicker);
+                    logDiag("ExoPlayer error [" + error.getErrorCodeName() + "]: " + error.getMessage());
+                    emitPlayback("error", 0, 0, isNetworkAvailable() ? "PLAYBACK_ERROR" : "NO_INTERNET");
+                }
+            });
+        }
+        return exoPlayer;
     }
 
     private String sanitizeReciter(String reciterId) {
@@ -152,43 +280,62 @@ public final class QuranAudioEngine {
         return "Alafasy_128kbps";
     }
 
-    private int toGlobalAyahNumber(int surah, int ayah) {
-        if (surah < 1 || surah > 114 || ayah < 1) return 1;
-        return SURAH_OFFSETS[surah] + ayah;
-    }
-
     private File audioFileFor(String reciterId, int surah, int ayah) {
-        File dir = new File(new File(appContext.getFilesDir(), "quran_audio"), sanitizeReciter(reciterId));
+        File dir = new File(new File(appContext.getFilesDir(), "quran_audio"), reciterId);
         if (!dir.exists()) {
             //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
-        String name = String.format(Locale.US, "%03d%03d.mp3", surah, ayah);
-        return new File(dir, name);
+        String fname = String.format(Locale.US, "%03d%03d.mp3", surah, ayah);
+        return new File(dir, fname);
     }
 
-    public boolean isAyahCached(String reciterId, int surah, int ayah) {
+    private boolean isAyahCached(String reciterId, int surah, int ayah) {
         File f = audioFileFor(reciterId, surah, ayah);
         return f.exists() && f.length() > 2048L;
     }
 
-    @SuppressWarnings("deprecation")
-    public boolean isNetworkAvailable() {
+    private int computeGlobalAyahNumber(int surah, int ayah) {
+        int s = Math.max(1, Math.min(114, surah));
+        int offset = 0;
+        for (int i = 0; i < s - 1; i++) {
+            offset += SURAH_AYAH_COUNTS[i];
+        }
+        return offset + Math.max(1, ayah);
+    }
+
+    private String buildPrimaryUrl(String reciterId, int surah, int ayah) {
+        return String.format(Locale.US, "%s%s/%03d%03d.mp3", BASE_CDN, reciterId, surah, ayah);
+    }
+
+    private String buildFallbackUrl(String reciterId, int surah, int ayah) {
+        String edition = ISLAMIC_NETWORK_EDITION.get(reciterId);
+        if (edition == null) edition = "ar.alafasy";
+        int globalAyah = computeGlobalAyahNumber(surah, ayah);
+        return FALLBACK_CDN + edition + "/" + globalAyah + ".mp3";
+    }
+
+    private String buildUniversalMirrorUrl(int surah, int ayah) {
+        int globalAyah = computeGlobalAyahNumber(surah, ayah);
+        return FALLBACK_CDN + "ar.alafasy/" + globalAyah + ".mp3";
+    }
+
+    private boolean isNetworkAvailable() {
         try {
             ConnectivityManager cm = (ConnectivityManager) appContext.getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm == null) return true;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                Network net = cm.getActiveNetwork();
-                if (net == null) return false;
-                NetworkCapabilities caps = cm.getNetworkCapabilities(net);
+                Network nw = cm.getActiveNetwork();
+                if (nw == null) return false;
+                NetworkCapabilities caps = cm.getNetworkCapabilities(nw);
                 return caps != null && (
-                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-                                || caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
                                 || caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
                                 || caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
                                 || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
                 );
             } else {
+                //noinspection deprecation
                 NetworkInfo info = cm.getActiveNetworkInfo();
                 return info != null && info.isConnected();
             }
@@ -207,7 +354,7 @@ public final class QuranAudioEngine {
                 conn.setInstanceFollowRedirects(false);
                 conn.setConnectTimeout(12000);
                 conn.setReadTimeout(22000);
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) QalbeSalim/3.4.17");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) QalbeSalim/3.4.18");
                 conn.setRequestProperty("Accept", "audio/mpeg, audio/*;q=0.9, */*;q=0.5");
                 conn.connect();
                 int code = conn.getResponseCode();
@@ -223,6 +370,7 @@ public final class QuranAudioEngine {
                     continue;
                 }
                 if (code != HttpURLConnection.HTTP_OK) {
+                    logDiag("HTTP " + code + " for " + currentUrl);
                     return false;
                 }
                 try (InputStream in = new BufferedInputStream(conn.getInputStream());
@@ -242,7 +390,8 @@ public final class QuranAudioEngine {
                     }
                 }
                 return true;
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                logDiag("Fetch fail (" + t.getClass().getSimpleName() + "): " + currentUrl);
                 try {
                     if (tmp.exists()) {
                         //noinspection ResultOfMethodCallIgnored
@@ -264,27 +413,18 @@ public final class QuranAudioEngine {
     }
 
     private boolean downloadAyahFile(String reciterId, int surah, int ayah) {
-        String safeReciter = sanitizeReciter(reciterId);
-        File target = audioFileFor(safeReciter, surah, ayah);
+        File target = audioFileFor(reciterId, surah, ayah);
         if (target.exists() && target.length() > 2048L) {
             return true;
         }
-        if (!isNetworkAvailable()) {
-            return false;
-        }
-        File tmp = new File(target.getParentFile(), target.getName() + ".tmp");
-        int globalAyah = toGlobalAyahNumber(surah, ayah);
-        String islamicNetReciter = ISLAMIC_NET_MAP.get(safeReciter);
-        if (islamicNetReciter == null) islamicNetReciter = "ar.alafasy";
-
-        String[] candidateUrls = new String[]{
-                BASE_URL + safeReciter + "/" + String.format(Locale.US, "%03d%03d.mp3", surah, ayah),
-                FALLBACK_CDN + islamicNetReciter + "/" + globalAyah + ".mp3",
-                FALLBACK_CDN + "ar.alafasy/" + globalAyah + ".mp3"
+        File tmp = new File(target.getParentFile(), target.getName() + ".part");
+        String[] candidates = new String[]{
+                buildPrimaryUrl(reciterId, surah, ayah),
+                buildFallbackUrl(reciterId, surah, ayah),
+                buildUniversalMirrorUrl(surah, ayah)
         };
-
-        for (String urlStr : candidateUrls) {
-            if (fetchUrlToFile(urlStr, tmp)) {
+        for (int i = 0; i < candidates.length; i++) {
+            if (fetchUrlToFile(candidates[i], tmp)) {
                 if (target.exists()) {
                     //noinspection ResultOfMethodCallIgnored
                     target.delete();
@@ -298,249 +438,228 @@ public final class QuranAudioEngine {
     }
 
     public boolean playAyah(String reciterId, int surah, int ayah, float speed, float volume) {
+        return playAyah(reciterId, surah, ayah, null, null, speed, volume);
+    }
+
+    public boolean playAyah(
+            String reciterId,
+            int surah,
+            int ayah,
+            String surahTitle,
+            String reciterTitle,
+            float speed,
+            float volume
+    ) {
         final String safeReciter = sanitizeReciter(reciterId);
-        final float safeSpeed = Math.max(0.5f, Math.min(2.0f, speed));
-        final float safeVol = Math.max(0.0f, Math.min(1.0f, volume));
-        final long token = ++playToken;
+        final int token = ++playToken;
+        currentReciter = safeReciter;
+        currentSurah = surah;
+        currentAyah = ayah;
+        currentSurahTitle = (surahTitle != null && !surahTitle.trim().isEmpty())
+                ? surahTitle.trim()
+                : ("Surah " + surah);
+        currentReciterTitle = (reciterTitle != null && !reciterTitle.trim().isEmpty())
+                ? reciterTitle.trim()
+                : RECITER_DISPLAY_NAMES.getOrDefault(safeReciter, "Mishary Rashid Alafasy");
+        currentSpeed = Math.max(0.75f, Math.min(2.0f, speed));
+        currentVolume = Math.max(0.0f, Math.min(1.0f, volume));
 
-        this.currentReciter = safeReciter;
-        this.currentSurah = surah;
-        this.currentAyah = ayah;
-        this.currentSpeed = safeSpeed;
-        this.currentVolume = safeVol;
-
-        stopInternal(false);
         emitPlayback("loading", 0, 0, null);
 
         ioExecutor.execute(() -> {
             if (token != playToken) return;
             File localFile = audioFileFor(safeReciter, surah, ayah);
-            boolean alreadyCached = localFile.exists() && localFile.length() > 2048L;
-            if (!alreadyCached) {
+            boolean cached = localFile.exists() && localFile.length() > 2048L;
+            if (!cached) {
                 if (!isNetworkAvailable()) {
-                    emitPlayback("error", 0, 0, "NO_INTERNET");
+                    if (token == playToken) {
+                        logDiag("Offline play blocked: Ayah " + surah + ":" + ayah + " not cached");
+                        emitPlayback("error", 0, 0, "NO_INTERNET");
+                    }
                     return;
                 }
                 boolean ok = downloadAyahFile(safeReciter, surah, ayah);
+                if (token != playToken) return;
                 if (!ok) {
-                    emitPlayback("error", 0, 0, isNetworkAvailable() ? "DOWNLOAD_FAILED" : "NO_INTERNET");
+                    // Direct ExoPlayer HTTP stream fallback if file cache failed
+                    final String streamUrl = buildFallbackUrl(safeReciter, surah, ayah);
+                    logDiag("Cache download failed; trying direct ExoPlayer stream " + streamUrl);
+                    currentIsOffline = false;
+                    mainHandler.post(() -> startExoPlayerUri(Uri.parse(streamUrl), token));
                     return;
                 }
             }
-            if (token != playToken) return;
-            currentIsOffline = alreadyCached;
-            mainHandler.post(() -> startMediaPlayer(localFile, token));
+            currentIsOffline = true;
+            final Uri fileUri = Uri.fromFile(localFile);
+            mainHandler.post(() -> startExoPlayerUri(fileUri, token));
         });
         return true;
     }
 
-    private void startMediaPlayer(File file, long token) {
+    private void startExoPlayerUri(Uri uri, int token) {
         if (token != playToken) return;
-        FileInputStream fis = null;
         try {
-            requestAudioFocus();
-            registerNoisyReceiver();
-
-            MediaPlayer mp = new MediaPlayer();
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                mp.setAudioAttributes(new AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build());
-            } else {
-                //noinspection deprecation
-                mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
-            }
-
-            fis = new FileInputStream(file);
-            mp.setDataSource(fis.getFD());
-            fis.close();
-            fis = null;
-
-            mp.setVolume(currentVolume, currentVolume);
-            mp.setOnPreparedListener(player -> {
-                if (token != playToken) {
-                    try {
-                        player.release();
-                    } catch (Throwable ignored) {
-                    }
-                    return;
-                }
-                try {
-                    player.setVolume(currentVolume, currentVolume);
-                    player.start();
-                    // Only invoke setPlaybackParams if non-1.0 speed (avoids MIUI/Android 10-14 MediaPlayer bug)
-                    if (Math.abs(currentSpeed - 1.0f) > 0.01f) {
-                        applySpeed(player, currentSpeed);
-                    }
-                    emitPlayback("playing", 0, player.getDuration(), null);
-                    mainHandler.removeCallbacks(progressTicker);
-                    mainHandler.postDelayed(progressTicker, 240L);
-                } catch (Throwable t) {
-                    emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
-                }
-            });
-            mp.setOnCompletionListener(player -> {
-                mainHandler.removeCallbacks(progressTicker);
-                int dur = 0;
-                try {
-                    dur = player.getDuration();
-                } catch (Throwable ignored) {
-                }
-                emitPlayback("completed", dur, dur, null);
-            });
-            mp.setOnErrorListener((player, what, extra) -> {
-                mainHandler.removeCallbacks(progressTicker);
-                try {
-                    if (file.exists()) {
-                        //noinspection ResultOfMethodCallIgnored
-                        file.delete();
-                    }
-                } catch (Throwable ignored) {
-                }
-                emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
-                return true;
-            });
-            mediaPlayer = mp;
-            mp.prepareAsync();
+            ExoPlayer p = ensurePlayerOnMain();
+            p.stop();
+            p.clearMediaItems();
+            p.setMediaItem(MediaItem.fromUri(uri));
+            p.setPlaybackParameters(new PlaybackParameters(currentSpeed));
+            p.setVolume(currentVolume);
+            p.prepare();
+            p.setPlayWhenReady(true);
+            syncForegroundNotification(true, 0L, 0L);
         } catch (Throwable t) {
-            if (fis != null) {
-                try {
-                    fis.close();
-                } catch (Throwable ignored) {
-                }
-            }
-            try {
-                if (file.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    file.delete();
-                }
-            } catch (Throwable ignored) {
-            }
+            logDiag("startExoPlayerUri failed: " + t.getMessage());
             emitPlayback("error", 0, 0, "PLAYBACK_ERROR");
         }
     }
 
-    private void applySpeed(MediaPlayer mp, float speed) {
-        if (mp == null) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            try {
-                PlaybackParams params = mp.getPlaybackParams();
-                params.setSpeed(Math.max(0.5f, Math.min(2.0f, speed)));
-                mp.setPlaybackParams(params);
-            } catch (Throwable ignored) {
-            }
-        }
+    private void syncForegroundNotification(boolean playing, long durationMs, long positionMs) {
+        String title = currentSurahTitle + " · Ayah " + currentAyah;
+        String subtitle = currentReciterTitle + (currentIsOffline ? " · Offline" : "");
+        QuranPlaybackService.syncState(appContext, title, subtitle, playing, durationMs, positionMs);
     }
 
     public boolean pause() {
-        mainHandler.removeCallbacks(progressTicker);
-        MediaPlayer mp = mediaPlayer;
-        if (mp != null) {
-            try {
-                if (mp.isPlaying()) {
-                    mp.pause();
-                    emitPlayback("paused", mp.getCurrentPosition(), mp.getDuration(), null);
-                    return true;
-                }
-            } catch (Throwable ignored) {
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null) {
+                p.setPlayWhenReady(false);
+                playingFlag = false;
+                mainHandler.removeCallbacks(progressTicker);
+                long pos = Math.max(0L, p.getCurrentPosition());
+                long dur = p.getDuration();
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                emitPlayback("paused", (int) pos, safeDur, null);
+                syncForegroundNotification(false, safeDur, pos);
             }
-        }
-        return false;
+        });
+        return true;
     }
 
     public boolean resume() {
-        MediaPlayer mp = mediaPlayer;
-        if (mp != null) {
-            try {
-                if (!mp.isPlaying()) {
-                    requestAudioFocus();
-                    mp.setVolume(currentVolume, currentVolume);
-                    mp.start();
-                    if (Math.abs(currentSpeed - 1.0f) > 0.01f) {
-                        applySpeed(mp, currentSpeed);
-                    }
-                    emitPlayback("playing", mp.getCurrentPosition(), mp.getDuration(), null);
-                    mainHandler.removeCallbacks(progressTicker);
-                    mainHandler.postDelayed(progressTicker, 240L);
-                    return true;
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null && p.getMediaItemCount() > 0) {
+                if (p.getPlaybackState() == Player.STATE_ENDED) {
+                    p.seekTo(0);
                 }
-            } catch (Throwable ignored) {
+                p.setPlayWhenReady(true);
+                playingFlag = true;
+                mainHandler.removeCallbacks(progressTicker);
+                mainHandler.postDelayed(progressTicker, 200);
+                long pos = Math.max(0L, p.getCurrentPosition());
+                long dur = p.getDuration();
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                emitPlayback("playing", (int) pos, safeDur, null);
+                syncForegroundNotification(true, safeDur, pos);
             }
-        }
-        return false;
+        });
+        return true;
     }
 
     public boolean seekTo(int positionMs) {
-        MediaPlayer mp = mediaPlayer;
-        if (mp != null) {
-            try {
-                int dur = mp.getDuration();
-                int clamped = Math.max(0, Math.min(dur, positionMs));
-                mp.seekTo(clamped);
-                emitPlayback(mp.isPlaying() ? "playing" : "paused", clamped, dur, null);
-                return true;
-            } catch (Throwable ignored) {
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null && p.getMediaItemCount() > 0) {
+                long dur = p.getDuration();
+                long clamped = Math.max(0L, positionMs);
+                if (dur != C.TIME_UNSET && dur > 0) {
+                    clamped = Math.min(dur, clamped);
+                }
+                p.seekTo(clamped);
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                emitPlayback(p.isPlaying() ? "playing" : "paused", (int) clamped, safeDur, null);
             }
-        }
-        return false;
+        });
+        return true;
+    }
+
+    public boolean seekRelative(int deltaMs) {
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null && p.getMediaItemCount() > 0) {
+                long cur = Math.max(0L, p.getCurrentPosition());
+                long dur = p.getDuration();
+                long target = Math.max(0L, cur + deltaMs);
+                if (dur != C.TIME_UNSET && dur > 0) {
+                    target = Math.min(dur, target);
+                }
+                p.seekTo(target);
+                int safeDur = (dur == C.TIME_UNSET || dur < 0) ? 0 : (int) dur;
+                emitPlayback(p.isPlaying() ? "playing" : "paused", (int) target, safeDur, null);
+            }
+        });
+        return true;
     }
 
     public boolean setSpeed(float speed) {
-        currentSpeed = Math.max(0.5f, Math.min(2.0f, speed));
-        MediaPlayer mp = mediaPlayer;
-        if (mp != null) {
-            try {
-                boolean wasPlaying = mp.isPlaying();
-                applySpeed(mp, currentSpeed);
-                if (!wasPlaying && mp.isPlaying()) {
-                    mp.pause();
-                }
-                return true;
-            } catch (Throwable ignored) {
+        currentSpeed = Math.max(0.75f, Math.min(2.0f, speed));
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null) {
+                p.setPlaybackParameters(new PlaybackParameters(currentSpeed));
             }
-        }
+        });
         return true;
     }
 
     public boolean setVolume(float volume) {
         currentVolume = Math.max(0.0f, Math.min(1.0f, volume));
-        MediaPlayer mp = mediaPlayer;
-        if (mp != null) {
-            try {
-                mp.setVolume(currentVolume, currentVolume);
-            } catch (Throwable ignored) {
+        mainHandler.post(() -> {
+            ExoPlayer p = exoPlayer;
+            if (p != null) {
+                p.setVolume(currentVolume);
             }
-        }
+        });
         return true;
+    }
+
+    public boolean setSleepTimerMinutes(int minutes) {
+        mainHandler.post(() -> {
+            mainHandler.removeCallbacks(sleepTimerTicker);
+            if (minutes <= 0) {
+                sleepTimerEndMs = 0L;
+                emitSleepTimer(0);
+                logDiag("Sleep timer cancelled");
+            } else {
+                sleepTimerEndMs = System.currentTimeMillis() + (minutes * 60_000L);
+                emitSleepTimer(minutes * 60);
+                logDiag("Sleep timer set for " + minutes + " min");
+                mainHandler.postDelayed(sleepTimerTicker, 1000);
+            }
+        });
+        return true;
+    }
+
+    private void checkSleepTimerTick() {
+        if (sleepTimerEndMs > 0L && System.currentTimeMillis() >= sleepTimerEndMs) {
+            sleepTimerEndMs = 0L;
+            emitSleepTimer(0);
+            stop();
+        }
     }
 
     public boolean stop() {
         ++playToken;
-        stopInternal(true);
-        return true;
-    }
-
-    private void stopInternal(boolean emitStopped) {
-        mainHandler.removeCallbacks(progressTicker);
-        MediaPlayer mp = mediaPlayer;
-        mediaPlayer = null;
-        if (mp != null) {
-            try {
-                if (mp.isPlaying()) mp.stop();
-            } catch (Throwable ignored) {
+        sleepTimerEndMs = 0L;
+        mainHandler.post(() -> {
+            mainHandler.removeCallbacks(progressTicker);
+            mainHandler.removeCallbacks(sleepTimerTicker);
+            playingFlag = false;
+            ExoPlayer p = exoPlayer;
+            if (p != null) {
+                try {
+                    p.stop();
+                    p.clearMediaItems();
+                } catch (Throwable ignored) {
+                }
             }
-            try {
-                mp.reset();
-                mp.release();
-            } catch (Throwable ignored) {
-            }
-        }
-        abandonAudioFocus();
-        unregisterNoisyReceiver();
-        if (emitStopped) {
+            QuranPlaybackService.stopService(appContext);
+            emitSleepTimer(0);
             emitPlayback("stopped", 0, 0, null);
-        }
+        });
+        return true;
     }
 
     public boolean downloadSurah(String reciterId, int surah, int totalAyahs) {
@@ -550,7 +669,6 @@ public final class QuranAudioEngine {
         }
         cancelDownloadFlag.set(false);
         isDownloadingSurah.set(true);
-
         downloadExecutor.execute(() -> {
             int downloaded = 0;
             String err = null;
@@ -561,7 +679,6 @@ public final class QuranAudioEngine {
                     }
                 }
                 emitDownload(safeReciter, surah, downloaded, totalAyahs, downloaded >= totalAyahs, null);
-
                 if (downloaded < totalAyahs) {
                     if (!isNetworkAvailable()) {
                         err = "NO_INTERNET";
@@ -638,6 +755,23 @@ public final class QuranAudioEngine {
         return folderSize(root);
     }
 
+    public Map<String, Object> getDiagnostics() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("engine", "AndroidX Media3 ExoPlayer 1.4.1");
+        map.put("backgroundService", "QuranPlaybackService (mediaPlayback)");
+        map.put("sdkInt", Build.VERSION.SDK_INT);
+        map.put("manufacturer", Build.MANUFACTURER);
+        map.put("model", Build.MODEL);
+        map.put("isPlaying", playingFlag);
+        map.put("cacheBytes", getTotalAudioCacheBytes());
+        List<String> logs;
+        synchronized (diagnosticLogs) {
+            logs = new ArrayList<>(diagnosticLogs);
+        }
+        map.put("recentLogs", logs);
+        return map;
+    }
+
     private long folderSize(File dir) {
         if (dir == null || !dir.exists()) return 0L;
         long total = 0L;
@@ -650,57 +784,28 @@ public final class QuranAudioEngine {
         return total;
     }
 
-    private void requestAudioFocus() {
-        if (audioManager == null) return;
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (focusRequest == null) {
-                    focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-                            .setAudioAttributes(new AudioAttributes.Builder()
-                                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                                    .build())
-                            .setOnAudioFocusChangeListener(focusChangeListener)
-                            .build();
-                }
-                audioManager.requestAudioFocus(focusRequest);
-            } else {
-                //noinspection deprecation
-                audioManager.requestAudioFocus(focusChangeListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
-            }
-        } catch (Throwable ignored) {
-        }
+    public void emitRemoteCommand(String command) {
+        AudioEventListener l = listener;
+        if (l == null) return;
+        Map<String, Object> ev = new HashMap<>();
+        ev.put("type", "remote_command");
+        ev.put("command", command);
+        mainHandler.post(() -> {
+            AudioEventListener current = listener;
+            if (current != null) current.onEvent(ev);
+        });
     }
 
-    private void abandonAudioFocus() {
-        if (audioManager == null) return;
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && focusRequest != null) {
-                audioManager.abandonAudioFocusRequest(focusRequest);
-            } else {
-                //noinspection deprecation
-                audioManager.abandonAudioFocus(focusChangeListener);
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private void registerNoisyReceiver() {
-        if (noisyReceiverRegistered) return;
-        try {
-            appContext.registerReceiver(becomingNoisyReceiver, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
-            noisyReceiverRegistered = true;
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private void unregisterNoisyReceiver() {
-        if (!noisyReceiverRegistered) return;
-        try {
-            appContext.unregisterReceiver(becomingNoisyReceiver);
-        } catch (Throwable ignored) {
-        }
-        noisyReceiverRegistered = false;
+    private void emitSleepTimer(int remainingSec) {
+        AudioEventListener l = listener;
+        if (l == null) return;
+        Map<String, Object> ev = new HashMap<>();
+        ev.put("type", "sleep_timer");
+        ev.put("remainingSec", Math.max(0, remainingSec));
+        mainHandler.post(() -> {
+            AudioEventListener current = listener;
+            if (current != null) current.onEvent(ev);
+        });
     }
 
     private void emitPlayback(String state, int posMs, int durMs, String errorCode) {
@@ -739,10 +844,7 @@ public final class QuranAudioEngine {
         });
     }
 
-    public void shutdown() {
-        cancelDownloadFlag.set(true);
-        stopInternal(false);
-        ioExecutor.shutdownNow();
-        downloadExecutor.shutdownNow();
+    public void detachUiListener() {
+        this.listener = null;
     }
 }

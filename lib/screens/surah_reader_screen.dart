@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/surah_library.dart';
 import '../services/bookmark_service.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
+import 'quran_audio_player_screen.dart';
 import '../services/quran_114_service.dart';
 import '../services/quran_audio_service.dart';
 import '../services/tajweed_engine.dart';
@@ -66,7 +68,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       if (!mounted) return;
       setState(() {
         _loading114 = false;
-        _loadError = 'কোরআন ডেটা লোড করতে সমস্যা হয়েছে।';
+        _loadError = QalbeLocaleService.t('audio_err_playback');
       });
     }
   }
@@ -126,12 +128,23 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'আল-কোরআন · ১১৪ সূরা ও অডিও',
+          QalbeLocaleService.t('quran_114_title'),
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5),
         ),
         actions: [
           IconButton(
-            tooltip: 'ক্বারী নির্বাচন ও অডিও উৎস',
+            tooltip: QalbeLocaleService.t('open_full_player'),
+            onPressed: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()),
+              );
+            },
+            icon: const Icon(Icons.play_circle_fill_rounded, color: QalbePalette.royalBlue),
+          ),
+          IconButton(
+            tooltip: QalbeLocaleService.t('select_reciter'),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               showReciterPickerSheet(context);
@@ -139,7 +152,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             icon: const Icon(Icons.headphones_rounded, color: QalbePalette.emerald),
           ),
           IconButton(
-            tooltip: 'তাজবীদ রঙ নির্দেশিকা',
+            tooltip: QalbeLocaleService.t('reading_mode_tajweed'),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               showTajweedLegendSheet(context);
@@ -147,7 +160,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
             icon: const Icon(Icons.palette_outlined, color: QalbePalette.violet),
           ),
           IconButton(
-            tooltip: 'পড়ার ফন্ট ও সেটিংস',
+            tooltip: QalbeLocaleService.t('settings_title'),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               showReadingControlsSheet(context);
@@ -193,7 +206,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'সর্বশেষ পাঠ · ৬,২৩৬ আয়াত ও আসল ক্বারী তিলাওয়াত',
+                                    QalbeLocaleService.t('quran_114_sub'),
                                     style: qalbeBnStyle(
                                       color: const Color(0xFFCCFBF1),
                                       fontSize: 10.2,
@@ -227,7 +240,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
-                              child: Text('পড়ুন', style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 12)),
+                              child: Text(QalbeLocaleService.t('continue_reading'), style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 12)),
                             ),
                           ],
                         ),
@@ -288,7 +301,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                       return _surahListTile(
                         isDark: isDark,
                         number: s.number,
-                        nameBn: s.nameBn,
+                        nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
                         nameAr: s.nameAr,
                         subtitle: '${s.typeBn} · উচ্চারণ, শব্দে শব্দে ও ক্বারী অডিও',
                         badgeColor: QalbePalette.emerald,
@@ -322,10 +335,10 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 return _surahListTile(
                                   isDark: isDark,
                                   number: s.number,
-                                  nameBn: s.nameBn,
+                                  nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
                                   nameAr: s.nameAr,
                                   subtitle:
-                                      '${s.revelationBn} · ${toBnDigits(s.ayahs.length)} আয়াত · ${s.nameEn}${hasPron ? " · উচ্চারণসহ" : ""}',
+                                      '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${QalbeLocaleService.isBengali ? s.nameEn : s.meaningEn}',
                                   badgeColor: hasPron ? QalbePalette.emerald : QalbePalette.royalBlue,
                                   onTap: () {
                                     QalbeNativeBridge.playSound('click');
@@ -479,7 +492,7 @@ class _UnifiedSurah {
     return _UnifiedSurah(
       number: s.number,
       nameAr: s.nameAr,
-      nameBn: s.nameBn,
+      nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
       nameEn: s.nameEn,
       typeBn: s.typeBn,
       fazilatBn: s.fazilatBn,
@@ -506,11 +519,11 @@ class _UnifiedSurah {
     return _UnifiedSurah(
       number: s.number,
       nameAr: s.nameAr,
-      nameBn: s.nameBn,
+      nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
       nameEn: '${s.nameEn} (${s.meaningEn})',
-      typeBn: '${s.revelationBn} · ${toBnDigits(s.ayahs.length)} আয়াত',
+      typeBn: '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
       fazilatBn: namazEnrichment?.fazilatBn ??
-          'পবিত্র আল-কোরআনের ${toBnDigits(s.number)} নং সূরা (${s.revelationBn}, মোট ${toBnDigits(s.ayahs.length)} আয়াত)। বিশুদ্ধ উসমানী আরবি লিপি, মাওলানা মুহিউদ্দীন খান বাংলা অনুবাদ ও Saheeh International ইংরেজি অর্থসহ।',
+          'পবিত্র আল-কোরআনের ${toBnDigits(s.number)} নং সূরা (${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))}, মোট ${toBnDigits(s.ayahs.length)} আয়াত)। বিশুদ্ধ উসমানী আরবি লিপি, মাওলানা মুহিউদ্দীন খান বাংলা অনুবাদ ও Saheeh International ইংরেজি অর্থসহ।',
       showBismillah: s.showBismillah,
       ayahs: s.ayahs
           .map((a) => _UnifiedAyah(
@@ -665,7 +678,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     });
     _saveLast(idx);
     final ayahNum = widget.surah.ayahs[idx].number;
-    unawaited(QuranAudioService.playAyah(surah: widget.surah.number, ayah: ayahNum));
+    unawaited(QuranAudioService.playAyah(surah: widget.surah.number, ayah: ayahNum, surahTitle: QalbeLocaleService.isBengali ? widget.surah.nameBn : widget.surah.nameEn));
   }
 
   void _togglePlayPause() {
@@ -769,7 +782,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
+                Text(QalbeLocaleService.isBengali ? s.nameBn : s.nameEn, style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5)),
                 Text(
                   s.typeBn,
                   style: qalbeBnStyle(
@@ -843,7 +856,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                                   ConstrainedBox(
                                     constraints: const BoxConstraints(maxWidth: 160),
                                     child: Text(
-                                      reciter.nameBn,
+                                      reciter.displayName,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
@@ -967,7 +980,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
                 child: QalbeSegmentedBar(
-                  labels: const ['অনুবাদ ও তাফসীর', 'শব্দে শব্দে', 'মুসহাফ মোড'],
+                  labels: [QalbeLocaleService.t('reading_mode_translation'), QalbeLocaleService.t('reading_mode_wbw'), QalbeLocaleService.t('reading_mode_tajweed')],
                   selectedIndex: const ['translation', 'word', 'mushaf'].indexOf(_viewMode).clamp(0, 2),
                   activeColor: QalbePalette.royalBlue,
                   onChanged: (i) => setState(() => _viewMode = const ['translation', 'word', 'mushaf'][i]),
@@ -1255,7 +1268,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    'আয়াত ${toBnDigits(ayah.number)}',
+                    '${QalbeLocaleService.t('ayah_label')} ${toBnDigits(ayah.number)}',
                     style: qalbeBnStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w900,
@@ -1279,7 +1292,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                         const Icon(Icons.play_arrow_rounded, size: 14, color: QalbePalette.emerald),
                         const SizedBox(width: 2),
                         Text(
-                          'শুনুন',
+                          QalbeLocaleService.t('play'),
                           style: qalbeBnStyle(fontSize: 10.8, fontWeight: FontWeight.w800, color: QalbePalette.emerald),
                         ),
                       ],
@@ -1306,7 +1319,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                           title: '${s.nameBn} · আয়াত ${toBnDigits(ayah.number)}',
                           subtitle: s.nameEn,
                           arabic: ayah.arabic,
-                          body: ayah.meaningBn,
+                          body: (QalbeLocaleService.isBengali ? ayah.meaningBn : (ayah.meaningEn.isNotEmpty ? ayah.meaningEn : ayah.meaningBn)),
                           savedAtMs: DateTime.now().millisecondsSinceEpoch,
                         ));
                       },
@@ -1324,7 +1337,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                     ));
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('আয়াত কপি করা হয়েছে', style: qalbeBnStyle()),
+                        content: Text(QalbeLocaleService.t('copied'), style: qalbeBnStyle()),
                         duration: const Duration(seconds: 2),
                       ),
                     );
@@ -1385,7 +1398,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                                 Directionality(
                                   textDirection: TextDirection.ltr,
                                   child: Text(
-                                    w.meaningBn,
+                                    (QalbeLocaleService.isBengali ? w.meaningBn : (w.meaningEn.isNotEmpty ? w.meaningEn : w.meaningBn)),
                                     style: qalbeBnStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
@@ -1404,7 +1417,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
             ],
 
             if (_viewMode != 'mushaf') ...[
-              if (ayah.pronunciationBn != null && ayah.pronunciationBn!.isNotEmpty) ...[
+              if (QalbeLocaleService.isBengali && ayah.pronunciationBn != null && ayah.pronunciationBn!.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
@@ -1424,13 +1437,13 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               ],
               const SizedBox(height: 9),
               Text(
-                ayah.meaningBn,
+                (QalbeLocaleService.isBengali ? ayah.meaningBn : (ayah.meaningEn.isNotEmpty ? ayah.meaningEn : ayah.meaningBn)),
                 style: qalbeBnStyle(
                   fontSize: QalbeReadingPrefs.bodySize,
                   height: QalbeReadingPrefs.lineSpacing,
                 ),
               ),
-              if (_showEnglish && ayah.meaningEn.isNotEmpty) ...[
+              if (QalbeLocaleService.isBengali && _showEnglish && ayah.meaningEn.isNotEmpty) ...[
                 const SizedBox(height: 5),
                 Text(
                   ayah.meaningEn,
@@ -1512,9 +1525,9 @@ void showReciterPickerSheet(BuildContext context) {
                             size: 20,
                           ),
                         ),
-                        title: Text(r.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                        title: Text(r.displayName, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
                         subtitle: Text(
-                          '${r.styleBn} · ${r.countryBn} · ${r.bitrateLabel}',
+                          '${r.displayStyle} · ${r.displayCountry} · ${r.bitrateLabel}',
                           style: qalbeBnStyle(fontSize: 11),
                         ),
                       ),
@@ -1601,7 +1614,7 @@ void showTajweedLegendSheet(BuildContext context) {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(r.nameBn, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+                              Text(r.displayName, style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
                               Text(
                                 r.ruleBn,
                                 style: qalbeBnStyle(

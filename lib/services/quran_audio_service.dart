@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'locale_service.dart';
 import 'native_bridge.dart';
 
 class QuranReciter {
@@ -8,7 +9,9 @@ class QuranReciter {
   final String nameBn;
   final String nameEn;
   final String styleBn;
+  final String styleEn;
   final String countryBn;
+  final String countryEn;
   final String bitrateLabel;
 
   const QuranReciter({
@@ -16,12 +19,25 @@ class QuranReciter {
     required this.nameBn,
     required this.nameEn,
     required this.styleBn,
+    this.styleEn = 'Murattal',
     required this.countryBn,
+    this.countryEn = '',
     required this.bitrateLabel,
   });
+
+  String get displayName => QalbeLocaleService.isBengali ? nameBn : nameEn;
+  String get displayStyle => QalbeLocaleService.isBengali ? styleBn : styleEn;
+  String get displayCountry => QalbeLocaleService.isBengali ? countryBn : countryEn;
 }
 
-/// Verified Authentic Quran Reciters (Source: EveryAyah.com Open Educational Quran Audio Archive)
+enum QuranRepeatMode {
+  normal,
+  ayah3x,
+  ayahLoop,
+  surahLoop,
+}
+
+/// Verified Authentic Quran Reciters (Dual-CDN: EveryAyah.com + Islamic.Network)
 /// Zero AI-generated voices — 100% genuine human Qari studio recordings.
 const List<QuranReciter> kVerifiedReciters = [
   QuranReciter(
@@ -29,7 +45,9 @@ const List<QuranReciter> kVerifiedReciters = [
     nameBn: 'শায়খ মিশারি রশিদ আল-আফাসি',
     nameEn: 'Sheikh Mishary Rashid Alafasy',
     styleBn: 'মুরাত্তাল · স্পষ্ট ও সুললিত',
+    styleEn: 'Murattal · Clear & Melodious',
     countryBn: 'কুয়েত',
+    countryEn: 'Kuwait',
     bitrateLabel: '128 kbps MP3',
   ),
   QuranReciter(
@@ -37,7 +55,9 @@ const List<QuranReciter> kVerifiedReciters = [
     nameBn: 'শায়খ মাহমুদ খলিল আল-হুসারি',
     nameEn: 'Sheikh Mahmoud Khalil Al-Husary',
     styleBn: 'তাজবীদ শিক্ষার জন্য সেরা',
+    styleEn: 'Best for Tajweed Learning',
     countryBn: 'মিশর',
+    countryEn: 'Egypt',
     bitrateLabel: '128 kbps MP3',
   ),
   QuranReciter(
@@ -45,15 +65,39 @@ const List<QuranReciter> kVerifiedReciters = [
     nameBn: 'ক্বারী আব্দুল বাসিত আব্দুস সামাদ',
     nameEn: 'Qari Abdul Basit Abdus Samad',
     styleBn: 'মুরাত্তাল · ঐতিহ্যবাহী',
+    styleEn: 'Classic Murattal',
     countryBn: 'মিশর',
+    countryEn: 'Egypt',
     bitrateLabel: '192 kbps MP3',
+  ),
+  QuranReciter(
+    id: 'Abdurrahmaan_As-Sudais_192kbps',
+    nameBn: 'শায়খ আব্দুর রহমান আস-সুদাইস',
+    nameEn: 'Sheikh Abdur-Rahman As-Sudais',
+    styleBn: 'মসজিদুল হারাম, মক্কা',
+    styleEn: 'Masjid al-Haram, Makkah',
+    countryBn: 'সৌদি আরব',
+    countryEn: 'Saudi Arabia',
+    bitrateLabel: '192 kbps MP3',
+  ),
+  QuranReciter(
+    id: 'Minshawy_Murattal_128kbps',
+    nameBn: 'শায়খ মুহাম্মদ সিদ্দিক আল-মিনশাবী',
+    nameEn: 'Sheikh Muhammad Siddiq Al-Minshawi',
+    styleBn: 'হৃদয়স্পর্শী মুরাত্তাল',
+    styleEn: 'Heart-touching Murattal',
+    countryBn: 'মিশর',
+    countryEn: 'Egypt',
+    bitrateLabel: '128 kbps MP3',
   ),
   QuranReciter(
     id: 'MaherAlMuaiqly128kbps',
     nameBn: 'শায়খ মাহের আল-মুআইকলি',
     nameEn: 'Sheikh Maher Al-Muaiqly',
     styleBn: 'মসজিদুল হারাম, মক্কা',
+    styleEn: 'Masjid al-Haram, Makkah',
     countryBn: 'সৌদি আরব',
+    countryEn: 'Saudi Arabia',
     bitrateLabel: '128 kbps MP3',
   ),
 ];
@@ -82,6 +126,7 @@ class QuranAudioPlaybackState {
   bool get isPlaying => state == 'playing';
   bool get isLoading => state == 'loading';
   bool get isPaused => state == 'paused';
+  bool get isActive => isPlaying || isPaused || isLoading;
 }
 
 class SurahDownloadProgress {
@@ -134,6 +179,14 @@ class QuranAudioService {
       ValueNotifier<SurahDownloadProgress?>(null);
   static final ValueNotifier<String> reciterIdNotifier =
       ValueNotifier<String>('Alafasy_128kbps');
+  static final ValueNotifier<QuranRepeatMode> repeatModeNotifier =
+      ValueNotifier<QuranRepeatMode>(QuranRepeatMode.normal);
+  static final ValueNotifier<int> sleepRemainingSecNotifier = ValueNotifier<int>(0);
+  static final ValueNotifier<bool> sleepEndOfSurahNotifier = ValueNotifier<bool>(false);
+
+  static final StreamController<String> _remoteCmdController =
+      StreamController<String>.broadcast();
+  static Stream<String> get remoteCommandStream => _remoteCmdController.stream;
 
   static StreamSubscription<dynamic>? _sub;
   static double _speed = 1.0;
@@ -141,6 +194,7 @@ class QuranAudioService {
 
   static double get speed => _speed;
   static double get volume => _volume;
+
   static QuranReciter get currentReciter => kVerifiedReciters.firstWhere(
         (r) => r.id == reciterIdNotifier.value,
         orElse: () => kVerifiedReciters.first,
@@ -153,7 +207,7 @@ class QuranAudioService {
       if (kVerifiedReciters.any((r) => r.id == savedReciter)) {
         reciterIdNotifier.value = savedReciter;
       }
-      _speed = (p.getDouble('qalbe_quran_speed') ?? 1.0).clamp(0.75, 1.5);
+      _speed = (p.getDouble('qalbe_quran_speed') ?? 1.0).clamp(0.75, 2.0);
       _volume = (p.getDouble('qalbe_quran_volume') ?? 1.0).clamp(0.0, 1.0);
     } catch (_) {}
 
@@ -183,6 +237,13 @@ class QuranAudioService {
           active: !done && err == null,
           errorCode: err,
         );
+      } else if (type == 'sleep_timer') {
+        sleepRemainingSecNotifier.value = (raw['remainingSec'] as num?)?.toInt() ?? 0;
+      } else if (type == 'remote_command') {
+        final cmd = raw['command']?.toString() ?? '';
+        if (cmd.isNotEmpty) {
+          _remoteCmdController.add(cmd);
+        }
       }
     }, onError: (_) {});
   }
@@ -196,13 +257,24 @@ class QuranAudioService {
     } catch (_) {}
   }
 
-  static Future<bool> playAyah({required int surah, required int ayah}) async {
+  static void setRepeatMode(QuranRepeatMode mode) {
+    repeatModeNotifier.value = mode;
+  }
+
+  static Future<bool> playAyah({
+    required int surah,
+    required int ayah,
+    String? surahTitle,
+  }) async {
     await init();
     try {
+      final reciter = currentReciter;
       final ok = await _method.invokeMethod<bool>('quranPlayAyah', {
-        'reciterId': reciterIdNotifier.value,
+        'reciterId': reciter.id,
         'surah': surah,
         'ayah': ayah,
+        'surahTitle': surahTitle ?? '${QalbeLocaleService.t('surah_label')} $surah',
+        'reciterTitle': reciter.displayName,
         'speed': _speed,
         'volume': _volume,
       });
@@ -225,6 +297,8 @@ class QuranAudioService {
   }
 
   static Future<void> stop() async {
+    sleepEndOfSurahNotifier.value = false;
+    sleepRemainingSecNotifier.value = 0;
     try {
       await _method.invokeMethod('quranStop');
     } catch (_) {}
@@ -236,8 +310,14 @@ class QuranAudioService {
     } catch (_) {}
   }
 
+  static Future<void> seekRelative(int deltaMs) async {
+    try {
+      await _method.invokeMethod('quranSeekRelative', {'deltaMs': deltaMs});
+    } catch (_) {}
+  }
+
   static Future<void> setSpeed(double speed) async {
-    _speed = speed.clamp(0.75, 1.5);
+    _speed = speed.clamp(0.75, 2.0);
     try {
       final p = await QalbeNativeBridge.getPrefs();
       await p.setDouble('qalbe_quran_speed', _speed);
@@ -252,6 +332,35 @@ class QuranAudioService {
       await p.setDouble('qalbe_quran_volume', _volume);
       await _method.invokeMethod('quranSetVolume', {'volume': _volume});
     } catch (_) {}
+  }
+
+  static Future<void> setSleepTimerMinutes(int minutes, {bool endOfSurah = false}) async {
+    sleepEndOfSurahNotifier.value = endOfSurah;
+    if (endOfSurah) {
+      sleepRemainingSecNotifier.value = 0;
+      try {
+        await _method.invokeMethod('quranSetSleepTimer', {'minutes': 0});
+      } catch (_) {}
+      return;
+    }
+    try {
+      await _method.invokeMethod('quranSetSleepTimer', {'minutes': minutes});
+    } catch (_) {}
+    if (minutes <= 0) {
+      sleepRemainingSecNotifier.value = 0;
+    } else {
+      sleepRemainingSecNotifier.value = minutes * 60;
+    }
+  }
+
+  static Future<Map<String, dynamic>> getDiagnostics() async {
+    try {
+      final res = await _method.invokeMethod<Map<dynamic, dynamic>>('quranGetDiagnostics');
+      if (res != null) {
+        return res.map((k, v) => MapEntry(k.toString(), v));
+      }
+    } catch (_) {}
+    return {'engine': 'AndroidX Media3 ExoPlayer 1.4.1'};
   }
 
   static Future<bool> downloadSurah({required int surah, required int totalAyahs}) async {
@@ -321,16 +430,32 @@ class QuranAudioService {
     }
   }
 
+  /// Pure helper for formatting playback duration (mm:ss) using active locale digits.
+  static String formatDurationMs(int ms) {
+    final safeSec = (ms / 1000).floor().clamp(0, 35999);
+    final m = (safeSec ~/ 60).toString().padLeft(2, '0');
+    final s = (safeSec % 60).toString().padLeft(2, '0');
+    return '${QalbeLocaleService.formatDigits(m)}:${QalbeLocaleService.formatDigits(s)}';
+  }
+
+  /// Pure helper for computing clamped +-10s relative seek position.
+  static int computeClampedSeekMs(int currentMs, int deltaMs, int durationMs) {
+    final target = currentMs + deltaMs;
+    if (target < 0) return 0;
+    if (durationMs > 0 && target > durationMs) return durationMs;
+    return target;
+  }
+
   static String errorMessageBn(String? code) {
     switch (code) {
       case 'NO_INTERNET':
-        return 'ইন্টারনেট সংযোগ পাওয়া যায়নি। আগে থেকে ডাউনলোড করা সূরাগুলো অফলাইনে শুনতে পারবেন।';
+        return QalbeLocaleService.t('audio_err_no_internet');
       case 'DOWNLOAD_FAILED':
-        return 'অডিও ডাউনলোড করা যায়নি। অনুগ্রহ করে ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
+        return QalbeLocaleService.t('audio_err_download');
       case 'CANCELLED':
-        return 'ডাউনলোড বাতিল করা হয়েছে।';
+        return QalbeLocaleService.t('audio_err_cancelled');
       default:
-        return 'অডিও প্লে করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+        return QalbeLocaleService.t('audio_err_playback');
     }
   }
 }

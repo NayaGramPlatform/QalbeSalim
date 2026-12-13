@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../services/global_prayer_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -62,7 +63,7 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              'বিশ্ব শহর, টাইমজোন ও হিজরি সেটিংস',
+              QalbeLocaleService.t('world_prayer_title'),
               style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16),
             ),
           ),

@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
+import '../data/content_manifest.dart';
 import '../screens/bookmarks_screen.dart';
+import '../screens/digital_tasbih_screen.dart';
 import '../screens/islamic_quiz_screen.dart';
-import '../screens/qibla_compass_screen.dart';
-import '../screens/ramadan_calendar_screen.dart';
 import '../screens/islamic_stories_screen.dart';
 import '../screens/janazah_guide_screen.dart';
+import '../screens/language_selector_screen.dart';
 import '../screens/madhhab_guide_screen.dart';
-import '../screens/namaz_guide_screen.dart';
-import '../screens/digital_tasbih_screen.dart';
 import '../screens/munajat_duas_screen.dart';
 import '../screens/muslim_day_screen.dart';
+import '../screens/namaz_guide_screen.dart';
+import '../screens/qibla_compass_screen.dart';
+import '../screens/quran_audio_player_screen.dart';
+import '../screens/ramadan_calendar_screen.dart';
 import '../screens/surah_reader_screen.dart';
-import '../screens/world_prayer_settings_screen.dart';
-import '../services/global_prayer_service.dart';
 import '../screens/taqwa_shield_screen.dart';
+import '../screens/world_prayer_settings_screen.dart';
 import '../screens/zakat_calculator_screen.dart';
-import '../data/content_manifest.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -41,409 +42,402 @@ class QalbeDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hijri = '${computeHijriDateBn(GlobalPrayerService.cityNow())} · ${GlobalPrayerService.currentCity.cityBn}';
-    return Drawer(
-      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.horizontal(right: Radius.circular(28)),
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.fromLTRB(
-              20,
-              MediaQuery.of(context).padding.top + 20,
-              18,
-              18,
-            ),
-            decoration: const BoxDecoration(
-              gradient: QalbePalette.heroGradient,
-              borderRadius: BorderRadius.only(bottomRight: Radius.circular(28)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(2.5),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: const Color(0x99FFFFFF), width: 2),
-                      ),
-                      child: ClipOval(
+    final hijri = computeHijriDateBn(DateTime.now());
+    return ValueListenableBuilder<String>(
+      valueListenable: QalbeLocaleService.langNotifier,
+      builder: (_, lang, __) => Drawer(
+        backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 18, 18, 16),
+              decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      ClipOval(
                         child: Image.asset(
                           'assets/images/qalbe_salim_logo.png',
-                          width: 54,
-                          height: 54,
+                          width: 48,
+                          height: 48,
                           fit: BoxFit.cover,
                         ),
                       ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      onPressed: onToggleTheme,
-                      icon: Icon(
-                        isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                        color: Colors.white,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              QalbeLocaleService.t('app_title'),
+                              style: qalbeBnStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            Text(
+                              'قلب سليم',
+                              style: qalbeArabicStyle(
+                                color: const Color(0xFFFDE68A),
+                                fontSize: 18,
+                                height: 1.2,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      tooltip: isDark ? 'লাইট মোড' : 'ডার্ক মোড',
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Text(
-                      'Qalbe Salim',
-                      style: qalbeBnStyle(
-                        color: Colors.white,
-                        fontSize: 19,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'قلب سليم',
-                      style: qalbeArabicStyle(
-                        color: const Color(0xFFFDE68A),
-                        fontSize: 18,
-                        height: 1.2,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Knowledge • Faith • Technology',
-                  style: qalbeBnStyle(
-                    color: const Color(0xFFBAE6FD),
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  hijri,
-                  style: qalbeBnStyle(
-                    color: const Color(0xFFCCFBF1),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                // Live 3-Language Switcher Pill
-                ValueListenableBuilder<String>(
-                  valueListenable: QalbeLocaleService.langNotifier,
-                  builder: (_, lang, __) => Row(
-                    children: [
-                      _langChip('bn', 'বাংলা', lang == 'bn'),
-                      const SizedBox(width: 6),
-                      _langChip('en', 'English', lang == 'en'),
-                      const SizedBox(width: 6),
-                      _langChip('ar', 'العربية', lang == 'ar'),
                     ],
                   ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              children: [
-                _item(
-                  context,
-                  icon: Icons.home_rounded,
-                  color: QalbePalette.royalBlue,
-                  title: QalbeLocaleService.t('nav_home'),
-                  selected: currentTab == 0,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(0);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.menu_book_rounded,
-                  color: QalbePalette.cyan,
-                  title: 'কোরআন, হাদিস, ৯৯ নাম ও বিজ্ঞান',
-                  selected: currentTab == 1,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(1);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.mosque_rounded,
-                  color: QalbePalette.emerald,
-                  title: 'নামাজ, তাসবিহ ও মাসনূন যিকির',
-                  selected: currentTab == 2,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(2);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.explore_rounded,
-                  color: QalbePalette.gold,
-                  title: QalbeLocaleService.t('qibla_compass'),
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const QiblaCompassScreen()),
-                    );
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.nights_stay_rounded,
-                  color: QalbePalette.violet,
-                  title: QalbeLocaleService.t('ramadan_mode'),
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
-                    );
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.quiz_rounded,
-                  color: QalbePalette.skyBlue,
-                  title: QalbeLocaleService.t('islamic_quiz'),
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const IslamicQuizScreen()),
-                    );
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.bookmark_rounded,
-                  color: const Color(0xFFE11D48),
-                  title: QalbeLocaleService.t('bookmarks'),
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const BookmarksScreen()),
-                    );
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.school_rounded,
-                  color: QalbePalette.emerald,
-                  title: 'ইসলাম শিক্ষা, সন্তানের নাম ও পরিবার',
-                  selected: currentTab == 3,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(3);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.person_rounded,
-                  color: QalbePalette.sapphire,
-                  title: 'প্রোফাইল, দোয়া, ডায়েরি ও লক',
-                  selected: currentTab == 4,
-                  onTap: () {
-                    Navigator.pop(context);
-                    onSelectTab(4);
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.menu_book_rounded,
-                  color: QalbePalette.royalBlue,
-                  title: 'আল-কোরআন (১১৪ সূরা ও ১৮ নামাজ সূরা)',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.fingerprint_rounded,
-                  color: QalbePalette.emerald,
-                  title: 'ডিজিটাল তাসবিহ (পূর্ণাঙ্গ পেজ)',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.wb_sunny_rounded,
-                  color: QalbePalette.gold,
-                  title: 'মুসলিম ডে ড্যাশবোর্ড',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.volunteer_activism_rounded,
-                  color: const Color(0xFF059669),
-                  title: 'দোয়া কুনুত ও মুনাজাত (১৮টি)',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.public_rounded,
-                  color: QalbePalette.cyan,
-                  title: 'বিশ্ব শহর, টাইমজোন ও হিজরি',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.balance_rounded,
-                  color: const Color(0xFF0E7490),
-                  title: 'মাজহাব ও ফিকহ গাইড (৪ মাজহাব)',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const MadhhabGuideScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.mosque_rounded,
-                  color: QalbePalette.emerald,
-                  title: 'নামাজ ও ওযু শিক্ষা গাইড',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.hourglass_bottom_rounded,
-                  color: const Color(0xFFB45309),
-                  title: 'জানাজার নামাজ ও কবর যিয়ারত',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.calculate_rounded,
-                  color: QalbePalette.gold,
-                  title: 'যাকাত ক্যালকুলেটর (২.৫%)',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.auto_stories_rounded,
-                  color: QalbePalette.violet,
-                  title: 'নবী-রাসূল ও সাহাবীদের জীবনী',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
-                  },
-                ),
-                _item(
-                  context,
-                  icon: Icons.shield_rounded,
-                  color: const Color(0xFFE11D48),
-                  title: 'জরুরি তাকওয়া শিল্ড',
-                  selected: false,
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.pop(context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => TaqwaShieldScreen(totalVictories: 0, onVictory: () {}),
-                      ),
-                    );
-                  },
-                ),
-                const Divider(height: 20),
-                _item(
-                  context,
-                  icon: Icons.notifications_active_rounded,
-                  color: QalbePalette.royalBlue,
-                  title: 'নামাজ ও যিকির নোটিফিকেশন',
-                  selected: false,
-                  onTap: () {
-                    Navigator.pop(context);
-                    showNotificationCenterSheet(context);
-                  },
-                ),
-                SwitchListTile(
-                  dense: true,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  secondary: Icon(
-                    soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                    color: soundEnabled ? QalbePalette.emerald : QalbePalette.lightMuted,
+                  const SizedBox(height: 4),
+                  Text(
+                    QalbeLocaleService.t('tagline'),
+                    style: qalbeBnStyle(
+                      color: const Color(0xFFBAE6FD),
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                  title: Text('বাটন ক্লিক সাউন্ড', style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                  value: soundEnabled,
-                  onChanged: (_) => onToggleSound(),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(16, 6, 16, MediaQuery.of(context).padding.bottom + 12),
-            child: Text(
-              'v${QalbeBuildManifest.appVersion} · ১০০% অফলাইন · শূন্য ট্র্যাকিং',
-              textAlign: TextAlign.center,
-              style: qalbeBnStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                  const SizedBox(height: 4),
+                  Text(
+                    hijri,
+                    style: qalbeBnStyle(
+                      color: const Color(0xFFCCFBF1),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // Quick Multi-Language Switcher + 28+ Languages Picker
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      _langChip('bn_BD', 'বাংলা', lang == 'bn_BD' || lang == 'bn_IN'),
+                      _langChip('en', 'English', lang == 'en'),
+                      _langChip('ar', 'العربية', lang == 'ar'),
+                      _langChip('ur', 'اردو', lang == 'ur'),
+                      _langChip('uz', 'Oʻzbek', lang == 'uz'),
+                      InkWell(
+                        onTap: () {
+                          QalbeNativeBridge.playSound('click');
+                          Navigator.pop(context);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()),
+                          );
+                        },
+                        borderRadius: BorderRadius.circular(99),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFDE68A).withValues(alpha: 0.25),
+                            borderRadius: BorderRadius.circular(99),
+                            border: Border.all(color: const Color(0xFFFDE68A).withValues(alpha: 0.6)),
+                          ),
+                          child: Text(
+                            '+28',
+                            style: qalbeBnStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w900,
+                              color: const Color(0xFFFDE68A),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                children: [
+                  _item(
+                    context,
+                    icon: Icons.home_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.t('nav_home'),
+                    selected: currentTab == 0,
+                    onTap: () {
+                      Navigator.pop(context);
+                      onSelectTab(0);
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.auto_stories_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.t('quran_114_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const SurahReaderScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.headphones_rounded,
+                    color: QalbePalette.cyan,
+                    title: QalbeLocaleService.t('quran_audio_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.fingerprint_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.t('tasbih_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.public_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.t('world_prayer_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.explore_rounded,
+                    color: QalbePalette.gold,
+                    title: QalbeLocaleService.t('qibla_compass'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaCompassScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.nights_stay_rounded,
+                    color: QalbePalette.violet,
+                    title: QalbeLocaleService.t('ramadan_mode'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.balance_rounded,
+                    color: const Color(0xFF0E7490),
+                    title: QalbeLocaleService.t('madhhab_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const MadhhabGuideScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.quiz_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.t('islamic_quiz'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.wb_sunny_rounded,
+                    color: QalbePalette.gold,
+                    title: QalbeLocaleService.t('muslim_day_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const MuslimDayScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.volunteer_activism_rounded,
+                    color: QalbePalette.violet,
+                    title: QalbeLocaleService.t('munajat_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const MunajatDuasScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.mosque_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.t('namaz_guide_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const NamazGuideScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.auto_awesome_rounded,
+                    color: QalbePalette.deepSapphire,
+                    title: QalbeLocaleService.t('janazah_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const JanazahGuideScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.calculate_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.t('zakat_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.history_edu_rounded,
+                    color: QalbePalette.cyan,
+                    title: QalbeLocaleService.t('stories_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.bookmark_rounded,
+                    color: const Color(0xFFE11D48),
+                    title: QalbeLocaleService.t('bookmarks'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.shield_rounded,
+                    color: const Color(0xFFE11D48),
+                    title: QalbeLocaleService.t('taqwa_shield_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TaqwaShieldScreen(totalVictories: 0, onVictory: () {}),
+                        ),
+                      );
+                    },
+                  ),
+                  const Divider(height: 20),
+                  _item(
+                    context,
+                    icon: Icons.translate_rounded,
+                    color: QalbePalette.cyan,
+                    title: '${QalbeLocaleService.t('language_title')} · ${QalbeLocaleService.currentMeta.nativeName}',
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.notifications_active_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.t('notifications'),
+                    selected: false,
+                    onTap: () {
+                      Navigator.pop(context);
+                      showNotificationCenterSheet(context);
+                    },
+                  ),
+                  SwitchListTile(
+                    dense: true,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    secondary: Icon(
+                      soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                      color: soundEnabled ? QalbePalette.emerald : QalbePalette.lightMuted,
+                    ),
+                    title: Text(
+                      soundEnabled
+                          ? QalbeLocaleService.t('sound_on')
+                          : QalbeLocaleService.t('sound_off'),
+                      style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                    ),
+                    value: soundEnabled,
+                    onChanged: (_) => onToggleSound(),
+                  ),
+                  SwitchListTile(
+                    dense: true,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    secondary: Icon(
+                      isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                      color: QalbePalette.royalBlue,
+                    ),
+                    title: Text(
+                      isDark
+                          ? QalbeLocaleService.t('dark_mode')
+                          : QalbeLocaleService.t('light_mode'),
+                      style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                    ),
+                    value: isDark,
+                    onChanged: (_) => onToggleTheme(),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 6, 16, MediaQuery.of(context).padding.bottom + 12),
+              child: Text(
+                'v${QalbeBuildManifest.appVersion} · ${QalbeLocaleService.t('privacy_banner')}',
+                textAlign: TextAlign.center,
+                style: qalbeBnStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

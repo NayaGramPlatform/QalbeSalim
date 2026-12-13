@@ -3,9 +3,37 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+class QalbeNotificationPayload {
+  final int id;
+  final String title;
+  final String body;
+  final int timeMs;
+  final String route;
+
+  const QalbeNotificationPayload({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.timeMs,
+    this.route = 'reminder_detail',
+  });
+
+  factory QalbeNotificationPayload.fromMap(Map<dynamic, dynamic> map) {
+    return QalbeNotificationPayload(
+      id: (map['id'] as num?)?.toInt() ?? 2001,
+      title: map['title']?.toString() ?? '',
+      body: map['body']?.toString() ?? '',
+      timeMs: (map['timeMs'] as num?)?.toInt() ?? DateTime.now().millisecondsSinceEpoch,
+      route: map['route']?.toString() ?? 'reminder_detail',
+    );
+  }
+}
+
 class QalbeNativeBridge {
   static const MethodChannel _channel = MethodChannel('org.nayagram.qalbesalim/native');
   static const EventChannel _compassChannel = EventChannel('org.nayagram.qalbesalim/compass');
+  static const EventChannel _notifTapChannel = EventChannel('org.nayagram.qalbesalim/notification_taps');
+
   static const String _soundPrefKey = 'qalbe_sound_enabled';
   static const String _volumePrefKey = 'qalbe_sound_volume';
   static const String _vibPrefKey = 'qalbe_vibration_enabled';
@@ -60,6 +88,12 @@ class QalbeNativeBridge {
     try {
       final prefs = await getPrefs();
       await prefs.setBool(_vibPrefKey, enabled);
+    } catch (_) {}
+  }
+
+  static Future<void> setAppLocale(String bcp47) async {
+    try {
+      await _channel.invokeMethod('setAppLocale', {'locale': bcp47});
     } catch (_) {}
   }
 
@@ -147,11 +181,16 @@ class QalbeNativeBridge {
     return {'hasHardwareCompass': false, 'activeSensor': 'none', 'accuracy': 0, 'declinationDeg': 0.0};
   }
 
-  static Future<bool> showLocalNotification(String title, String body) async {
+  static Future<bool> showLocalNotification(
+    String title,
+    String body, {
+    String route = 'reminder_detail',
+  }) async {
     try {
       final res = await _channel.invokeMethod<bool>('showLocalNotification', {
         'title': title,
         'body': body,
+        'route': route,
       });
       return res ?? false;
     } catch (_) {
@@ -165,6 +204,7 @@ class QalbeNativeBridge {
     required int minute,
     required String title,
     required String body,
+    String route = 'reminder_detail',
   }) async {
     try {
       final res = await _channel.invokeMethod<bool>('scheduleDailyReminder', {
@@ -173,6 +213,7 @@ class QalbeNativeBridge {
         'minute': minute,
         'title': title,
         'body': body,
+        'route': route,
       });
       return res ?? false;
     } catch (_) {
@@ -187,6 +228,24 @@ class QalbeNativeBridge {
     } catch (_) {
       return false;
     }
+  }
+
+  static Future<QalbeNotificationPayload?> getInitialNotificationPayload() async {
+    try {
+      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('getInitialNotificationPayload');
+      if (res != null && res.isNotEmpty) {
+        return QalbeNotificationPayload.fromMap(res);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  static Stream<QalbeNotificationPayload> notificationTapStream() {
+    return _notifTapChannel
+        .receiveBroadcastStream()
+        .where((ev) => ev is Map)
+        .map((ev) => QalbeNotificationPayload.fromMap(ev as Map<dynamic, dynamic>))
+        .handleError((_) {});
   }
 
   static Stream<double> compassAzimuthStream() {

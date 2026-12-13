@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/islamic_quiz_data.dart';
 import '../services/native_bridge.dart';
@@ -321,7 +322,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                 )
               : null,
           title: Text(
-            inQuiz ? _activeCategory!.titleBn : 'ইসলামিক কুইজ ও পুরস্কার',
+            inQuiz ? _activeCategory!.titleBn : QalbeLocaleService.t('islamic_quiz'),
             style: qalbeBnStyle(fontSize: 18, fontWeight: FontWeight.w800),
           ),
           actions: [
@@ -859,7 +860,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
           ),
           const SizedBox(height: 16),
           QalbePrimaryButton(
-            label: _idx + 1 >= total ? 'ফলাফল ও পুরস্কার দেখুন' : 'পরবর্তী প্রশ্ন',
+            label: _idx + 1 >= total ? 'ফলাফল ও পুরস্কার দেখুন' : QalbeLocaleService.t('quiz_next_q'),
             icon: Icons.arrow_forward_rounded,
             onTap: _next,
           ),
@@ -1066,7 +1067,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _startCategory(cat),
                       icon: const Icon(Icons.replay_rounded, size: 18),
-                      label: Text('আবার খেলুন', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+                      label: Text(QalbeLocaleService.t('quiz_play_again'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
                     ),
                   ),
                   const SizedBox(width: 10),

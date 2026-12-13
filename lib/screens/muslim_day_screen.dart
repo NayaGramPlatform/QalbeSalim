@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../data/offline_library.dart';
 import '../services/global_prayer_service.dart';
 import '../services/native_bridge.dart';
@@ -190,7 +191,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              'মুসলিম ডে ড্যাশবোর্ড',
+              QalbeLocaleService.t('muslim_day_title'),
               style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
             ),
             actions: [

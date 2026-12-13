@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../services/bookmark_service.dart';
 import '../services/native_bridge.dart';
@@ -20,7 +21,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
-        title: Text('সংরক্ষিত বুকমার্কস', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+        title: Text(QalbeLocaleService.t('bookmarks'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
       ),
       body: Column(
         children: [

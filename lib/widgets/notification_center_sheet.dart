@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/global_prayer_service.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 
@@ -271,14 +272,14 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
   Future<void> _sendTest() async {
     QalbeNativeBridge.vibrate('tasbih_complete');
     final ok = await QalbeNativeBridge.showLocalNotification(
-      'ক্বালবে সালীম — প্রশান্ত হৃদয়',
-      'আলহামদুলিল্লাহ! আপনার স্মার্ট নামাজ ও ইবাদত নোটিফিকেশন সঠিকভাবে কাজ করছে।',
+      '${QalbeLocaleService.t('app_title')} — ${QalbeLocaleService.t('app_subtitle')}',
+      '${QalbeLocaleService.tr('আলহামদুলিল্লাহ! আপনার স্মার্ট নামাজ ও ইবাদত নোটিফিকেশন সঠিকভাবে কাজ করছে। বিস্তারিত দেখতে এখানে ট্যাপ করুন।', 'Alhamdulillah! Your Qalbe Salim Prayer & Worship reminders are working properly. Tap to open reminder details.')}',
     );
     if (!mounted) return;
     setState(() {
       _statusMsg = ok
-          ? 'টেস্ট নোটিফিকেশন পাঠানো হয়েছে! উপরে নোটিফিকেশন বার দেখুন।'
-          : 'নোটিফিকেশন অনুমতি (Allow) দিয়ে আবার চাপুন।';
+          ? QalbeLocaleService.tr('টেস্ট নোটিফিকেশন পাঠানো হয়েছে! উপরে নোটিফিকেশন বার দেখে ট্যাপ করুন।', 'Test reminder sent! Pull down notification shade and tap it to view details.')
+          : QalbeLocaleService.tr('নোটিফিকেশন অনুমতি (Allow) দিয়ে আবার চাপুন।', 'Please allow notification permission and tap again.');
     });
   }
 
@@ -320,9 +321,9 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('স্মার্ট নোটিফিকেশন সেন্টার', style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
+                      Text(QalbeLocaleService.t('notifications'), style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
                       Text(
-                        'শহর: ${GlobalPrayerService.currentCity.displayLabelBn} · সম্পূর্ণ আপনার নিয়ন্ত্রণে',
+                        '${GlobalPrayerService.currentCity.displayLabelBn} · ${QalbeLocaleService.t('notifications_sub')}',
                         style: qalbeBnStyle(
                           fontSize: 11.5,
                           color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -338,8 +339,8 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.mosque_rounded, color: QalbePalette.emerald),
-              title: Text('৫ ওয়াক্ত নামাজ রিমাইন্ডার', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
-              subtitle: Text('নির্বাচিত শহরের আসল ওয়াক্ত অনুযায়ী', style: qalbeBnStyle(fontSize: 11.5)),
+              title: Text(QalbeLocaleService.tr('৫ ওয়াক্ত নামাজ রিমাইন্ডার', '5 Daily Prayer Reminders'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+              subtitle: Text(QalbeLocaleService.tr('নির্বাচিত শহরের আসল ওয়াক্ত অনুযায়ী', 'Calculated for your selected city'), style: qalbeBnStyle(fontSize: 11.5)),
               value: _namazAlerts,
               onChanged: _toggleNamaz,
             ),
@@ -347,7 +348,7 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.auto_stories_rounded, color: QalbePalette.cyan),
-              title: Text('দৈনিক কুরআন রিমাইন্ডার', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+              title: Text(QalbeLocaleService.tr('দৈনিক কুরআন রিমাইন্ডার', 'Daily Quran Reminder'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
               subtitle: GestureDetector(
                 onTap: _pickQuranTime,
                 child: Text(
@@ -362,8 +363,8 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.wb_twilight_rounded, color: QalbePalette.gold),
-              title: Text('দৈনিক যিকির রিমাইন্ডার', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
-              subtitle: Text('সকাল ৬:১৫ ও বিকাল ৫:৪৫ (সকাল-সন্ধ্যা আযকার)', style: qalbeBnStyle(fontSize: 11.5)),
+              title: Text(QalbeLocaleService.tr('দৈনিক যিকির রিমাইন্ডার', 'Daily Morning & Evening Zikr'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+              subtitle: Text(QalbeLocaleService.tr('সকাল ৬:১৫ ও বিকাল ৫:৪৫ (সকাল-সন্ধ্যা আযকার)', '6:15 AM & 5:45 PM Adhkar'), style: qalbeBnStyle(fontSize: 11.5)),
               value: _zikrAlerts,
               onChanged: _toggleZikr,
             ),
@@ -371,8 +372,8 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.nights_stay_rounded, color: QalbePalette.violet),
-              title: Text('রমজান (সাহরি ও ইফতার) রিমাইন্ডার', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
-              subtitle: Text('সাহরির শেষ সময় ও মাগরিব/ইফতার অ্যালার্ট', style: qalbeBnStyle(fontSize: 11.5)),
+              title: Text(QalbeLocaleService.tr('রমজান (সাহরি ও ইফতার) রিমাইন্ডার', 'Ramadan (Suhoor & Iftar) Alerts'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
+              subtitle: Text(QalbeLocaleService.tr('সাহরির শেষ সময় ও মাগরিব/ইফতার অ্যালার্ট', 'Suhoor end & Maghrib Iftar alerts'), style: qalbeBnStyle(fontSize: 11.5)),
               value: _ramadanAlerts,
               onChanged: _toggleRamadan,
             ),
@@ -423,7 +424,7 @@ class _NotificationCenterSheetState extends State<_NotificationCenterSheet> {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                 ),
                 icon: const Icon(Icons.send_rounded, size: 18),
-                label: Text('টেস্ট নোটিফিকেশন পাঠান', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+                label: Text(QalbeLocaleService.t('test_notification'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
               ),
             ),
           ],

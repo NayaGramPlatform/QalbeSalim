@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/global_prayer_service.dart';
 import '../theme/qalbe_theme.dart';
@@ -58,7 +59,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
         return Scaffold(
       appBar: AppBar(
         title: Text(
-          'রমজান ও হিজরি · ${GlobalPrayerService.currentCity.cityBn}',
+          '${QalbeLocaleService.t('ramadan_mode')} · ${GlobalPrayerService.currentCity.displayName}',
           style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15.5),
         ),
         actions: [

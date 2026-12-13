@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""
-Configures android/app/build.gradle.kts release signingConfigs, R8 minification
+"""Configures android/app/build.gradle.kts release signingConfigs, R8 minification
 (so proguard.map is bundled for 0 Play Console warnings), resource shrinking,
-and NDK SYMBOL_TABLE debug symbols using Gradle project properties (-P) or
-environment variables:
-  - RELEASE_STORE_FILE
-  - RELEASE_KEY_ALIAS
-  - RELEASE_STORE_PASSWORD
-  - RELEASE_KEY_PASSWORD
+NDK SYMBOL_TABLE debug symbols, and AndroidX Media3 ExoPlayer + MediaSession
+dependencies for universal Quran recitation playback across Android 7-16.
 """
 import pathlib
 import re
@@ -61,5 +56,18 @@ updated, count = re.subn(pattern, signing_block, txt, count=1)
 if count == 0:
     raise RuntimeError("Could not locate debug signingConfig block in android/app/build.gradle.kts")
 
+media3_deps = '''
+dependencies {
+    implementation("androidx.media3:media3-exoplayer:1.4.1")
+    implementation("androidx.media3:media3-session:1.4.1")
+    implementation("androidx.media3:media3-common:1.4.1")
+    implementation("androidx.media:media:1.7.0")
+    implementation("androidx.core:core:1.13.1")
+}
+'''
+
+if "androidx.media3:media3-exoplayer" not in updated:
+    updated = updated.rstrip() + "\n" + media3_deps
+
 kts.write_text(updated, encoding="utf-8")
-print("  [PASS] Configured release signingConfig + R8 proguard.map + SYMBOL_TABLE in android/app/build.gradle.kts")
+print("  [PASS] Configured release signingConfig + R8 proguard.map + SYMBOL_TABLE + AndroidX Media3 ExoPlayer in android/app/build.gradle.kts")

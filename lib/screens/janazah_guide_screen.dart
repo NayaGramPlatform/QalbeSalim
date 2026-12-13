@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -21,7 +22,7 @@ class _JanazahGuideScreenState extends State<JanazahGuideScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'জানাজার নামাজ ও পরকাল গাইড',
+          QalbeLocaleService.t('janazah_title'),
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
         ),
       ),

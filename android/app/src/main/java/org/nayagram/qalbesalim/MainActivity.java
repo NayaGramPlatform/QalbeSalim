@@ -1,6 +1,13 @@
 package org.nayagram.qalbesalim;
 
+import android.content.Intent;
+import android.os.Bundle;
+
 import androidx.annotation.NonNull;
+
+import java.util.HashMap;
+import java.util.Map;
+
 import io.flutter.embedding.android.FlutterFragmentActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.EventChannel;
@@ -10,10 +17,59 @@ public class MainActivity extends FlutterFragmentActivity {
     private static final String METHOD_CHANNEL = "org.nayagram.qalbesalim/native";
     private static final String COMPASS_CHANNEL = "org.nayagram.qalbesalim/compass";
     private static final String QURAN_AUDIO_CHANNEL = "org.nayagram.qalbesalim/quran_audio";
+    private static final String NOTIF_TAP_CHANNEL = "org.nayagram.qalbesalim/notification_taps";
+
     private QalbeNativeEngine nativeEngine;
     private QuranAudioEngine quranAudioEngine;
     private volatile EventChannel.EventSink activeCompassSink;
     private volatile EventChannel.EventSink activeAudioSink;
+    private volatile EventChannel.EventSink activeNotifSink;
+    private volatile Map<String, Object> pendingNotificationPayload;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        captureNotificationIntent(getIntent(), false);
+    }
+
+    @Override
+    protected void onNewIntent(@NonNull Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        captureNotificationIntent(intent, true);
+    }
+
+    private void captureNotificationIntent(Intent intent, boolean dispatchLive) {
+        if (intent == null) return;
+        String route = intent.getStringExtra(QalbeReminderReceiver.EXTRA_ROUTE);
+        String title = intent.getStringExtra(QalbeReminderReceiver.EXTRA_TITLE);
+        String body = intent.getStringExtra(QalbeReminderReceiver.EXTRA_BODY);
+        if ((route == null || route.isEmpty()) && (title == null || title.isEmpty())) {
+            return;
+        }
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("id", intent.getIntExtra(QalbeReminderReceiver.EXTRA_ID, 2001));
+        payload.put("title", title != null ? title : "Qalbe Salim");
+        payload.put("body", body != null ? body : "");
+        payload.put("timeMs", intent.getLongExtra(QalbeReminderReceiver.EXTRA_TIME_MS, System.currentTimeMillis()));
+        payload.put("route", route != null ? route : "reminder_detail");
+
+        if (dispatchLive && activeNotifSink != null && !isFinishing() && !isDestroyed()) {
+            runOnUiThread(() -> {
+                EventChannel.EventSink sink = activeNotifSink;
+                if (sink != null) {
+                    try {
+                        sink.success(payload);
+                        return;
+                    } catch (Throwable ignored) {
+                    }
+                }
+                pendingNotificationPayload = payload;
+            });
+        } else {
+            pendingNotificationPayload = payload;
+        }
+    }
 
     private void attachCompassStream(EventChannel.EventSink events) {
         if (nativeEngine == null || events == null) return;
@@ -32,7 +88,7 @@ public class MainActivity extends FlutterFragmentActivity {
     public void configureFlutterEngine(@NonNull FlutterEngine flutterEngine) {
         super.configureFlutterEngine(flutterEngine);
         nativeEngine = new QalbeNativeEngine(this);
-        quranAudioEngine = new QuranAudioEngine(this);
+        quranAudioEngine = QuranAudioEngine.getInstance(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), METHOD_CHANNEL)
                 .setMethodCallHandler((call, result) -> {
@@ -60,16 +116,31 @@ public class MainActivity extends FlutterFragmentActivity {
                                 result.success(true);
                                 break;
                             }
+                            case "setAppLocale": {
+                                String locale = call.argument("locale");
+                                result.success(nativeEngine.setAppLocale(locale));
+                                break;
+                            }
+                            case "getInitialNotificationPayload": {
+                                Map<String, Object> p = pendingNotificationPayload;
+                                pendingNotificationPayload = null;
+                                result.success(p);
+                                break;
+                            }
                             case "quranPlayAyah": {
                                 String reciter = call.argument("reciterId");
                                 Number surah = call.argument("surah");
                                 Number ayah = call.argument("ayah");
+                                String surahTitle = call.argument("surahTitle");
+                                String reciterTitle = call.argument("reciterTitle");
                                 Number speed = call.argument("speed");
                                 Number vol = call.argument("volume");
                                 result.success(quranAudioEngine.playAyah(
                                         reciter,
                                         surah != null ? surah.intValue() : 1,
                                         ayah != null ? ayah.intValue() : 1,
+                                        surahTitle,
+                                        reciterTitle,
                                         speed != null ? speed.floatValue() : 1.0f,
                                         vol != null ? vol.floatValue() : 1.0f
                                 ));
@@ -92,6 +163,11 @@ public class MainActivity extends FlutterFragmentActivity {
                                 result.success(quranAudioEngine.seekTo(pos != null ? pos.intValue() : 0));
                                 break;
                             }
+                            case "quranSeekRelative": {
+                                Number delta = call.argument("deltaMs");
+                                result.success(quranAudioEngine.seekRelative(delta != null ? delta.intValue() : 0));
+                                break;
+                            }
                             case "quranSetSpeed": {
                                 Number speed = call.argument("speed");
                                 result.success(quranAudioEngine.setSpeed(speed != null ? speed.floatValue() : 1.0f));
@@ -100,6 +176,15 @@ public class MainActivity extends FlutterFragmentActivity {
                             case "quranSetVolume": {
                                 Number vol = call.argument("volume");
                                 result.success(quranAudioEngine.setVolume(vol != null ? vol.floatValue() : 1.0f));
+                                break;
+                            }
+                            case "quranSetSleepTimer": {
+                                Number minutes = call.argument("minutes");
+                                result.success(quranAudioEngine.setSleepTimerMinutes(minutes != null ? minutes.intValue() : 0));
+                                break;
+                            }
+                            case "quranGetDiagnostics": {
+                                result.success(quranAudioEngine.getDiagnostics());
                                 break;
                             }
                             case "quranDownloadSurah": {
@@ -145,15 +230,16 @@ public class MainActivity extends FlutterFragmentActivity {
                             }
                             case "setScreenSecure": {
                                 Boolean enabled = call.argument("enabled");
-                                result.success(nativeEngine.setScreenSecure(Boolean.TRUE.equals(enabled)));
+                                result.success(nativeEngine.setScreenSecure(enabled != null && enabled));
                                 break;
                             }
                             case "getQiblaBearing": {
                                 Number lat = call.argument("lat");
                                 Number lon = call.argument("lon");
-                                double latVal = lat != null ? lat.doubleValue() : 23.8103;
-                                double lonVal = lon != null ? lon.doubleValue() : 90.4125;
-                                result.success(nativeEngine.computeQiblaBearing(latVal, lonVal));
+                                double dLat = lat != null ? lat.doubleValue() : 23.8103;
+                                double dLon = lon != null ? lon.doubleValue() : 90.4125;
+                                nativeEngine.updateDeclination(dLat, dLon);
+                                result.success(nativeEngine.computeQiblaBearing(dLat, dLon));
                                 break;
                             }
                             case "getCompassDiagnostics": {
@@ -163,7 +249,8 @@ public class MainActivity extends FlutterFragmentActivity {
                             case "showLocalNotification": {
                                 String title = call.argument("title");
                                 String body = call.argument("body");
-                                result.success(nativeEngine.showLocalNotification(title, body));
+                                String route = call.argument("route");
+                                result.success(nativeEngine.showLocalNotification(title, body, route));
                                 break;
                             }
                             case "scheduleDailyReminder": {
@@ -172,12 +259,14 @@ public class MainActivity extends FlutterFragmentActivity {
                                 Number minute = call.argument("minute");
                                 String title = call.argument("title");
                                 String body = call.argument("body");
+                                String route = call.argument("route");
                                 result.success(nativeEngine.scheduleDailyReminder(
                                         id != null ? id.intValue() : 2001,
                                         hour != null ? hour.intValue() : 5,
                                         minute != null ? minute.intValue() : 0,
                                         title,
-                                        body
+                                        body,
+                                        route
                                 ));
                                 break;
                             }
@@ -241,8 +330,21 @@ public class MainActivity extends FlutterFragmentActivity {
                     public void onCancel(Object arguments) {
                         activeAudioSink = null;
                         if (quranAudioEngine != null) {
-                            quranAudioEngine.setEventListener(null);
+                            quranAudioEngine.detachUiListener();
                         }
+                    }
+                });
+
+        new EventChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), NOTIF_TAP_CHANNEL)
+                .setStreamHandler(new EventChannel.StreamHandler() {
+                    @Override
+                    public void onListen(Object arguments, EventChannel.EventSink events) {
+                        activeNotifSink = events;
+                    }
+
+                    @Override
+                    public void onCancel(Object arguments) {
+                        activeNotifSink = null;
                     }
                 });
     }
@@ -266,12 +368,14 @@ public class MainActivity extends FlutterFragmentActivity {
     @Override
     protected void onDestroy() {
         activeCompassSink = null;
+        activeNotifSink = null;
         if (nativeEngine != null) {
             nativeEngine.shutdown();
         }
         activeAudioSink = null;
+        // Preserve background Quran playback when Foreground Service is active; only detach UI listener.
         if (quranAudioEngine != null) {
-            quranAudioEngine.shutdown();
+            quranAudioEngine.detachUiListener();
         }
         super.onDestroy();
     }

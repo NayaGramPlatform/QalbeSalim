@@ -10,8 +10,15 @@
 -dontwarn io.flutter.embedding.**
 -dontwarn io.flutter.plugin.**
 
-# Keep Qalbe Salim native Android engine, MainActivity & BroadcastReceiver
+# Keep Qalbe Salim native Android engine, MainActivity, Services & Receivers
 -keep class org.nayagram.qalbesalim.** { *; }
+
+# Keep AndroidX Media3 ExoPlayer & MediaSession classes (Universal Quran Audio)
+-keep class androidx.media3.** { *; }
+-keep class androidx.media.** { *; }
+-keep class android.support.v4.media.** { *; }
+-dontwarn androidx.media3.**
+-dontwarn androidx.media.**
 
 # Keep AndroidX Biometric, Fragment & Lifecycle classes used by local_auth
 -keep class androidx.biometric.** { *; }
