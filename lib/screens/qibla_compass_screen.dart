@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/locale_service.dart';
-import 'package:flutter/services.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 
@@ -65,7 +64,6 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
   @override
   void initState() {
     super.initState();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     _loadCityAndStart();
   }
 
@@ -210,7 +208,6 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
   void dispose() {
     _sub?.cancel();
     _diagTimer?.cancel();
-    SystemChrome.setPreferredOrientations(DeviceOrientation.values);
     super.dispose();
   }
 

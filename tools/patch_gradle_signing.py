@@ -49,6 +49,12 @@ signing_block = '''    val releaseStoreFilePath = (project.findProperty("RELEASE
                 debugSymbolLevel = "SYMBOL_TABLE"
             }
         }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
     }'''
 
 pattern = r'buildTypes\s*\{[\s\S]*?signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)[\s\S]*?\}\s*\}'
