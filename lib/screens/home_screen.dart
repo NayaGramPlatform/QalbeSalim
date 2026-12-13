@@ -13,6 +13,7 @@ import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'azan_library_screen.dart';
+import 'smart_reminder_center_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
@@ -20,6 +21,7 @@ import 'islamic_stories_screen.dart';
 import 'janazah_guide_screen.dart';
 import 'madhhab_guide_screen.dart';
 import 'namaz_guide_screen.dart';
+import '../services/azan_manager_service.dart';
 import '../services/global_prayer_service.dart';
 import 'digital_tasbih_screen.dart';
 import 'munajat_duas_screen.dart';
@@ -310,6 +312,11 @@ class _HomeScreenState extends State<HomeScreen> {
           // 2b. Personal Ibadah Dashboard Strip + Last Reading Resume
           _buildPersonalDashboardCard(context, isDark, completedNamaz),
 
+          const SizedBox(height: 12),
+
+          // 2c. Dedicated Adhan & Smart Reminder Banner Card (Part 6)
+          _buildDedicatedAdhanCard(context, isDark),
+
           const SizedBox(height: 18),
 
           // 3. Complete Islamic Platform Feature Grid (Icon + Title + Short Description)
@@ -583,6 +590,136 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDedicatedAdhanCard(BuildContext context, bool isDark) {
+    final activeVoice = AzanManagerService.titleForId(AzanManagerService.defaultAzanId);
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: () {
+        QalbeNativeBridge.playSound('click');
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AzanLibraryScreen()),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(15),
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? const LinearGradient(
+                  colors: [Color(0xFF0C2E4E), Color(0xFF0A4A63), Color(0xFF154E5A)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : const LinearGradient(
+                  colors: [Color(0xFF0284C7), Color(0xFF0891B2), Color(0xFF059669)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x260284C7),
+              blurRadius: 14,
+              offset: Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.18),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 26),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    QalbeLocaleService.t('adhan_home_banner_title'),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w900,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    activeVoice,
+                    style: const TextStyle(
+                      color: Color(0xFFE0F2FE),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    QalbeLocaleService.t('adhan_home_banner_sub'),
+                    style: const TextStyle(
+                      color: Color(0xCCFFFFFF),
+                      fontSize: 11,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: const Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 18,
+                    color: QalbePalette.deepSapphire,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                InkWell(
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SmartReminderCenterScreen()),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: const Icon(
+                      Icons.alarm_rounded,
+                      size: 15,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

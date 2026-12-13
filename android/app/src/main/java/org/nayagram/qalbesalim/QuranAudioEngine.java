@@ -451,6 +451,7 @@ public final class QuranAudioEngine {
             float volume
     ) {
         final String safeReciter = sanitizeReciter(reciterId);
+        try { AzanAudioEngine.getInstance(appContext).stopSilentlyForFocus(); } catch (Throwable ignored) {}
         final int token = ++playToken;
         currentReciter = safeReciter;
         currentSurah = surah;

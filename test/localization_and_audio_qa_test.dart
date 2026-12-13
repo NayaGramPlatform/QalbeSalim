@@ -1,6 +1,11 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qalbe_salim/services/locale_service.dart';
+import 'package:qalbe_salim/services/azan_manager_service.dart';
+import 'package:qalbe_salim/services/global_prayer_service.dart';
+import 'package:qalbe_salim/services/reminder_manager_service.dart';
+import 'package:qalbe_salim/theme/qalbe_theme.dart';
+
 import 'package:qalbe_salim/data/azan_library.dart';
 import 'package:qalbe_salim/services/quran_audio_service.dart';
 import 'package:qalbe_salim/services/tajweed_engine.dart';
@@ -140,6 +145,77 @@ void main() {
       QalbeLocaleService.langNotifier.value = 'bn_BD';
       for (final r in kTajweedLegend) {
         expect(bengaliRegex.hasMatch(r.displayName), isTrue);
+      }
+    });
+  });
+
+  group('Part 6 Dedicated Adhan Hub, Smart Prayer & Reminder QA', () {
+    test('Hanafi Asr is strictly later than Shafi/Standard Asr for Dhaka', () {
+      final date = DateTime(2026, 6, 15);
+      final hanafi = computeFullDaySchedule(date, lat: 23.8103, lon: 90.4125, tz: 6.0, hanafiAsr: true);
+      final shafii = computeFullDaySchedule(date, lat: 23.8103, lon: 90.4125, tz: 6.0, hanafiAsr: false);
+      final hanafiMin = hanafi.asr.hour * 60 + hanafi.asr.minute;
+      final shafiiMin = shafii.asr.hour * 60 + shafii.asr.minute;
+      expect(hanafiMin, greaterThan(shafiiMin + 30));
+    });
+
+    test('Haversine nearest-city coordinate detection maps Makkah & Dhaka accurately', () {
+      final dhaka = GlobalPrayerService.nearestCityForCoordinates(23.81, 90.41);
+      final makkah = GlobalPrayerService.nearestCityForCoordinates(21.42, 39.82);
+      expect(dhaka.id, equals('bd_dhaka'));
+      expect(makkah.id, equals('sa_makkah'));
+    });
+
+    test('Adhan alert modes and audio duration formatting are valid', () {
+      expect(AzanManagerService.alertModes, containsAll(['full_azan', 'short_azan', 'silent', 'vibration']));
+      expect(AzanManagerService.formatDuration(125000), equals('02:05'));
+      expect(AzanManagerService.formatDuration(0), equals('00:00'));
+    });
+
+    test('CustomReminder JSON round-trip & upcoming Islamic Days work offline', () {
+      const orig = CustomReminder(
+        id: 3005,
+        title: 'Surah Al-Kahf',
+        note: 'Friday morning',
+        hour: 10,
+        minute: 15,
+        enabled: true,
+        dayOfWeek: 6,
+      );
+      final parsed = CustomReminder.fromJson(orig.toJson());
+      expect(parsed.id, equals(3005));
+      expect(parsed.title, equals('Surah Al-Kahf'));
+      expect(parsed.dayOfWeek, equals(6));
+
+      final days = ReminderManagerService.upcomingIslamicDays(DateTime(2026, 12, 13));
+      expect(days.length, equals(7));
+      for (int i = 1; i < days.length; i++) {
+        expect(days[i].daysRemaining, greaterThanOrEqualTo(days[i - 1].daysRemaining));
+      }
+    });
+
+    test('Part 6 UI keys exist with zero Bengali leakage in non-Bengali locales', () {
+      const keys = [
+        'adhan_hub_title',
+        'adhan_tab_voices',
+        'adhan_tab_prayers',
+        'adhan_tab_alerts',
+        'adhan_mode_full',
+        'adhan_mode_short',
+        'adhan_mode_silent',
+        'adhan_mode_vibrate',
+        'adhan_reliability_title',
+        'rem_cat_jumuah',
+        'rem_cat_islamic_days',
+        'rem_add_custom',
+      ];
+      for (final code in ['en', 'ar', 'ur', 'tr', 'id', 'hi', 'fr']) {
+        QalbeLocaleService.langNotifier.value = code;
+        for (final k in keys) {
+          final v = QalbeLocaleService.t(k);
+          expect(v.trim().isNotEmpty, isTrue);
+          expect(bengaliRegex.hasMatch(v), isFalse, reason: 'Bengali leak in $code:$k -> $v');
+        }
       }
     });
   });

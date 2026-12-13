@@ -1,6 +1,11 @@
 package org.nayagram.qalbesalim;
 
 import android.Manifest;
+import android.location.Location;
+import android.location.LocationManager;
+import android.net.Uri;
+import android.os.PowerManager;
+import android.provider.Settings;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.LocaleManager;
@@ -49,6 +54,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     private static final double KAABA_LON = 39.826206;
     private static final String NAMAZ_CHANNEL_ID = QalbeReminderReceiver.CHANNEL_ID;
     private static final int REQ_POST_NOTIFICATIONS = 1042;
+    private static final int REQ_COARSE_LOCATION = 1043;
 
     private final Activity activity;
     private final SensorManager sensorManager;
@@ -808,7 +814,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     }
 
     public boolean scheduleDailyReminder(int id, int hour, int minute, String title, String body, String route) {
-        return scheduleDailyReminder(id, hour, minute, title, body, route, null, null);
+        return scheduleDailyReminder(id, hour, minute, title, body, route, null, null, "full_azan", 0);
     }
 
     public boolean scheduleDailyReminder(
@@ -821,6 +827,21 @@ public final class QalbeNativeEngine implements SensorEventListener {
             String azanPath,
             String channelId
     ) {
+        return scheduleDailyReminder(id, hour, minute, title, body, route, azanPath, channelId, "full_azan", 0);
+    }
+
+    public boolean scheduleDailyReminder(
+            int id,
+            int hour,
+            int minute,
+            String title,
+            String body,
+            String route,
+            String azanPath,
+            String channelId,
+            String mode,
+            int dayOfWeek
+    ) {
         try {
             ensureNotificationChannel();
             NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -829,23 +850,27 @@ public final class QalbeNativeEngine implements SensorEventListener {
             AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return false;
 
+            String safeMode = (mode == null || mode.isEmpty()) ? "full_azan" : mode;
+            String safeChannel = (channelId == null || channelId.isEmpty()) ? QalbeReminderReceiver.CHANNEL_ID : channelId;
+            String safeRoute = (route == null || route.isEmpty()) ? "reminder_detail" : route;
+
             Intent intent = new Intent(activity, QalbeReminderReceiver.class);
             intent.putExtra(QalbeReminderReceiver.EXTRA_ID, id);
             intent.putExtra(QalbeReminderReceiver.EXTRA_TITLE, title);
             intent.putExtra(QalbeReminderReceiver.EXTRA_BODY, body);
-            intent.putExtra(QalbeReminderReceiver.EXTRA_ROUTE, route != null ? route : "reminder_detail");
+            intent.putExtra(QalbeReminderReceiver.EXTRA_ROUTE, safeRoute);
             if (azanPath != null && !azanPath.isEmpty()) {
                 intent.putExtra(QalbeReminderReceiver.EXTRA_AZAN_PATH, azanPath);
             }
-            if (channelId != null && !channelId.isEmpty()) {
-                intent.putExtra(QalbeReminderReceiver.EXTRA_CHANNEL, channelId);
-            }
+            intent.putExtra(QalbeReminderReceiver.EXTRA_CHANNEL, safeChannel);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_MODE, safeMode);
+            intent.putExtra(QalbeReminderReceiver.EXTRA_DAY_OF_WEEK, dayOfWeek);
+
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 flags |= PendingIntent.FLAG_IMMUTABLE;
             }
             PendingIntent pi = PendingIntent.getBroadcast(activity, id, intent, flags);
-            // Cancel any prior schedule for this deterministic ID so duplicates can never occur
             am.cancel(pi);
 
             Calendar cal = Calendar.getInstance();
@@ -857,6 +882,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
                 cal.add(Calendar.DAY_OF_YEAR, 1);
             }
             am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+            QalbeBootReceiver.persistAlarm(
+                    activity, id, hour, minute, title, body, safeRoute,
+                    azanPath, safeChannel, safeMode, dayOfWeek
+            );
             return true;
         } catch (Throwable ignored) {
             return false;
@@ -865,6 +894,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
     public boolean cancelReminder(int id) {
         try {
+            QalbeBootReceiver.removePersistedAlarm(activity, id);
             AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return false;
             Intent intent = new Intent(activity, QalbeReminderReceiver.class);
@@ -880,10 +910,149 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
+    public Map<String, Object> detectCoarseLocation() {
+        Map<String, Object> res = new HashMap<>();
+        try {
+            boolean granted = true;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                granted = activity.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                        == PackageManager.PERMISSION_GRANTED;
+            }
+            if (!granted) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    activity.requestPermissions(
+                            new String[]{Manifest.permission.ACCESS_COARSE_LOCATION},
+                            REQ_COARSE_LOCATION
+                    );
+                }
+                res.put("granted", false);
+                res.put("requested", true);
+                res.put("found", false);
+                return res;
+            }
+            LocationManager lm = (LocationManager) activity.getSystemService(Context.LOCATION_SERVICE);
+            Location best = null;
+            if (lm != null) {
+                String[] providers = new String[]{LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER};
+                for (String prov : providers) {
+                    try {
+                        if (lm.isProviderEnabled(prov)) {
+                            Location loc = lm.getLastKnownLocation(prov);
+                            if (loc != null && (best == null || loc.getTime() > best.getTime())) {
+                                best = loc;
+                            }
+                        }
+                    } catch (SecurityException | IllegalArgumentException ignored) {
+                    }
+                }
+                if (best == null) {
+                    try {
+                        for (String prov : lm.getProviders(true)) {
+                            Location loc = lm.getLastKnownLocation(prov);
+                            if (loc != null && (best == null || loc.getTime() > best.getTime())) {
+                                best = loc;
+                            }
+                        }
+                    } catch (SecurityException ignored) {
+                    }
+                }
+            }
+            res.put("granted", true);
+            res.put("requested", false);
+            if (best != null) {
+                res.put("found", true);
+                res.put("lat", best.getLatitude());
+                res.put("lon", best.getLongitude());
+            } else {
+                res.put("found", false);
+            }
+        } catch (Throwable t) {
+            res.put("granted", false);
+            res.put("found", false);
+        }
+        return res;
+    }
+
+    public Map<String, Object> getDeviceReliabilityInfo() {
+        Map<String, Object> info = new HashMap<>();
+        info.put("sdkInt", Build.VERSION.SDK_INT);
+        info.put("manufacturer", Build.MANUFACTURER != null ? Build.MANUFACTURER : "Android");
+        info.put("model", Build.MODEL != null ? Build.MODEL : "Device");
+        boolean notifEnabled = true;
+        try {
+            NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                notifEnabled = nm.areNotificationsEnabled();
+            }
+            if (notifEnabled && Build.VERSION.SDK_INT >= 33) {
+                notifEnabled = activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED;
+            }
+        } catch (Throwable ignored) {
+        }
+        boolean ignoringBattery = true;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                PowerManager pm = (PowerManager) activity.getSystemService(Context.POWER_SERVICE);
+                if (pm != null) {
+                    ignoringBattery = pm.isIgnoringBatteryOptimizations(activity.getPackageName());
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        info.put("notificationsEnabled", notifEnabled);
+        info.put("ignoringBatteryOpt", ignoringBattery);
+        info.put("activeAlarms", QalbeBootReceiver.getPersistedAlarmCount(activity));
+        return info;
+    }
+
+    public boolean openBatteryOptimizationSettings() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                Intent i = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                activity.startActivity(i);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            fallback.setData(Uri.fromParts("package", activity.getPackageName(), null));
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(fallback);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    public boolean openAppNotificationSettings() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                i.putExtra(Settings.EXTRA_APP_PACKAGE, activity.getPackageName());
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                activity.startActivity(i);
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            fallback.setData(Uri.fromParts("package", activity.getPackageName(), null));
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(fallback);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.5.0 QS");
+        info.put("version", "3.6.0 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

@@ -96,7 +96,7 @@ public class MainActivity extends FlutterFragmentActivity {
         super.configureFlutterEngine(flutterEngine);
         nativeEngine = new QalbeNativeEngine(this);
         quranAudioEngine = QuranAudioEngine.getInstance(this);
-        azanAudioEngine = new AzanAudioEngine(this);
+        azanAudioEngine = AzanAudioEngine.getInstance(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), METHOD_CHANNEL)
                 .setMethodCallHandler((call, result) -> {
@@ -270,6 +270,8 @@ public class MainActivity extends FlutterFragmentActivity {
                                 String route = call.argument("route");
                                 String azanPath = call.argument("azanPath");
                                 String channelId = call.argument("channelId");
+                                String mode = call.argument("mode");
+                                Number dayOfWeek = call.argument("dayOfWeek");
                                 result.success(nativeEngine.scheduleDailyReminder(
                                         id != null ? id.intValue() : 2001,
                                         hour != null ? hour.intValue() : 5,
@@ -278,8 +280,26 @@ public class MainActivity extends FlutterFragmentActivity {
                                         body,
                                         route,
                                         azanPath,
-                                        channelId
+                                        channelId,
+                                        mode,
+                                        dayOfWeek != null ? dayOfWeek.intValue() : 0
                                 ));
+                                break;
+                            }
+                            case "detectCoarseLocation": {
+                                result.success(nativeEngine.detectCoarseLocation());
+                                break;
+                            }
+                            case "getDeviceReliabilityInfo": {
+                                result.success(nativeEngine.getDeviceReliabilityInfo());
+                                break;
+                            }
+                            case "openBatteryOptimizationSettings": {
+                                result.success(nativeEngine.openBatteryOptimizationSettings());
+                                break;
+                            }
+                            case "openAppNotificationSettings": {
+                                result.success(nativeEngine.openAppNotificationSettings());
                                 break;
                             }
                             case "cancelReminder": {
@@ -298,11 +318,35 @@ public class MainActivity extends FlutterFragmentActivity {
                             case "azanPreview": {
                                 String id = call.argument("id");
                                 String url = call.argument("url");
-                                result.success(azanAudioEngine.previewAzan(id, url));
+                                String title = call.argument("title");
+                                result.success(azanAudioEngine.previewAzan(id, url, title));
                                 break;
                             }
                             case "azanPause": {
                                 result.success(azanAudioEngine.pause());
+                                break;
+                            }
+                            case "azanResume": {
+                                result.success(azanAudioEngine.resume());
+                                break;
+                            }
+                            case "azanSeekTo": {
+                                Number pos = call.argument("positionMs");
+                                result.success(azanAudioEngine.seekTo(pos != null ? pos.intValue() : 0));
+                                break;
+                            }
+                            case "azanSetVolume": {
+                                Number vol = call.argument("volume");
+                                result.success(azanAudioEngine.setVolume(vol != null ? vol.floatValue() : 1.0f));
+                                break;
+                            }
+                            case "azanSetLooping": {
+                                Boolean loop = call.argument("loop");
+                                result.success(azanAudioEngine.setLooping(loop != null && loop));
+                                break;
+                            }
+                            case "azanGetDiagnostics": {
+                                result.success(azanAudioEngine.getDiagnostics());
                                 break;
                             }
                             case "azanStop": {
@@ -418,10 +462,6 @@ public class MainActivity extends FlutterFragmentActivity {
                     @Override
                     public void onCancel(Object arguments) {
                         activeAudioSink = null;
-        activeAzanSink = null;
-        if (azanAudioEngine != null) {
-            azanAudioEngine.release();
-        }
                         if (quranAudioEngine != null) {
                             quranAudioEngine.detachUiListener();
                         }
@@ -514,9 +554,13 @@ public class MainActivity extends FlutterFragmentActivity {
             nativeEngine.shutdown();
         }
         activeAudioSink = null;
-        // Preserve background Quran playback when Foreground Service is active; only detach UI listener.
+        // Preserve background Quran & Adhan playback when Foreground Service is active; only detach UI listeners.
         if (quranAudioEngine != null) {
             quranAudioEngine.detachUiListener();
+        }
+        activeAzanSink = null;
+        if (azanAudioEngine != null) {
+            azanAudioEngine.detachUiListener();
         }
         super.onDestroy();
     }

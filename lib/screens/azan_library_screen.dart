@@ -1,11 +1,15 @@
+import 'dart:ui' show FontFeature;
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../data/azan_library.dart';
 import '../services/azan_manager_service.dart';
+import '../services/global_prayer_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
-import '../widgets/qalbe_components.dart';
+import '../widgets/islamic_pattern.dart';
+import 'smart_reminder_center_screen.dart';
+import 'world_prayer_settings_screen.dart';
 
 class AzanLibraryScreen extends StatefulWidget {
   final int initialTab;
@@ -15,838 +19,1478 @@ class AzanLibraryScreen extends StatefulWidget {
   State<AzanLibraryScreen> createState() => _AzanLibraryScreenState();
 }
 
-class _AzanLibraryScreenState extends State<AzanLibraryScreen> {
-  late int _tab;
-  String _query = '';
+class _AzanLibraryScreenState extends State<AzanLibraryScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabCtrl;
+  Timer? _clockTimer;
+  DateTime _now = DateTime.now();
+  bool _detectingLoc = false;
+  Map<String, dynamic> _reliability = const {};
 
   @override
   void initState() {
     super.initState();
-    _tab = widget.initialTab;
-    unawaited(AzanManagerService.init());
+    _tabCtrl = TabController(
+      length: 3,
+      vsync: this,
+      initialIndex: widget.initialTab.clamp(0, 2),
+    );
+    unawaited(_initAll());
+    _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) {
+        setState(() => _now = DateTime.now());
+      }
+    });
+  }
+
+  Future<void> _initAll() async {
+    await AzanManagerService.init();
+    await _refreshReliability();
+  }
+
+  Future<void> _refreshReliability() async {
+    final info = await QalbeNativeBridge.getDeviceReliabilityInfo();
+    if (!mounted) return;
+    setState(() => _reliability = info);
   }
 
   @override
   void dispose() {
-    unawaited(AzanManagerService.stop());
+    _clockTimer?.cancel();
+    _tabCtrl.dispose();
     super.dispose();
   }
 
-  void _snack(String msg, {bool isError = false}) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: isError ? const Color(0xFFDC2626) : QalbePalette.royalBlue,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        content: Text(msg, style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-      ),
-    );
+  Future<void> _handleDetectLocation() async {
+    if (_detectingLoc) return;
+    setState(() => _detectingLoc = true);
+    try {
+      final res = await QalbeNativeBridge.detectCoarseLocation();
+      if (!mounted) return;
+      if (res['granted'] == true && res['found'] == true) {
+        final lat = (res['lat'] as num).toDouble();
+        final lon = (res['lon'] as num).toDouble();
+        final city = await GlobalPrayerService.selectNearestByCoordinates(lat, lon);
+        await AzanManagerService.syncAllPrayerAlarms();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${QalbeLocaleService.t('adhan_location_detected')}: ${city.displayName}')),
+        );
+      } else if (res['requested'] == true) {
+        final tzCity = GlobalPrayerService.detectCityByDeviceTimezone();
+        await GlobalPrayerService.selectCity(tzCity, autoMethod: true);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(QalbeLocaleService.t('adhan_location_perm_prompt'))),
+        );
+      } else {
+        final tzCity = GlobalPrayerService.detectCityByDeviceTimezone();
+        await GlobalPrayerService.selectCity(tzCity, autoMethod: true);
+        await AzanManagerService.syncAllPrayerAlarms();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${QalbeLocaleService.t('adhan_location_tz_fallback')}: ${tzCity.displayName}')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _detectingLoc = false);
+    }
   }
 
-  Future<void> _showPrayerAssignSheet(String prayerKey) async {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final current = AzanManagerService.perPrayerAzan[prayerKey] ?? AzanManagerService.defaultAzanId;
-    final hasCustom = AzanManagerService.isDownloaded(AzanManagerService.customAzanId);
+  String _formatCountdown(Duration d) {
+    final safe = d.isNegative ? Duration.zero : d;
+    final h = safe.inHours.toString().padLeft(2, '0');
+    final m = (safe.inMinutes % 60).toString().padLeft(2, '0');
+    final s = (safe.inSeconds % 60).toString().padLeft(2, '0');
+    return '${toBnDigits(h)}:${toBnDigits(m)}:${toBnDigits(s)}';
+  }
 
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.72),
-        decoration: BoxDecoration(
-          color: isDark ? QalbePalette.darkCard : Colors.white,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        padding: const EdgeInsets.fromLTRB(18, 12, 18, 22),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: isDark ? QalbePalette.darkBorder : const Color(0xFFCBD5E1),
-                borderRadius: BorderRadius.circular(99),
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final ink = isDark ? QalbePalette.darkInk : QalbePalette.lightInk;
+    final muted = isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted;
+
+    return Scaffold(
+      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+      body: NestedScrollView(
+        headerSliverBuilder: (context, innerScrolled) => [
+          SliverAppBar(
+            expandedHeight: 190,
+            pinned: true,
+            floating: false,
+            backgroundColor: QalbePalette.sapphire,
+            foregroundColor: Colors.white,
+            title: Text(
+              QalbeLocaleService.t('adhan_hub_title'),
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+            ),
+            actions: [
+              IconButton(
+                tooltip: QalbeLocaleService.t('rem_center_title'),
+                icon: const Icon(Icons.notifications_active_outlined),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SmartReminderCenterScreen()),
+                  );
+                },
               ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '${QalbeLocaleService.prayerName(prayerKey)} · ${QalbeLocaleService.t('azan_library_title')}',
-              textAlign: TextAlign.center,
-              style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900),
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: ListView(
-                children: [
-                  if (hasCustom)
-                    ListTile(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      leading: const Text('🎵', style: TextStyle(fontSize: 22)),
-                      title: Text(
-                        QalbeLocaleService.t('azan_custom_active'),
-                        style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+            ],
+            flexibleSpace: FlexibleSpaceBar(
+              background: Container(
+                decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+                child: Stack(
+                  children: [
+                    const Positioned.fill(
+                      child: CustomPaint(
+                        painter: IslamicGeometricPainter(color: Color(0x24FFFFFF)),
                       ),
-                      trailing: Icon(
-                        current == AzanManagerService.customAzanId
-                            ? Icons.check_circle_rounded
-                            : Icons.radio_button_unchecked_rounded,
-                        color: current == AzanManagerService.customAzanId
-                            ? QalbePalette.emerald
-                            : QalbePalette.lightMuted,
-                      ),
-                      onTap: () async {
-                        QalbeNativeBridge.playSound('toggle');
-                        await AzanManagerService.setPrayerAzan(prayerKey, AzanManagerService.customAzanId);
-                        if (ctx.mounted) Navigator.pop(ctx);
-                      },
                     ),
-                  ...kAuthenticAzanLibrary.map((track) {
-                    final selected = current == track.id;
-                    final offline = AzanManagerService.isDownloaded(track.id);
-                    return ListTile(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      leading: Text(track.flag, style: const TextStyle(fontSize: 22)),
-                      title: Text(
-                        track.displayTitle,
-                        style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
-                      ),
-                      subtitle: Text(
-                        '${track.displayMasjid}${offline ? " · ${QalbeLocaleService.t('azan_offline_ready')}" : ""}',
-                        style: qalbeBnStyle(
-                          fontSize: 11.2,
-                          color: offline ? QalbePalette.emerald : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                    SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 52, 18, 56),
+                        child: ValueListenableBuilder<int>(
+                          valueListenable: GlobalPrayerService.notifier,
+                          builder: (_, __, ___) {
+                            final next = computeNextPrayer(_now);
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  QalbeLocaleService.t('adhan_hub_subtitle'),
+                                  style: const TextStyle(
+                                    color: Color(0xFFE0F2FE),
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  children: [
+                                    _HeaderBadge(
+                                      icon: Icons.location_on_rounded,
+                                      text: GlobalPrayerService.currentCity.displayName,
+                                    ),
+                                    _HeaderBadge(
+                                      icon: Icons.schedule_rounded,
+                                      text: '${next.localizedName} • ${_formatCountdown(next.remaining)}',
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ),
-                      trailing: Icon(
-                        selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                        color: selected ? QalbePalette.royalBlue : QalbePalette.lightMuted,
-                      ),
-                      onTap: () async {
-                        QalbeNativeBridge.playSound('toggle');
-                        await AzanManagerService.setPrayerAzan(prayerKey, track.id);
-                        if (ctx.mounted) Navigator.pop(ctx);
-                      },
-                    );
-                  }),
-                ],
+                    ),
+                  ],
+                ),
               ),
             ),
+            bottom: TabBar(
+              controller: _tabCtrl,
+              indicatorColor: QalbePalette.brightCyan,
+              indicatorWeight: 3,
+              labelColor: Colors.white,
+              unselectedLabelColor: const Color(0xCCFFFFFF),
+              labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+              tabs: [
+                Tab(text: QalbeLocaleService.t('adhan_tab_voices')),
+                Tab(text: QalbeLocaleService.t('adhan_tab_prayers')),
+                Tab(text: QalbeLocaleService.t('adhan_tab_alerts')),
+              ],
+            ),
+          ),
+        ],
+        body: TabBarView(
+          controller: _tabCtrl,
+          children: [
+            _buildVoicesTab(isDark, ink, muted),
+            _buildPrayerTimesTab(isDark, ink, muted),
+            _buildSmartAlertsTab(isDark, ink, muted),
           ],
         ),
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return ValueListenableBuilder<String>(
-      valueListenable: QalbeLocaleService.langNotifier,
-      builder: (_, __, ___) {
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              QalbeLocaleService.t('azan_library_title'),
-              style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
-            ),
-          ),
-          body: Column(
-            children: [
-              // Top Blue + White Branded Hero Strip & Storage Bar
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
-                child: ValueListenableBuilder<Map<String, int>>(
-                  valueListenable: AzanManagerService.downloadedFilesNotifier,
-                  builder: (_, files, __) {
-                    return Container(
-                      padding: const EdgeInsets.all(15),
-                      decoration: BoxDecoration(
-                        gradient: QalbePlatformPrefs.activeHeroGradient,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
+  // ===================== TAB 1: ADHAN VOICES + ADVANCED AUDIO PLAYER =====================
+  Widget _buildVoicesTab(bool isDark, Color ink, Color muted) {
+    return ValueListenableBuilder<AzanPlaybackState>(
+      valueListenable: AzanManagerService.playbackNotifier,
+      builder: (context, playback, _) {
+        return ValueListenableBuilder<Map<String, int>>(
+          valueListenable: AzanManagerService.downloadedFilesNotifier,
+          builder: (context, downloaded, _) {
+            return ValueListenableBuilder<Map<String, int>>(
+              valueListenable: AzanManagerService.downloadProgressNotifier,
+              builder: (context, progressMap, _) {
+                return ValueListenableBuilder<int>(
+                  valueListenable: AzanManagerService.configVersionNotifier,
+                  builder: (context, _, __) {
+                    return ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+                      physics: const BouncingScrollPhysics(),
+                      children: [
+                        // Advanced Audio Player Deck
+                        _buildAudioPlayerDeck(isDark, ink, muted, playback),
+                        const SizedBox(height: 12),
+
+                        // Honest Audio Attribution Badge
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.09),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: QalbePalette.emerald.withValues(alpha: 0.3),
+                            ),
+                          ),
+                          child: Row(
                             children: [
-                              Container(
-                                width: 42,
-                                height: 42,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.18),
-                                  borderRadius: BorderRadius.circular(13),
-                                ),
-                                child: const Icon(Icons.mosque_rounded, color: Colors.white, size: 22),
-                              ),
-                              const SizedBox(width: 12),
+                              const Icon(Icons.verified_rounded, color: QalbePalette.emerald, size: 17),
+                              const SizedBox(width: 8),
                               Expanded(
-                                child: Column(
+                                child: Text(
+                                  QalbeLocaleService.t('adhan_license_badge'),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Custom Authorized Audio Import Card
+                        _buildCustomAudioCard(isDark, ink, muted, playback, downloaded),
+                        const SizedBox(height: 14),
+
+                        // 10 Authentic Public Islamic Adhan Voices
+                        ...kAuthenticAzanLibrary.map((track) {
+                          final isDef = AzanManagerService.defaultAzanId == track.id;
+                          final isDl = downloaded.containsKey(track.id);
+                          final dlPct = progressMap[track.id];
+                          final isPlaying = playback.activeId == track.id && playback.isPlaying;
+                          final isLoading = playback.activeId == track.id && playback.isLoading;
+
+                          return Container(
+                            margin: const EdgeInsets.only(bottom: 11),
+                            padding: const EdgeInsets.all(14),
+                            decoration: qalbeCardDecoration(
+                              isDark,
+                              accentBorder: isDef
+                                  ? QalbePalette.royalBlue.withValues(alpha: 0.55)
+                                  : null,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      QalbeLocaleService.t('azan_library_title'),
-                                      style: qalbeBnStyle(
-                                        color: Colors.white,
-                                        fontSize: 15.5,
-                                        fontWeight: FontWeight.w900,
+                                    Container(
+                                      width: 44,
+                                      height: 44,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        gradient: isDef
+                                            ? QalbePalette.primaryBtnGradient
+                                            : LinearGradient(
+                                                colors: [
+                                                  QalbePalette.royalBlue.withValues(alpha: 0.14),
+                                                  QalbePalette.cyan.withValues(alpha: 0.14),
+                                                ],
+                                              ),
+                                        borderRadius: BorderRadius.circular(13),
                                       ),
+                                      child: Text(track.flag, style: const TextStyle(fontSize: 21)),
                                     ),
-                                    Text(
-                                      QalbeLocaleService.t('azan_library_sub'),
-                                      style: qalbeBnStyle(
-                                        color: const Color(0xFFE0F2FE),
-                                        fontSize: 11.4,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            track.displayTitle,
+                                            style: TextStyle(
+                                              fontSize: 14.5,
+                                              fontWeight: FontWeight.w800,
+                                              color: ink,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            track.titleAr,
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              color: QalbePalette.royalBlue,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            '${track.displayMasjid} • ${track.approxSize}',
+                                            style: TextStyle(fontSize: 11.5, color: muted),
+                                          ),
+                                          Text(
+                                            track.sourceCredit,
+                                            style: TextStyle(
+                                              fontSize: 10.5,
+                                              color: muted.withValues(alpha: 0.85),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 11),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.16),
-                                    borderRadius: BorderRadius.circular(11),
-                                  ),
-                                  child: Text(
-                                    '${QalbeLocaleService.t('azan_storage_used')}: ${AzanManagerService.formatBytes(AzanManagerService.totalStorageBytes)} (${toBnDigits(files.length)})',
-                                    style: qalbeBnStyle(
-                                      color: Colors.white,
-                                      fontSize: 11.2,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              if (files.isNotEmpty) ...[
-                                const SizedBox(width: 8),
-                                GestureDetector(
-                                  onTap: () async {
-                                    QalbeNativeBridge.playSound('click');
-                                    await AzanManagerService.clearAllDownloaded();
-                                    _snack(QalbeLocaleService.t('azan_clear_all'));
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.22),
-                                      borderRadius: BorderRadius.circular(11),
-                                    ),
-                                    child: Text(
-                                      QalbeLocaleService.t('clear'),
-                                      style: qalbeBnStyle(
-                                        color: const Color(0xFFFDE68A),
-                                        fontSize: 11.2,
-                                        fontWeight: FontWeight.w800,
+                                const SizedBox(height: 11),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    // Play / Pause Preview
+                                    FilledButton.icon(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: isPlaying
+                                            ? QalbePalette.violet
+                                            : QalbePalette.royalBlue,
+                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                      onPressed: () {
+                                        unawaited(AzanManagerService.preview(
+                                          track.id,
+                                          url: track.audioUrl,
+                                          title: track.displayTitle,
+                                        ));
+                                      },
+                                      icon: isLoading
+                                          ? const SizedBox(
+                                              width: 14,
+                                              height: 14,
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                                color: Colors.white,
+                                              ),
+                                            )
+                                          : Icon(
+                                              isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                              size: 17,
+                                            ),
+                                      label: Text(
+                                        isPlaying
+                                            ? QalbeLocaleService.tr('বিরতি', 'Pause')
+                                            : QalbeLocaleService.tr('শুনুন', 'Play'),
+                                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                                       ),
                                     ),
+
+                                    // Download / Progress / Delete Offline
+                                    if (dlPct != null)
+                                      OutlinedButton.icon(
+                                        onPressed: null,
+                                        icon: const SizedBox(
+                                          width: 13,
+                                          height: 13,
+                                          child: CircularProgressIndicator(strokeWidth: 2),
+                                        ),
+                                        label: Text('${toBnDigits(dlPct)}%'),
+                                      )
+                                    else if (isDl)
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: QalbePalette.emerald,
+                                          side: const BorderSide(color: QalbePalette.emerald),
+                                          visualDensity: VisualDensity.compact,
+                                        ),
+                                        onPressed: () async {
+                                          await AzanManagerService.deleteAzan(track.id);
+                                        },
+                                        icon: const Icon(Icons.offline_pin_rounded, size: 16),
+                                        label: Text(
+                                          QalbeLocaleService.tr('অফলাইন ✓', 'Offline ✓'),
+                                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                                        ),
+                                      )
+                                    else
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          visualDensity: VisualDensity.compact,
+                                        ),
+                                        onPressed: () {
+                                          unawaited(AzanManagerService.download(track));
+                                        },
+                                        icon: const Icon(Icons.download_rounded, size: 16),
+                                        label: Text(
+                                          QalbeLocaleService.tr('ডাউনলোড', 'Download'),
+                                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                                        ),
+                                      ),
+
+                                    // Set Default
+                                    if (isDef)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: QalbePalette.emerald.withValues(alpha: 0.14),
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                        child: Text(
+                                          QalbeLocaleService.tr('ডিফল্ট সক্রিয়', 'Default Active'),
+                                          style: const TextStyle(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w800,
+                                            color: QalbePalette.emerald,
+                                          ),
+                                        ),
+                                      )
+                                    else
+                                      TextButton.icon(
+                                        style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                                        onPressed: () async {
+                                          await AzanManagerService.setDefaultAzan(track.id);
+                                          await AzanManagerService.syncAllPrayerAlarms();
+                                        },
+                                        icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
+                                        label: Text(
+                                          QalbeLocaleService.tr('ডিফল্ট করুন', 'Set Default'),
+                                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
+
+                        // Storage Footer
+                        if (AzanManagerService.totalStorageBytes > 0)
+                          Container(
+                            margin: const EdgeInsets.only(top: 6),
+                            padding: const EdgeInsets.all(14),
+                            decoration: qalbeCardDecoration(isDark),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.storage_rounded, color: QalbePalette.cyan, size: 20),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    '${QalbeLocaleService.tr('অফলাইন আজান ক্যাশ', 'Offline Adhan Cache')}: ${AzanManagerService.formatBytes(AzanManagerService.totalStorageBytes)}',
+                                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: ink),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () async {
+                                    await AzanManagerService.clearAllDownloaded();
+                                  },
+                                  child: Text(
+                                    QalbeLocaleService.tr('মুছুন', 'Clear'),
+                                    style: const TextStyle(color: Colors.redAccent),
                                   ),
                                 ),
                               ],
-                            ],
+                            ),
                           ),
-                        ],
-                      ),
+                      ],
                     );
                   },
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: QalbeSegmentedBar(
-                  labels: [
-                    QalbeLocaleService.t('azan_tab_library'),
-                    QalbeLocaleService.t('azan_tab_custom'),
-                  ],
-                  selectedIndex: _tab,
-                  onChanged: (i) => setState(() => _tab = i),
-                ),
-              ),
-              const SizedBox(height: 10),
-
-              Expanded(
-                child: _tab == 0 ? _buildLibraryTab(isDark) : _buildPerPrayerTab(isDark),
-              ),
-            ],
-          ),
+                );
+              },
+            );
+          },
         );
       },
     );
   }
 
-  Widget _buildLibraryTab(bool isDark) {
-    final q = _query.trim().toLowerCase();
-    final items = q.isEmpty
-        ? kAuthenticAzanLibrary
-        : kAuthenticAzanLibrary
-            .where((a) =>
-                a.titleEn.toLowerCase().contains(q) ||
-                a.titleBn.toLowerCase().contains(q) ||
-                a.masjidEn.toLowerCase().contains(q) ||
-                a.styleTag.toLowerCase().contains(q))
-            .toList();
+  Widget _buildAudioPlayerDeck(
+    bool isDark,
+    Color ink,
+    Color muted,
+    AzanPlaybackState playback,
+  ) {
+    final activeTitle = playback.activeId.isNotEmpty
+        ? AzanManagerService.titleForId(playback.activeId)
+        : AzanManagerService.titleForId(AzanManagerService.defaultAzanId);
+    final maxMs = playback.durationMs > 0 ? playback.durationMs : 1;
+    final curMs = playback.positionMs.clamp(0, maxMs);
 
-    return ValueListenableBuilder<AzanPlaybackState>(
-      valueListenable: AzanManagerService.playbackNotifier,
-      builder: (_, pb, __) => ValueListenableBuilder<Map<String, int>>(
-        valueListenable: AzanManagerService.downloadedFilesNotifier,
-        builder: (_, downloaded, __) => ValueListenableBuilder<Map<String, int>>(
-          valueListenable: AzanManagerService.downloadProgressNotifier,
-          builder: (_, progressMap, __) => ValueListenableBuilder<int>(
-            valueListenable: AzanManagerService.configVersionNotifier,
-            builder: (_, __, ___) {
-              final hasCustom = downloaded.containsKey(AzanManagerService.customAzanId);
-              return ListView(
-                padding: const EdgeInsets.fromLTRB(16, 2, 16, 28),
-                children: [
-                  // Search Field
-                  TextField(
-                    onChanged: (v) => setState(() => _query = v),
-                    style: qalbeBnStyle(fontSize: 13.5),
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search_rounded, color: QalbePalette.royalBlue, size: 20),
-                      hintText: QalbeLocaleService.t('search_placeholder'),
-                      hintStyle: qalbeBnStyle(
-                        fontSize: 13,
-                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: isDark
+            ? const LinearGradient(
+                colors: [Color(0xFF0E2942), Color(0xFF0B3A4E)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              )
+            : const LinearGradient(
+                colors: [Color(0xFFEFF8FF), Color(0xFFE6FFFA)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  gradient: QalbePalette.primaryBtnGradient,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: const Icon(Icons.graphic_eq_rounded, color: Colors.white),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      QalbeLocaleService.t('adhan_player_title'),
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w800,
+                        color: QalbePalette.royalBlue,
                       ),
-                      filled: true,
-                      fillColor: isDark ? QalbePalette.darkCard : Colors.white,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
-                      ),
+                    ),
+                    Text(
+                      activeTitle,
+                      style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: ink),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              if (playback.isOffline)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: QalbePalette.emerald.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text(
+                    'OFFLINE',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      color: QalbePalette.emerald,
                     ),
                   ),
-                  const SizedBox(height: 10),
-
-                  // Custom Device Azan Import Card
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(14),
-                    decoration: qalbeCardDecoration(
-                      isDark,
-                      accentBorder: QalbePalette.violet.withValues(alpha: 0.35),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.11),
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          child: const Icon(Icons.audio_file_rounded, color: QalbePalette.violet),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                QalbeLocaleService.t('azan_custom_pick'),
-                                style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
-                              ),
-                              Text(
-                                hasCustom
-                                    ? '${QalbeLocaleService.t('azan_offline_ready')} (${AzanManagerService.formatBytes(downloaded[AzanManagerService.customAzanId] ?? 0)})'
-                                    : QalbeLocaleService.t('azan_custom_sub'),
-                                style: qalbeBnStyle(
-                                  fontSize: 11.2,
-                                  color: hasCustom ? QalbePalette.emerald : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (hasCustom)
-                          IconButton(
-                            onPressed: () {
-                              QalbeNativeBridge.playSound('click');
-                              unawaited(AzanManagerService.preview(AzanManagerService.customAzanId));
-                            },
-                            icon: Icon(
-                              pb.activeId == AzanManagerService.customAzanId && pb.isPlaying
-                                  ? Icons.pause_circle_filled_rounded
-                                  : Icons.play_circle_fill_rounded,
-                              color: QalbePalette.royalBlue,
-                              size: 28,
-                            ),
-                          ),
-                        ElevatedButton(
-                          onPressed: () async {
-                            QalbeNativeBridge.playSound('click');
-                            final ok = await AzanManagerService.pickCustomAzan();
-                            if (ok) {
-                              _snack(QalbeLocaleService.t('azan_custom_active'));
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: QalbePalette.violet,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-                          ),
-                          child: Text(
-                            hasCustom ? QalbeLocaleService.t('azan_default_badge') : '+',
-                            style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // 10 Authentic Muezzin Cards
-                  ...items.map((track) {
-                    final isCurrent = pb.activeId == track.id;
-                    final isPlaying = isCurrent && pb.isPlaying;
-                    final isLoading = isCurrent && pb.isLoading;
-                    final isDefault = AzanManagerService.defaultAzanId == track.id;
-                    final isOffline = downloaded.containsKey(track.id);
-                    final dlPct = progressMap[track.id];
-                    final sizeLabel = isOffline
-                        ? AzanManagerService.formatBytes(downloaded[track.id] ?? 0)
-                        : track.approxSize;
-
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 11),
-                      padding: const EdgeInsets.all(14),
-                      decoration: qalbeCardDecoration(
-                        isDark,
-                        accentBorder: (isPlaying || isDefault)
-                            ? QalbePalette.royalBlue.withValues(alpha: 0.55)
-                            : null,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                width: 44,
-                                height: 44,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.20 : 0.09),
-                                  borderRadius: BorderRadius.circular(13),
-                                ),
-                                child: Text(track.flag, style: const TextStyle(fontSize: 22)),
-                              ),
-                              const SizedBox(width: 11),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      track.displayTitle,
-                                      style: qalbeBnStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                    Text(
-                                      track.titleAr,
-                                      textDirection: TextDirection.rtl,
-                                      style: qalbeArabicStyle(
-                                        fontSize: 13.5,
-                                        height: 1.5,
-                                        color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${track.displayMasjid} · $sizeLabel',
-                                      style: qalbeBnStyle(
-                                        fontSize: 11.2,
-                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: (isOffline ? QalbePalette.emerald : QalbePalette.cyan)
-                                      .withValues(alpha: isDark ? 0.22 : 0.11),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  isOffline ? QalbeLocaleService.t('azan_offline_ready') : track.styleTag,
-                                  style: qalbeBnStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    color: isOffline ? QalbePalette.emerald : QalbePalette.cyan,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-
-                          if (dlPct != null) ...[
-                            const SizedBox(height: 10),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(99),
-                              child: LinearProgressIndicator(
-                                value: (dlPct / 100.0).clamp(0.02, 1.0),
-                                minHeight: 6,
-                                backgroundColor: QalbePalette.royalBlue.withValues(alpha: 0.14),
-                                valueColor: const AlwaysStoppedAnimation(QalbePalette.royalBlue),
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${QalbeLocaleService.t('azan_downloading')} ${toBnDigits(dlPct)}%',
-                              style: qalbeBnStyle(fontSize: 10.8, color: QalbePalette.royalBlue, fontWeight: FontWeight.w700),
-                            ),
-                          ],
-
-                          const SizedBox(height: 11),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              // Preview / Pause
-                              InkWell(
-                                borderRadius: BorderRadius.circular(11),
-                                onTap: () {
-                                  QalbeNativeBridge.playSound('click');
-                                  unawaited(AzanManagerService.preview(track.id, url: track.audioUrl));
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    gradient: isPlaying ? QalbePalette.emeraldGradient : QalbePalette.primaryBtnGradient,
-                                    borderRadius: BorderRadius.circular(11),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      if (isLoading)
-                                        const SizedBox(
-                                          width: 14,
-                                          height: 14,
-                                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                                        )
-                                      else
-                                        Icon(
-                                          isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                                          color: Colors.white,
-                                          size: 16,
-                                        ),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        isPlaying ? QalbeLocaleService.t('azan_playing') : QalbeLocaleService.t('azan_preview'),
-                                        style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w800),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-
-                              // Download or Delete
-                              if (!isOffline)
-                                InkWell(
-                                  borderRadius: BorderRadius.circular(11),
-                                  onTap: dlPct != null
-                                      ? null
-                                      : () async {
-                                          QalbeNativeBridge.playSound('click');
-                                          await AzanManagerService.download(track);
-                                        },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                                    decoration: BoxDecoration(
-                                      color: QalbePalette.cyan.withValues(alpha: isDark ? 0.20 : 0.10),
-                                      borderRadius: BorderRadius.circular(11),
-                                      border: Border.all(color: QalbePalette.cyan.withValues(alpha: 0.35)),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(Icons.download_rounded, size: 15, color: QalbePalette.cyan),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          QalbeLocaleService.t('azan_download'),
-                                          style: qalbeBnStyle(color: QalbePalette.cyan, fontSize: 11.5, fontWeight: FontWeight.w800),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                              else
-                                InkWell(
-                                  borderRadius: BorderRadius.circular(11),
-                                  onTap: () async {
-                                    QalbeNativeBridge.playSound('click');
-                                    await AzanManagerService.deleteAzan(track.id);
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFDC2626).withValues(alpha: 0.10),
-                                      borderRadius: BorderRadius.circular(11),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(Icons.delete_outline_rounded, size: 15, color: Color(0xFFDC2626)),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          QalbeLocaleService.t('azan_delete'),
-                                          style: qalbeBnStyle(color: const Color(0xFFDC2626), fontSize: 11.5, fontWeight: FontWeight.w800),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-
-                              // Set Default
-                              InkWell(
-                                borderRadius: BorderRadius.circular(11),
-                                onTap: () async {
-                                  QalbeNativeBridge.playSound('toggle');
-                                  await AzanManagerService.setDefaultAzan(track.id);
-                                  _snack('${track.displayTitle} · ${QalbeLocaleService.t('azan_default_badge')}');
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    color: isDefault
-                                        ? QalbePalette.emerald.withValues(alpha: isDark ? 0.24 : 0.13)
-                                        : QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.08),
-                                    borderRadius: BorderRadius.circular(11),
-                                    border: Border.all(
-                                      color: (isDefault ? QalbePalette.emerald : QalbePalette.royalBlue)
-                                          .withValues(alpha: 0.35),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        isDefault ? Icons.check_circle_rounded : Icons.star_outline_rounded,
-                                        size: 15,
-                                        color: isDefault ? QalbePalette.emerald : QalbePalette.royalBlue,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        isDefault
-                                            ? QalbeLocaleService.t('azan_default_badge')
-                                            : QalbeLocaleService.t('azan_set_default'),
-                                        style: qalbeBnStyle(
-                                          color: isDefault ? QalbePalette.emerald : QalbePalette.royalBlue,
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w800,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
-
-                  // Attribution Notice
-                  Container(
-                    padding: const EdgeInsets.all(13),
-                    decoration: BoxDecoration(
-                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.06),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      QalbeLocaleService.t('azan_attribution_note'),
-                      style: qalbeBnStyle(
-                        fontSize: 11.4,
-                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
+                ),
+            ],
           ),
-        ),
+          const SizedBox(height: 8),
+
+          // Interactive Seek Progress Bar
+          SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: 4,
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+            ),
+            child: Slider(
+              value: curMs.toDouble(),
+              min: 0,
+              max: maxMs.toDouble(),
+              activeColor: QalbePalette.royalBlue,
+              inactiveColor: QalbePalette.royalBlue.withValues(alpha: 0.2),
+              onChanged: playback.durationMs > 0
+                  ? (v) => unawaited(AzanManagerService.seekTo(v.round()))
+                  : null,
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                AzanManagerService.formatDuration(playback.positionMs),
+                style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w700),
+              ),
+              Text(
+                QalbeLocaleService.t('adhan_player_lockscreen'),
+                style: TextStyle(fontSize: 10.5, color: QalbePalette.cyan, fontWeight: FontWeight.w700),
+              ),
+              Text(
+                AzanManagerService.formatDuration(playback.durationMs),
+                style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+
+          // Playback Transport Controls + Repeat
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ValueListenableBuilder<bool>(
+                valueListenable: AzanManagerService.loopingNotifier,
+                builder: (_, loop, __) => IconButton(
+                  tooltip: QalbeLocaleService.t('adhan_player_repeat'),
+                  icon: Icon(
+                    Icons.repeat_rounded,
+                    color: loop ? QalbePalette.violet : muted,
+                  ),
+                  onPressed: () => unawaited(AzanManagerService.setLooping(!loop)),
+                ),
+              ),
+              const SizedBox(width: 10),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: QalbePalette.royalBlue,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                ),
+                onPressed: () {
+                  final targetId = playback.activeId.isNotEmpty
+                      ? playback.activeId
+                      : AzanManagerService.defaultAzanId;
+                  unawaited(AzanManagerService.preview(targetId));
+                },
+                icon: Icon(
+                  playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                ),
+                label: Text(
+                  playback.isPlaying
+                      ? QalbeLocaleService.tr('বিরতি', 'Pause')
+                      : QalbeLocaleService.tr('চালান', 'Play'),
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+              const SizedBox(width: 10),
+              IconButton.filledTonal(
+                tooltip: QalbeLocaleService.tr('বন্ধ', 'Stop'),
+                onPressed: playback.hasActiveTrack
+                    ? () => unawaited(AzanManagerService.stop())
+                    : null,
+                icon: const Icon(Icons.stop_rounded),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+
+          // Volume Slider
+          ValueListenableBuilder<double>(
+            valueListenable: AzanManagerService.volumeNotifier,
+            builder: (_, vol, __) => Row(
+              children: [
+                Icon(
+                  vol == 0 ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                  size: 18,
+                  color: QalbePalette.royalBlue,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  QalbeLocaleService.t('adhan_player_volume'),
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: muted),
+                ),
+                Expanded(
+                  child: Slider(
+                    value: vol,
+                    min: 0.0,
+                    max: 1.0,
+                    activeColor: QalbePalette.cyan,
+                    onChanged: (v) => unawaited(AzanManagerService.setVolume(v)),
+                  ),
+                ),
+                Text(
+                  '${toBnDigits((vol * 100).round())}%',
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: ink),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildPerPrayerTab(bool isDark) {
-    final icons = {
-      'fajr': Icons.wb_twilight_rounded,
-      'dhuhr': Icons.wb_sunny_rounded,
-      'asr': Icons.sunny_snowing,
-      'maghrib': Icons.nights_stay_outlined,
-      'isha': Icons.dark_mode_rounded,
-    };
-    final colors = {
-      'fajr': QalbePalette.cyan,
-      'dhuhr': QalbePalette.gold,
-      'asr': QalbePalette.royalBlue,
-      'maghrib': QalbePalette.violet,
-      'isha': QalbePalette.emerald,
-    };
-
-    return ValueListenableBuilder<int>(
-      valueListenable: AzanManagerService.configVersionNotifier,
-      builder: (_, __, ___) => ValueListenableBuilder<AzanPlaybackState>(
-        valueListenable: AzanManagerService.playbackNotifier,
-        builder: (_, pb, __) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
-          children: [
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(13),
-              decoration: BoxDecoration(
-                color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.07),
-                borderRadius: BorderRadius.circular(14),
+  Widget _buildCustomAudioCard(
+    bool isDark,
+    Color ink,
+    Color muted,
+    AzanPlaybackState playback,
+    Map<String, int> downloaded,
+  ) {
+    final hasCustom = downloaded.containsKey(AzanManagerService.customAzanId);
+    final isPlaying = playback.activeId == AzanManagerService.customAzanId && playback.isPlaying;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: qalbeCardDecoration(
+        isDark,
+        accentBorder: QalbePalette.violet.withValues(alpha: 0.3),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              gradient: QalbePalette.violetBtnGradient,
+              borderRadius: BorderRadius.circular(13),
+            ),
+            child: const Icon(Icons.library_music_rounded, color: Colors.white),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  QalbeLocaleService.tr('নিজস্ব অনুমোদিত আজান অডিও', 'Import Authorized Custom Adhan'),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: ink),
+                ),
+                Text(
+                  hasCustom
+                      ? QalbeLocaleService.tr('কাস্টম অডিও সংরক্ষিত (অফলাইন)', 'Custom audio saved offline')
+                      : QalbeLocaleService.tr('ফোন থেকে MP3/M4A আজান যুক্ত করুন', 'Select MP3/M4A audio from your device'),
+                  style: TextStyle(fontSize: 11.5, color: muted),
+                ),
+              ],
+            ),
+          ),
+          if (hasCustom)
+            IconButton(
+              icon: Icon(
+                isPlaying ? Icons.pause_circle_filled_rounded : Icons.play_circle_filled_rounded,
+                color: QalbePalette.violet,
+                size: 30,
               ),
-              child: Row(
+              onPressed: () {
+                unawaited(AzanManagerService.preview(
+                  AzanManagerService.customAzanId,
+                  title: QalbeLocaleService.t('azan_custom_active'),
+                ));
+              },
+            ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: QalbePalette.violet,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              visualDensity: VisualDensity.compact,
+            ),
+            onPressed: () async {
+              final ok = await AzanManagerService.pickCustomAzan();
+              if (ok && mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(QalbeLocaleService.tr(
+                      'কাস্টম আজান সফলভাবে যুক্ত হয়েছে!',
+                      'Custom Adhan audio imported!',
+                    )),
+                  ),
+                );
+              }
+            },
+            child: Text(
+              QalbeLocaleService.tr('যুক্ত করুন', 'Import'),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ===================== TAB 2: SMART PRAYER TIMES =====================
+  Widget _buildPrayerTimesTab(bool isDark, Color ink, Color muted) {
+    return ValueListenableBuilder<int>(
+      valueListenable: GlobalPrayerService.notifier,
+      builder: (context, _, __) {
+        final cityNow = GlobalPrayerService.cityNow(_now);
+        final sched = computeFullDaySchedule(cityNow);
+        final next = computeNextPrayer(_now);
+        final hijri = computeHijriDateBn(cityNow);
+        final city = GlobalPrayerService.currentCity;
+
+        final rows = <({String key, String label, String time, IconData icon, bool highlight})>[
+          (
+            key: 'sehri',
+            label: QalbeLocaleService.t('sehri_end'),
+            time: sched.sehriEnd.formatted12hBn,
+            icon: Icons.nightlight_round,
+            highlight: false,
+          ),
+          (
+            key: 'fajr',
+            label: sched.fajr.localizedName,
+            time: sched.fajr.formatted12hBn,
+            icon: Icons.wb_twilight_rounded,
+            highlight: next.key == 'fajr',
+          ),
+          (
+            key: 'sunrise',
+            label: QalbeLocaleService.t('sunrise'),
+            time: sched.sunrise.formatted12hBn,
+            icon: Icons.wb_sunny_outlined,
+            highlight: false,
+          ),
+          (
+            key: 'dhuhr',
+            label: sched.dhuhr.localizedName,
+            time: sched.dhuhr.formatted12hBn,
+            icon: Icons.wb_sunny_rounded,
+            highlight: next.key == 'dhuhr',
+          ),
+          (
+            key: 'asr',
+            label: sched.asr.localizedName,
+            time: sched.asr.formatted12hBn,
+            icon: Icons.sunny_snowing,
+            highlight: next.key == 'asr',
+          ),
+          (
+            key: 'maghrib',
+            label: sched.maghrib.localizedName,
+            time: sched.maghrib.formatted12hBn,
+            icon: Icons.nights_stay_outlined,
+            highlight: next.key == 'maghrib',
+          ),
+          (
+            key: 'isha',
+            label: sched.isha.localizedName,
+            time: sched.isha.formatted12hBn,
+            icon: Icons.bedtime_rounded,
+            highlight: next.key == 'isha',
+          ),
+        ];
+
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+          physics: const BouncingScrollPhysics(),
+          children: [
+            // Live Countdown + Location + Timezone Card
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: QalbePalette.sapphireGradient,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.tune_rounded, color: QalbePalette.royalBlue, size: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      QalbeLocaleService.t('azan_per_prayer_hint'),
-                      style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700),
+                  Row(
+                    children: [
+                      const Icon(Icons.public_rounded, color: Colors.white, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${city.displayLabelBn} • ${city.utcLabel}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13.5,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    hijri,
+                    style: const TextStyle(
+                      color: Color(0xFFE0F2FE),
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
                     ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            QalbeLocaleService.t('next_prayer'),
+                            style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 11.5),
+                          ),
+                          Text(
+                            '${next.localizedName} (${next.timeStr})',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Text(
+                          _formatCountdown(next.remaining),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            fontFeatures: [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: QalbePalette.deepSapphire,
+                          ),
+                          onPressed: _detectingLoc ? null : _handleDetectLocation,
+                          icon: _detectingLoc
+                              ? const SizedBox(
+                                  width: 15,
+                                  height: 15,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : const Icon(Icons.my_location_rounded, size: 17),
+                          label: Text(
+                            QalbeLocaleService.t('adhan_detect_location'),
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white70),
+                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
+                            );
+                          },
+                          icon: const Icon(Icons.location_city_rounded, size: 17),
+                          label: Text(
+                            QalbeLocaleService.t('adhan_manual_city'),
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-            ...AzanManagerService.prayerKeys.map((pk) {
-              final assignedId = AzanManagerService.perPrayerAzan[pk] ?? AzanManagerService.defaultAzanId;
-              final enabled = AzanManagerService.perPrayerEnabled[pk] ?? true;
-              final c = colors[pk] ?? QalbePalette.royalBlue;
-              final isPlayingThis = pb.activeId == assignedId && pb.isPlaying;
-              final offline = AzanManagerService.isDownloaded(assignedId);
+
+            const SizedBox(height: 14),
+
+            // 5 Daily Prayers + Sehri + Sunrise Card
+            Container(
+              decoration: qalbeCardDecoration(isDark),
+              child: Column(
+                children: rows.map((r) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: r.highlight
+                          ? QalbePalette.royalBlue.withValues(alpha: isDark ? 0.22 : 0.1)
+                          : Colors.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                          width: 0.7,
+                        ),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          r.icon,
+                          size: 20,
+                          color: r.highlight ? QalbePalette.royalBlue : muted,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            r.label,
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              fontWeight: r.highlight ? FontWeight.w900 : FontWeight.w700,
+                              color: r.highlight ? QalbePalette.royalBlue : ink,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          r.time,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: r.highlight ? QalbePalette.royalBlue : ink,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            // Calculation Method + Hanafi/Shafi'i Asr + Hijri Adjustment Card
+            Container(
+              padding: const EdgeInsets.all(15),
+              decoration: qalbeCardDecoration(isDark),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    QalbeLocaleService.t('adhan_asr_madhhab'),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: ink),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: Text(QalbeLocaleService.t('adhan_hanafi')),
+                        selected: GlobalPrayerService.hanafiAsr,
+                        onSelected: (_) async {
+                          await GlobalPrayerService.setHanafiAsr(true);
+                          await AzanManagerService.syncAllPrayerAlarms();
+                        },
+                      ),
+                      ChoiceChip(
+                        label: Text(QalbeLocaleService.t('adhan_shafii')),
+                        selected: !GlobalPrayerService.hanafiAsr,
+                        onSelected: (_) async {
+                          await GlobalPrayerService.setHanafiAsr(false);
+                          await AzanManagerService.syncAllPrayerAlarms();
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    QalbeLocaleService.t('adhan_calc_method'),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: ink),
+                  ),
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField<PrayerCalcMethod>(
+                    value: GlobalPrayerService.method,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      isDense: true,
+                    ),
+                    items: PrayerCalcMethod.values
+                        .map((m) => DropdownMenuItem(
+                              value: m,
+                              child: Text(
+                                GlobalPrayerService.localizedMethodName(m),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 13),
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (m) async {
+                      if (m == null) return;
+                      await GlobalPrayerService.setMethod(m);
+                      await AzanManagerService.syncAllPrayerAlarms();
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${QalbeLocaleService.t('adhan_hijri_adjust')} (${GlobalPrayerService.hijriDayOffset >= 0 ? '+' : ''}${toBnDigits(GlobalPrayerService.hijriDayOffset)})',
+                          style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: ink),
+                        ),
+                      ),
+                      IconButton.outlined(
+                        visualDensity: VisualDensity.compact,
+                        onPressed: GlobalPrayerService.hijriDayOffset > -2
+                            ? () => GlobalPrayerService.setHijriOffset(GlobalPrayerService.hijriDayOffset - 1)
+                            : null,
+                        icon: const Icon(Icons.remove_rounded, size: 18),
+                      ),
+                      const SizedBox(width: 6),
+                      IconButton.outlined(
+                        visualDensity: VisualDensity.compact,
+                        onPressed: GlobalPrayerService.hijriDayOffset < 2
+                            ? () => GlobalPrayerService.setHijriOffset(GlobalPrayerService.hijriDayOffset + 1)
+                            : null,
+                        icon: const Icon(Icons.add_rounded, size: 18),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // ===================== TAB 3: SMART ADHAN NOTIFICATIONS & RELIABILITY =====================
+  Widget _buildSmartAlertsTab(bool isDark, Color ink, Color muted) {
+    return ValueListenableBuilder<int>(
+      valueListenable: AzanManagerService.configVersionNotifier,
+      builder: (context, _, __) {
+        final voiceIds = <String>[
+          ...kAuthenticAzanLibrary.map((e) => e.id),
+          if (AzanManagerService.isDownloaded(AzanManagerService.customAzanId))
+            AzanManagerService.customAzanId,
+        ];
+
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+          physics: const BouncingScrollPhysics(),
+          children: [
+            // Pre-Prayer Reminder Selector
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: qalbeCardDecoration(isDark),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    QalbeLocaleService.t('adhan_pre_prayer_label'),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: ink),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [0, 5, 10, 15, 30].map((min) {
+                      return ChoiceChip(
+                        label: Text(
+                          min == 0
+                              ? QalbeLocaleService.t('adhan_pre_off')
+                              : '${toBnDigits(min)} ${QalbeLocaleService.t('adhan_min_before')}',
+                        ),
+                        selected: AzanManagerService.prePrayerMinutes == min,
+                        onSelected: (_) async {
+                          await AzanManagerService.setPrePrayerMinutes(min);
+                          await AzanManagerService.syncAllPrayerAlarms();
+                          await _refreshReliability();
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // Per-Prayer Alert Cards (Fajr, Dhuhr, Asr, Maghrib, Isha)
+            ...AzanManagerService.prayerKeys.map((pKey) {
+              final enabled = AzanManagerService.perPrayerEnabled[pKey] ?? true;
+              final mode = AzanManagerService.perPrayerMode[pKey] ?? 'full_azan';
+              final voiceId = AzanManagerService.perPrayerAzan[pKey] ?? AzanManagerService.defaultAzanId;
+              final safeVoiceId = voiceIds.contains(voiceId) ? voiceId : voiceIds.first;
 
               return Container(
                 margin: const EdgeInsets.only(bottom: 11),
                 padding: const EdgeInsets.all(14),
-                decoration: qalbeCardDecoration(isDark),
+                decoration: qalbeCardDecoration(
+                  isDark,
+                  accentBorder: enabled ? QalbePalette.royalBlue.withValues(alpha: 0.25) : null,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
                         Container(
-                          width: 40,
-                          height: 40,
+                          width: 36,
+                          height: 36,
                           decoration: BoxDecoration(
-                            color: c.withValues(alpha: isDark ? 0.22 : 0.11),
-                            borderRadius: BorderRadius.circular(12),
+                            color: (enabled ? QalbePalette.royalBlue : muted).withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(icons[pk] ?? Icons.mosque_rounded, color: c, size: 20),
+                          child: Icon(
+                            enabled ? Icons.notifications_active_rounded : Icons.notifications_off_outlined,
+                            color: enabled ? QalbePalette.royalBlue : muted,
+                            size: 19,
+                          ),
                         ),
-                        const SizedBox(width: 11),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                QalbeLocaleService.prayerName(pk),
-                                style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
-                              ),
-                              Text(
-                                QalbeLocaleService.t('azan_notif_enabled'),
-                                style: qalbeBnStyle(
-                                  fontSize: 11.2,
-                                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                ),
-                              ),
-                            ],
+                          child: Text(
+                            QalbeLocaleService.prayerName(pKey),
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: ink),
                           ),
                         ),
                         Switch(
                           value: enabled,
-                          activeThumbColor: QalbePalette.emerald,
-                          onChanged: (v) {
-                            QalbeNativeBridge.playSound('toggle');
-                            unawaited(AzanManagerService.setPrayerAzanEnabled(pk, v));
+                          activeColor: QalbePalette.emerald,
+                          onChanged: (v) async {
+                            await AzanManagerService.setPrayerAzanEnabled(pKey, v);
+                            await AzanManagerService.syncAllPrayerAlarms();
+                            await _refreshReliability();
                           },
                         ),
                       ],
                     ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(12),
-                            onTap: () => _showPrayerAssignSheet(pk),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                              decoration: BoxDecoration(
-                                color: isDark ? const Color(0xFF0A1B2A) : const Color(0xFFF3F8FC),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                    if (enabled) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        QalbeLocaleService.t('adhan_mode_label'),
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: muted),
+                      ),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: AzanManagerService.alertModes.map((m) {
+                          return ChoiceChip(
+                            visualDensity: VisualDensity.compact,
+                            label: Text(
+                              AzanManagerService.modeLabel(m),
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            selected: mode == m,
+                            onSelected: (_) async {
+                              await AzanManagerService.setPrayerMode(pKey, m);
+                              await AzanManagerService.syncAllPrayerAlarms();
+                              await _refreshReliability();
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      if (mode == 'full_azan' || mode == 'short_azan') ...[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: DropdownButtonFormField<String>(
+                                value: safeVoiceId,
+                                isExpanded: true,
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                                 ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      AzanManagerService.titleForId(assignedId),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                                  if (offline)
-                                    const Padding(
-                                      padding: EdgeInsets.only(right: 6),
-                                      child: Icon(Icons.offline_pin_rounded, size: 15, color: QalbePalette.emerald),
-                                    ),
-                                  const Icon(Icons.keyboard_arrow_down_rounded, size: 18),
-                                ],
+                                items: voiceIds
+                                    .map((id) => DropdownMenuItem(
+                                          value: id,
+                                          child: Text(
+                                            AzanManagerService.titleForId(id),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(fontSize: 12.5),
+                                          ),
+                                        ))
+                                    .toList(),
+                                onChanged: (val) async {
+                                  if (val == null) return;
+                                  await AzanManagerService.setPrayerAzan(pKey, val);
+                                  await AzanManagerService.syncAllPrayerAlarms();
+                                },
                               ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton.filledTonal(
-                          onPressed: () {
-                            QalbeNativeBridge.playSound('click');
-                            unawaited(AzanManagerService.preview(assignedId));
-                          },
-                          style: IconButton.styleFrom(
-                            backgroundColor: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.12),
-                          ),
-                          icon: Icon(
-                            isPlayingThis ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                            color: QalbePalette.royalBlue,
-                          ),
+                            const SizedBox(width: 6),
+                            IconButton.filledTonal(
+                              onPressed: () => unawaited(AzanManagerService.preview(safeVoiceId)),
+                              icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                            ),
+                          ],
                         ),
                       ],
-                    ),
+                    ],
                   ],
                 ),
               );
             }),
+
+            // Sync All Alarms CTA
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: QalbePalette.royalBlue,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+              onPressed: () async {
+                final count = await AzanManagerService.syncAllPrayerAlarms();
+                await _refreshReliability();
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('${QalbeLocaleService.t('adhan_alarms_synced')} (${toBnDigits(count)})'),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.sync_rounded),
+              label: Text(
+                QalbeLocaleService.t('adhan_sync_alarms_btn'),
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Android 12-16 Battery Optimization & Notification Permission Reliability Card
+            Container(
+              padding: const EdgeInsets.all(15),
+              decoration: qalbeCardDecoration(
+                isDark,
+                accentBorder: QalbePalette.cyan.withValues(alpha: 0.35),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.health_and_safety_rounded, color: QalbePalette.cyan, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          QalbeLocaleService.t('adhan_reliability_title'),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    QalbeLocaleService.t('adhan_reliability_desc'),
+                    style: TextStyle(fontSize: 12, color: muted, height: 1.4),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _MiniStatusPill(
+                        ok: _reliability['notificationsEnabled'] != false,
+                        text: _reliability['notificationsEnabled'] != false
+                            ? QalbeLocaleService.t('adhan_notif_perm_ok')
+                            : QalbeLocaleService.t('adhan_notif_perm_off'),
+                      ),
+                      _MiniStatusPill(
+                        ok: _reliability['ignoringBatteryOpt'] == true,
+                        text: _reliability['ignoringBatteryOpt'] == true
+                            ? QalbeLocaleService.t('adhan_battery_ok')
+                            : QalbeLocaleService.t('adhan_battery_restricted'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            await QalbeNativeBridge.openBatteryOptimizationSettings();
+                          },
+                          icon: const Icon(Icons.battery_saver_rounded, size: 17),
+                          label: Text(
+                            QalbeLocaleService.t('adhan_open_battery_btn'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            await QalbeNativeBridge.openAppNotificationSettings();
+                          },
+                          icon: const Icon(Icons.notifications_outlined, size: 17),
+                          label: Text(
+                            QalbeLocaleService.t('adhan_open_notif_btn'),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ],
-        ),
+        );
+      },
+    );
+  }
+}
+
+class _HeaderBadge extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _HeaderBadge({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13.5, color: Colors.white),
+          const SizedBox(width: 5),
+          Text(
+            text,
+            style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniStatusPill extends StatelessWidget {
+  final bool ok;
+  final String text;
+  const _MiniStatusPill({required this.ok, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = ok ? QalbePalette.emerald : QalbePalette.gold;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: c.withValues(alpha: 0.35)),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c),
       ),
     );
   }

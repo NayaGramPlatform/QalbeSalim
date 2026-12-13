@@ -207,6 +207,8 @@ class QalbeNativeBridge {
     String route = 'reminder_detail',
     String? azanPath,
     String? channelId,
+    String mode = 'full_azan',
+    int dayOfWeek = 0,
   }) async {
     try {
       final res = await _channel.invokeMethod<bool>('scheduleDailyReminder', {
@@ -218,7 +220,54 @@ class QalbeNativeBridge {
         'route': route,
         if (azanPath != null && azanPath.isNotEmpty) 'azanPath': azanPath,
         if (channelId != null && channelId.isNotEmpty) 'channelId': channelId,
+        'mode': mode,
+        'dayOfWeek': dayOfWeek,
       });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<Map<String, dynamic>> detectCoarseLocation() async {
+    try {
+      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('detectCoarseLocation');
+      if (res != null) {
+        return res.map((k, v) => MapEntry(k.toString(), v));
+      }
+    } catch (_) {}
+    return {'granted': false, 'found': false, 'requested': false};
+  }
+
+  static Future<Map<String, dynamic>> getDeviceReliabilityInfo() async {
+    try {
+      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('getDeviceReliabilityInfo');
+      if (res != null) {
+        return res.map((k, v) => MapEntry(k.toString(), v));
+      }
+    } catch (_) {}
+    return {
+      'sdkInt': 0,
+      'manufacturer': 'Android',
+      'model': 'Device',
+      'notificationsEnabled': true,
+      'ignoringBatteryOpt': false,
+      'activeAlarms': 0,
+    };
+  }
+
+  static Future<bool> openBatteryOptimizationSettings() async {
+    try {
+      final res = await _channel.invokeMethod<bool>('openBatteryOptimizationSettings');
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> openAppNotificationSettings() async {
+    try {
+      final res = await _channel.invokeMethod<bool>('openAppNotificationSettings');
       return res ?? false;
     } catch (_) {
       return false;

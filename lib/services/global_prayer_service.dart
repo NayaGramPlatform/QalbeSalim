@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'locale_service.dart';
 import 'native_bridge.dart';
@@ -275,5 +276,85 @@ class GlobalPrayerService {
     notifier.value++;
     final p = await QalbeNativeBridge.getPrefs();
     await p.setBool('qalbe_dst_enabled', enabled);
+  }
+
+  /// Localized label for calculation method (prevents Bengali leakage in non-Bengali languages).
+  static String localizedMethodName(PrayerCalcMethod m) {
+    if (QalbeLocaleService.isBengali) {
+      return kPrayerMethodSpecs[m]?.nameBn ?? '';
+    }
+    switch (m) {
+      case PrayerCalcMethod.karachi:
+        return 'University of Islamic Sciences, Karachi (18° / 18°)';
+      case PrayerCalcMethod.mwl:
+        return 'Muslim World League — MWL (18° / 17°)';
+      case PrayerCalcMethod.ummAlQura:
+        return 'Umm al-Qura University, Makkah (18.5° / 90m)';
+      case PrayerCalcMethod.isna:
+        return 'ISNA — North America (15° / 15°)';
+      case PrayerCalcMethod.egypt:
+        return 'Egyptian General Authority of Survey (19.5° / 17.5°)';
+    }
+  }
+
+  static String localizedMethodShort(PrayerCalcMethod m) {
+    if (QalbeLocaleService.isBengali) {
+      return kPrayerMethodSpecs[m]?.shortBn ?? '';
+    }
+    switch (m) {
+      case PrayerCalcMethod.karachi:
+        return 'Karachi (18°/18°)';
+      case PrayerCalcMethod.mwl:
+        return 'MWL (18°/17°)';
+      case PrayerCalcMethod.ummAlQura:
+        return 'Umm al-Qura';
+      case PrayerCalcMethod.isna:
+        return 'ISNA (15°/15°)';
+      case PrayerCalcMethod.egypt:
+        return 'Egypt (19.5°/17.5°)';
+    }
+  }
+
+  /// Pure Haversine nearest-city finder from GPS/network coordinates.
+  static WorldPrayerCity nearestCityForCoordinates(double lat, double lon) {
+    WorldPrayerCity best = kWorldPrayerCities.first;
+    double bestDist = double.infinity;
+    const double r = 6371.0;
+    for (final c in kWorldPrayerCities) {
+      final dLat = (c.lat - lat) * math.pi / 180.0;
+      final dLon = (c.lon - lon) * math.pi / 180.0;
+      final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+          math.cos(lat * math.pi / 180.0) *
+              math.cos(c.lat * math.pi / 180.0) *
+              math.sin(dLon / 2) *
+              math.sin(dLon / 2);
+      final dist = 2 * r * math.atan2(math.sqrt(a), math.sqrt((1 - a).clamp(0.0, 1.0)));
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = c;
+      }
+    }
+    return best;
+  }
+
+  /// Zero-permission fallback: matches device's current UTC offset to the best city.
+  static WorldPrayerCity detectCityByDeviceTimezone([DateTime? now]) {
+    final offsetHours = (now ?? DateTime.now()).timeZoneOffset.inMinutes / 60.0;
+    WorldPrayerCity best = kWorldPrayerCities.first;
+    double bestDiff = double.infinity;
+    for (final c in kWorldPrayerCities) {
+      final diff = (c.utcOffsetHours - offsetHours).abs();
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = c;
+      }
+    }
+    return best;
+  }
+
+  static Future<WorldPrayerCity> selectNearestByCoordinates(double lat, double lon) async {
+    final city = nearestCityForCoordinates(lat, lon);
+    await selectCity(city, autoMethod: true);
+    return city;
   }
 }

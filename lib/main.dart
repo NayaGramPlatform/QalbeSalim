@@ -16,6 +16,7 @@ import 'services/global_prayer_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
 import 'services/azan_manager_service.dart';
+import 'services/reminder_manager_service.dart';
 import 'services/quran_audio_service.dart';
 import 'services/tajweed_engine.dart';
 import 'theme/qalbe_theme.dart';
@@ -112,6 +113,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await QalbePlatformPrefs.init();
     await QuranAudioService.init();
     await AzanManagerService.init();
+    await ReminderManagerService.init();
     QalbeLocaleService.langNotifier.addListener(_syncHomeWidget);
     GlobalPrayerService.notifier.addListener(_syncHomeWidget);
     unawaited(_syncHomeWidget());
