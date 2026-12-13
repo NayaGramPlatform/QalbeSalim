@@ -5,6 +5,7 @@ import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/quran_114_service.dart';
 import '../services/quran_audio_service.dart';
+import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 
@@ -910,32 +911,202 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                         ),
                       ],
 
-                      // 2. Current Ayah Text Card (Original Arabic + Zero-Leftover Translation)
+                      // 2. Synchronized Ayah Spotlight Card (Animated Audio Wave + Color-Coded Tajweed + Tap Rule Explanation)
                       if (ayah != null) ...[
                         const SizedBox(height: 12),
-                        Container(
-                          padding: const EdgeInsets.all(15),
-                          decoration: qalbeCardDecoration(isDark),
+                        AnimatedContainer(
+                          duration: Duration(milliseconds: QalbePlatformPrefs.reduceMotion ? 0 : 240),
+                          padding: const EdgeInsets.all(16),
+                          decoration: qalbeCardDecoration(
+                            isDark,
+                            accentBorder: isPlaying
+                                ? QalbePalette.royalBlue.withValues(alpha: 0.65)
+                                : null,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                ayah.arabic,
-                                textAlign: TextAlign.right,
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.10),
+                                      borderRadius: BorderRadius.circular(9),
+                                    ),
+                                    child: Text(
+                                      '${QalbeLocaleService.t('audio_now_reciting')} · ${QalbeLocaleService.t('ayah_label')} ${toBnDigits(ayah.number)}',
+                                      style: qalbeBnStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w800,
+                                        color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                      ),
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  _AudioWaveBars(active: isPlaying && !QalbePlatformPrefs.reduceMotion),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                              Directionality(
                                 textDirection: TextDirection.rtl,
-                                style: qalbeArabicStyle(
-                                  fontSize: 23,
-                                  height: 1.9,
-                                  color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                                child: RichText(
+                                  textAlign: TextAlign.right,
+                                  text: buildTajweedTextSpan(
+                                    arabic: ayah.arabic,
+                                    baseStyle: qalbeArabicStyle(
+                                      fontSize: QalbeReadingPrefs.arabicSize,
+                                      height: 1.95,
+                                      color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                                    ),
+                                    enabled: QalbeReadingPrefs.tajweedEnabled,
+                                    isDark: isDark,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 10),
                               Text(
                                 QalbeLocaleService.isBengali ? ayah.meaningBn : ayah.meaningEn,
                                 style: qalbeBnStyle(
-                                  fontSize: 13,
-                                  height: 1.5,
+                                  fontSize: QalbeReadingPrefs.bodySize,
+                                  height: 1.52,
+                                  color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              // Interactive Tajweed Rules Bar (Tap any rule for explanation)
+                              Text(
+                                QalbeLocaleService.t('audio_tap_tajweed'),
+                                style: qalbeBnStyle(
+                                  fontSize: 10.6,
+                                  fontWeight: FontWeight.w700,
                                   color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 6,
+                                children: kTajweedLegend.map((rule) {
+                                  final c = isDark ? rule.darkColor : rule.lightColor;
+                                  return InkWell(
+                                    borderRadius: BorderRadius.circular(10),
+                                    onTap: () {
+                                      QalbeNativeBridge.playSound('click');
+                                      showModalBottomSheet<void>(
+                                        context: context,
+                                        backgroundColor: Colors.transparent,
+                                        builder: (ctx) => Container(
+                                          decoration: BoxDecoration(
+                                            color: isDark ? QalbePalette.darkCard : Colors.white,
+                                            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                                          ),
+                                          padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Container(
+                                                    width: 14,
+                                                    height: 14,
+                                                    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                                                  ),
+                                                  const SizedBox(width: 10),
+                                                  Expanded(
+                                                    child: Text(
+                                                      rule.displayName,
+                                                      style: qalbeBnStyle(fontSize: 15.5, fontWeight: FontWeight.w900),
+                                                    ),
+                                                  ),
+                                                  Text(
+                                                    rule.nameAr,
+                                                    textDirection: TextDirection.rtl,
+                                                    style: qalbeArabicStyle(fontSize: 19, color: c, height: 1.3),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 10),
+                                              Text(
+                                                rule.displayRule,
+                                                style: qalbeBnStyle(fontSize: 13.5, height: 1.55),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: c.withValues(alpha: isDark ? 0.20 : 0.10),
+                                        borderRadius: BorderRadius.circular(9),
+                                        border: Border.all(color: c.withValues(alpha: 0.35)),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            width: 7,
+                                            height: 7,
+                                            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                                          ),
+                                          const SizedBox(width: 5),
+                                          Text(
+                                            rule.nameAr,
+                                            style: qalbeArabicStyle(fontSize: 12.5, height: 1.2, color: c),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                              const SizedBox(height: 12),
+                              // Quick Synchronized Ayah Jumper Strip
+                              SizedBox(
+                                height: 34,
+                                child: ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: surah.ayahs.length,
+                                  separatorBuilder: (_, __) => const SizedBox(width: 6),
+                                  itemBuilder: (_, idx) {
+                                    final aNum = idx + 1;
+                                    final isCur = aNum == _ayahNumber;
+                                    return InkWell(
+                                      borderRadius: BorderRadius.circular(10),
+                                      onTap: () {
+                                        QalbeNativeBridge.playSound('click');
+                                        setState(() => _ayahNumber = aNum);
+                                        unawaited(_playCurrent());
+                                      },
+                                      child: AnimatedContainer(
+                                        duration: const Duration(milliseconds: 160),
+                                        padding: const EdgeInsets.symmetric(horizontal: 11),
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: isCur
+                                              ? QalbePalette.royalBlue
+                                              : (isDark ? const Color(0xFF0A1C2C) : const Color(0xFFF1F7FC)),
+                                          borderRadius: BorderRadius.circular(10),
+                                          border: Border.all(
+                                            color: isCur
+                                                ? QalbePalette.royalBlue
+                                                : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          toBnDigits(aNum),
+                                          style: qalbeBnStyle(
+                                            fontSize: 11.8,
+                                            fontWeight: FontWeight.w800,
+                                            color: isCur ? Colors.white : null,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ),
                             ],

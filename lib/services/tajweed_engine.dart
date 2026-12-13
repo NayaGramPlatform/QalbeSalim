@@ -1,55 +1,73 @@
 import 'package:flutter/material.dart';
+import 'locale_service.dart';
 import 'native_bridge.dart';
 
 class TajweedRuleLegend {
   final String nameBn;
+  final String nameEn;
   final String nameAr;
   final String ruleBn;
+  final String ruleEn;
   final Color lightColor;
   final Color darkColor;
 
   const TajweedRuleLegend({
     required this.nameBn,
+    required this.nameEn,
     required this.nameAr,
     required this.ruleBn,
+    required this.ruleEn,
     required this.lightColor,
     required this.darkColor,
   });
+
+  String get displayName => QalbeLocaleService.isBengali ? nameBn : nameEn;
+  String get displayRule => QalbeLocaleService.isBengali ? ruleBn : ruleEn;
 }
 
 const List<TajweedRuleLegend> kTajweedLegend = [
   TajweedRuleLegend(
     nameBn: 'গুন্নাহ (নূন/মীম মুশাদ্দাদ)',
+    nameEn: 'Ghunnah (Nasalization)',
     nameAr: 'غُنَّة',
     ruleBn: 'নূন (نّ) বা মীম (مّ)-এ তাশদীদ থাকলে নাকের বাঁশি থেকে ১ আলিফ গুন্নাহ করে পড়তে হয়।',
+    ruleEn: 'When Noon (نّ) or Meem (مّ) carries a Shaddah, hold a gentle nasal resonance for two counts.',
     lightColor: Color(0xFF059669),
     darkColor: Color(0xFF34D399),
   ),
   TajweedRuleLegend(
     nameBn: 'কলকলাহ (প্রতিধ্বনি)',
+    nameEn: 'Qalqalah (Echo Bounce)',
     nameAr: 'قَلْقَلَة',
     ruleBn: 'ق ط ب ج د এই ৫ হরফে জযম (সুকূন) থাকলে হালকা ধাক্কা দিয়ে স্পষ্ট উচ্চারণ করতে হয়।',
+    ruleEn: 'Apply a crisp echoing release when ق ط ب ج د carry a Sukoon or when pausing on them.',
     lightColor: Color(0xFF0284C7),
     darkColor: Color(0xFF38BDF8),
   ),
   TajweedRuleLegend(
     nameBn: 'মাদ্দ (দীর্ঘ টান)',
+    nameEn: 'Madd (Elongation)',
     nameAr: 'مَدّ',
     ruleBn: 'মাদ্দ চিহ্ন (آ / ٰ / ٓ) থাকলে নির্ধারিত ৩-৪ আলিফ দীর্ঘ করে তেলাওয়াত করতে হয়।',
+    ruleEn: 'Elongate the vowel smoothly for 2–6 counts where Madd elongation marks (آ / ٰ / ٓ) appear.',
     lightColor: Color(0xFF7C3AED),
     darkColor: Color(0xFFC084FC),
   ),
   TajweedRuleLegend(
     nameBn: 'ইখফা / ইদগাম / তানবীন',
+    nameEn: 'Ikhfa / Idgham / Tanween',
     nameAr: 'إخفاء وتنوين',
     ruleBn: 'নূন সাকিন (نْ), মীম সাকিন (مْ) বা তানবীনে (ً ٍ ٌ) নিয়ম অনুযায়ী গুন্নাহ ও মিলিয়ে পড়া।',
+    ruleEn: 'Merge or softly conceal Noon Sakinah (نْ), Meem Sakinah (مْ), or Tanween according to the following letter.',
     lightColor: Color(0xFFD97706),
     darkColor: Color(0xFFFBBF24),
   ),
   TajweedRuleLegend(
     nameBn: 'লফজে জালালাহ (আল্লাহ)',
+    nameEn: 'Lafz al-Jalalah (Allah)',
     nameAr: 'لفظ الجلالة',
     ruleBn: 'মহান আল্লাহর নাম (اللَّه) যথাযথ তা‘যীম ও মাখরাজের সাথে উচ্চারণ করা।',
+    ruleEn: 'Pronounce the Majestic Name of Allah (اللَّه) with full Tafkheem (heavy) after Fathah/Dammah or light after Kasrah.',
     lightColor: Color(0xFF0891B2),
     darkColor: Color(0xFF22D3EE),
   ),

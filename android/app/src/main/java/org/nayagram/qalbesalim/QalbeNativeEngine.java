@@ -786,7 +786,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
 
             NotificationCompat.Builder builder = new NotificationCompat.Builder(activity, NAMAZ_CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                    .setColor(0xFF0E9F6E)
+                    .setColor(0xFF0B63CE)
                     .setContentTitle(t)
                     .setContentText(b)
                     .setSubText(dateStamp)
@@ -808,8 +808,23 @@ public final class QalbeNativeEngine implements SensorEventListener {
     }
 
     public boolean scheduleDailyReminder(int id, int hour, int minute, String title, String body, String route) {
+        return scheduleDailyReminder(id, hour, minute, title, body, route, null, null);
+    }
+
+    public boolean scheduleDailyReminder(
+            int id,
+            int hour,
+            int minute,
+            String title,
+            String body,
+            String route,
+            String azanPath,
+            String channelId
+    ) {
         try {
             ensureNotificationChannel();
+            NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
+            QalbeReminderReceiver.ensureChannels(nm);
             requestNotificationPermissionIfNeeded();
             AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return false;
@@ -819,17 +834,26 @@ public final class QalbeNativeEngine implements SensorEventListener {
             intent.putExtra(QalbeReminderReceiver.EXTRA_TITLE, title);
             intent.putExtra(QalbeReminderReceiver.EXTRA_BODY, body);
             intent.putExtra(QalbeReminderReceiver.EXTRA_ROUTE, route != null ? route : "reminder_detail");
+            if (azanPath != null && !azanPath.isEmpty()) {
+                intent.putExtra(QalbeReminderReceiver.EXTRA_AZAN_PATH, azanPath);
+            }
+            if (channelId != null && !channelId.isEmpty()) {
+                intent.putExtra(QalbeReminderReceiver.EXTRA_CHANNEL, channelId);
+            }
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 flags |= PendingIntent.FLAG_IMMUTABLE;
             }
             PendingIntent pi = PendingIntent.getBroadcast(activity, id, intent, flags);
+            // Cancel any prior schedule for this deterministic ID so duplicates can never occur
+            am.cancel(pi);
+
             Calendar cal = Calendar.getInstance();
-            cal.set(Calendar.HOUR_OF_DAY, hour);
-            cal.set(Calendar.MINUTE, minute);
+            cal.set(Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
+            cal.set(Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
             cal.set(Calendar.SECOND, 0);
             cal.set(Calendar.MILLISECOND, 0);
-            if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+            if (cal.getTimeInMillis() <= System.currentTimeMillis() + 5000L) {
                 cal.add(Calendar.DAY_OF_YEAR, 1);
             }
             am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
@@ -859,7 +883,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.4.18 QS");
+        info.put("version", "3.5.0 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

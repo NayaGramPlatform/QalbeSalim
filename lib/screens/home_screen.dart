@@ -12,7 +12,7 @@ import '../widgets/notification_center_sheet.dart';
 import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
-import 'language_selector_screen.dart';
+import 'azan_library_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
@@ -718,13 +718,13 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.translate_rounded,
+        icon: Icons.mosque_rounded,
         color: QalbePalette.cyan,
-        title: QalbeLocaleService.t('language_title'),
-        subtitle: QalbeLocaleService.t('language_sub'),
+        title: QalbeLocaleService.t('azan_library_title'),
+        subtitle: QalbeLocaleService.t('azan_library_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
         },
       ),
       QalbeFeatureTile(
@@ -896,7 +896,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 10,
         crossAxisSpacing: 10,
-        childAspectRatio: 1.52,
+        mainAxisExtent: 146,
       ),
       itemBuilder: (_, i) => tiles[i],
     );
@@ -905,10 +905,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildSunnahChecklistCard(bool isDark) {
     final items = [
       ('zikr', QalbeLocaleService.tr('সকাল-সন্ধ্যার মাসনূন যিকির', 'Morning & Evening Adhkar')),
-      ('surah', QalbeLocaleService.tr('আয়াতুল কুরসী / সূরা পাঠ', 'Ayatul Kursi / Daily Surah')),
-      ('durood', QalbeLocaleService.tr('দরুদ শরীফ ও ইস্তিগফার', 'Durood & Istighfar')),
-      ('parents', QalbeLocaleService.tr('মাতা-পিতার খোঁজ ও দোয়া', 'Dua & Care for Parents')),
-      ('sadaqah', QalbeLocaleService.tr('গোপন সদকা বা ভালো কাজ', 'Secret Charity / Good Deed')),
+      ('surah', QalbeLocaleService.tr(QalbeLocaleService.tr('আয়াতুল কুরসী / সূরা পাঠ', 'Ayatul Kursi / Daily Surah'), 'Ayatul Kursi / Daily Surah')),
+      ('durood', QalbeLocaleService.tr(QalbeLocaleService.tr('দরুদ শরীফ ও ইস্তিগফার', 'Salawat & Istighfar'), 'Durood & Istighfar')),
+      ('parents', QalbeLocaleService.tr(QalbeLocaleService.tr('মাতা-পিতার খোঁজ ও দোয়া', 'Dua & Kindness for Parents'), 'Dua & Care for Parents')),
+      ('sadaqah', QalbeLocaleService.tr(QalbeLocaleService.tr('গোপন সদকা বা ভালো কাজ', 'Secret Charity or Good Deed'), 'Secret Charity / Good Deed')),
     ];
     final done = _sunnah.values.where((v) => v).length;
     return Container(
@@ -1085,14 +1085,14 @@ class _HomeScreenState extends State<HomeScreen> {
           final mins = (elapsedSec % 3600) ~/ 60;
           final secs = elapsedSec % 60;
           final badge = days >= 30
-              ? '১ মাসের বিজয়ী'
+              ? QalbeLocaleService.tr('১ মাসের বিজয়ী', '30-Day Champion')
               : days >= 23
-                  ? '২৩ দিনের দৃঢ় পথিক'
+                  ? QalbeLocaleService.tr('২৩ দিনের দৃঢ় পথিক', '23-Day Steadfast')
                   : days >= 7
-                      ? '১ সপ্তাহের যোদ্ধা'
+                      ? QalbeLocaleService.tr('১ সপ্তাহের যোদ্ধা', '7-Day Warrior')
                       : days >= 1
-                          ? 'প্রথম বিজয়ের পথে'
-                          : 'নতুন পবিত্র সূচনা';
+                          ? QalbeLocaleService.tr('প্রথম বিজয়ের পথে', 'First Victory')
+                          : QalbeLocaleService.tr('নতুন পবিত্র সূচনা', 'Fresh Pure Beginning');
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1113,9 +1113,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('আত্মশুদ্ধি ও তাকওয়া স্ট্রিক', style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                        Text(QalbeLocaleService.t('purity_streak_title'), style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                         Text(
-                          '$badge · সর্বোচ্চ ${toBnDigits(_bestDays)} দিন · বিজয় ${toBnDigits(_victories)} বার',
+                          QalbeLocaleService.tr('$badge · সর্বোচ্চ ${toBnDigits(_bestDays)} দিন · বিজয় ${toBnDigits(_victories)} বার', '$badge · Best ${toBnDigits(_bestDays)}d · ${toBnDigits(_victories)} wins'),
                           style: qalbeBnStyle(
                             fontSize: 11.5,
                             color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -1125,7 +1125,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'রিসেট করুন',
+                    tooltip: QalbeLocaleService.t('reset'),
                     onPressed: () => _confirmReset(context),
                     icon: const Icon(Icons.refresh_rounded, size: 20),
                   ),
@@ -1134,18 +1134,18 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _timeUnit(isDark, toBnDigits(days), 'দিন'),
+                  _timeUnit(isDark, toBnDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(hours.toString().padLeft(2, '0')), 'ঘণ্টা'),
+                  _timeUnit(isDark, toBnDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hrs')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(mins.toString().padLeft(2, '0')), 'মিনিট'),
+                  _timeUnit(isDark, toBnDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Min')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(secs.toString().padLeft(2, '0')), 'সেকেন্ড'),
+                  _timeUnit(isDark, toBnDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Sec')),
                 ],
               ),
               const SizedBox(height: 12),
               QalbePrimaryButton(
-                label: 'জরুরি তাকওয়া শিল্ড (গুনাহ থেকে বাঁচুন)',
+                label: QalbeLocaleService.tr('জরুরি তাকওয়া শিল্ড (গুনাহ থেকে বাঁচুন)', 'Emergency Taqwa Shield'),
                 icon: Icons.emergency_rounded,
                 gradient: QalbePalette.violetBtnGradient,
                 onTap: () {
@@ -1211,12 +1211,12 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const Icon(Icons.bedtime_rounded, color: QalbePalette.cyan, size: 20),
               const SizedBox(width: 8),
-              Text('রাতের আত্মসমালোচনা (মুহাসাবা)', style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+              Text(QalbeLocaleService.t('nightly_muhasaba_title'), style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w800)),
             ],
           ),
           const SizedBox(height: 6),
           Text(
-            'আজকের দিনটি কি আল্লাহর সন্তুষ্টি ও পবিত্রতায় কাটিয়েছেন?',
+            QalbeLocaleService.t('nightly_muhasaba_q'),
             style: qalbeBnStyle(
               fontSize: 13,
               color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -1227,7 +1227,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Expanded(
                 child: QalbeSecondaryButton(
-                  label: 'আলহামদুলিল্লাহ, বিজয়ী',
+                  label: QalbeLocaleService.t('nightly_muhasaba_yes'),
                   icon: Icons.verified_rounded,
                   color: QalbePalette.emerald,
                   onTap: () => _setNightly('won'),
@@ -1236,7 +1236,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: QalbeSecondaryButton(
-                  label: 'তওবা করছি',
+                  label: QalbeLocaleService.t('nightly_muhasaba_tawbah'),
                   icon: Icons.favorite_border_rounded,
                   color: _nightlyStatus == 'tawbah' ? QalbePalette.gold : QalbePalette.royalBlue,
                   onTap: () => _setNightly('tawbah'),
@@ -1272,7 +1272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'বুকমার্ক',
+                    tooltip: QalbeLocaleService.t('bookmarks'),
                     onPressed: () {
                       QalbeNativeBridge.playSound('click');
                       QalbeBookmarkService.toggle(
@@ -1368,7 +1368,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'বুকমার্ক',
+                    tooltip: QalbeLocaleService.t('bookmarks'),
                     onPressed: () {
                       QalbeNativeBridge.playSound('click');
                       QalbeBookmarkService.toggle(
@@ -1441,7 +1441,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'বুকমার্ক',
+                    tooltip: QalbeLocaleService.t('bookmarks'),
                     onPressed: () {
                       QalbeNativeBridge.playSound('click');
                       QalbeBookmarkService.toggle(
@@ -1449,7 +1449,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           id: bmId,
                           type: 'dua',
                           title: dua.titleBn,
-                          subtitle: 'সূত্র: ${dua.source}',
+                          subtitle: '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${dua.source}',
                           arabic: dua.arabic,
                           body: dua.meaningBn,
                           savedAtMs: DateTime.now().millisecondsSinceEpoch,
@@ -1484,7 +1484,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(dua.meaningBn, style: qalbeBnStyle(fontSize: 13.5, height: 1.5)),
               const SizedBox(height: 4),
               Text(
-                'সূত্র: ${dua.source}',
+                '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${dua.source}',
                 style: qalbeBnStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
@@ -1503,13 +1503,13 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('নতুন করে শুরু করবেন?', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+        title: Text(QalbeLocaleService.tr('নতুন করে শুরু করবেন?', 'Start Fresh?'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
         content: Text(
-          'হতাশ হবেন না! আল্লাহর রহমত অসীম। খাঁটি তওবা করে আবার নতুন করে পবিত্রতার যাত্রা শুরু করুন।',
+          QalbeLocaleService.tr('হতাশ হবেন না! আল্লাহর রহমত অসীম। খাঁটি তওবা করে আবার নতুন করে পবিত্রতার যাত্রা শুরু করুন।', 'Never lose hope in the mercy of Allah. Renew your sincere Tawbah and begin fresh.'),
           style: qalbeBnStyle(fontSize: 13.5, height: 1.5),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text('থাক', style: qalbeBnStyle())),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(QalbeLocaleService.t('cancel'), style: qalbeBnStyle())),
           ElevatedButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -1519,7 +1519,7 @@ class _HomeScreenState extends State<HomeScreen> {
               backgroundColor: QalbePalette.emerald,
               foregroundColor: Colors.white,
             ),
-            child: Text('হ্যাঁ, নতুন শুরু', style: qalbeBnStyle(fontWeight: FontWeight.w700)),
+            child: Text(QalbeLocaleService.t('reset'), style: qalbeBnStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),

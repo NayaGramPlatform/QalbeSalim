@@ -1,6 +1,8 @@
 package org.nayagram.qalbesalim;
 
+import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -18,9 +20,14 @@ public class MainActivity extends FlutterFragmentActivity {
     private static final String COMPASS_CHANNEL = "org.nayagram.qalbesalim/compass";
     private static final String QURAN_AUDIO_CHANNEL = "org.nayagram.qalbesalim/quran_audio";
     private static final String NOTIF_TAP_CHANNEL = "org.nayagram.qalbesalim/notification_taps";
+    private static final String AZAN_AUDIO_CHANNEL = "org.nayagram.qalbesalim/azan_audio";
+    private static final int REQ_PICK_CUSTOM_AZAN = 8842;
 
     private QalbeNativeEngine nativeEngine;
     private QuranAudioEngine quranAudioEngine;
+    private AzanAudioEngine azanAudioEngine;
+    private EventChannel.EventSink activeAzanSink;
+    private MethodChannel.Result pendingAzanPickResult;
     private volatile EventChannel.EventSink activeCompassSink;
     private volatile EventChannel.EventSink activeAudioSink;
     private volatile EventChannel.EventSink activeNotifSink;
@@ -89,6 +96,7 @@ public class MainActivity extends FlutterFragmentActivity {
         super.configureFlutterEngine(flutterEngine);
         nativeEngine = new QalbeNativeEngine(this);
         quranAudioEngine = QuranAudioEngine.getInstance(this);
+        azanAudioEngine = new AzanAudioEngine(this);
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), METHOD_CHANNEL)
                 .setMethodCallHandler((call, result) -> {
@@ -260,13 +268,17 @@ public class MainActivity extends FlutterFragmentActivity {
                                 String title = call.argument("title");
                                 String body = call.argument("body");
                                 String route = call.argument("route");
+                                String azanPath = call.argument("azanPath");
+                                String channelId = call.argument("channelId");
                                 result.success(nativeEngine.scheduleDailyReminder(
                                         id != null ? id.intValue() : 2001,
                                         hour != null ? hour.intValue() : 5,
                                         minute != null ? minute.intValue() : 0,
                                         title,
                                         body,
-                                        route
+                                        route,
+                                        azanPath,
+                                        channelId
                                 ));
                                 break;
                             }
@@ -277,6 +289,83 @@ public class MainActivity extends FlutterFragmentActivity {
                             }
                             case "getEngineInfo": {
                                 result.success(nativeEngine.getEngineInfo());
+                                break;
+                            }
+                            case "quranClearAllCache": {
+                                result.success(quranAudioEngine.clearAllAudioCache());
+                                break;
+                            }
+                            case "azanPreview": {
+                                String id = call.argument("id");
+                                String url = call.argument("url");
+                                result.success(azanAudioEngine.previewAzan(id, url));
+                                break;
+                            }
+                            case "azanPause": {
+                                result.success(azanAudioEngine.pause());
+                                break;
+                            }
+                            case "azanStop": {
+                                QalbeReminderReceiver.stopActiveAzan();
+                                result.success(azanAudioEngine.stop());
+                                break;
+                            }
+                            case "azanDownload": {
+                                String id = call.argument("id");
+                                String url = call.argument("url");
+                                result.success(azanAudioEngine.downloadAzan(id, url));
+                                break;
+                            }
+                            case "azanDelete": {
+                                String id = call.argument("id");
+                                result.success(azanAudioEngine.deleteAzan(id));
+                                break;
+                            }
+                            case "azanClearAll": {
+                                result.success(azanAudioEngine.clearAllAzans());
+                                break;
+                            }
+                            case "azanGetStorageInfo": {
+                                result.success(azanAudioEngine.getStorageInfo());
+                                break;
+                            }
+                            case "azanGetLocalPath": {
+                                String id = call.argument("id");
+                                result.success(azanAudioEngine.getLocalPathIfDownloaded(id));
+                                break;
+                            }
+                            case "azanPickCustomAudio": {
+                                try {
+                                    pendingAzanPickResult = result;
+                                    Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                                    pick.addCategory(Intent.CATEGORY_OPENABLE);
+                                    pick.setType("audio/*");
+                                    startActivityForResult(pick, REQ_PICK_CUSTOM_AZAN);
+                                } catch (Throwable e) {
+                                    pendingAzanPickResult = null;
+                                    result.success(false);
+                                }
+                                break;
+                            }
+                            case "syncHomeWidget": {
+                                QalbeSalimWidgetProvider.saveWidgetData(
+                                        this,
+                                        call.argument("brand"),
+                                        call.argument("subtitle"),
+                                        call.argument("nextLabel"),
+                                        call.argument("nextName"),
+                                        call.argument("nextTime"),
+                                        call.argument("fajrL"), call.argument("fajrT"),
+                                        call.argument("dhuhrL"), call.argument("dhuhrT"),
+                                        call.argument("asrL"), call.argument("asrT"),
+                                        call.argument("maghribL"), call.argument("maghribT"),
+                                        call.argument("ishaL"), call.argument("ishaT")
+                                );
+                                result.success(true);
+                                break;
+                            }
+                            case "pinHomeWidget": {
+                                result.success(QalbeSalimWidgetProvider.requestPinWidget(this));
                                 break;
                             }
                             default:
@@ -329,6 +418,10 @@ public class MainActivity extends FlutterFragmentActivity {
                     @Override
                     public void onCancel(Object arguments) {
                         activeAudioSink = null;
+        activeAzanSink = null;
+        if (azanAudioEngine != null) {
+            azanAudioEngine.release();
+        }
                         if (quranAudioEngine != null) {
                             quranAudioEngine.detachUiListener();
                         }
@@ -347,6 +440,33 @@ public class MainActivity extends FlutterFragmentActivity {
                         activeNotifSink = null;
                     }
                 });
+
+        new EventChannel(flutterEngine.getDartExecutor().getBinaryMessenger(), AZAN_AUDIO_CHANNEL)
+                .setStreamHandler(new EventChannel.StreamHandler() {
+                    @Override
+                    public void onListen(Object arguments, EventChannel.EventSink events) {
+                        activeAzanSink = events;
+                        if (azanAudioEngine != null) {
+                            azanAudioEngine.setEventListener(ev -> {
+                                EventChannel.EventSink sink = activeAzanSink;
+                                if (sink == events && sink != null && !isFinishing() && !isDestroyed()) {
+                                    try {
+                                        sink.success(ev);
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+                            });
+                        }
+                    }
+
+                    @Override
+                    public void onCancel(Object arguments) {
+                        activeAzanSink = null;
+                        if (azanAudioEngine != null) {
+                            azanAudioEngine.detachUiListener();
+                        }
+                    }
+                });
     }
 
     @Override
@@ -363,6 +483,27 @@ public class MainActivity extends FlutterFragmentActivity {
         if (activeCompassSink != null) {
             attachCompassStream(activeCompassSink);
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_PICK_CUSTOM_AZAN) {
+            MethodChannel.Result res = pendingAzanPickResult;
+            pendingAzanPickResult = null;
+            boolean ok = false;
+            if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null && azanAudioEngine != null) {
+                Uri uri = data.getData();
+                ok = azanAudioEngine.importCustomAudioUri(uri);
+            }
+            if (res != null) {
+                try {
+                    res.success(ok);
+                } catch (Throwable ignored) {
+                }
+            }
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override

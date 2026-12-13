@@ -38,40 +38,49 @@ class QalbeSectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+            softWrap: true,
             style: qalbeBnStyle(
-              fontSize: 15.5,
+              fontSize: 15.2,
               fontWeight: FontWeight.w800,
+              height: 1.32,
               color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
             ),
           ),
         ),
-        if (trailingLabel != null)
-          GestureDetector(
-            onTap: onTrailingTap == null
-                ? null
-                : () {
-                    QalbeNativeBridge.playSound('click');
-                    onTrailingTap!();
-                  },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: isDark ? color.withValues(alpha: 0.16) : color.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: color.withValues(alpha: isDark ? 0.36 : 0.24)),
-              ),
-              child: Text(
-                trailingLabel!,
-                style: qalbeBnStyle(
-                  fontSize: 11.2,
-                  fontWeight: FontWeight.w800,
-                  color: color,
+        if (trailingLabel != null) ...[
+          const SizedBox(width: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 148),
+            child: GestureDetector(
+              onTap: onTrailingTap == null
+                  ? null
+                  : () {
+                      QalbeNativeBridge.playSound('click');
+                      onTrailingTap!();
+                    },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: isDark ? color.withValues(alpha: 0.16) : color.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: color.withValues(alpha: isDark ? 0.36 : 0.24)),
+                ),
+                child: Text(
+                  trailingLabel!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: qalbeBnStyle(
+                    fontSize: 11.0,
+                    fontWeight: FontWeight.w800,
+                    height: 1.25,
+                    color: color,
+                  ),
                 ),
               ),
             ),
           ),
+        ],
       ],
     );
   }
@@ -555,22 +564,26 @@ class _QalbeFeatureTileState extends State<QalbeFeatureTile> {
               const SizedBox(height: 8),
               Text(
                 widget.title,
-                maxLines: 1,
+                maxLines: 2,
+                softWrap: true,
                 overflow: TextOverflow.ellipsis,
                 style: qalbeBnStyle(
-                  fontSize: 13.4,
+                  fontSize: 13.0,
                   fontWeight: FontWeight.w800,
+                  height: 1.30,
                   color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 3),
               Text(
                 widget.subtitle,
-                maxLines: 1,
+                maxLines: 2,
+                softWrap: true,
                 overflow: TextOverflow.ellipsis,
                 style: qalbeBnStyle(
-                  fontSize: 10.8,
+                  fontSize: 10.6,
                   fontWeight: FontWeight.w500,
+                  height: 1.30,
                   color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 ),
               ),

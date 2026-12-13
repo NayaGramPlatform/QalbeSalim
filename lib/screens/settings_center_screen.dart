@@ -1,0 +1,664 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import '../data/content_manifest.dart';
+import '../services/azan_manager_service.dart';
+import '../services/global_prayer_service.dart';
+import '../services/locale_service.dart';
+import '../services/native_bridge.dart';
+import '../services/quran_audio_service.dart';
+import '../services/tajweed_engine.dart';
+import '../theme/qalbe_theme.dart';
+import '../widgets/notification_center_sheet.dart';
+import 'azan_library_screen.dart';
+import 'language_selector_screen.dart';
+import 'privacy_transparency_screen.dart';
+import 'world_prayer_settings_screen.dart';
+
+/// Dedicated Platform Settings Center organizing all 11 core configuration areas
+/// with clean icons, live descriptions, and real functional controls.
+class PlatformSettingsCenterScreen extends StatefulWidget {
+  final bool isDarkMode;
+  final VoidCallback onToggleTheme;
+  final VoidCallback? onOpenSecurityTab;
+
+  const PlatformSettingsCenterScreen({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+    this.onOpenSecurityTab,
+  });
+
+  @override
+  State<PlatformSettingsCenterScreen> createState() => _PlatformSettingsCenterScreenState();
+}
+
+class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScreen> {
+  int _quranCacheBytes = 0;
+  bool _soundOn = QalbeNativeBridge.isSoundEnabled;
+  bool _vibOn = QalbeNativeBridge.isVibrationEnabled;
+  bool _screenSecure = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadStats());
+  }
+
+  Future<void> _loadStats() async {
+    await AzanManagerService.init();
+    final qBytes = await QuranAudioService.getTotalCacheBytes();
+    final p = await QalbeNativeBridge.getPrefs();
+    if (!mounted) return;
+    setState(() {
+      _quranCacheBytes = qBytes;
+      _screenSecure = p.getBool('qalbe_screen_secure') ?? false;
+      _soundOn = QalbeNativeBridge.isSoundEnabled;
+      _vibOn = QalbeNativeBridge.isVibrationEnabled;
+    });
+  }
+
+  void _snack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: QalbePalette.royalBlue,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        content: Text(msg, style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return ValueListenableBuilder<String>(
+      valueListenable: QalbeLocaleService.langNotifier,
+      builder: (_, __, ___) => ValueListenableBuilder<int>(
+        valueListenable: QalbePlatformPrefs.notifier,
+        builder: (_, __, ___) => ValueListenableBuilder<int>(
+          valueListenable: QalbeReadingPrefs.notifier,
+          builder: (_, __, ___) {
+            final lang = QalbeLocaleService.activeMeta;
+            final city = GlobalPrayerService.activeCity;
+            final totalBytes = _quranCacheBytes + AzanManagerService.totalStorageBytes;
+
+            return Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  QalbeLocaleService.t('settings_center_title'),
+                  style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
+                ),
+              ),
+              body: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+                children: [
+                  // Header Hero Card
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      gradient: QalbePlatformPrefs.activeHeroGradient,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.20),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(Icons.tune_rounded, color: Colors.white, size: 24),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                QalbeLocaleService.t('settings_center_title'),
+                                style: qalbeBnStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+                              ),
+                              Text(
+                                QalbeLocaleService.t('settings_center_sub'),
+                                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.6),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // 1. Language & Region
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.public_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: '1. ${QalbeLocaleService.t('set_lang_title')}',
+                    subtitle: '${lang.flag} ${lang.nativeName} · ${city.displayName} (${city.utcLabel})',
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () {
+                              QalbeNativeBridge.playSound('click');
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()));
+                            },
+                            icon: Text(lang.flag, style: const TextStyle(fontSize: 16)),
+                            label: Text(
+                              QalbeLocaleService.t('language_title'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w800),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: QalbePalette.royalBlue,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () {
+                              QalbeNativeBridge.playSound('click');
+                              Navigator.push(context, MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()));
+                            },
+                            icon: const Icon(Icons.location_city_rounded, size: 16),
+                            label: Text(
+                              city.displayName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w800),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: QalbePalette.cyan,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 2. Appearance & Themes + Home Screen Widget
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.palette_rounded,
+                    color: QalbePalette.violet,
+                    title: '2. ${QalbeLocaleService.t('set_appearance_title')}',
+                    subtitle: QalbeLocaleService.t('set_appearance_sub'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(
+                            isDark ? QalbeLocaleService.t('dark_mode') : QalbeLocaleService.t('light_mode'),
+                            style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700),
+                          ),
+                          value: isDark,
+                          activeThumbColor: QalbePalette.royalBlue,
+                          onChanged: (_) => widget.onToggleTheme(),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            _accentChip('blue', QalbeLocaleService.t('theme_accent_blue'), QalbePalette.royalBlue),
+                            _accentChip('emerald', QalbeLocaleService.t('theme_accent_emerald'), QalbePalette.emerald),
+                            _accentChip('violet', QalbeLocaleService.t('theme_accent_violet'), QalbePalette.violet),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        // Android Home Screen Prayer Widget Box
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.07),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.24)),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.widgets_rounded, color: QalbePalette.royalBlue, size: 22),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      QalbeLocaleService.t('widget_title'),
+                                      style: qalbeBnStyle(fontSize: 12.8, fontWeight: FontWeight.w800),
+                                    ),
+                                    Text(
+                                      QalbeLocaleService.t('widget_sub'),
+                                      style: qalbeBnStyle(
+                                        fontSize: 11,
+                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              ElevatedButton(
+                                onPressed: () async {
+                                  QalbeNativeBridge.playSound('click');
+                                  final ok = await QalbeNativeBridge.pinHomeWidget();
+                                  _snack(ok
+                                      ? QalbeLocaleService.t('widget_pin_ok')
+                                      : QalbeLocaleService.t('widget_pin_manual'));
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: QalbePalette.royalBlue,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                                child: Text(
+                                  QalbeLocaleService.t('widget_pin_btn'),
+                                  style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 3. Notifications
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.notifications_active_rounded,
+                    color: QalbePalette.cyan,
+                    title: '3. ${QalbeLocaleService.t('set_notifications_title')}',
+                    subtitle: QalbeLocaleService.t('set_notifications_sub'),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('sound_on'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: _soundOn,
+                          activeThumbColor: QalbePalette.emerald,
+                          onChanged: (v) async {
+                            await QalbeNativeBridge.setSoundEnabled(v);
+                            if (mounted) setState(() => _soundOn = v);
+                          },
+                        ),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('a11y_haptic'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: _vibOn,
+                          activeThumbColor: QalbePalette.royalBlue,
+                          onChanged: (v) async {
+                            await QalbeNativeBridge.setVibrationEnabled(v);
+                            if (mounted) setState(() => _vibOn = v);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 4. Prayer Reminders
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.alarm_on_rounded,
+                    color: QalbePalette.emerald,
+                    title: '4. ${QalbeLocaleService.t('set_prayer_rem_title')}',
+                    subtitle: QalbeLocaleService.t('set_prayer_rem_sub'),
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      showNotificationCenterSheet(context);
+                    },
+                  ),
+
+                  // 5. Quran Audio Settings
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.headphones_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: '5. ${QalbeLocaleService.t('set_quran_audio_title')}',
+                    subtitle: QalbeLocaleService.t('set_quran_audio_sub'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('audio_auto_scroll'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: QalbePlatformPrefs.autoScrollAyah,
+                          activeThumbColor: QalbePalette.royalBlue,
+                          onChanged: (v) {
+                            QalbeNativeBridge.playSound('toggle');
+                            unawaited(QalbePlatformPrefs.setAutoScrollAyah(v));
+                          },
+                        ),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('audio_tajweed_colors'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: QalbeReadingPrefs.tajweedEnabled,
+                          activeThumbColor: QalbePalette.emerald,
+                          onChanged: (v) {
+                            QalbeNativeBridge.playSound('toggle');
+                            unawaited(QalbeReadingPrefs.setTajweed(v));
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 6. Azan Settings
+                  ValueListenableBuilder<Map<String, int>>(
+                    valueListenable: AzanManagerService.downloadedFilesNotifier,
+                    builder: (_, files, __) => _sectionCard(
+                      isDark: isDark,
+                      icon: Icons.mosque_rounded,
+                      color: QalbePalette.cyan,
+                      title: '6. ${QalbeLocaleService.t('set_azan_title')}',
+                      subtitle: '${AzanManagerService.titleForId(AzanManagerService.defaultAzanId)} · ${toBnDigits(files.length)} ${QalbeLocaleService.t('azan_offline_ready')}',
+                      onTap: () {
+                        QalbeNativeBridge.playSound('click');
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
+                      },
+                    ),
+                  ),
+
+                  // 7. Accessibility
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.accessibility_new_rounded,
+                    color: QalbePalette.violet,
+                    title: '7. ${QalbeLocaleService.t('set_accessibility_title')}',
+                    subtitle: QalbeLocaleService.t('set_accessibility_sub'),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('a11y_high_contrast'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: QalbePlatformPrefs.highContrast,
+                          activeThumbColor: QalbePalette.royalBlue,
+                          onChanged: (v) => unawaited(QalbePlatformPrefs.setHighContrast(v)),
+                        ),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('a11y_reduce_motion'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: QalbePlatformPrefs.reduceMotion,
+                          activeThumbColor: QalbePalette.violet,
+                          onChanged: (v) => unawaited(QalbePlatformPrefs.setReduceMotion(v)),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 8. Font Size & Reading Preferences (with Live Preview!)
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.format_size_rounded,
+                    color: QalbePalette.emerald,
+                    title: '8. ${QalbeLocaleService.t('set_reading_title')}',
+                    subtitle: QalbeLocaleService.t('set_reading_sub'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(QalbeLocaleService.tr('আরবি ফন্ট', 'Arabic Font'), style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700)),
+                            Text('${toBnDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
+                          ],
+                        ),
+                        Slider(
+                          min: 18,
+                          max: 36,
+                          value: QalbeReadingPrefs.arabicSize,
+                          activeColor: QalbePalette.royalBlue,
+                          onChanged: (v) => unawaited(QalbeReadingPrefs.setArabicSize(v)),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(QalbeLocaleService.tr('অনুবাদ / বাংলা ফন্ট', 'Translation / UI Font'), style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700)),
+                            Text('${toBnDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+                          ],
+                        ),
+                        Slider(
+                          min: 12,
+                          max: 19,
+                          value: QalbeReadingPrefs.bodySize,
+                          activeColor: QalbePalette.emerald,
+                          onChanged: (v) => unawaited(QalbeReadingPrefs.setBodySize(v)),
+                        ),
+                        // Live Preview Box
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF0A1B2B) : const Color(0xFFF3F8FD),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                QalbeLocaleService.t('reading_preview_label'),
+                                style: qalbeBnStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: QalbePalette.cyan),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
+                                textDirection: TextDirection.rtl,
+                                textAlign: TextAlign.right,
+                                style: qalbeArabicStyle(fontSize: QalbeReadingPrefs.arabicSize * 0.85, height: 1.8),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                QalbeLocaleService.tr(
+                                  'তবে সেই ব্যক্তি ছাড়া, যে আল্লাহর কাছে প্রশান্ত ও পবিত্র হৃদয় নিয়ে আসবে।',
+                                  'Except the one who comes to Allah with a sound and peaceful heart.',
+                                ),
+                                style: qalbeBnStyle(fontSize: QalbeReadingPrefs.bodySize, height: QalbeReadingPrefs.lineSpacing),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 9. Privacy & Security
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.shield_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: '9. ${QalbeLocaleService.t('set_privacy_title')}',
+                    subtitle: QalbeLocaleService.t('set_privacy_sub'),
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          dense: true,
+                          title: Text(QalbeLocaleService.t('screen_secure_title'), style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700)),
+                          value: _screenSecure,
+                          activeThumbColor: QalbePalette.royalBlue,
+                          onChanged: (v) async {
+                            await QalbeNativeBridge.setScreenSecure(v);
+                            final p = await QalbeNativeBridge.getPrefs();
+                            await p.setBool('qalbe_screen_secure', v);
+                            if (mounted) setState(() => _screenSecure = v);
+                          },
+                        ),
+                        if (widget.onOpenSecurityTab != null)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton.icon(
+                              onPressed: () {
+                                Navigator.pop(context);
+                                widget.onOpenSecurityTab!();
+                              },
+                              icon: const Icon(Icons.pin_rounded, size: 17),
+                              label: Text(QalbeLocaleService.t('app_lock_pin_title'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+
+                  // 10. Download & Storage
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.sd_storage_rounded,
+                    color: QalbePalette.cyan,
+                    title: '10. ${QalbeLocaleService.t('set_storage_title')}',
+                    subtitle: '${QalbeLocaleService.t('storage_total')}: ${AzanManagerService.formatBytes(totalBytes)}',
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(QalbeLocaleService.t('storage_quran_cache'), style: qalbeBnStyle(fontSize: 12.6)),
+                            Text(AzanManagerService.formatBytes(_quranCacheBytes), style: qalbeBnStyle(fontSize: 12.6, fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(QalbeLocaleService.t('azan_storage_used'), style: qalbeBnStyle(fontSize: 12.6)),
+                            Text(AzanManagerService.formatBytes(AzanManagerService.totalStorageBytes), style: qalbeBnStyle(fontSize: 12.6, fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () async {
+                                  QalbeNativeBridge.playSound('click');
+                                  await QalbeNativeBridge.clearAllQuranAudioCache();
+                                  await _loadStats();
+                                  _snack(QalbeLocaleService.t('privacy_clear_cache'));
+                                },
+                                child: Text(QalbeLocaleService.t('privacy_clear_cache'), style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800)),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: () {
+                                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
+                                },
+                                child: Text(QalbeLocaleService.t('azan_library_title'), style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // 11. About Qalbe Salim — Privacy & Transparency Center
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.info_rounded,
+                    color: QalbePalette.emerald,
+                    title: '11. ${QalbeLocaleService.t('set_about_title')}',
+                    subtitle: 'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber}) · ${QalbeLocaleService.t('privacy_center_short')}',
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyTransparencyScreen()));
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _accentChip(String key, String label, Color color) {
+    final active = QalbePlatformPrefs.accentKey == key;
+    return ChoiceChip(
+      selected: active,
+      selectedColor: color.withValues(alpha: 0.18),
+      avatar: CircleAvatar(backgroundColor: color, radius: 7),
+      label: Text(label, style: qalbeBnStyle(fontSize: 11.6, fontWeight: FontWeight.w800, color: active ? color : null)),
+      onSelected: (_) {
+        QalbeNativeBridge.playSound('toggle');
+        unawaited(QalbePlatformPrefs.setAccent(key));
+      },
+    );
+  }
+
+  Widget _sectionCard({
+    required bool isDark,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String subtitle,
+    Widget? child,
+    VoidCallback? onTap,
+  }) {
+    final content = Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      padding: const EdgeInsets.all(14),
+      decoration: qalbeCardDecoration(isDark),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: isDark ? 0.22 : 0.10),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: color, size: 20),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: qalbeBnStyle(fontSize: 14.2, fontWeight: FontWeight.w800)),
+                    Text(
+                      subtitle,
+                      style: qalbeBnStyle(
+                        fontSize: 11.4,
+                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (onTap != null)
+                Icon(Icons.arrow_forward_ios_rounded, size: 14, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+            ],
+          ),
+          if (child != null) ...[
+            const SizedBox(height: 10),
+            child,
+          ],
+        ],
+      ),
+    );
+    if (onTap == null) return content;
+    return InkWell(borderRadius: BorderRadius.circular(20), onTap: onTap, child: content);
+  }
+}

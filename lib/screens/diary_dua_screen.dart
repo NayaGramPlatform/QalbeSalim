@@ -10,7 +10,10 @@ import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/notification_center_sheet.dart';
+import 'azan_library_screen.dart';
 import 'bookmarks_screen.dart';
+import 'language_selector_screen.dart';
+import 'privacy_transparency_screen.dart';
 
 class DiaryDuaScreen extends StatefulWidget {
   final VoidCallback onLockUpdated;
@@ -177,40 +180,65 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              ValueListenableBuilder<String>(
-                valueListenable: QalbeLocaleService.langNotifier,
-                builder: (_, lang, __) => Row(
-                  children: [
-                    for (final item in const [('bn', 'বাংলা'), ('en', 'English'), ('ar', 'العربية')])
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: InkWell(
-                          onTap: () {
-                            QalbeNativeBridge.playSound('toggle');
-                            QalbeLocaleService.setLang(item.$1);
-                          },
-                          borderRadius: BorderRadius.circular(99),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                            decoration: BoxDecoration(
-                              color: lang == item.$1
-                                  ? Colors.white
-                                  : Colors.white.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(99),
-                            ),
-                            child: Text(
-                              item.$2,
-                              style: qalbeBnStyle(
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w800,
-                                color: lang == item.$1 ? QalbePalette.deepSapphire : Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()));
+                    },
+                    borderRadius: BorderRadius.circular(99),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.20),
+                        borderRadius: BorderRadius.circular(99),
                       ),
-                  ],
-                ),
+                      child: Text(
+                        '${QalbeLocaleService.activeMeta.flag} ${QalbeLocaleService.activeMeta.nativeName}',
+                        style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
+                    },
+                    borderRadius: BorderRadius.circular(99),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.20),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        '🕌 ${QalbeLocaleService.t('azan_library_title')}',
+                        style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyTransparencyScreen()));
+                    },
+                    borderRadius: BorderRadius.circular(99),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.20),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        '🛡️ ${QalbeLocaleService.t('privacy_center_short')}',
+                        style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               Row(
@@ -236,7 +264,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                               const Icon(Icons.bookmark_rounded, color: Color(0xFFFDE68A), size: 16),
                               const SizedBox(width: 6),
                               Text(
-                                'বুকমার্ক (${toBnDigits(list.length)})',
+                                '${QalbeLocaleService.t('bookmarks')} (${toBnDigits(list.length)})',
                                 style: qalbeBnStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
                               ),
                             ],
@@ -265,7 +293,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                             const Icon(Icons.notifications_active_rounded, color: Color(0xFF99F6E4), size: 16),
                             const SizedBox(width: 6),
                             Text(
-                              'নোটিফিকেশন',
+                              QalbeLocaleService.t('notifications'),
                               style: qalbeBnStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800),
                             ),
                           ],
@@ -282,11 +310,11 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Row(
             children: [
-              _tabBtn('গোপন ডায়েরি', 0, isDark),
+              _tabBtn(QalbeLocaleService.t('diary_tab'), 0, isDark),
               const SizedBox(width: 8),
-              _tabBtn('দোয়ার বই', 1, isDark),
+              _tabBtn(QalbeLocaleService.t('dua_book_tab'), 1, isDark),
               const SizedBox(width: 8),
-              _tabBtn('নিরাপত্তা ও লক', 2, isDark),
+              _tabBtn(QalbeLocaleService.t('security_tab'), 2, isDark),
             ],
           ),
         ),
@@ -301,23 +329,23 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Text('আজকের মনের কথা (১০০% অফলাইন)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                          Text(QalbeLocaleService.tr('আজকের মনের কথা (১০০% অফলাইন)', 'Private Reflection (100% Offline)'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15.2)),
                           const SizedBox(height: 10),
                           TextField(
                             controller: _titleCtrl,
-                            decoration: const InputDecoration(hintText: 'শিরোনাম (ঐচ্ছিক)', border: OutlineInputBorder()),
+                            decoration: InputDecoration(hintText: QalbeLocaleService.t('diary_placeholder_title'), border: const OutlineInputBorder()),
                           ),
                           const SizedBox(height: 10),
                           TextField(
                             controller: _bodyCtrl,
                             maxLines: 4,
-                            decoration: const InputDecoration(hintText: 'আপনার গোপন নোট এখানে লিখুন...', border: OutlineInputBorder()),
+                            decoration: InputDecoration(hintText: QalbeLocaleService.t('diary_placeholder_body'), border: const OutlineInputBorder()),
                           ),
                           const SizedBox(height: 12),
                           ElevatedButton.icon(
                             onPressed: _saveEntry,
                             icon: const Icon(Icons.save_rounded),
-                            label: const Text('ফোনে গোপনে সংরক্ষণ করুন'),
+                            label: Text(QalbeLocaleService.t('diary_save_btn'), style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w800)),
                             style: ElevatedButton.styleFrom(
                               minimumSize: const Size.fromHeight(48),
                               backgroundColor: QalbePalette.violet,

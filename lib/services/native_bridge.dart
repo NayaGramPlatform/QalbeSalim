@@ -205,6 +205,8 @@ class QalbeNativeBridge {
     required String title,
     required String body,
     String route = 'reminder_detail',
+    String? azanPath,
+    String? channelId,
   }) async {
     try {
       final res = await _channel.invokeMethod<bool>('scheduleDailyReminder', {
@@ -214,7 +216,63 @@ class QalbeNativeBridge {
         'title': title,
         'body': body,
         'route': route,
+        if (azanPath != null && azanPath.isNotEmpty) 'azanPath': azanPath,
+        if (channelId != null && channelId.isNotEmpty) 'channelId': channelId,
       });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> syncHomeWidget({
+    required String brand,
+    required String subtitle,
+    required String nextLabel,
+    required String nextName,
+    required String nextTime,
+    required String fajrL,
+    required String fajrT,
+    required String dhuhrL,
+    required String dhuhrT,
+    required String asrL,
+    required String asrT,
+    required String maghribL,
+    required String maghribT,
+    required String ishaL,
+    required String ishaT,
+  }) async {
+    try {
+      final res = await _channel.invokeMethod<bool>('syncHomeWidget', {
+        'brand': brand,
+        'subtitle': subtitle,
+        'nextLabel': nextLabel,
+        'nextName': nextName,
+        'nextTime': nextTime,
+        'fajrL': fajrL, 'fajrT': fajrT,
+        'dhuhrL': dhuhrL, 'dhuhrT': dhuhrT,
+        'asrL': asrL, 'asrT': asrT,
+        'maghribL': maghribL, 'maghribT': maghribT,
+        'ishaL': ishaL, 'ishaT': ishaT,
+      });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> pinHomeWidget() async {
+    try {
+      final res = await _channel.invokeMethod<bool>('pinHomeWidget');
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> clearAllQuranAudioCache() async {
+    try {
+      final res = await _channel.invokeMethod<bool>('quranClearAllCache');
       return res ?? false;
     } catch (_) {
       return false;

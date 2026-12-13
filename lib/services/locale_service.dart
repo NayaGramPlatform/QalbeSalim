@@ -10,6 +10,7 @@ class QalbeLanguageMeta {
   final bool isRtl;
   final String digits; // 'bn' | 'ar' | 'fa' | 'en'
   final String bcp47;
+  final String flag;
 
   const QalbeLanguageMeta({
     required this.code,
@@ -18,16 +19,29 @@ class QalbeLanguageMeta {
     required this.isRtl,
     required this.digits,
     required this.bcp47,
+    this.flag = '🌐',
   });
 
+  static const Map<String, String> _defaultFlags = {
+    'bn_BD': '🇧🇩', 'bn_IN': '🇮🇳', 'en': '🇺🇸', 'ar': '🇸🇦', 'ur': '🇵🇰',
+    'uz': '🇺🇿', 'hi': '🇮🇳', 'tr': '🇹🇷', 'id': '🇮🇩', 'ms': '🇲🇾',
+    'fa': '🇮🇷', 'fr': '🇫🇷', 'de': '🇩🇪', 'es': '🇪🇸', 'ru': '🇷🇺',
+    'zh': '🇨🇳', 'pt': '🇧🇷', 'it': '🇮🇹', 'nl': '🇳🇱', 'pl': '🇵🇱',
+    'sw': '🇰🇪', 'ha': '🇳🇬', 'so': '🇸🇴', 'bs': '🇧🇦', 'sq': '🇦🇱',
+    'az': '🇦🇿', 'ja': '🇯🇵', 'ko': '🇰🇷',
+  };
+
   factory QalbeLanguageMeta.fromJson(Map<String, dynamic> j) {
+    final code = j['code']?.toString() ?? 'en';
+    final rawFlag = j['flag']?.toString() ?? '';
     return QalbeLanguageMeta(
-      code: j['code']?.toString() ?? 'en',
+      code: code,
       nativeName: j['native']?.toString() ?? 'English',
       englishName: j['english']?.toString() ?? 'English',
       isRtl: j['rtl'] == true,
       digits: j['digits']?.toString() ?? 'en',
       bcp47: j['bcp47']?.toString() ?? 'en',
+      flag: rawFlag.isNotEmpty ? rawFlag : (_defaultFlags[code] ?? '🌐'),
     );
   }
 }

@@ -185,7 +185,7 @@ public final class QuranPlaybackService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                .setColor(0xFF0E9F6E)
+                .setColor(0xFF0B63CE)
                 .setContentTitle(title)
                 .setContentText(subtitle)
                 .setContentIntent(contentPi)

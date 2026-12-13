@@ -6,7 +6,7 @@ import 'screens/app_lock_screen.dart';
 import 'screens/diary_dua_screen.dart';
 import 'screens/family_sunnah_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/language_selector_screen.dart';
+import 'screens/settings_center_screen.dart';
 import 'screens/library_screen.dart';
 import 'screens/namaz_zikr_screen.dart';
 import 'screens/quran_audio_player_screen.dart';
@@ -15,12 +15,14 @@ import 'services/bookmark_service.dart';
 import 'services/global_prayer_service.dart';
 import 'services/locale_service.dart';
 import 'services/native_bridge.dart';
+import 'services/azan_manager_service.dart';
 import 'services/quran_audio_service.dart';
 import 'services/tajweed_engine.dart';
 import 'theme/qalbe_theme.dart';
 import 'widgets/notification_center_sheet.dart';
 import 'widgets/qalbe_drawer.dart';
 import 'widgets/qalbe_splash.dart';
+import 'widgets/quran_mini_player.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -66,7 +68,35 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
   @override
   void dispose() {
     _notifSub?.cancel();
+    QalbeLocaleService.langNotifier.removeListener(_syncHomeWidget);
+    GlobalPrayerService.notifier.removeListener(_syncHomeWidget);
     super.dispose();
+  }
+
+  Future<void> _syncHomeWidget() async {
+    try {
+      final now = DateTime.now();
+      final local = GlobalPrayerService.cityNow(now);
+      final sched = computeFullDaySchedule(local);
+      final next = computeNextPrayer(now);
+      await QalbeNativeBridge.syncHomeWidget(
+        brand: QalbeLocaleService.t('app_title'),
+        subtitle: '${GlobalPrayerService.activeCity.displayName} · ${computeHijriDateBn(local)}',
+        nextLabel: QalbeLocaleService.t('next_prayer'),
+        nextName: next.localizedName,
+        nextTime: next.timeStr,
+        fajrL: sched.fajr.localizedName,
+        fajrT: sched.fajr.formatted12hBn,
+        dhuhrL: sched.dhuhr.localizedName,
+        dhuhrT: sched.dhuhr.formatted12hBn,
+        asrL: sched.asr.localizedName,
+        asrT: sched.asr.formatted12hBn,
+        maghribL: sched.maghrib.localizedName,
+        maghribT: sched.maghrib.formatted12hBn,
+        ishaL: sched.isha.localizedName,
+        ishaT: sched.isha.formatted12hBn,
+      );
+    } catch (_) {}
   }
 
   Future<void> _initPrefs() async {
@@ -79,7 +109,12 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await QalbeReadingPrefs.init();
     await GlobalPrayerService.init();
     await QalbeMadhhabService.init();
+    await QalbePlatformPrefs.init();
     await QuranAudioService.init();
+    await AzanManagerService.init();
+    QalbeLocaleService.langNotifier.addListener(_syncHomeWidget);
+    GlobalPrayerService.notifier.addListener(_syncHomeWidget);
+    unawaited(_syncHomeWidget());
     final initialNotif = await QalbeNativeBridge.getInitialNotificationPayload();
     if (!mounted) return;
     setState(() {
@@ -204,7 +239,9 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     final isDark = _themeMode == ThemeMode.dark;
     return ValueListenableBuilder<String>(
       valueListenable: QalbeLocaleService.langNotifier,
-      builder: (_, __, ___) => MaterialApp(
+      builder: (_, __, ___) => ValueListenableBuilder<int>(
+        valueListenable: QalbePlatformPrefs.notifier,
+        builder: (_, __, ___) => MaterialApp(
         title: QalbeLocaleService.t('app_title'),
         navigatorKey: _navKey,
         scaffoldMessengerKey: _messengerKey,
@@ -313,49 +350,43 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             IconButton(
                               onPressed: () {
                                 QalbeNativeBridge.playSound('click');
-                                Navigator.push(
-                                  shellCtx,
-                                  MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()),
-                                );
-                              },
-                              tooltip: QalbeLocaleService.t('language_title'),
-                              icon: Icon(
-                                Icons.translate_rounded,
-                                size: 21,
-                                color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                QalbeNativeBridge.playSound('click');
                                 showNotificationCenterSheet(shellCtx);
                               },
                               tooltip: QalbeLocaleService.t('notifications'),
                               icon: Icon(
                                 Icons.notifications_active_outlined,
-                                color: isDark ? QalbePalette.softGold : QalbePalette.gold,
+                                color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
                               ),
                             ),
-                            IconButton(
-                              onPressed: _toggleSound,
-                              tooltip: _soundEnabled
-                                  ? QalbeLocaleService.t('sound_on')
-                                  : QalbeLocaleService.t('sound_off'),
-                              icon: Icon(
-                                _soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                                color: _soundEnabled
-                                    ? (isDark ? const Color(0xFF6EE7B7) : QalbePalette.emerald)
-                                    : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: _toggleTheme,
-                              tooltip: isDark
-                                  ? QalbeLocaleService.t('light_mode')
-                                  : QalbeLocaleService.t('dark_mode'),
-                              icon: Icon(
-                                isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                                color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                            Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(13),
+                                onTap: () {
+                                  QalbeNativeBridge.playSound('click');
+                                  Navigator.push(
+                                    shellCtx,
+                                    MaterialPageRoute(
+                                      builder: (_) => PlatformSettingsCenterScreen(
+                                        isDarkMode: isDark,
+                                        onToggleTheme: _toggleTheme,
+                                        onOpenSecurityTab: () => _selectTab(4),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                                  decoration: BoxDecoration(
+                                    gradient: QalbePalette.primaryBtnGradient,
+                                    borderRadius: BorderRadius.circular(13),
+                                  ),
+                                  child: const Icon(
+                                    Icons.settings_rounded,
+                                    size: 19,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
                             ),
                           ],
@@ -370,7 +401,11 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             DiaryDuaScreen(onLockUpdated: _initPrefs),
                           ],
                         ),
-                        bottomNavigationBar: NavigationBar(
+                        bottomNavigationBar: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const QalbeFloatingAudioBar(),
+                            NavigationBar(
                           selectedIndex: _tab,
                           onDestinationSelected: _selectTab,
                           height: 66,
@@ -405,9 +440,12 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             ),
                           ],
                         ),
+                          ],
+                        ),
                       ),
                     ),
                   )),
+      ),
       ),
     );
   }

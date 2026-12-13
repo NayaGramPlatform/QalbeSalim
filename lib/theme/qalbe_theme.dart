@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/global_prayer_service.dart';
 import '../services/locale_service.dart';
+import '../services/native_bridge.dart';
 
 class QalbePalette {
   // Brand Signature: Cyan, Blue, Green & Purple on Clean White / Midnight Sapphire
@@ -297,14 +298,101 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
   );
 }
 
+
+/// Platform-wide Appearance, Accessibility & Reading Sync Preferences
+class QalbePlatformPrefs {
+  static final ValueNotifier<int> notifier = ValueNotifier<int>(0);
+  static String accentKey = 'blue'; // 'blue' | 'emerald' | 'violet'
+  static bool highContrast = false;
+  static bool reduceMotion = false;
+  static bool autoScrollAyah = true;
+
+  static Future<void> init() async {
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      accentKey = p.getString('qalbe_accent_theme') ?? 'blue';
+      highContrast = p.getBool('qalbe_a11y_high_contrast') ?? false;
+      reduceMotion = p.getBool('qalbe_a11y_reduce_motion') ?? false;
+      autoScrollAyah = p.getBool('qalbe_audio_auto_scroll') ?? true;
+      notifier.value++;
+    } catch (_) {}
+  }
+
+  static Color get primaryAccent {
+    switch (accentKey) {
+      case 'emerald':
+        return QalbePalette.emerald;
+      case 'violet':
+        return QalbePalette.violet;
+      default:
+        return QalbePalette.royalBlue;
+    }
+  }
+
+  static LinearGradient get activeHeroGradient {
+    switch (accentKey) {
+      case 'emerald':
+        return const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF065F46), Color(0xFF059669), Color(0xFF0891B2)],
+        );
+      case 'violet':
+        return const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF1E3A8A), Color(0xFF0284C7), Color(0xFF6D28D9)],
+        );
+      default:
+        return QalbePalette.heroGradient;
+    }
+  }
+
+  static Future<void> setAccent(String key) async {
+    accentKey = key;
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      await p.setString('qalbe_accent_theme', key);
+    } catch (_) {}
+  }
+
+  static Future<void> setHighContrast(bool v) async {
+    highContrast = v;
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      await p.setBool('qalbe_a11y_high_contrast', v);
+    } catch (_) {}
+  }
+
+  static Future<void> setReduceMotion(bool v) async {
+    reduceMotion = v;
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      await p.setBool('qalbe_a11y_reduce_motion', v);
+    } catch (_) {}
+  }
+
+  static Future<void> setAutoScrollAyah(bool v) async {
+    autoScrollAyah = v;
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      await p.setBool('qalbe_audio_auto_scroll', v);
+    } catch (_) {}
+  }
+}
+
 ThemeData buildQalbeLightTheme() {
   final base = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
     scaffoldBackgroundColor: QalbePalette.lightBg,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: QalbePalette.royalBlue,
-      primary: QalbePalette.royalBlue,
+      seedColor: QalbePlatformPrefs.primaryAccent,
+      primary: QalbePlatformPrefs.primaryAccent,
       secondary: QalbePalette.emerald,
       tertiary: QalbePalette.violet,
       surface: QalbePalette.lightCard,
@@ -359,13 +447,26 @@ TextStyle qalbeBnStyle({
   double? height,
   double? letterSpacing,
 }) {
+  final isBn = QalbeLocaleService.isBengali;
+  final effectiveHeight = height ?? (isBn ? 1.38 : 1.28);
+  final effectiveWeight = QalbePlatformPrefs.highContrast && fontWeight == null
+      ? FontWeight.w600
+      : fontWeight;
   return TextStyle(
     color: color,
     fontSize: fontSize,
-    fontWeight: fontWeight,
-    height: height,
-    letterSpacing: letterSpacing,
-    fontFamilyFallback: const ['Noto Sans Bengali', 'Inter', 'Roboto', 'sans-serif'],
+    fontWeight: effectiveWeight,
+    height: effectiveHeight,
+    leadingDistribution: TextLeadingDistribution.even,
+    letterSpacing: isBn ? (letterSpacing ?? 0.0) : letterSpacing,
+    fontFamilyFallback: const [
+      'Noto Sans Bengali',
+      'Hind Siliguri',
+      'Kohinoor Bangla',
+      'Inter',
+      'Roboto',
+      'sans-serif',
+    ],
   );
 }
 

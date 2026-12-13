@@ -750,6 +750,25 @@ public final class QuranAudioEngine {
         return true;
     }
 
+    public boolean clearAllAudioCache() {
+        stop();
+        File root = new File(appContext.getFilesDir(), "quran_audio");
+        deleteRecursive(root);
+        return true;
+    }
+
+    private void deleteRecursive(File f) {
+        if (f == null || !f.exists()) return;
+        if (f.isDirectory()) {
+            File[] kids = f.listFiles();
+            if (kids != null) {
+                for (File c : kids) deleteRecursive(c);
+            }
+        }
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
+    }
+
     public long getTotalAudioCacheBytes() {
         File root = new File(appContext.getFilesDir(), "quran_audio");
         return folderSize(root);

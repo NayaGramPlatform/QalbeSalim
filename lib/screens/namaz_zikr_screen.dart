@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
@@ -12,6 +13,7 @@ import 'digital_tasbih_screen.dart';
 import 'munajat_duas_screen.dart';
 import 'namaz_guide_screen.dart';
 import 'world_prayer_settings_screen.dart';
+import 'azan_library_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
 
@@ -203,8 +205,8 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
               QalbeSectionHeader(
                 icon: Icons.mosque_rounded,
                 color: QalbePalette.royalBlue,
-                title: 'নামাজের সময়সূচি (${activeCity.cityBn})',
-                trailingLabel: 'রমজান মোড',
+                title: '${QalbeLocaleService.t('prayer_times')} (${activeCity.displayName})',
+                trailingLabel: QalbeLocaleService.t('ramadan_mode'),
                 onTrailingTap: () {
                   Navigator.push(
                     context,
@@ -312,7 +314,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: QalbeSecondaryButton(
-                      label: 'শহর ও টাইমজোন',
+                      label: QalbeLocaleService.t('world_prayer_title'),
                       icon: Icons.public_rounded,
                       color: QalbePalette.cyan,
                       onTap: () => Navigator.push(
@@ -324,11 +326,29 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 ],
               ),
               const SizedBox(height: 8),
-              QalbeSecondaryButton(
-                label: 'নামাজ ও যিকির নোটিফিকেশন সেটিংস',
-                icon: Icons.notifications_active_outlined,
-                color: QalbePalette.royalBlue,
-                onTap: () => showNotificationCenterSheet(context),
+              Row(
+                children: [
+                  Expanded(
+                    child: QalbeSecondaryButton(
+                      label: QalbeLocaleService.t('azan_library_title'),
+                      icon: Icons.mosque_rounded,
+                      color: QalbePalette.emerald,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const AzanLibraryScreen()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: QalbeSecondaryButton(
+                      label: QalbeLocaleService.t('notifications'),
+                      icon: Icons.notifications_active_outlined,
+                      color: QalbePalette.royalBlue,
+                      onTap: () => showNotificationCenterSheet(context),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

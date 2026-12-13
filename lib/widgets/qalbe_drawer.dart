@@ -5,7 +5,10 @@ import '../screens/digital_tasbih_screen.dart';
 import '../screens/islamic_quiz_screen.dart';
 import '../screens/islamic_stories_screen.dart';
 import '../screens/janazah_guide_screen.dart';
+import '../screens/azan_library_screen.dart';
 import '../screens/language_selector_screen.dart';
+import '../screens/privacy_transparency_screen.dart';
+import '../screens/settings_center_screen.dart';
 import '../screens/madhhab_guide_screen.dart';
 import '../screens/munajat_duas_screen.dart';
 import '../screens/muslim_day_screen.dart';
@@ -111,45 +114,7 @@ class QalbeDrawer extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  // Quick Multi-Language Switcher + 28+ Languages Picker
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      _langChip('bn_BD', 'বাংলা', lang == 'bn_BD' || lang == 'bn_IN'),
-                      _langChip('en', 'English', lang == 'en'),
-                      _langChip('ar', 'العربية', lang == 'ar'),
-                      _langChip('ur', 'اردو', lang == 'ur'),
-                      _langChip('uz', 'Oʻzbek', lang == 'uz'),
-                      InkWell(
-                        onTap: () {
-                          QalbeNativeBridge.playSound('click');
-                          Navigator.pop(context);
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const LanguageSelectorScreen()),
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(99),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFDE68A).withValues(alpha: 0.25),
-                            borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: const Color(0xFFFDE68A).withValues(alpha: 0.6)),
-                          ),
-                          child: Text(
-                            '+28',
-                            style: qalbeBnStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w900,
-                              color: const Color(0xFFFDE68A),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  // Clean drawer header without repeated language buttons
                 ],
               ),
             ),
@@ -190,6 +155,50 @@ class QalbeDrawer extends StatelessWidget {
                       QalbeNativeBridge.playSound('click');
                       Navigator.pop(context);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.mosque_rounded,
+                    color: QalbePalette.cyan,
+                    title: QalbeLocaleService.t('azan_library_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.settings_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.t('settings_center_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => PlatformSettingsCenterScreen(
+                            isDarkMode: isDark,
+                            onToggleTheme: onToggleTheme,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.verified_user_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.t('privacy_center_short'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyTransparencyScreen()));
                     },
                   ),
                   _item(
@@ -442,30 +451,6 @@ class QalbeDrawer extends StatelessWidget {
     );
   }
 
-  Widget _langChip(String code, String label, bool active) {
-    return InkWell(
-      onTap: () {
-        QalbeNativeBridge.playSound('toggle');
-        QalbeLocaleService.setLang(code);
-      },
-      borderRadius: BorderRadius.circular(99),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: active ? Colors.white : Colors.white.withValues(alpha: 0.16),
-          borderRadius: BorderRadius.circular(99),
-        ),
-        child: Text(
-          label,
-          style: qalbeBnStyle(
-            fontSize: 11,
-            fontWeight: FontWeight.w800,
-            color: active ? QalbePalette.deepSapphire : Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _item(
     BuildContext context, {
