@@ -762,8 +762,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
             String b = (body != null && !body.isEmpty()) ? body : "Peaceful Heart Reminder";
             String r = (route != null && !route.isEmpty()) ? route : "reminder_detail";
             String dateStamp = QalbeReminderReceiver.formatTimestamp(nowMs);
-            String richBody = dateStamp.isEmpty() ? b : (dateStamp + "
-" + b);
+            String richBody = dateStamp.isEmpty() ? b : (dateStamp + "\n" + b);
 
             Intent openIntent = new Intent(activity, MainActivity.class);
             openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
