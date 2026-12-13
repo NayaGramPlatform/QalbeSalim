@@ -9,25 +9,29 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.IBinder;
 import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
-
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.media.app.NotificationCompat.MediaStyle;
 
 /**
- * Qalbe Salim — Universal Foreground Media Playback Service
- * Provides lock-screen controls, notification media controls (Prev / Play-Pause / Next / Stop),
- * Bluetooth / wired headphone AVRCP media button callbacks, and background audio continuity
- * across Android 7 through Android 16 (Samsung, Xiaomi/MIUI, Pixel, Oppo, Vivo, Realme, OnePlus).
+ * Qalbe Salim — Luminous Sapphire-Blue Media3 Foreground Notification & Lock-Screen Service.
+ * Generates a bright Islamic Sapphire-Cyan-Emerald album artwork bitmap so Android 13-16 & MIUI/HyperOS
+ * render a vibrant blue/cyan media card instead of a black fallback background.
  */
 public final class QuranPlaybackService extends Service {
-    public static final String CHANNEL_ID = "qalbe_salim_quran_audio_channel";
+
+    public static final String CHANNEL_ID = "qalbe_salim_quran_audio_v2";
     public static final int NOTIFICATION_ID = 4101;
 
     public static final String ACTION_UPDATE = "org.nayagram.qalbesalim.ACTION_AUDIO_UPDATE";
@@ -36,34 +40,36 @@ public final class QuranPlaybackService extends Service {
     public static final String ACTION_PREV = "org.nayagram.qalbesalim.ACTION_AUDIO_PREV";
     public static final String ACTION_STOP = "org.nayagram.qalbesalim.ACTION_AUDIO_STOP";
 
-    public static final String EXTRA_TITLE = "extra_title";
-    public static final String EXTRA_SUBTITLE = "extra_subtitle";
-    public static final String EXTRA_PLAYING = "extra_playing";
-    public static final String EXTRA_DURATION = "extra_duration";
-    public static final String EXTRA_POSITION = "extra_position";
+    public static final String EXTRA_TITLE = "title";
+    public static final String EXTRA_SUBTITLE = "subtitle";
+    public static final String EXTRA_PLAYING = "playing";
+    public static final String EXTRA_DURATION = "duration";
+    public static final String EXTRA_POSITION = "position";
 
     private MediaSessionCompat mediaSession;
-    private Bitmap largeIcon;
+    private Bitmap artworkBitmap;
     private boolean isForegroundStarted = false;
 
     @Override
     public void onCreate() {
         super.onCreate();
         ensureChannel();
+        artworkBitmap = buildBrandArtworkBitmap();
         try {
-            largeIcon = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
-        } catch (Throwable ignored) {
-        }
-        try {
-            mediaSession = new MediaSessionCompat(this, "QalbeSalimQuranSession");
+            mediaSession = new MediaSessionCompat(this, "QalbeSalimAudioSession");
             mediaSession.setCallback(new MediaSessionCompat.Callback() {
                 @Override
                 public void onPlay() {
-                    QuranAudioEngine.getInstance(getApplicationContext()).resume();
+                    if (AzanAudioEngine.getInstance(getApplicationContext()).isActive()) {
+                        AzanAudioEngine.getInstance(getApplicationContext()).resume();
+                    } else {
+                        QuranAudioEngine.getInstance(getApplicationContext()).resume();
+                    }
                 }
 
                 @Override
                 public void onPause() {
+                    AzanAudioEngine.getInstance(getApplicationContext()).pause();
                     QuranAudioEngine.getInstance(getApplicationContext()).pause();
                 }
 
@@ -79,6 +85,7 @@ public final class QuranPlaybackService extends Service {
 
                 @Override
                 public void onStop() {
+                    AzanAudioEngine.getInstance(getApplicationContext()).stop();
                     QuranAudioEngine.getInstance(getApplicationContext()).stop();
                     stopSelfSafely();
                 }
@@ -88,29 +95,101 @@ public final class QuranPlaybackService extends Service {
         }
     }
 
+    /**
+     * Generates a crisp luminous Sapphire -> Cyan -> Emerald Islamic brand artwork (384x384).
+     * Android 13-16 & Xiaomi MIUI/HyperOS extract notification card tint from METADATA_KEY_ALBUM_ART,
+     * turning the media notification from black into Qalbe Salim's signature blue-cyan palette.
+     */
+    private Bitmap buildBrandArtworkBitmap() {
+        try {
+            final int size = 384;
+            Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bmp);
+
+            Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bgPaint.setShader(new LinearGradient(
+                    0f, 0f, size, size,
+                    new int[]{0xFF0284C7, 0xFF0891B2, 0xFF059669},
+                    new float[]{0f, 0.55f, 1f},
+                    Shader.TileMode.CLAMP
+            ));
+            canvas.drawRect(0, 0, size, size, bgPaint);
+
+            // Soft geometric Islamic concentric rings
+            Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            ringPaint.setStyle(Paint.Style.STROKE);
+            ringPaint.setStrokeWidth(4f);
+            ringPaint.setColor(0x38FFFFFF);
+            canvas.drawCircle(size * 0.5f, size * 0.44f, 128f, ringPaint);
+            canvas.drawCircle(size * 0.5f, size * 0.44f, 92f, ringPaint);
+
+            // Soft inner medallion glow
+            Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            glowPaint.setColor(0x28FFFFFF);
+            canvas.drawCircle(size * 0.5f, size * 0.44f, 74f, glowPaint);
+
+            // Crescent moon emblem
+            Paint moonPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            moonPaint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(size * 0.48f, size * 0.42f, 44f, moonPaint);
+            Paint cutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            cutPaint.setColor(0xFF0684B5);
+            canvas.drawCircle(size * 0.54f, size * 0.39f, 36f, cutPaint);
+
+            // Accent star dot
+            Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            starPaint.setColor(0xFFFDE68A);
+            canvas.drawCircle(size * 0.62f, size * 0.34f, 9f, starPaint);
+
+            // Clean brand pill at bottom
+            Paint pillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            pillPaint.setColor(0x33FFFFFF);
+            canvas.drawRoundRect(new RectF(52f, 276f, size - 52f, 338f), 26f, 26f, pillPaint);
+
+            Paint txtPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            txtPaint.setColor(0xFFFFFFFF);
+            txtPaint.setTextAlign(Paint.Align.CENTER);
+            txtPaint.setTextSize(30f);
+            txtPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+            canvas.drawText("Qalbe Salim", size * 0.5f, 317f, txtPaint);
+
+            return bmp;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null) {
             return START_NOT_STICKY;
         }
         String action = intent.getAction();
-        QuranAudioEngine engine = QuranAudioEngine.getInstance(getApplicationContext());
+        QuranAudioEngine quran = QuranAudioEngine.getInstance(getApplicationContext());
+        AzanAudioEngine azan = AzanAudioEngine.getInstance(getApplicationContext());
         if (ACTION_STOP.equals(action)) {
-            engine.stop();
+            azan.stop();
+            quran.stop();
             stopSelfSafely();
             return START_NOT_STICKY;
         } else if (ACTION_PLAY_PAUSE.equals(action)) {
-            if (engine.isPlaying()) {
-                engine.pause();
+            if (azan.isActive()) {
+                if (azan.isPlayingNow()) {
+                    azan.pause();
+                } else {
+                    azan.resume();
+                }
+            } else if (quran.isPlaying()) {
+                quran.pause();
             } else {
-                engine.resume();
+                quran.resume();
             }
             return START_NOT_STICKY;
         } else if (ACTION_NEXT.equals(action)) {
-            engine.emitRemoteCommand("next");
+            quran.emitRemoteCommand("next");
             return START_NOT_STICKY;
         } else if (ACTION_PREV.equals(action)) {
-            engine.emitRemoteCommand("previous");
+            quran.emitRemoteCommand("previous");
             return START_NOT_STICKY;
         }
 
@@ -119,32 +198,26 @@ public final class QuranPlaybackService extends Service {
         boolean playing = intent.getBooleanExtra(EXTRA_PLAYING, true);
         long duration = intent.getLongExtra(EXTRA_DURATION, 0L);
         long position = intent.getLongExtra(EXTRA_POSITION, 0L);
+        if (title == null || title.isEmpty()) title = "Qalbe Salim";
+        if (subtitle == null || subtitle.isEmpty()) subtitle = "Islamic Audio Player";
 
-        if (title == null || title.isEmpty()) {
-            title = "Qalbe Salim · Holy Quran";
-        }
-        if (subtitle == null || subtitle.isEmpty()) {
-            subtitle = "Quran Recitation";
-        }
-
-        updateSessionState(title, subtitle, playing, duration, position);
+        updateMediaSession(title, subtitle, playing, duration, position);
         Notification notif = buildNotification(title, subtitle, playing);
         promoteOrUpdateNotification(notif, playing);
         return START_NOT_STICKY;
     }
 
-    private void updateSessionState(String title, String subtitle, boolean playing, long duration, long position) {
+    private void updateMediaSession(String title, String subtitle, boolean playing, long duration, long position) {
         if (mediaSession == null) return;
         try {
             MediaMetadataCompat.Builder meta = new MediaMetadataCompat.Builder()
                     .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
                     .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, subtitle)
-                    .putString(MediaMetadataCompat.METADATA_KEY_ALBUM, "Qalbe Salim · Holy Quran");
-            if (duration > 0) {
-                meta.putLong(MediaMetadataCompat.METADATA_KEY_DURATION, duration);
-            }
-            if (largeIcon != null) {
-                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, largeIcon);
+                    .putString(MediaMetadataCompat.METADATA_KEY_ALBUM, "Qalbe Salim")
+                    .putLong(MediaMetadataCompat.METADATA_KEY_DURATION, Math.max(0L, duration));
+            if (artworkBitmap != null) {
+                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, artworkBitmap);
+                meta.putBitmap(MediaMetadataCompat.METADATA_KEY_DISPLAY_ICON, artworkBitmap);
             }
             mediaSession.setMetadata(meta.build());
 
@@ -177,7 +250,6 @@ public final class QuranPlaybackService extends Service {
             piFlags |= PendingIntent.FLAG_IMMUTABLE;
         }
         PendingIntent contentPi = PendingIntent.getActivity(this, 4100, openIntent, piFlags);
-
         PendingIntent prevPi = serviceActionPendingIntent(ACTION_PREV, 4102);
         PendingIntent playPausePi = serviceActionPendingIntent(ACTION_PLAY_PAUSE, 4103);
         PendingIntent nextPi = serviceActionPendingIntent(ACTION_NEXT, 4104);
@@ -185,9 +257,11 @@ public final class QuranPlaybackService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                .setColor(0xFF0B63CE)
+                .setColor(0xFF0284C7)
+                .setColorized(true)
                 .setContentTitle(title)
                 .setContentText(subtitle)
+                .setSubText("Qalbe Salim")
                 .setContentIntent(contentPi)
                 .setDeleteIntent(stopPi)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -203,16 +277,14 @@ public final class QuranPlaybackService extends Service {
                 .addAction(android.R.drawable.ic_media_next, "Next", nextPi)
                 .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopPi);
 
-        if (largeIcon != null) {
-            builder.setLargeIcon(largeIcon);
+        if (artworkBitmap != null) {
+            builder.setLargeIcon(artworkBitmap);
         }
-
         if (mediaSession != null) {
             builder.setStyle(new MediaStyle()
                     .setMediaSession(mediaSession.getSessionToken())
                     .setShowActionsInCompactView(0, 1, 2));
         }
-
         return builder.build();
     }
 
@@ -246,7 +318,6 @@ public final class QuranPlaybackService extends Service {
                 }
             }
         } catch (Throwable t) {
-            // Safe fallback on OEM background restriction: post standard notification without crashing
             try {
                 NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
                 if (nm != null) {
@@ -264,10 +335,10 @@ public final class QuranPlaybackService extends Service {
                 if (nm != null) {
                     NotificationChannel ch = new NotificationChannel(
                             CHANNEL_ID,
-                            "Qalbe Salim Quran Audio Player",
+                            "Qalbe Salim Audio Player",
                             NotificationManager.IMPORTANCE_LOW
                     );
-                    ch.setDescription("Lock-screen and notification controls for Quran recitation");
+                    ch.setDescription("Luminous lock-screen controls for Quran & Adhan playback");
                     ch.setShowBadge(false);
                     nm.createNotificationChannel(ch);
                 }

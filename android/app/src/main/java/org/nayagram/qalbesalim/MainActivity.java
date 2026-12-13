@@ -320,8 +320,9 @@ public class MainActivity extends FlutterFragmentActivity {
                             case "azanPreview": {
                                 String id = call.argument("id");
                                 String url = call.argument("url");
+                                String fallbackUrl = call.argument("fallbackUrl");
                                 String title = call.argument("title");
-                                result.success(azanAudioEngine.previewAzan(id, url, title));
+                                result.success(azanAudioEngine.previewAzan(id, url, fallbackUrl, title));
                                 break;
                             }
                             case "azanPause": {
@@ -359,7 +360,8 @@ public class MainActivity extends FlutterFragmentActivity {
                             case "azanDownload": {
                                 String id = call.argument("id");
                                 String url = call.argument("url");
-                                result.success(azanAudioEngine.downloadAzan(id, url));
+                                String fallbackUrl = call.argument("fallbackUrl");
+                                result.success(azanAudioEngine.downloadAzan(id, url, fallbackUrl));
                                 break;
                             }
                             case "azanDelete": {
@@ -411,7 +413,7 @@ public class MainActivity extends FlutterFragmentActivity {
                                 break;
                             }
                             case "pinHomeWidget": {
-                                result.success(QalbeSalimWidgetProvider.requestPinWidget(this));
+                                result.success(QalbeSalimWidgetProvider.requestPinWidget(this, call.argument("type")));
                                 break;
                             }
                             default:

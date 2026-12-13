@@ -600,6 +600,36 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
           ),
           const SizedBox(height: 8),
 
+          if (playback.errorCode != null && playback.errorCode!.isNotEmpty)
+            Container(
+              margin: const EdgeInsets.only(top: 8, bottom: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+              decoration: BoxDecoration(
+                color: Colors.redAccent.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.redAccent.withValues(alpha: 0.35)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.wifi_off_rounded, color: Colors.redAccent, size: 16),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      playback.errorCode == 'NO_INTERNET'
+                          ? QalbeLocaleService.tr(
+                              'ইন্টারনেট সংযোগ নেই — অনলাইন হয়ে ডাউনলোড করলে অফলাইনেও বাজবে।',
+                              'No internet connection — download once online for offline playback.',
+                            )
+                          : QalbeLocaleService.tr(
+                              'অডিও লোড হতে সমস্যা হয়েছে — আবার ট্যাপ করুন অথবা ডাউনলোড করে শুনুন।',
+                              'Audio stream hiccup — tap Play again or Download for offline playback.',
+                            ),
+                      style: const TextStyle(fontSize: 11.5, color: Colors.redAccent, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           // Interactive Seek Progress Bar
           SliderTheme(
             data: SliderTheme.of(context).copyWith(

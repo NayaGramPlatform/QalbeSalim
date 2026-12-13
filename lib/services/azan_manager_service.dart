@@ -208,12 +208,15 @@ class AzanManagerService {
     if (cur.activeId == id && cur.isPaused) {
       return resume();
     }
-    final resolvedUrl = url ?? findAzanById(id)?.audioUrl ?? '';
+    final track = findAzanById(id);
+    final resolvedUrl = url ?? track?.audioUrl ?? '';
+    final resolvedFallback = track?.fallbackUrl ?? 'https://cdn.aladhan.com/audio/adhans/a1.mp3';
     final resolvedTitle = title ?? titleForId(id);
     try {
       final ok = await _ch.invokeMethod<bool>('azanPreview', {
         'id': id,
         'url': resolvedUrl,
+        'fallbackUrl': resolvedFallback,
         'title': resolvedTitle,
       });
       return ok ?? false;
@@ -287,6 +290,7 @@ class AzanManagerService {
       final ok = await _ch.invokeMethod<bool>('azanDownload', {
         'id': track.id,
         'url': track.audioUrl,
+        'fallbackUrl': track.fallbackUrl,
       });
       return ok ?? false;
     } catch (_) {

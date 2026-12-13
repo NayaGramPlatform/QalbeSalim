@@ -1,3 +1,5 @@
+import '../services/locale_service.dart';
+
 // Complete 100% Offline Islamic Library for Qalbe Salim (org.nayagram.qalbesalim)
 // 41 Quran Ayats, 24 Sahih Hadiths, 8 Quran Miracles, Grave Reminders, Masnoon Zikr & Essential Duas
 
@@ -44,12 +46,33 @@ class MasnoonZikr {
   final String id;
   final String period;
   final String titleBn;
+  final String titleEn;
   final String arabic;
   final String pronunciation;
+  final String pronunciationEn;
   final String meaningBn;
+  final String meaningEn;
   final int targetCount;
   final String virtueBn;
-  const MasnoonZikr({required this.id, required this.period, required this.titleBn, required this.arabic, required this.pronunciation, required this.meaningBn, required this.targetCount, required this.virtueBn});
+  final String virtueEn;
+  const MasnoonZikr({
+    required this.id,
+    required this.period,
+    required this.titleBn,
+    this.titleEn = '',
+    required this.arabic,
+    required this.pronunciation,
+    this.pronunciationEn = '',
+    required this.meaningBn,
+    this.meaningEn = '',
+    required this.targetCount,
+    required this.virtueBn,
+    this.virtueEn = '',
+  });
+  String get displayTitle => QalbeLocaleService.isBengali ? titleBn : (titleEn.isNotEmpty ? titleEn : titleBn);
+  String get displayPronunciation => QalbeLocaleService.isBengali ? pronunciation : (pronunciationEn.isNotEmpty ? pronunciationEn : pronunciation);
+  String get displayMeaning => QalbeLocaleService.isBengali ? meaningBn : (meaningEn.isNotEmpty ? meaningEn : meaningBn);
+  String get displayVirtue => QalbeLocaleService.isBengali ? virtueBn : (virtueEn.isNotEmpty ? virtueEn : virtueBn);
 }
 
 class EssentialDua {
@@ -154,12 +177,12 @@ const List<GraveReminder> kGraveReminders = [
 ];
 
 const List<MasnoonZikr> kMasnoonZikrs = [
-  MasnoonZikr(id: "ayat_kursi", period: "both", titleBn: "আয়াতুল কুরসী", arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ", pronunciation: "আল্লাহু লা ইলাহা ইল্লা হুয়াল হাইয়্যুল ক্বাইয়্যূম, লা তা’খুযুহূ সিনাতুওঁ ওয়া লা নাউম...", meaningBn: "আল্লাহ — তিনি ছাড়া কোনো উপাস্য নেই, তিনি চিরঞ্জীব, সর্বসত্তার ধারক। তন্দ্রা বা নিদ্রা তাঁকে স্পর্শ করে না।", targetCount: 1, virtueBn: "সকাল-সন্ধ্যায় পাঠ করলে শয়তানের অনিষ্ট থেকে আল্লাহর হিফাজতে থাকবেন।"),
-  MasnoonZikr(id: "sayyidul_istighfar", period: "both", titleBn: "সাইয়্যিদুল ইস্তিগফার", arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ", pronunciation: "আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাক্বতানী ওয়া আনা ‘আবদুকা, ওয়া আনা ‘আলা ‘আহদিকা ওয়া ওয়া‘দিকা মাসতাত্বা‘তু, আ‘ঊযু বিকা মিন শাররি মা সানা‘তু...", meaningBn: "হে আল্লাহ! আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা। আমি আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় চাই।", targetCount: 1, virtueBn: "দৃঢ় বিশ্বাসে সকাল-সন্ধ্যায় পড়লে এবং সেদিন মারা গেলে জান্নাতের সুসংবাদ (সহীহ বুখারী)।"),
-  MasnoonZikr(id: "subhanallah_bihamdihi", period: "both", titleBn: "সুবহানাল্লাহি ওয়া বিহামদিহী", arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", pronunciation: "সুবহানাল্লাহি ওয়া বিহামদিহী", meaningBn: "আল্লাহ পবিত্র ও মহান এবং সমস্ত প্রশংসা তাঁরই।", targetCount: 100, virtueBn: "সকাল-সন্ধ্যায় ১০০ বার পড়লে সমুদ্রের ফেনার সমান গুনাহও মাফ হয়ে যায় (সহীহ মুসলিম)।"),
-  MasnoonZikr(id: "bismillahillazi", period: "both", titleBn: "সব অনিষ্ট থেকে সুরক্ষার জিকির", arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", pronunciation: "বিসমিল্লাহিল্লাযী লা ইয়াদুররু মা‘আসমিহী শাইউন ফিল আরদি ওয়া লা ফিস সামা-ই ওয়া হুয়াস সামী‘উল ‘আলীম", meaningBn: "সেই আল্লাহর নামে, যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না; তিনি সর্বশ্রোতা, সর্বজ্ঞ।", targetCount: 3, virtueBn: "সকাল ও সন্ধ্যায় ৩ বার পড়লে কোনো আকস্মিক বিপদ স্পর্শ করবে না।"),
-  MasnoonZikr(id: "radiitu_billah", period: "morning", titleBn: "ইসলামের ওপর সন্তুষ্টির ঘোষণা", arabic: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", pronunciation: "রাদীতু বিল্লাহি রাব্বাওঁ ওয়া বিল ইসলামি দীনাওঁ ওয়া বিমুহাম্মাদিন সাল্লাল্লাহু ‘আলাইহি ওয়া সাল্লামা নাবিয়্যা", meaningBn: "আমি আল্লাহকে রব হিসেবে, ইসলামকে দ্বীন হিসেবে এবং মুহাম্মদ (সা.)-কে নবী হিসেবে সন্তুষ্টচিত্তে মেনে নিলাম।", targetCount: 3, virtueBn: "সকাল-সন্ধ্যায় ৩ বার পড়লে কিয়ামতের দিন আল্লাহ তাকে সন্তুষ্ট করবেন।"),
-  MasnoonZikr(id: "hasbiyallah", period: "evening", titleBn: "দুশ্চিন্তা দূর করার জিকির", arabic: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", pronunciation: "হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুয়া ‘আলাইহি তাওয়াক্কালতু ওয়া হুয়া রাব্বুল ‘আরশিল ‘আযীম", meaningBn: "আমার জন্য আল্লাহই যথেষ্ট; তিনি ছাড়া কোনো উপাস্য নেই। আমি তাঁর ওপরই ভরসা করি এবং তিনি মহান আরশের অধিপতি।", targetCount: 7, virtueBn: "সকাল-সন্ধ্যায় ৭ বার পড়লে দুনিয়া ও আখিরাতের সকল দুশ্চিন্তায় আল্লাহ যথেষ্ট হয়ে যান।"),
+  MasnoonZikr(id: "ayat_kursi", titleEn: "Ayatul Kursi (Verse of the Throne)", pronunciationEn: "Allahu la ilaha illa Huwal-Hayyul-Qayyum, la ta-khudhuhu sinatun wa la nawm...", meaningEn: "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep.", virtueEn: "Reciting morning and evening protects you under the safeguard of Allah from harm.", period: "both", titleBn: "আয়াতুল কুরসী", arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ", pronunciation: "আল্লাহু লা ইলাহা ইল্লা হুয়াল হাইয়্যুল ক্বাইয়্যূম, লা তা’খুযুহূ সিনাতুওঁ ওয়া লা নাউম...", meaningBn: "আল্লাহ — তিনি ছাড়া কোনো উপাস্য নেই, তিনি চিরঞ্জীব, সর্বসত্তার ধারক। তন্দ্রা বা নিদ্রা তাঁকে স্পর্শ করে না।", targetCount: 1, virtueBn: "সকাল-সন্ধ্যায় পাঠ করলে শয়তানের অনিষ্ট থেকে আল্লাহর হিফাজতে থাকবেন।"),
+  MasnoonZikr(id: "sayyidul_istighfar", titleEn: "Sayyidul Istighfar (Master Supplication for Forgiveness)", pronunciationEn: "Allahumma Anta Rabbi la ilaha illa Anta, khalaqtani wa ana abduka, wa ana ala ahdika wa wadika mastatatu, audhu bika min sharri ma sanatu...", meaningEn: "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant. I seek refuge in You from the evil of what I have done.", virtueEn: "Whoever recites it with firm conviction in the morning or evening and passes away enters Paradise (Sahih al-Bukhari).", period: "both", titleBn: "সাইয়্যিদুল ইস্তিগফার", arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ", pronunciation: "আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাক্বতানী ওয়া আনা ‘আবদুকা, ওয়া আনা ‘আলা ‘আহদিকা ওয়া ওয়া‘দিকা মাসতাত্বা‘তু, আ‘ঊযু বিকা মিন শাররি মা সানা‘তু...", meaningBn: "হে আল্লাহ! আপনি আমার রব, আপনি ছাড়া কোনো উপাস্য নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা। আমি আমার কৃতকর্মের অনিষ্ট থেকে আপনার আশ্রয় চাই।", targetCount: 1, virtueBn: "দৃঢ় বিশ্বাসে সকাল-সন্ধ্যায় পড়লে এবং সেদিন মারা গেলে জান্নাতের সুসংবাদ (সহীহ বুখারী)।"),
+  MasnoonZikr(id: "subhanallah_bihamdihi", titleEn: "SubhanAllahi wa Bihamdihi", pronunciationEn: "SubhanAllahi wa bihamdihi", meaningEn: "Glory be to Allah and praise be to Him.", virtueEn: "Reciting 100 times morning and evening forgives sins even if they are like the foam of the sea (Sahih Muslim).", period: "both", titleBn: "সুবহানাল্লাহি ওয়া বিহামদিহী", arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", pronunciation: "সুবহানাল্লাহি ওয়া বিহামদিহী", meaningBn: "আল্লাহ পবিত্র ও মহান এবং সমস্ত প্রশংসা তাঁরই।", targetCount: 100, virtueBn: "সকাল-সন্ধ্যায় ১০০ বার পড়লে সমুদ্রের ফেনার সমান গুনাহও মাফ হয়ে যায় (সহীহ মুসলিম)।"),
+  MasnoonZikr(id: "bismillahillazi", titleEn: "Supplication for Complete Protection", pronunciationEn: "Bismillahil-ladhi la yadurru ma-asmihi shay-un fil-ardi wa la fis-sama-i wa Huwas-Samiul-Alim", meaningEn: "In the Name of Allah with Whose Name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.", virtueEn: "Reciting 3 times morning and evening protects against sudden calamity.", period: "both", titleBn: "সব অনিষ্ট থেকে সুরক্ষার জিকির", arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", pronunciation: "বিসমিল্লাহিল্লাযী লা ইয়াদুররু মা‘আসমিহী শাইউন ফিল আরদি ওয়া লা ফিস সামা-ই ওয়া হুয়াস সামী‘উল ‘আলীম", meaningBn: "সেই আল্লাহর নামে, যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না; তিনি সর্বশ্রোতা, সর্বজ্ঞ।", targetCount: 3, virtueBn: "সকাল ও সন্ধ্যায় ৩ বার পড়লে কোনো আকস্মিক বিপদ স্পর্শ করবে না।"),
+  MasnoonZikr(id: "radiitu_billah", titleEn: "Declaration of Contentment with Islam", pronunciationEn: "Raditu billahi Rabban, wa bil-Islami dinan, wa bi-Muhammadin (peace be upon him) Nabiyyan", meaningEn: "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace be upon him) as my Prophet.", virtueEn: "Reciting 3 times morning and evening ensures Allah will please them on the Day of Resurrection.", period: "morning", titleBn: "ইসলামের ওপর সন্তুষ্টির ঘোষণা", arabic: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", pronunciation: "রাদীতু বিল্লাহি রাব্বাওঁ ওয়া বিল ইসলামি দীনাওঁ ওয়া বিমুহাম্মাদিন সাল্লাল্লাহু ‘আলাইহি ওয়া সাল্লামা নাবিয়্যা", meaningBn: "আমি আল্লাহকে রব হিসেবে, ইসলামকে দ্বীন হিসেবে এবং মুহাম্মদ (সা.)-কে নবী হিসেবে সন্তুষ্টচিত্তে মেনে নিলাম।", targetCount: 3, virtueBn: "সকাল-সন্ধ্যায় ৩ বার পড়লে কিয়ামতের দিন আল্লাহ তাকে সন্তুষ্ট করবেন।"),
+  MasnoonZikr(id: "hasbiyallah", titleEn: "Remembrance to Remove Anxiety & Worry", pronunciationEn: "HasbiyAllahu la ilaha illa Huwa alayhi tawakkaltu wa Huwa Rabbul-Arshil-Azim", meaningEn: "Sufficient for me is Allah; there is no deity except Him. On Him I rely, and He is the Lord of the Mighty Throne.", virtueEn: "Reciting 7 times morning and evening makes Allah sufficient for all worldly and Hereafter worries.", period: "evening", titleBn: "দুশ্চিন্তা দূর করার জিকির", arabic: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", pronunciation: "হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুয়া ‘আলাইহি তাওয়াক্কালতু ওয়া হুয়া রাব্বুল ‘আরশিল ‘আযীম", meaningBn: "আমার জন্য আল্লাহই যথেষ্ট; তিনি ছাড়া কোনো উপাস্য নেই। আমি তাঁর ওপরই ভরসা করি এবং তিনি মহান আরশের অধিপতি।", targetCount: 7, virtueBn: "সকাল-সন্ধ্যায় ৭ বার পড়লে দুনিয়া ও আখিরাতের সকল দুশ্চিন্তায় আল্লাহ যথেষ্ট হয়ে যান।"),
 ];
 
 const List<EssentialDua> kEssentialDuas = [

@@ -179,7 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
       valueListenable: QalbeLocaleService.langNotifier,
       builder: (_, __, ___) => ListView(
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 36),
         children: [
           // 1. Welcome Greeting Strip
           Padding(
@@ -307,17 +307,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // 2. Pillars / Muslim Day Prayer Times Hero Card
           _buildPrayerHeroCard(context, fullSchedule),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
 
           // 2b. Personal Ibadah Dashboard Strip + Last Reading Resume
           _buildPersonalDashboardCard(context, isDark, completedNamaz),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
 
           // 2c. Dedicated Adhan & Smart Reminder Banner Card (Part 6)
           _buildDedicatedAdhanCard(context, isDark),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 22),
 
           // 3. Complete Islamic Platform Feature Grid (Icon + Title + Short Description)
           QalbeSectionHeader(
@@ -336,7 +336,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 10),
           _buildFeatureGrid(context),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 22),
 
           // 4. Daily Muslim Day Section: 5-Waqt Tracker + Purity Streak + Nightly Muhasaba
           QalbeSectionHeader(
@@ -356,7 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 14),
           _buildNightlyMuhasabaCard(isDark),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 22),
 
           // 5. Quran of the Day (with Bookmark & Copy)
           _buildDailyAyatCard(context, isDark, dailyAyat),
@@ -403,7 +403,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(99),
                         ),
                         child: Text(
-                          'সাহরি ${full.sehriEnd.formatted12hBn} · সূর্যোদয় ${full.sunrise.formatted12hBn}',
+                          '${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hBn} · ${QalbeLocaleService.t('sunrise')} ${full.sunrise.formatted12hBn}',
                           style: qalbeBnStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -437,7 +437,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'অ্যালার্ট',
+                                QalbeLocaleService.tr('অ্যালার্ট', 'Alerts'),
                                 style: qalbeBnStyle(
                                   color: Colors.white,
                                   fontSize: 11,
@@ -1031,8 +1031,8 @@ class _HomeScreenState extends State<HomeScreen> {
       itemCount: tiles.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
         mainAxisExtent: 146,
       ),
       itemBuilder: (_, i) => tiles[i],
@@ -1150,7 +1150,7 @@ class _HomeScreenState extends State<HomeScreen> {
               valueColor: const AlwaysStoppedAnimation<Color>(QalbePalette.emerald),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Row(
             children: schedule.map((w) {
               final done = _namaz[w.key] ?? false;
@@ -1268,7 +1268,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   _timeUnit(isDark, toBnDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
@@ -1280,7 +1280,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _timeUnit(isDark, toBnDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Sec')),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               QalbePrimaryButton(
                 label: QalbeLocaleService.tr('জরুরি তাকওয়া শিল্ড (গুনাহ থেকে বাঁচুন)', 'Emergency Taqwa Shield'),
                 icon: Icons.emergency_rounded,
@@ -1359,7 +1359,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
@@ -1431,14 +1431,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'কপি করুন',
+                    tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
                     onPressed: () {
                       QalbeNativeBridge.playSound('click');
                       Clipboard.setData(
                         ClipboardData(text: '${ayat.arabic}\n${ayat.meaningBn}\n— ${ayat.surah}'),
                       );
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('আয়াত কপি হয়েছে', style: qalbeBnStyle())),
+                        SnackBar(content: Text(QalbeLocaleService.tr('আয়াত কপি হয়েছে', 'Verse copied'), style: qalbeBnStyle())),
                       );
                     },
                     icon: const Icon(Icons.copy_rounded, size: 18),
@@ -1466,7 +1466,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'শিক্ষা: ${ayat.lessonBn}',
+                    '${QalbeLocaleService.tr('শিক্ষা', 'Lesson')}: ${ayat.lessonBn}',
                     style: qalbeBnStyle(
                       fontSize: 12.5,
                       height: 1.45,
@@ -1513,7 +1513,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           id: bmId,
                           type: 'hadith',
                           title: hadith.titleBn,
-                          subtitle: 'সূত্র: ${hadith.source}',
+                          subtitle: '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${hadith.source}',
                           arabic: hadith.arabic,
                           body: hadith.textBn,
                           savedAtMs: DateTime.now().millisecondsSinceEpoch,
@@ -1541,7 +1541,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(hadith.textBn, style: qalbeBnStyle(fontSize: 13.5, height: 1.55)),
               const SizedBox(height: 6),
               Text(
-                'সূত্র: ${hadith.source}',
+                '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${hadith.source}',
                 style: qalbeBnStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

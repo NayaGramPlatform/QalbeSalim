@@ -225,47 +225,92 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.24)),
                           ),
-                          child: Row(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.widgets_rounded, color: QalbePalette.royalBlue, size: 22),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      QalbeLocaleService.t('widget_title'),
-                                      style: qalbeBnStyle(fontSize: 12.8, fontWeight: FontWeight.w800),
+                              Row(
+                                children: [
+                                  const Icon(Icons.widgets_rounded, color: QalbePalette.royalBlue, size: 22),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          QalbeLocaleService.t('widget_title'),
+                                          style: qalbeBnStyle(fontSize: 12.8, fontWeight: FontWeight.w800),
+                                        ),
+                                        Text(
+                                          QalbeLocaleService.t('widget_sub'),
+                                          style: qalbeBnStyle(
+                                            fontSize: 11,
+                                            color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    Text(
-                                      QalbeLocaleService.t('widget_sub'),
-                                      style: qalbeBnStyle(
-                                        fontSize: 11,
-                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                      ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  ElevatedButton(
+                                    onPressed: () async {
+                                      QalbeNativeBridge.playSound('click');
+                                      final ok = await QalbeNativeBridge.pinHomeWidget(type: 'full_prayer');
+                                      _snack(ok
+                                          ? QalbeLocaleService.t('widget_pin_ok')
+                                          : QalbeLocaleService.t('widget_pin_manual'));
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: QalbePalette.royalBlue,
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                     ),
-                                  ],
-                                ),
+                                    child: Text(
+                                      QalbeLocaleService.t('widget_pin_btn'),
+                                      style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 8),
-                              ElevatedButton(
-                                onPressed: () async {
-                                  QalbeNativeBridge.playSound('click');
-                                  final ok = await QalbeNativeBridge.pinHomeWidget();
-                                  _snack(ok
-                                      ? QalbeLocaleService.t('widget_pin_ok')
-                                      : QalbeLocaleService.t('widget_pin_manual'));
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: QalbePalette.royalBlue,
-                                  foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                ),
-                                child: Text(
-                                  QalbeLocaleService.t('widget_pin_btn'),
-                                  style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
-                                ),
+                              const SizedBox(height: 12),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  ActionChip(
+                                    avatar: const Icon(Icons.schedule_rounded, size: 15, color: QalbePalette.cyan),
+                                    label: Text(
+                                      QalbeLocaleService.tr('কম্প্যাক্ট ওয়াক্ত (3×1)', 'Compact Next Prayer (3×1)'),
+                                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                    ),
+                                    onPressed: () async {
+                                      final ok = await QalbeNativeBridge.pinHomeWidget(type: 'compact_prayer');
+                                      _snack(ok ? QalbeLocaleService.t('widget_pin_ok') : QalbeLocaleService.t('widget_pin_manual'));
+                                    },
+                                  ),
+                                  ActionChip(
+                                    avatar: const Icon(Icons.menu_book_rounded, size: 15, color: QalbePalette.emerald),
+                                    label: Text(
+                                      QalbeLocaleService.tr('দৈনিক আয়াত (4×2)', 'Daily Ayat (4×2)'),
+                                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                    ),
+                                    onPressed: () async {
+                                      final ok = await QalbeNativeBridge.pinHomeWidget(type: 'daily_ayat');
+                                      _snack(ok ? QalbeLocaleService.t('widget_pin_ok') : QalbeLocaleService.t('widget_pin_manual'));
+                                    },
+                                  ),
+                                  ActionChip(
+                                    avatar: const Icon(Icons.grid_view_rounded, size: 15, color: QalbePalette.violet),
+                                    label: Text(
+                                      QalbeLocaleService.tr('কুইক ইবাদত বার (4×1)', 'Quick Ibadah Bar (4×1)'),
+                                      style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                                    ),
+                                    onPressed: () async {
+                                      final ok = await QalbeNativeBridge.pinHomeWidget(type: 'quick_ibadah');
+                                      _snack(ok ? QalbeLocaleService.t('widget_pin_ok') : QalbeLocaleService.t('widget_pin_manual'));
+                                    },
+                                  ),
+                                ],
                               ),
                             ],
                           ),

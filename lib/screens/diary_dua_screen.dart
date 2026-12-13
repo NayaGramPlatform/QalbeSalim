@@ -73,7 +73,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     final entry = {
       'id': '${now.millisecondsSinceEpoch}',
       'date': '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
-      'title': _titleCtrl.text.trim().isEmpty ? 'আজকের মনের কথা' : _titleCtrl.text.trim(),
+      'title': _titleCtrl.text.trim().isEmpty ? QalbeLocaleService.tr('আজকের মনের কথা', 'Today\'s Reflection') : _titleCtrl.text.trim(),
       'body': body,
     };
     final updated = [entry, ..._entries];
@@ -98,7 +98,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
   Future<void> _savePin() async {
     final pin = _pinCtrl.text.trim();
     if (!RegExp(r'^\d{4}$').hasMatch(pin)) {
-      setState(() => _pinMsg = 'ঠিক ৪ সংখ্যার ইংরেজি পিন (যেমন 1234) দিন।');
+      setState(() => _pinMsg = QalbeLocaleService.tr('ঠিক ৪ সংখ্যার ইংরেজি পিন (যেমন 1234) দিন।', 'Please enter a 4-digit numeric PIN (e.g. 1234).'));
       return;
     }
     final digest = sha256.convert(utf8.encode('qalbe_salim_pin::$pin')).toString();
@@ -109,7 +109,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     if (!mounted) return;
     setState(() {
       _hasPin = true;
-      _pinMsg = 'অ্যাপ লক পিন নিরাপদে সংরক্ষিত হয়েছে।';
+      _pinMsg = QalbeLocaleService.tr('অ্যাপ লক পিন নিরাপদে সংরক্ষিত হয়েছে।', 'App Lock PIN saved securely.');
     });
     widget.onLockUpdated();
   }
@@ -121,7 +121,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     if (!mounted) return;
     setState(() {
       _hasPin = false;
-      _pinMsg = 'অ্যাপ লক বন্ধ করা হয়েছে।';
+      _pinMsg = QalbeLocaleService.tr('অ্যাপ লক বন্ধ করা হয়েছে।', 'App Lock disabled.');
     });
     widget.onLockUpdated();
   }
@@ -409,7 +409,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                                   InkWell(
                                     onTap: () {
                                       Clipboard.setData(ClipboardData(text: '${d.titleBn}\n${d.arabic}\n${d.meaningBn}'));
-                                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('দোয়া কপি হয়েছে')));
+                                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(QalbeLocaleService.tr('দোয়া কপি হয়েছে', 'Dua copied'))));
                                     },
                                     child: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.cyan),
                                   ),
@@ -444,14 +444,14 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              const Text('অ্যাপ লক (SHA-256 PIN ও বায়োমেট্রিক)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                              Text(QalbeLocaleService.tr('অ্যাপ লক (SHA-256 PIN ও বায়োমেট্রিক)', 'App Lock (SHA-256 PIN & Biometric)'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                               const SizedBox(height: 10),
                               TextField(
                                 controller: _pinCtrl,
                                 keyboardType: TextInputType.number,
                                 obscureText: true,
                                 maxLength: 4,
-                                decoration: const InputDecoration(hintText: 'নতুন ৪ সংখ্যার পিন', border: OutlineInputBorder()),
+                                decoration: InputDecoration(hintText: QalbeLocaleService.tr('নতুন ৪ সংখ্যার পিন', 'New 4-digit PIN'), border: const OutlineInputBorder()),
                               ),
                               Row(
                                 children: [
@@ -464,12 +464,12 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                                         foregroundColor: Colors.white,
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                                       ),
-                                      child: Text(_hasPin ? 'পিন পরিবর্তন' : 'পিন লক চালু করুন'),
+                                      child: Text(_hasPin ? QalbeLocaleService.tr('পিন পরিবর্তন', 'Change PIN') : QalbeLocaleService.tr('পিন লক চালু করুন', 'Enable PIN Lock')),
                                     ),
                                   ),
                                   if (_hasPin) ...[
                                     const SizedBox(width: 10),
-                                    OutlinedButton(onPressed: _removePin, child: const Text('লক বন্ধ')),
+                                    OutlinedButton(onPressed: _removePin, child: Text(QalbeLocaleService.tr('লক বন্ধ', 'Disable'))),
                                   ],
                                 ],
                               ),
@@ -483,8 +483,8 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                                 value: _screenSecure,
                                 onChanged: _toggleScreenSecure,
                                 thumbColor: const WidgetStatePropertyAll(QalbePalette.emerald),
-                                title: const Text('স্ক্রিনশট সুরক্ষা (Native Java FLAG_SECURE)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                                subtitle: const Text('চালু থাকলে কেউ আপনার ডায়েরির স্ক্রিনশট বা রেকর্ডিং নিতে পারবে না।', style: TextStyle(fontSize: 12)),
+                                title: Text(QalbeLocaleService.tr('স্ক্রিনশট সুরক্ষা (Native Java FLAG_SECURE)', 'Screenshot Protection (FLAG_SECURE)'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                                subtitle: Text(QalbeLocaleService.tr('চালু থাকলে কেউ আপনার ডায়েরির স্ক্রিনশট বা রেকর্ডিং নিতে পারবে না।', 'Blocks screenshots and screen recording of your private diary.'), style: const TextStyle(fontSize: 12)),
                               ),
                             ],
                           ),
@@ -493,19 +493,19 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                         Container(
                           padding: const EdgeInsets.all(18),
                           decoration: qalbeCardDecoration(isDark),
-                          child: const Column(
+                          child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('অ্যাপ ও ভেরিফাইড ইঞ্জিন তথ্য', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
-                              SizedBox(height: 10),
-                              Text('Package: ${QalbeBuildManifest.packageId}', style: TextStyle(fontSize: 13)),
-                              Text('Version: v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})', style: TextStyle(fontSize: 13)),
-                              Text('Native Core: QalbeNativeEngine.java + Python Audit Engine', style: TextStyle(fontSize: 13)),
-                              Text(
+                              Text(QalbeLocaleService.tr('অ্যাপ ও ভেরিফাইড ইঞ্জিন তথ্য', 'App & Verified Engine Info'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                              const SizedBox(height: 10),
+                              const Text('Package: ${QalbeBuildManifest.packageId}', style: TextStyle(fontSize: 13)),
+                              const Text('Version: v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})', style: TextStyle(fontSize: 13)),
+                              const Text('Native Core: QalbeNativeEngine.java + Python Audit Engine', style: TextStyle(fontSize: 13)),
+                              const Text(
                                 'Offline Corpus: ${QalbeBuildManifest.totalAyats} Ayats · ${QalbeBuildManifest.totalHadiths} Hadiths · ${QalbeBuildManifest.totalAsmaulHusna} Names',
                                 style: TextStyle(fontSize: 13),
                               ),
-                              Text('SHA-256 Digest: ${QalbeBuildManifest.corpusSha256Short}', style: TextStyle(fontSize: 12, color: QalbePalette.cyan)),
+                              const Text('SHA-256 Digest: ${QalbeBuildManifest.corpusSha256Short}', style: TextStyle(fontSize: 12, color: QalbePalette.cyan)),
                             ],
                           ),
                         ),

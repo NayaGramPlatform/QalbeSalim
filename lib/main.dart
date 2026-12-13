@@ -393,15 +393,21 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             ),
                           ],
                         ),
-                        body: IndexedStack(
-                          index: _tab,
-                          children: [
-                            HomeScreen(onJumpTab: _selectTab),
-                            const LibraryScreen(),
-                            const NamazZikrScreen(),
-                            const FamilySunnahScreen(),
-                            DiaryDuaScreen(onLockUpdated: _initPrefs),
-                          ],
+                        body: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 760),
+                            child: IndexedStack(
+                              key: ValueKey<String>('qalbe_tabs_${QalbeLocaleService.currentCode}'),
+                              index: _tab,
+                              children: [
+                                HomeScreen(onJumpTab: _selectTab),
+                                LibraryScreen(),
+                                NamazZikrScreen(),
+                                FamilySunnahScreen(),
+                                DiaryDuaScreen(onLockUpdated: _initPrefs),
+                              ],
+                            ),
+                          ),
                         ),
                         bottomNavigationBar: Column(
                           mainAxisSize: MainAxisSize.min,

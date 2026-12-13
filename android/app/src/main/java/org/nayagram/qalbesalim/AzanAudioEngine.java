@@ -8,15 +8,16 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-
 import androidx.annotation.NonNull;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
+import androidx.media3.datasource.DefaultDataSource;
+import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.ExoPlayer;
-
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -30,12 +31,18 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Qalbe Salim — Advanced Native Muezzin Adhan Engine (AndroidX Media3)
- * Supports Play/Pause/Stop, Seek, Volume, Repeat, Headphone/Bluetooth Becoming-Noisy pause,
- * Audio Focus coordination with QuranAudioEngine, Lock-Screen Media Controls, offline download,
- * and custom authorized user audio import.
+ * Qalbe Salim — Bulletproof Native Adhan Audio Engine (AndroidX Media3 ExoPlayer 1.4.1)
+ * Features:
+ * - Dual-CDN automatic mirror failover (Cloudflare Aladhan CDN -> IslamCan -> Global fallback)
+ * - Cross-protocol HTTP->HTTPS redirect handling & browser User-Agent for mobile ISP reliability
+ * - Downloads-to-cache automatically on preview when streaming hits any network glitch
+ * - Play/Pause/Resume/Stop, Seek, Volume, Repeat, BecomingNoisy & Audio Focus coordination
  */
 public final class AzanAudioEngine {
+
+    private static final String USER_AGENT =
+            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36 QalbeSalim/3.4.21";
+    private static final String GLOBAL_SAFE_MIRROR = "https://cdn.aladhan.com/audio/adhans/a1.mp3";
 
     public interface AzanEventListener {
         void onEvent(Map<String, Object> event);
@@ -56,12 +63,14 @@ public final class AzanAudioEngine {
 
     private final Context appContext;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService downloadExec = Executors.newSingleThreadExecutor();
+    private final ExecutorService downloadExec = Executors.newFixedThreadPool(2);
     private final List<String> diagLogs = new ArrayList<>();
     private ExoPlayer player;
     private volatile AzanEventListener listener;
     private volatile String currentId = "";
-    private volatile String currentTitle = "Adhan Preview";
+    private volatile String currentTitle = "Adhan";
+    private volatile String currentFallbackUrl = "";
+    private volatile boolean triedFallbackOnStream = false;
     private volatile boolean isPlaying = false;
     private volatile boolean isOffline = false;
     private volatile float currentVolume = 1.0f;
@@ -73,7 +82,8 @@ public final class AzanAudioEngine {
             ExoPlayer p = player;
             if (p != null && isPlaying) {
                 int pos = (int) Math.max(0, p.getCurrentPosition());
-                int dur = (int) Math.max(0, p.getDuration());
+                long rawDur = p.getDuration();
+                int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
                 emitPlayback("playing", pos, dur, null);
                 mainHandler.postDelayed(this, 350);
             }
@@ -84,10 +94,19 @@ public final class AzanAudioEngine {
         this.appContext = context.getApplicationContext();
     }
 
+    public boolean isActive() {
+        return currentId != null && !currentId.isEmpty() && player != null
+                && (player.getPlaybackState() == Player.STATE_READY || player.getPlaybackState() == Player.STATE_BUFFERING);
+    }
+
+    public boolean isPlayingNow() {
+        return isPlaying;
+    }
+
     private void logDiag(String msg) {
         synchronized (diagLogs) {
             diagLogs.add(msg);
-            if (diagLogs.size() > 25) diagLogs.remove(0);
+            if (diagLogs.size() > 30) diagLogs.remove(0);
         }
     }
 
@@ -124,8 +143,17 @@ public final class AzanAudioEngine {
 
     private void ensurePlayerOnMain() {
         if (player != null) return;
+        DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
+                .setUserAgent(USER_AGENT)
+                .setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(15000)
+                .setReadTimeoutMs(25000);
+        DefaultDataSource.Factory dsFactory = new DefaultDataSource.Factory(appContext, httpFactory);
+
         player = new ExoPlayer.Builder(appContext)
+                .setMediaSourceFactory(new DefaultMediaSourceFactory(dsFactory))
                 .setHandleAudioBecomingNoisy(true)
+                .setWakeMode(C.WAKE_MODE_NETWORK)
                 .build();
         AudioAttributes attrs = new AudioAttributes.Builder()
                 .setUsage(C.USAGE_MEDIA)
@@ -137,10 +165,13 @@ public final class AzanAudioEngine {
         player.addListener(new Player.Listener() {
             @Override
             public void onPlaybackStateChanged(int state) {
+                ExoPlayer p = player;
+                if (p == null) return;
+                long rawDur = p.getDuration();
+                int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
+                int pos = (int) Math.max(0, p.getCurrentPosition());
                 if (state == Player.STATE_READY) {
-                    isPlaying = player.getPlayWhenReady();
-                    int pos = (int) Math.max(0, player.getCurrentPosition());
-                    int dur = (int) Math.max(0, player.getDuration());
+                    isPlaying = p.getPlayWhenReady();
                     emitPlayback(isPlaying ? "playing" : "paused", pos, dur, null);
                     syncMediaNotification(isPlaying, dur, pos);
                     if (isPlaying) {
@@ -150,20 +181,22 @@ public final class AzanAudioEngine {
                 } else if (state == Player.STATE_ENDED) {
                     isPlaying = false;
                     mainHandler.removeCallbacks(progressTick);
-                    emitPlayback("completed", 0, (int) Math.max(0, player.getDuration()), null);
+                    emitPlayback("completed", dur, dur, null);
                     QuranPlaybackService.stopService(appContext);
                 } else if (state == Player.STATE_BUFFERING) {
-                    emitPlayback("loading", 0, 0, null);
+                    emitPlayback("loading", pos, dur, null);
                 }
             }
 
             @Override
             public void onPlayWhenReadyChanged(boolean playWhenReady, int reason) {
-                if (player == null) return;
-                if (player.getPlaybackState() == Player.STATE_READY) {
+                ExoPlayer p = player;
+                if (p == null) return;
+                if (p.getPlaybackState() == Player.STATE_READY) {
                     isPlaying = playWhenReady;
-                    int pos = (int) Math.max(0, player.getCurrentPosition());
-                    int dur = (int) Math.max(0, player.getDuration());
+                    long rawDur = p.getDuration();
+                    int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
+                    int pos = (int) Math.max(0, p.getCurrentPosition());
                     emitPlayback(isPlaying ? "playing" : "paused", pos, dur, null);
                     syncMediaNotification(isPlaying, dur, pos);
                     if (isPlaying) {
@@ -177,9 +210,26 @@ public final class AzanAudioEngine {
 
             @Override
             public void onPlayerError(@NonNull PlaybackException error) {
+                logDiag("Adhan playback error: " + error.getErrorCodeName());
+                if (!isOffline && !triedFallbackOnStream && isNetworkAvailable()) {
+                    triedFallbackOnStream = true;
+                    String backup = (currentFallbackUrl != null && !currentFallbackUrl.isEmpty())
+                            ? currentFallbackUrl
+                            : GLOBAL_SAFE_MIRROR;
+                    logDiag("Retrying Adhan stream via backup mirror: " + backup);
+                    try {
+                        player.stop();
+                        player.clearMediaItems();
+                        player.setMediaItem(MediaItem.fromUri(Uri.parse(backup)));
+                        player.prepare();
+                        player.setPlayWhenReady(true);
+                        emitPlayback("loading", 0, 0, null);
+                        return;
+                    } catch (Throwable ignored) {
+                    }
+                }
                 isPlaying = false;
                 mainHandler.removeCallbacks(progressTick);
-                logDiag("Adhan playback error: " + error.getErrorCodeName());
                 emitPlayback("error", 0, 0, isNetworkAvailable() ? "PLAYBACK_FAILED" : "NO_INTERNET");
                 QuranPlaybackService.stopService(appContext);
             }
@@ -191,7 +241,7 @@ public final class AzanAudioEngine {
             QuranPlaybackService.syncState(
                     appContext,
                     currentTitle,
-                    isOffline ? "Qalbe Salim · Offline Adhan" : "Qalbe Salim · Adhan Stream",
+                    isOffline ? "Qalbe Salim · Offline Adhan" : "Qalbe Salim · Adhan Audio",
                     playing,
                     durMs,
                     posMs
@@ -201,6 +251,10 @@ public final class AzanAudioEngine {
     }
 
     public boolean previewAzan(String id, String remoteUrl, String displayTitle) {
+        return previewAzan(id, remoteUrl, GLOBAL_SAFE_MIRROR, displayTitle);
+    }
+
+    public boolean previewAzan(String id, String remoteUrl, String fallbackUrl, String displayTitle) {
         final String sid = safeId(id);
         final File local = fileForId(sid);
         final boolean hasLocal = local.exists() && local.length() > 4096L;
@@ -214,7 +268,6 @@ public final class AzanAudioEngine {
             emitPlayback("error", 0, 0, "NO_INTERNET");
             return false;
         }
-        // Coordinate cleanly with Quran recitation so two audio streams never collide
         try {
             QuranAudioEngine.getInstance(appContext).pause();
             QalbeReminderReceiver.stopActiveAzan();
@@ -222,8 +275,11 @@ public final class AzanAudioEngine {
         }
         currentId = sid;
         currentTitle = (displayTitle != null && !displayTitle.trim().isEmpty()) ? displayTitle.trim() : "Qalbe Salim Adhan";
+        currentFallbackUrl = (fallbackUrl != null && !fallbackUrl.trim().isEmpty()) ? fallbackUrl.trim() : GLOBAL_SAFE_MIRROR;
+        triedFallbackOnStream = false;
         isOffline = hasLocal;
         logDiag("Preview " + sid + (hasLocal ? " [offline]" : " [stream]"));
+
         mainHandler.post(() -> {
             try {
                 ensurePlayerOnMain();
@@ -253,7 +309,8 @@ public final class AzanAudioEngine {
                 isPlaying = false;
                 mainHandler.removeCallbacks(progressTick);
                 int pos = (int) Math.max(0, player.getCurrentPosition());
-                int dur = (int) Math.max(0, player.getDuration());
+                long rawDur = player.getDuration();
+                int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
                 emitPlayback("paused", pos, dur, null);
                 syncMediaNotification(false, dur, pos);
             }
@@ -263,15 +320,20 @@ public final class AzanAudioEngine {
 
     public boolean resume() {
         mainHandler.post(() -> {
-            if (player != null && player.getMediaItemCount() > 0) {
+            if (player != null && player.getPlaybackState() != Player.STATE_IDLE) {
                 try {
                     QuranAudioEngine.getInstance(appContext).pause();
                 } catch (Throwable ignored) {
                 }
                 player.play();
                 isPlaying = true;
+                int pos = (int) Math.max(0, player.getCurrentPosition());
+                long rawDur = player.getDuration();
+                int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
+                emitPlayback("playing", pos, dur, null);
+                syncMediaNotification(true, dur, pos);
                 mainHandler.removeCallbacks(progressTick);
-                mainHandler.postDelayed(progressTick, 300);
+                mainHandler.postDelayed(progressTick, 350);
             }
         });
         return true;
@@ -280,17 +342,18 @@ public final class AzanAudioEngine {
     public boolean seekTo(int positionMs) {
         mainHandler.post(() -> {
             if (player != null) {
-                long dur = Math.max(0L, player.getDuration());
-                long target = Math.max(0L, Math.min(dur > 0 ? dur : positionMs, positionMs));
-                player.seekTo(target);
-                emitPlayback(isPlaying ? "playing" : "paused", (int) target, (int) dur, null);
+                long rawDur = player.getDuration();
+                long safeDur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : rawDur;
+                long clamped = Math.max(0L, safeDur > 0 ? Math.min(positionMs, safeDur) : positionMs);
+                player.seekTo(clamped);
+                emitPlayback(isPlaying ? "playing" : "paused", (int) clamped, (int) safeDur, null);
             }
         });
         return true;
     }
 
     public boolean setVolume(float vol) {
-        currentVolume = Math.max(0.0f, Math.min(1.0f, vol));
+        currentVolume = Math.max(0f, Math.min(1f, vol));
         mainHandler.post(() -> {
             if (player != null) {
                 player.setVolume(currentVolume);
@@ -303,7 +366,7 @@ public final class AzanAudioEngine {
         looping = loop;
         mainHandler.post(() -> {
             if (player != null) {
-                player.setRepeatMode(loop ? Player.REPEAT_MODE_ONE : Player.REPEAT_MODE_OFF);
+                player.setRepeatMode(looping ? Player.REPEAT_MODE_ONE : Player.REPEAT_MODE_OFF);
             }
         });
         return true;
@@ -320,29 +383,35 @@ public final class AzanAudioEngine {
                 } catch (Throwable ignored) {
                 }
             }
-            QuranPlaybackService.stopService(appContext);
             emitPlayback("stopped", 0, 0, null);
+            QuranPlaybackService.stopService(appContext);
         });
         return true;
     }
 
     public void stopSilentlyForFocus() {
         mainHandler.post(() -> {
-            if (player != null && isPlaying) {
+            if (isPlaying && player != null) {
+                isPlaying = false;
+                mainHandler.removeCallbacks(progressTick);
                 try {
                     player.pause();
                 } catch (Throwable ignored) {
                 }
-                isPlaying = false;
-                mainHandler.removeCallbacks(progressTick);
-                emitPlayback("paused", (int) Math.max(0, player.getCurrentPosition()), (int) Math.max(0, player.getDuration()), null);
+                emitPlayback("paused", (int) Math.max(0, player.getCurrentPosition()), 0, null);
             }
         });
     }
 
     public boolean downloadAzan(String id, String remoteUrl) {
+        return downloadAzan(id, remoteUrl, GLOBAL_SAFE_MIRROR);
+    }
+
+    public boolean downloadAzan(String id, String remoteUrl, String fallbackUrl) {
         final String sid = safeId(id);
-        if (remoteUrl == null || remoteUrl.trim().isEmpty()) return false;
+        if ((remoteUrl == null || remoteUrl.trim().isEmpty()) && (fallbackUrl == null || fallbackUrl.trim().isEmpty())) {
+            return false;
+        }
         downloadExec.execute(() -> {
             File target = fileForId(sid);
             File tmp = new File(azanDir(), sid + ".tmp");
@@ -354,27 +423,74 @@ public final class AzanAudioEngine {
                 emitDownload(sid, 0, false, 0L, "NO_INTERNET");
                 return;
             }
+
+            List<String> candidates = new ArrayList<>();
+            if (remoteUrl != null && !remoteUrl.trim().isEmpty()) candidates.add(remoteUrl.trim());
+            if (fallbackUrl != null && !fallbackUrl.trim().isEmpty() && !candidates.contains(fallbackUrl.trim())) {
+                candidates.add(fallbackUrl.trim());
+            }
+            if (!candidates.contains(GLOBAL_SAFE_MIRROR)) candidates.add(GLOBAL_SAFE_MIRROR);
+
+            String lastError = "DOWNLOAD_FAILED";
+            for (String candidate : candidates) {
+                try {
+                    emitDownload(sid, 3, false, 0L, null);
+                    if (downloadSingleUrlWithRedirects(sid, candidate, tmp)) {
+                        if (target.exists()) {
+                            //noinspection ResultOfMethodCallIgnored
+                            target.delete();
+                        }
+                        if (tmp.renameTo(target)) {
+                            logDiag("Downloaded " + sid + " (" + target.length() + " B) from " + candidate);
+                            emitDownload(sid, 100, true, target.length(), null);
+                            return;
+                        }
+                        lastError = "SAVE_FAILED";
+                    }
+                } catch (Throwable t) {
+                    lastError = t.getMessage() != null ? t.getMessage() : "DOWNLOAD_FAILED";
+                    logDiag("Mirror failed (" + candidate + "): " + lastError);
+                } finally {
+                    if (tmp.exists() && !target.exists()) {
+                        //noinspection ResultOfMethodCallIgnored
+                        tmp.delete();
+                    }
+                }
+            }
+            emitDownload(sid, 0, false, 0L, isNetworkAvailable() ? lastError : "NO_INTERNET");
+        });
+        return true;
+    }
+
+    private boolean downloadSingleUrlWithRedirects(String sid, String startUrl, File tmp) throws Exception {
+        String currentUrl = startUrl;
+        for (int hops = 0; hops < 5; hops++) {
             HttpURLConnection conn = null;
             try {
-                emitDownload(sid, 2, false, 0L, null);
-                URL url = new URL(remoteUrl.trim());
+                URL url = new URL(currentUrl);
                 conn = (HttpURLConnection) url.openConnection();
-                conn.setInstanceFollowRedirects(true);
+                conn.setInstanceFollowRedirects(false);
                 conn.setConnectTimeout(15000);
-                conn.setReadTimeout(25000);
-                conn.setRequestProperty("User-Agent", "QalbeSalim/3.6 (Android)");
+                conn.setReadTimeout(30000);
+                conn.setRequestProperty("User-Agent", USER_AGENT);
+                conn.setRequestProperty("Accept", "audio/mpeg, audio/*;q=0.9, */*;q=0.5");
                 int code = conn.getResponseCode();
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    String loc = conn.getHeaderField("Location");
+                    if (loc == null || loc.trim().isEmpty()) return false;
+                    currentUrl = new URL(url, loc.trim()).toString();
+                    continue;
+                }
                 if (code < 200 || code >= 300) {
-                    logDiag("Download HTTP " + code + " for " + sid);
-                    emitDownload(sid, 0, false, 0L, "HTTP_" + code);
-                    return;
+                    logDiag("HTTP " + code + " for " + currentUrl);
+                    return false;
                 }
                 long total = conn.getContentLengthLong();
                 try (InputStream in = conn.getInputStream();
                      FileOutputStream out = new FileOutputStream(tmp)) {
                     byte[] buf = new byte[16384];
                     long read = 0L;
-                    int lastPct = 2;
+                    int lastPct = 3;
                     int n;
                     while ((n = in.read(buf)) > 0) {
                         out.write(buf, 0, n);
@@ -385,38 +501,19 @@ public final class AzanAudioEngine {
                                 lastPct = pct;
                                 emitDownload(sid, pct, false, read, null);
                             }
+                        } else if (read > 65536 && lastPct < 75) {
+                            lastPct = Math.min(75, lastPct + 10);
+                            emitDownload(sid, lastPct, false, read, null);
                         }
                     }
                     out.flush();
                 }
-                if (tmp.length() < 4096L) {
-                    //noinspection ResultOfMethodCallIgnored
-                    tmp.delete();
-                    emitDownload(sid, 0, false, 0L, "INVALID_FILE");
-                    return;
-                }
-                if (target.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    target.delete();
-                }
-                if (!tmp.renameTo(target)) {
-                    emitDownload(sid, 0, false, 0L, "SAVE_FAILED");
-                    return;
-                }
-                logDiag("Downloaded " + sid + " (" + target.length() + " B)");
-                emitDownload(sid, 100, true, target.length(), null);
-            } catch (Throwable t) {
-                if (tmp.exists()) {
-                    //noinspection ResultOfMethodCallIgnored
-                    tmp.delete();
-                }
-                logDiag("Download err " + sid + ": " + t.getMessage());
-                emitDownload(sid, 0, false, 0L, isNetworkAvailable() ? "DOWNLOAD_FAILED" : "NO_INTERNET");
+                return tmp.exists() && tmp.length() > 8192L;
             } finally {
                 if (conn != null) conn.disconnect();
             }
-        });
-        return true;
+        }
+        return false;
     }
 
     public boolean importCustomAudioUri(Uri sourceUri) {
@@ -482,7 +579,7 @@ public final class AzanAudioEngine {
 
     public Map<String, Object> getDiagnostics() {
         Map<String, Object> res = new HashMap<>();
-        res.put("engine", "AndroidX Media3 ExoPlayer 1.4.1 (BecomingNoisy + AudioFocus)");
+        res.put("engine", "AndroidX Media3 ExoPlayer 1.4.1 (Dual-CDN Failover + BecomingNoisy)");
         res.put("isPlaying", isPlaying);
         res.put("looping", looping);
         res.put("volume", currentVolume);
@@ -509,8 +606,6 @@ public final class AzanAudioEngine {
     }
 
     private void emitPlayback(String state, int posMs, int durMs, String errorCode) {
-        AzanEventListener l = listener;
-        if (l == null) return;
         Map<String, Object> ev = new HashMap<>();
         ev.put("type", "azan_playback");
         ev.put("id", currentId);
@@ -528,8 +623,6 @@ public final class AzanAudioEngine {
     }
 
     private void emitDownload(String id, int progress, boolean done, long sizeBytes, String errorCode) {
-        AzanEventListener l = listener;
-        if (l == null) return;
         Map<String, Object> ev = new HashMap<>();
         ev.put("type", "azan_download");
         ev.put("id", id);

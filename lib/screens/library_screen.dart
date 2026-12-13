@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
 import '../services/bookmark_service.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
@@ -48,7 +49,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   style: qalbeBnStyle(fontSize: 13.5),
                   decoration: InputDecoration(
                     isDense: true,
-                    hintText: 'সূরা, আয়াত, হাদিস, ৯৯ নাম বা বিজ্ঞান খুঁজুন...',
+                    hintText: QalbeLocaleService.tr('সূরা, আয়াত, হাদিস, ৯৯ নাম বা বিজ্ঞান খুঁজুন...', 'Search Surah, Ayat, Hadith, 99 Names or Science...'),
                     hintStyle: qalbeBnStyle(
                       fontSize: 12.5,
                       color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -94,7 +95,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   children: [
                     IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: 'আরবি ছোট করুন',
+                      tooltip: QalbeLocaleService.tr('আরবি ছোট করুন', 'Decrease Arabic size'),
                       onPressed: () {
                         QalbeNativeBridge.playSound('click');
                         setState(() => _arabicSize = (_arabicSize - 2).clamp(18, 32));
@@ -103,7 +104,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     ),
                     IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: 'আরবি বড় করুন',
+                      tooltip: QalbeLocaleService.tr('আরবি বড় করুন', 'Increase Arabic size'),
                       onPressed: () {
                         QalbeNativeBridge.playSound('click');
                         setState(() => _arabicSize = (_arabicSize + 2).clamp(18, 32));
@@ -123,11 +124,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Row(
             children: [
-              _tabBtn(isDark, 0, 'আল-কুরআন (${toBnDigits(kQuranAyats.length)})', Icons.menu_book_rounded),
-              _tabBtn(isDark, 1, 'সহীহ হাদিস (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
-              _tabBtn(isDark, 2, '৯৯ নাম', Icons.auto_awesome_rounded),
-              _tabBtn(isDark, 3, 'বিজ্ঞান ও ইসলাম', Icons.science_rounded),
-              _tabBtn(isDark, 4, 'আখিরাত ও হৃদয়', Icons.hourglass_bottom_rounded),
+              _tabBtn(isDark, 0, '${QalbeLocaleService.t('tab_quran')} (${toBnDigits(kQuranAyats.length)})', Icons.menu_book_rounded),
+              _tabBtn(isDark, 1, '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
+              _tabBtn(isDark, 2, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
+              _tabBtn(isDark, 3, QalbeLocaleService.tr('বিজ্ঞান ও ইসলাম', 'Science & Islam'), Icons.science_rounded),
+              _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও হৃদয়', 'Hereafter & Heart'), Icons.hourglass_bottom_rounded),
             ],
           ),
         ),
@@ -158,15 +159,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 a.lessonBn.toLowerCase().contains(q))
             .toList();
     if (items.isEmpty) {
-      return const QalbeEmptyState(
+      return QalbeEmptyState(
         icon: Icons.search_off_rounded,
-        title: 'কোনো আয়াত পাওয়া যায়নি',
-        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+        title: QalbeLocaleService.tr('কোনো আয়াত পাওয়া যায়নি', 'No verses found'),
+        subtitle: QalbeLocaleService.tr('অন্য শব্দ দিয়ে খুঁজে দেখুন।', 'Try searching with another keyword.'),
       );
     }
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       itemCount: items.length + 1,
       itemBuilder: (ctx, i) {
         if (i == 0) {
@@ -203,12 +204,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'সম্পূর্ণ আল-কোরআন (১১৪ সূরা ও ১৮ নামাজ সূরা)',
+                              QalbeLocaleService.tr('সম্পূর্ণ আল-কোরআন (১১৪ সূরা ও ১৮ নামাজ সূরা)', 'Complete Al-Quran (114 Surahs & 18 Salah Surahs)'),
                               style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 13.8),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'আরবি, বাংলা উচ্চারণ ও অর্থসহ নামাজের প্রয়োজনীয় সূরা',
+                              QalbeLocaleService.tr('আরবি, বাংলা উচ্চারণ ও অর্থসহ নামাজের প্রয়োজনীয় সূরা', 'Arabic text, audio recitation & translation for all 114 Surahs'),
                               style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
                             ),
                           ],
@@ -232,7 +233,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           arabic: a.arabic,
           pronunciation: a.pronunciation,
           body: a.meaningBn,
-          noteLabel: 'তাফসির ও শিক্ষা',
+          noteLabel: QalbeLocaleService.tr('তাফসির ও শিক্ষা', 'Tafsir & Lesson'),
           noteText: a.lessonBn,
           copyText: '${a.arabic}\n${a.meaningBn}\n— ${a.surah}',
         );
@@ -250,15 +251,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 h.source.toLowerCase().contains(q))
             .toList();
     if (items.isEmpty) {
-      return const QalbeEmptyState(
+      return QalbeEmptyState(
         icon: Icons.search_off_rounded,
-        title: 'কোনো হাদিস পাওয়া যায়নি',
-        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+        title: QalbeLocaleService.tr('কোনো হাদিস পাওয়া যায়নি', 'No Hadith found'),
+        subtitle: QalbeLocaleService.tr('অন্য শব্দ দিয়ে খুঁজে দেখুন।', 'Try searching with another keyword.'),
       );
     }
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       itemCount: items.length,
       itemBuilder: (_, i) {
         final h = items[i];
@@ -266,7 +267,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           isDark: isDark,
           bookmarkId: 'hadith_${h.id}',
           bookmarkType: 'hadith',
-          header: 'সূত্র: ${h.source}',
+          header: '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${h.source}',
           badgeColor: QalbePalette.emerald,
           title: h.titleBn,
           arabic: h.arabic,
@@ -283,23 +284,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
         : kAsmaulHusna
             .where((n) =>
                 n.bnName.toLowerCase().contains(q) ||
-                n.meaningBn.toLowerCase().contains(q))
+                n.meaningBn.toLowerCase().contains(q) ||
+                n.displayName.toLowerCase().contains(q) ||
+                n.displayMeaning.toLowerCase().contains(q))
             .toList();
     if (items.isEmpty) {
-      return const QalbeEmptyState(
+      return QalbeEmptyState(
         icon: Icons.search_off_rounded,
-        title: 'কোনো নাম পাওয়া যায়নি',
-        subtitle: 'অন্য শব্দ দিয়ে খুঁজে দেখুন।',
+        title: QalbeLocaleService.tr('কোনো নাম পাওয়া যায়নি', 'No Names found'),
+        subtitle: QalbeLocaleService.tr('অন্য শব্দ দিয়ে খুঁজে দেখুন।', 'Try searching with another keyword.'),
       );
     }
     return GridView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       itemCount: items.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 10,
-        crossAxisSpacing: 10,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
         childAspectRatio: 1.05,
       ),
       itemBuilder: (_, i) {
@@ -337,14 +340,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                n.bnName,
+                n.displayName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 2),
               Text(
-                n.meaningBn,
+                n.displayMeaning,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
@@ -371,10 +374,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
             .toList();
     return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       children: [
         Container(
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: QalbePalette.violet.withValues(alpha: isDark ? 0.18 : 0.08),
@@ -388,7 +391,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'বিজ্ঞান ও কুরআন নীতিমালা: কুরআন হলো হেদায়াতের কিতাব—বিজ্ঞানগ্রন্থ নয়। এখানে প্রতিটি আয়াতের প্রাসঙ্গিক প্রকৃতি ও মহাকাশ ভাবনা নির্ভরযোগ্য বৈজ্ঞানিক তথ্যের সাথে ভারসাম্যপূর্ণভাবে তুলে ধরা হয়েছে।',
+                  QalbeLocaleService.tr('বিজ্ঞান ও কুরআন নীতিমালা: কুরআন হলো হেদায়াতের কিতাব—বিজ্ঞানগ্রন্থ নয়। এখানে প্রতিটি আয়াতের প্রাসঙ্গিক প্রকৃতি ও মহাকাশ ভাবনা নির্ভরযোগ্য বৈজ্ঞানিক তথ্যের সাথে ভারসাম্যপূর্ণভাবে তুলে ধরা হয়েছে।', 'Quran & Science Note: The Quran is a Book of Guidance, not a science textbook. Each verse below pairs its reflections on nature and cosmology with verified scientific context.'),
                   style: qalbeBnStyle(fontSize: 12, height: 1.48),
                 ),
               ),
@@ -406,7 +409,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             arabic: m.arabic,
             pronunciation: m.pronunciation,
             body: '${m.meaningBn}\n\n${m.reflectionBn}',
-            noteLabel: 'বৈজ্ঞানিক প্রেক্ষাপট',
+            noteLabel: QalbeLocaleService.tr('বৈজ্ঞানিক প্রেক্ষাপট', 'Scientific Context'),
             noteText: m.scienceNoteBn,
             copyText: '${m.titleBn} (${m.surahRef})\n${m.arabic}\n${m.meaningBn}\n${m.scienceNoteBn}',
           ),
@@ -422,7 +425,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             .toList();
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       itemCount: items.length + 1,
       itemBuilder: (ctx, i) {
         if (i == 0) {
@@ -466,12 +469,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'জানাজার নামাজ ও কবর যিয়ারত গাইড',
+                              QalbeLocaleService.tr('জানাজার নামাজ ও কবর যিয়ারত গাইড', 'Janazah Prayer & Grave Visit Guide'),
                               style: qalbeBnStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '৪ তাকবীর, প্রাপ্তবয়স্ক ও শিশুর দোয়া এবং দাফনের সুন্নত',
+                              QalbeLocaleService.tr('৪ তাকবীর, প্রাপ্তবয়স্ক ও শিশুর দোয়া এবং দাফনের সুন্নত', '4 Takbirs, adult & child supplications, and Sunnah of burial'),
                               style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
                             ),
                           ],
@@ -481,7 +484,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                   const SizedBox(height: 12),
                   QalbePrimaryButton(
-                    label: 'জানাজার নামাজের পূর্ণ নিয়ম দেখুন',
+                    label: QalbeLocaleService.tr('জানাজার নামাজের পূর্ণ নিয়ম দেখুন', 'Open Complete Janazah Guide'),
                     icon: Icons.auto_stories_rounded,
                     gradient: const LinearGradient(colors: [Color(0xFFD97706), Color(0xFFB45309)]),
                     onTap: () => Navigator.push(
@@ -496,7 +499,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         }
         final g = items[i - 1];
         return Container(
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(16),
           decoration: qalbeCardDecoration(isDark),
           child: Column(
@@ -593,7 +596,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }) {
     final saved = QalbeBookmarkService.isBookmarked(bookmarkId);
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: qalbeCardDecoration(isDark),
       child: Column(
@@ -619,7 +622,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const Spacer(),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'বুকমার্ক',
+                tooltip: QalbeLocaleService.tr('বুকমার্ক', 'Bookmark'),
                 onPressed: () {
                   QalbeNativeBridge.playSound('click');
                   QalbeBookmarkService.toggle(
@@ -642,12 +645,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'কপি করুন',
+                tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
                 onPressed: () {
                   QalbeNativeBridge.playSound('click');
                   Clipboard.setData(ClipboardData(text: copyText));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('ক্লিপবোর্ডে কপি হয়েছে', style: qalbeBnStyle())),
+                    SnackBar(content: Text(QalbeLocaleService.tr('ক্লিপবোর্ডে কপি হয়েছে', 'Copied to clipboard'), style: qalbeBnStyle())),
                   );
                 },
                 icon: const Icon(Icons.copy_rounded, size: 18),
@@ -699,7 +702,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                '${noteLabel ?? "ব্যাখ্যা"}: $noteText',
+                '${noteLabel ?? QalbeLocaleService.tr('ব্যাখ্যা', 'Note')}: $noteText',
                 style: qalbeBnStyle(fontSize: 12.5, height: 1.48),
               ),
             ),

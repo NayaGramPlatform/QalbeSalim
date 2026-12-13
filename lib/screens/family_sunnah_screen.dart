@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/family_sunnah_library.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import 'bookmarks_screen.dart';
@@ -34,7 +35,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
     setState(() => _copiedId = id);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('$label কপি হয়েছে', style: qalbeBnStyle(color: Colors.white)),
+        content: Text(QalbeLocaleService.isBengali ? '$label কপি হয়েছে' : '$label copied', style: qalbeBnStyle(color: Colors.white)),
         duration: const Duration(milliseconds: 1400),
         backgroundColor: QalbePalette.emerald,
       ),
@@ -86,14 +87,14 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
               IconButton(
                 onPressed: () {
                   final full = '${item.titleBn}\n${item.arabic ?? ""}\n${item.quranHadithBn}\nবিজ্ঞান: ${item.scienceNoteBn}\nসূত্র: ${item.reference}';
-                  _copyText(item.id, full.trim(), 'তথ্য');
+                  _copyText(item.id, full.trim(), QalbeLocaleService.tr('তথ্য', 'Details'));
                 },
                 icon: Icon(
                   copied ? Icons.check_circle_rounded : Icons.copy_rounded,
                   size: 20,
                   color: copied ? QalbePalette.emerald : accent,
                 ),
-                tooltip: 'কপি করুন',
+                tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
               ),
             ],
           ),
@@ -123,7 +124,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                   if (item.pronunciation != null && item.pronunciation!.isNotEmpty) ...[
                     const SizedBox(height: 6),
                     Text(
-                      'উচ্চারণ: ${item.pronunciation!}',
+                      '${QalbeLocaleService.tr('উচ্চারণ', 'Transliteration')}: ${item.pronunciation!}',
                       style: qalbeBnStyle(
                         fontSize: 12,
                         color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -160,7 +161,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                     const Icon(Icons.biotech_rounded, size: 16, color: QalbePalette.skyBlue),
                     const SizedBox(width: 6),
                     Text(
-                      'আধুনিক চিকিৎসা ও বিজ্ঞান',
+                      QalbeLocaleService.tr('আধুনিক চিকিৎসা ও বিজ্ঞান', 'Modern Medicine & Science'),
                       style: qalbeBnStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -191,7 +192,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
               border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.3)),
             ),
             child: Text(
-              'আমল ও পরামর্শ: ${item.actionTipBn}',
+              '${QalbeLocaleService.tr('আমল ও পরামর্শ', 'Practice & Advice')}: ${item.actionTipBn}',
               style: qalbeBnStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -243,7 +244,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                       children: [
                         const Icon(Icons.quiz_rounded, color: Colors.white, size: 17),
                         const SizedBox(width: 6),
-                        Text('কুইজ', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        Text(QalbeLocaleService.tr('কুইজ', 'Quiz'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ),
@@ -268,7 +269,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                       children: [
                         const Icon(Icons.nights_stay_rounded, color: Colors.white, size: 17),
                         const SizedBox(width: 6),
-                        Text('রমজান', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        Text(QalbeLocaleService.t('ramadan_mode'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ),
@@ -293,7 +294,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                       children: [
                         const Icon(Icons.bookmark_rounded, color: Colors.white, size: 17),
                         const SizedBox(width: 6),
-                        Text('বুকমার্ক', style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        Text(QalbeLocaleService.tr('বুকমার্ক', 'Saved'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ),
@@ -331,7 +332,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'ইসলামি পরিবার, সন্তান ও দাম্পত্য',
+                      QalbeLocaleService.tr('ইসলামি পরিবার, সন্তান ও দাম্পত্য', 'Islamic Family, Children & Marriage'),
                       style: qalbeBnStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
@@ -340,7 +341,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'পবিত্র কোরআন, সহিহ হাদিস ও আধুনিক চিকিৎসা বিজ্ঞান',
+                      QalbeLocaleService.tr('পবিত্র কোরআন, সহিহ হাদিস ও আধুনিক চিকিৎসা বিজ্ঞান', 'Holy Quran, Sahih Hadith & Modern Health Guidance'),
                       style: qalbeBnStyle(
                         fontSize: 11.5,
                         color: Colors.white.withValues(alpha: 0.85),
@@ -355,17 +356,17 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
         const SizedBox(height: 14),
         Row(
           children: [
-            _tabChip(0, 'নাম ও নিয়ম', Icons.child_care_rounded, isDark),
+            _tabChip(0, QalbeLocaleService.tr('নাম ও নিয়ম', 'Names & Rules'), Icons.child_care_rounded, isDark),
             const SizedBox(width: 8),
-            _tabChip(1, 'জন্মের আগে-পরে', Icons.volunteer_activism_rounded, isDark),
+            _tabChip(1, QalbeLocaleService.tr('জন্মের আগে-পরে', 'Birth & Care'), Icons.volunteer_activism_rounded, isDark),
             const SizedBox(width: 8),
-            _tabChip(2, 'দাম্পত্য বিধান', Icons.favorite_rounded, isDark),
+            _tabChip(2, QalbeLocaleService.tr('দাম্পত্য বিধান', 'Marriage'), Icons.favorite_rounded, isDark),
           ],
         ),
         const SizedBox(height: 16),
         if (_section == 0) ...[
           Text(
-            'সন্তানের নাম রাখার ইসলামি নিয়ম',
+            QalbeLocaleService.tr('সন্তানের নাম রাখার ইসলামি নিয়ম', 'Islamic Rules for Naming a Child'),
             style: qalbeBnStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -376,7 +377,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
           for (final rule in kNamingRules) _guideCard(rule, isDark, QalbePalette.royalBlue),
           const SizedBox(height: 8),
           Text(
-            'অর্থবহ ৪৪টি ইসলামি নাম (ছেলে ও মেয়ে)',
+            QalbeLocaleService.tr('অর্থবহ ৪৪টি ইসলামি নাম (ছেলে ও মেয়ে)', '44 Meaningful Islamic Baby Names (Boys & Girls)'),
             style: qalbeBnStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -388,7 +389,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
             controller: _searchCtrl,
             onChanged: (v) => setState(() => _search = v),
             decoration: InputDecoration(
-              hintText: 'নাম বা অর্থ খুঁজুন (যেমন: আব্দুল্লাহ, আয়েশা)...',
+              hintText: QalbeLocaleService.tr('নাম বা অর্থ খুঁজুন (যেমন: আব্দুল্লাহ, আয়েশা)...', 'Search name or meaning (e.g. Abdullah, Aisha)...'),
               hintStyle: qalbeBnStyle(fontSize: 13),
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _search.isNotEmpty
@@ -415,11 +416,11 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
           const SizedBox(height: 10),
           Row(
             children: [
-              _genderChip('all', 'সব (${toBnDigits(kIslamicBabyNames.length)})', isDark),
+              _genderChip('all', '${QalbeLocaleService.tr('সব', 'All')} (${toBnDigits(kIslamicBabyNames.length)})', isDark),
               const SizedBox(width: 8),
-              _genderChip('boy', 'ছেলে (২২)', isDark),
+              _genderChip('boy', '${QalbeLocaleService.tr('ছেলে', 'Boys')} (${toBnDigits(22)})', isDark),
               const SizedBox(width: 8),
-              _genderChip('girl', 'মেয়ে (২২)', isDark),
+              _genderChip('girl', '${QalbeLocaleService.tr('মেয়ে', 'Girls')} (${toBnDigits(22)})', isDark),
             ],
           ),
           const SizedBox(height: 12),
@@ -429,7 +430,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
               decoration: qalbeCardDecoration(isDark),
               child: Center(
                 child: Text(
-                  'কোনো নাম পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।',
+                  QalbeLocaleService.tr('কোনো নাম পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।', 'No names found. Try another search term.'),
                   style: qalbeBnStyle(
                     color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                   ),
@@ -496,7 +497,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'অর্থ: ${n.meaningBn}',
+                            '${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.meaningBn}',
                             style: qalbeBnStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -518,7 +519,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                       onPressed: () => _copyText(
                         'name-${n.id}',
                         '${n.bnName} (${n.arabic})\nঅর্থ: ${n.meaningBn}\n${n.noteBn}',
-                        '${n.bnName} নামটি',
+                        QalbeLocaleService.isBengali ? '${n.bnName} নামটি' : n.bnName,
                       ),
                       icon: Icon(
                         _copiedId == 'name-${n.id}'
@@ -535,7 +536,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
               ),
         ] else if (_section == 1) ...[
           Text(
-            'সন্তান জন্মের আগে (গর্ভাবস্থায়) করণীয়',
+            QalbeLocaleService.tr('সন্তান জন্মের আগে (গর্ভাবস্থায়) করণীয়', 'Guidance During Pregnancy'),
             style: qalbeBnStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -546,7 +547,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
           for (final item in kPreBirthGuide) _guideCard(item, isDark, QalbePalette.emerald),
           const SizedBox(height: 8),
           Text(
-            'সন্তান জন্মের পরে গুরুত্বপূর্ণ সুন্নাহ ও চিকিৎসা',
+            QalbeLocaleService.tr('সন্তান জন্মের পরে গুরুত্বপূর্ণ সুন্নাহ ও চিকিৎসা', 'Post-Birth Sunnah & Modern Care'),
             style: qalbeBnStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -565,7 +566,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
               border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.35)),
             ),
             child: Text(
-              'ইসলামে হালাল দাম্পত্য জীবন ইবাদত, পবিত্রতা ও প্রশান্তির মাধ্যম। নিচের প্রতিটি বিধান পবিত্র কোরআন, সহিহ হাদিস ও আধুনিক চিকিৎসা বিজ্ঞানের আলোকে শালীনভাবে সংকলিত।',
+              QalbeLocaleService.tr('ইসলামে হালাল দাম্পত্য জীবন ইবাদত, পবিত্রতা ও প্রশান্তির মাধ্যম। নিচের প্রতিটি বিধান পবিত্র কোরআন, সহিহ হাদিস ও আধুনিক চিকিৎসা বিজ্ঞানের আলোকে শালীনভাবে সংকলিত।', 'In Islam, lawful married life is a path of worship, purity, and tranquility. Each ruling below is respectfully compiled from the Quran, Sahih Hadith, and medical guidance.'),
               style: qalbeBnStyle(
                 fontSize: 12.5,
                 height: 1.55,

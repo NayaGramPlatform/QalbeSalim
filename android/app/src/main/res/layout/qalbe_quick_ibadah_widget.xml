@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_quick_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_light_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:id="@+id/wq_btn_adhan"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_margin="3dp"
+        android:background="@drawable/widget_chip_blue"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+        <TextView android:id="@+id/wq_l_adhan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Adhan" android:textColor="#0284C7" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:id="@+id/wq_t_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#0A2E4D" android:textSize="10sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/wq_btn_quran"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_margin="3dp"
+        android:background="@drawable/widget_chip_blue"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+        <TextView android:id="@+id/wq_l_quran" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quran" android:textColor="#059669" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="114 Surahs" android:textColor="#475569" android:textSize="9sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/wq_btn_tasbih"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_margin="3dp"
+        android:background="@drawable/widget_chip_blue"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+        <TextView android:id="@+id/wq_l_tasbih" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tasbih" android:textColor="#0891B2" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Zikr" android:textColor="#475569" android:textSize="9sp" android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/wq_btn_qibla"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_margin="3dp"
+        android:background="@drawable/widget_chip_blue"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="6dp">
+        <TextView android:id="@+id/wq_l_qibla" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Qibla" android:textColor="#7C3AED" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Compass" android:textColor="#475569" android:textSize="9sp" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

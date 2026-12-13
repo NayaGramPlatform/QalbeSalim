@@ -310,9 +310,9 @@ class QalbeNativeBridge {
     }
   }
 
-  static Future<bool> pinHomeWidget() async {
+  static Future<bool> pinHomeWidget({String type = 'full_prayer'}) async {
     try {
-      final res = await _channel.invokeMethod<bool>('pinHomeWidget');
+      final res = await _channel.invokeMethod<bool>('pinHomeWidget', {'type': type});
       return res ?? false;
     } catch (_) {
       return false;

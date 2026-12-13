@@ -20,11 +20,16 @@ import 'ramadan_calendar_screen.dart';
 class _TasbihPreset {
   final String id;
   final String titleBn;
+  final String titleEn;
   final String arabic;
   final String meaningBn;
+  final String meaningEn;
   final int target;
 
-  const _TasbihPreset(this.id, this.titleBn, this.arabic, this.meaningBn, this.target);
+  const _TasbihPreset(this.id, this.titleBn, this.titleEn, this.arabic, this.meaningBn, this.meaningEn, this.target);
+
+  String get displayTitle => QalbeLocaleService.tr(titleBn, titleEn);
+  String get displayMeaning => QalbeLocaleService.tr(meaningBn, meaningEn);
 }
 
 class NamazZikrScreen extends StatefulWidget {
@@ -47,12 +52,12 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
   final Map<String, int> _zikrCounts = {};
 
   static const List<_TasbihPreset> _presets = [
-    _TasbihPreset('subhanallah', 'সুবহানাল্লাহ', 'سُبْحَانَ اللَّهِ', 'আল্লাহ অতি পবিত্র ও মহান', 33),
-    _TasbihPreset('alhamdulillah', 'আলহামদুলিল্লাহ', 'الْحَمْدُ لِلَّهِ', 'সমস্ত প্রশংসা আল্লাহর জন্য', 33),
-    _TasbihPreset('allahuakbar', 'আল্লাহু আকবার', 'اللَّهُ أَكْبَرُ', 'আল্লাহ সর্বশ্রেষ্ঠ', 34),
-    _TasbihPreset('astaghfirullah', 'আস্তাগফিরুল্লাহ', 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', 'আমি মহান আল্লাহর কাছে ক্ষমা প্রার্থনা করছি', 100),
-    _TasbihPreset('tahlil', 'লা ইলাহা ইল্লাল্লাহ', 'لَا إِلَٰهَ إِلَّا اللَّهُ', 'আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই', 100),
-    _TasbihPreset('durood', 'দরুদ শরীফ', 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', 'হে আল্লাহ! নবী মুহাম্মদ (সা.)-এর ওপর রহমত বর্ষণ করুন', 100),
+    _TasbihPreset('subhanallah', 'সুবহানাল্লাহ', 'SubhanAllah', 'سُبْحَانَ اللَّهِ', 'আল্লাহ অতি পবিত্র ও মহান', 'Glory be to Allah', 33),
+    _TasbihPreset('alhamdulillah', 'আলহামদুলিল্লাহ', 'Alhamdulillah', 'الْحَمْدُ لِلَّهِ', 'সমস্ত প্রশংসা আল্লাহর জন্য', 'All praise is due to Allah', 33),
+    _TasbihPreset('allahuakbar', 'আল্লাহু আকবার', 'Allahu Akbar', 'اللَّهُ أَكْبَرُ', 'আল্লাহ সর্বশ্রেষ্ঠ', 'Allah is the Greatest', 34),
+    _TasbihPreset('astaghfirullah', 'আস্তাগফিরুল্লাহ', 'Astaghfirullah', 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', 'আমি মহান আল্লাহর কাছে ক্ষমা প্রার্থনা করছি', 'I seek forgiveness from Almighty Allah', 100),
+    _TasbihPreset('tahlil', 'লা ইলাহা ইল্লাল্লাহ', 'La ilaha illallah', 'لَا إِلَٰهَ إِلَّا اللَّهُ', 'আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই', 'There is no deity worthy of worship except Allah', 100),
+    _TasbihPreset('durood', 'দরুদ শরীফ', 'Durood Sharif', 'اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', 'হে আল্লাহ! নবী মুহাম্মদ (সা.)-এর ওপর রহমত বর্ষণ করুন', 'O Allah, send blessings upon Prophet Muhammad (PBUH)', 100),
   ];
 
   String get _todayKey {
@@ -189,15 +194,15 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
         final localNow = GlobalPrayerService.cityNow();
         final activeCity = GlobalPrayerService.currentCity;
         final fullSched = computeFullDaySchedule(localNow);
-        final nextWaqt = computeNextPrayer(DateTime.now()).nameBn;
+        final nextKey = computeNextPrayer(DateTime.now()).key;
         return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 36),
       children: [
         // 1. Astronomical Prayer Times Dashboard
         Container(
-          margin: const EdgeInsets.only(bottom: 14),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.only(bottom: 20),
+          padding: const EdgeInsets.all(18),
           decoration: qalbeCardDecoration(isDark),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,35 +230,35 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 fullSched.isha,
               ])
                 Container(
-                  margin: const EdgeInsets.only(bottom: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                   decoration: BoxDecoration(
-                    gradient: w.nameBn == nextWaqt ? QalbePalette.primaryBtnGradient : null,
-                    color: w.nameBn == nextWaqt
+                    gradient: w.key == nextKey ? QalbePalette.primaryBtnGradient : null,
+                    color: w.key == nextKey
                         ? null
                         : (isDark ? const Color(0xFF13283B) : const Color(0xFFF5F9FC)),
                     borderRadius: BorderRadius.circular(13),
-                    border: w.nameBn == nextWaqt
+                    border: w.key == nextKey
                         ? Border(bottom: BorderSide(color: Colors.black.withValues(alpha: 0.22), width: 2))
                         : null,
                   ),
                   child: Row(
                     children: [
                       Icon(
-                        w.nameBn == nextWaqt
+                        w.key == nextKey
                             ? Icons.notifications_active_rounded
                             : Icons.schedule_rounded,
                         size: 16,
-                        color: w.nameBn == nextWaqt ? Colors.white : QalbePalette.cyan,
+                        color: w.key == nextKey ? Colors.white : QalbePalette.cyan,
                       ),
                       const SizedBox(width: 9),
                       Expanded(
                         child: Text(
-                          w.key == 'maghrib' ? '${w.nameBn} (ইফতার)' : w.nameBn,
+                          w.key == 'maghrib' ? '${w.localizedName} (${QalbeLocaleService.t('prayer_iftar')})' : w.localizedName,
                           style: qalbeBnStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w800,
-                            color: w.nameBn == nextWaqt ? Colors.white : null,
+                            color: w.key == nextKey ? Colors.white : null,
                           ),
                         ),
                       ),
@@ -262,7 +267,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                         style: qalbeBnStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w900,
-                          color: w.nameBn == nextWaqt
+                          color: w.key == nextKey
                               ? Colors.white
                               : (isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire),
                         ),
@@ -275,7 +280,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 children: [
                   Expanded(
                     child: QalbePrimaryButton(
-                      label: 'ক্বিবলা কম্পাস',
+                      label: QalbeLocaleService.t('qibla_compass'),
                       icon: Icons.explore_rounded,
                       onTap: () => Navigator.push(
                         context,
@@ -286,7 +291,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: QalbeSecondaryButton(
-                      label: 'ওযু ও নামাজ শিক্ষা',
+                      label: QalbeLocaleService.tr('ওযু ও নামাজ শিক্ষা', 'Wudu & Salah Guide'),
                       icon: Icons.menu_book_rounded,
                       color: QalbePalette.emerald,
                       onTap: () => Navigator.push(
@@ -302,7 +307,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 children: [
                   Expanded(
                     child: QalbeSecondaryButton(
-                      label: 'দোয়া কুনুত ও মুনাজাত',
+                      label: QalbeLocaleService.tr('দোয়া কুনুত ও মুনাজাত', 'Qunoot & Munajat'),
                       icon: Icons.volunteer_activism_rounded,
                       color: QalbePalette.violet,
                       onTap: () => Navigator.push(
@@ -394,7 +399,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'ডিজিটাল তাসবিহ ও জিকির',
+                                    QalbeLocaleService.tr('ডিজিটাল তাসবিহ ও জিকির', 'Digital Tasbih & Dhikr'),
                                     style: qalbeBnStyle(
                                       color: Colors.white,
                                       fontSize: 15.5,
@@ -402,7 +407,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                     ),
                                   ),
                                   Text(
-                                    'বাস্তব দানার সাউন্ড ইফেক্ট ও স্বয়ংক্রিয় হিসাব',
+                                    QalbeLocaleService.tr('বাস্তব দানার সাউন্ড ইফেক্ট ও স্বয়ংক্রিয় হিসাব', 'Tactile bead sound & automatic daily tally'),
                                     style: qalbeBnStyle(
                                       color: const Color(0xFFCCFBF1),
                                       fontSize: 11,
@@ -413,7 +418,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               ),
                             ),
                             IconButton(
-                              tooltip: _tasbihAudioOn ? 'তাসবিহ সাউন্ড বন্ধ করুন' : 'তাসবিহ সাউন্ড চালু করুন',
+                              tooltip: _tasbihAudioOn ? QalbeLocaleService.tr('তাসবিহ সাউন্ড বন্ধ করুন', 'Mute Tasbih Sound') : QalbeLocaleService.tr('তাসবিহ সাউন্ড চালু করুন', 'Enable Tasbih Sound'),
                               onPressed: _toggleTasbihAudio,
                               icon: Icon(
                                 _tasbihAudioOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
@@ -422,7 +427,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               ),
                             ),
                             IconButton(
-                              tooltip: 'পূর্ণাঙ্গ ডিজিটাল তাসবিহ পেজ খুলুন',
+                              tooltip: QalbeLocaleService.tr('পূর্ণাঙ্গ ডিজিটাল তাসবিহ পেজ খুলুন', 'Open Full Tasbih Page'),
                               onPressed: () {
                                 QalbeNativeBridge.playSound('click');
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
@@ -430,7 +435,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               icon: const Icon(Icons.open_in_full_rounded, color: Color(0xFFFDE68A), size: 20),
                             ),
                             IconButton(
-                              tooltip: 'বর্তমান রাউন্ড রিসেট করুন',
+                              tooltip: QalbeLocaleService.tr('বর্তমান রাউন্ড রিসেট করুন', 'Reset Current Round'),
                               onPressed: _resetCurrentRound,
                               icon: const Icon(Icons.refresh_rounded, color: Colors.white, size: 21),
                             ),
@@ -447,11 +452,11 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                           ),
                           child: Row(
                             children: [
-                              _statCol('আজকের মোট', '${toBnDigits(_todayGrandTotal)} বার'),
+                              _statCol(QalbeLocaleService.tr('আজকের মোট', 'Today Total'), '${toBnDigits(_todayGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
                               _vDivider(),
-                              _statCol('সর্বমোট জিকির', '${toBnDigits(_lifetimeGrandTotal)} বার'),
+                              _statCol(QalbeLocaleService.tr('সর্বমোট জিকির', 'Lifetime Dhikr'), '${toBnDigits(_lifetimeGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
                               _vDivider(),
-                              _statCol('সম্পন্ন রাউন্ড', '${toBnDigits(completedRounds)} বার'),
+                              _statCol(QalbeLocaleService.tr('সম্পন্ন রাউন্ড', 'Rounds Done'), '${toBnDigits(completedRounds)} ${QalbeLocaleService.tr('বার', 'x')}'),
                             ],
                           ),
                         ),
@@ -472,8 +477,8 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                       itemCount: _presets.length,
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 10,
                         childAspectRatio: 2.55,
                       ),
                       itemBuilder: (_, i) {
@@ -525,7 +530,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  pr.titleBn,
+                                  pr.displayTitle,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
@@ -536,7 +541,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'আজ: ${toBnDigits(todayN)} · মোট: ${toBnDigits(lifeN)}',
+                                  QalbeLocaleService.isBengali ? 'আজ: ${toBnDigits(todayN)} · মোট: ${toBnDigits(lifeN)}' : 'Today: $todayN · Total: $lifeN',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
@@ -581,7 +586,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${preset.titleBn} — ${preset.meaningBn}',
+                            '${preset.displayTitle} — ${preset.displayMeaning}',
                             textAlign: TextAlign.center,
                             style: qalbeBnStyle(
                               fontSize: 12.2,
@@ -597,7 +602,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               borderRadius: BorderRadius.circular(99),
                             ),
                             child: Text(
-                              'লক্ষ্য: ${toBnDigits(cyclePos)} / ${toBnDigits(preset.target)} বার · এই জিকির আজ: ${toBnDigits(_todayTotals[preset.id] ?? 0)} বার',
+                              QalbeLocaleService.isBengali ? 'লক্ষ্য: ${toBnDigits(cyclePos)} / ${toBnDigits(preset.target)} বার · এই জিকির আজ: ${toBnDigits(_todayTotals[preset.id] ?? 0)} বার' : 'Target: $cyclePos / ${preset.target} · Today: ${_todayTotals[preset.id] ?? 0}',
                               style: qalbeBnStyle(
                                 fontSize: 11.2,
                                 fontWeight: FontWeight.w800,
@@ -692,7 +697,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                         borderRadius: BorderRadius.circular(99),
                                       ),
                                       child: Text(
-                                        'ট্যাপ করে গুনুন',
+                                        QalbeLocaleService.tr('ট্যাপ করে গুনুন', 'Tap to Count'),
                                         style: qalbeBnStyle(
                                           color: const Color(0xFFFDE68A),
                                           fontSize: 11,
@@ -722,14 +727,14 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
           children: [
             Expanded(
               child: Text(
-                'সকাল-সন্ধ্যার মাসনুন জিকির',
+                QalbeLocaleService.tr('সকাল-সন্ধ্যার মাসনুন জিকির', 'Morning & Evening Adhkar'),
                 style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900),
               ),
             ),
             SegmentedButton<String>(
               segments: [
-                ButtonSegment(value: 'morning', label: Text('সকাল', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-                ButtonSegment(value: 'evening', label: Text('সন্ধ্যা', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+                ButtonSegment(value: 'morning', label: Text(QalbeLocaleService.tr('সকাল', 'Morning'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+                ButtonSegment(value: 'evening', label: Text(QalbeLocaleService.tr('সন্ধ্যা', 'Evening'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
               ],
               selected: {_period},
               onSelectionChanged: (s) {
@@ -742,8 +747,8 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
         const SizedBox(height: 12),
         for (final z in visibleZikrs) ...[
           Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(18),
             decoration: qalbeCardDecoration(isDark),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -753,7 +758,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        z.titleBn,
+                        z.displayTitle,
                         style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15),
                       ),
                     ),
@@ -786,7 +791,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  z.pronunciation,
+                  z.displayPronunciation,
                   style: qalbeBnStyle(
                     color: QalbePalette.royalBlue,
                     fontWeight: FontWeight.w600,
@@ -794,12 +799,14 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(z.meaningBn, style: qalbeBnStyle(fontSize: 13, height: 1.5)),
+                Text(z.displayMeaning, style: qalbeBnStyle(fontSize: 13.5, height: 1.55)),
                 const SizedBox(height: 12),
                 QalbePrimaryButton(
                   label: (_zikrCounts[z.id] ?? 0) >= z.targetCount
-                      ? 'সম্পন্ন হয়েছে — আলহামদুলিল্লাহ'
-                      : 'পড়েছি (+১) · বাকি ${toBnDigits(z.targetCount - (_zikrCounts[z.id] ?? 0))}',
+                      ? QalbeLocaleService.tr('সম্পন্ন হয়েছে — আলহামদুলিল্লাহ', 'Completed — Alhamdulillah')
+                      : QalbeLocaleService.isBengali
+                          ? 'পড়েছি (+১) · বাকি ${toBnDigits(z.targetCount - (_zikrCounts[z.id] ?? 0))}'
+                          : 'Recited (+1) · Left ${z.targetCount - (_zikrCounts[z.id] ?? 0)}',
                   icon: (_zikrCounts[z.id] ?? 0) >= z.targetCount
                       ? Icons.check_circle_rounded
                       : Icons.touch_app_rounded,

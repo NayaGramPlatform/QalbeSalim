@@ -37,6 +37,9 @@ public final class QalbeSalimWidgetProvider extends AppWidgetProvider {
                     updateSingleWidget(context, mgr, id);
                 }
             }
+            QalbeNextPrayerWidgetProvider.updateAll(context);
+            QalbeDailyAyatWidgetProvider.updateAll(context);
+            QalbeQuickIbadahWidgetProvider.updateAll(context);
         } catch (Throwable ignored) {
         }
     }
@@ -80,12 +83,20 @@ public final class QalbeSalimWidgetProvider extends AppWidgetProvider {
     }
 
     public static boolean requestPinWidget(Context context) {
+        return requestPinWidget(context, "full_prayer");
+    }
+
+    public static boolean requestPinWidget(Context context, String widgetType) {
         if (context == null) return false;
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 AppWidgetManager mgr = AppWidgetManager.getInstance(context);
                 if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
-                    ComponentName provider = new ComponentName(context, QalbeSalimWidgetProvider.class);
+                    Class<?> cls = QalbeSalimWidgetProvider.class;
+                    if ("compact_prayer".equals(widgetType)) cls = QalbeNextPrayerWidgetProvider.class;
+                    else if ("daily_ayat".equals(widgetType)) cls = QalbeDailyAyatWidgetProvider.class;
+                    else if ("quick_ibadah".equals(widgetType)) cls = QalbeQuickIbadahWidgetProvider.class;
+                    ComponentName provider = new ComponentName(context, cls);
                     return mgr.requestPinAppWidget(provider, null, null);
                 }
             }

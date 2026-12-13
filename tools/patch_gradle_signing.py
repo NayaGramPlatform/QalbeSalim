@@ -75,5 +75,6 @@ dependencies {
 if "androidx.media3:media3-exoplayer" not in updated:
     updated = updated.rstrip() + "\n" + media3_deps
 
+updated = re.sub(r"minSdk\s*=\s*[^\n]+", "minSdk = 21", updated, count=1)
 kts.write_text(updated, encoding="utf-8")
 print("  [PASS] Configured release signingConfig + R8 proguard.map + SYMBOL_TABLE + AndroidX Media3 ExoPlayer in android/app/build.gradle.kts")

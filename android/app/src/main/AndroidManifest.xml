@@ -23,6 +23,13 @@
     <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
     <uses-feature android:name="android.hardware.biometrics.face" android:required="false" />
 
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+
     <application
         android:label="Qalbe Salim"
         android:name="${applicationName}"
@@ -81,6 +88,43 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/qalbe_salim_widget_info" />
+        </receiver>
+
+
+        <receiver
+            android:name=".QalbeNextPrayerWidgetProvider"
+            android:exported="true"
+            android:label="Qalbe Salim Next Prayer (Compact)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/qalbe_next_prayer_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".QalbeDailyAyatWidgetProvider"
+            android:exported="true"
+            android:label="Qalbe Salim Daily Quran Ayat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/qalbe_daily_ayat_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".QalbeQuickIbadahWidgetProvider"
+            android:exported="true"
+            android:label="Qalbe Salim Quick Ibadah Bar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/qalbe_quick_ibadah_widget_info" />
         </receiver>
 
         <meta-data
