@@ -19,7 +19,10 @@ import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 /**
  * Qalbe Salim — Reliable Exact-Time Prayer Adhan & Smart Reminder Receiver
@@ -140,6 +143,15 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
         } catch (Throwable ignored) {
             stopActiveAzan();
             return false;
+        }
+    }
+
+    public static String formatTimestamp(long timeMs) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy · hh:mm a", Locale.getDefault());
+            return sdf.format(new Date(timeMs));
+        } catch (Throwable ignored) {
+            return "";
         }
     }
 
@@ -284,7 +296,7 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
 
             // Clean Light Card Notification matching user preference (no black background)
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
-                    .setSmallIcon(R.drawable.ic_stat_qalbe)
+                    .setSmallIcon(R.mipmap.ic_launcher)
                     .setColor(0xFF0284C7)
                     .setContentTitle(title)
                     .setContentText(body)

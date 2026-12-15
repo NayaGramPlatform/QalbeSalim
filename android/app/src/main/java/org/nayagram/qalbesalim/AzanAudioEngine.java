@@ -578,6 +578,44 @@ public final class AzanAudioEngine {
         return out;
     }
 
+    public boolean clearAllAzans() {
+        boolean deletedAny = false;
+        File[] files = azanDir().listFiles();
+        if (files != null) {
+            for (File f : files) {
+                if (f.isFile() && f.delete()) {
+                    deletedAny = true;
+                }
+            }
+        }
+        return deletedAny;
+    }
+
+    public Map<String, Object> getStorageInfo() {
+        Map<String, Object> out = new HashMap<>();
+        long bytes = 0L;
+        int customCount = 0;
+        File[] files = azanDir().listFiles();
+        if (files != null) {
+            for (File f : files) {
+                if (f.isFile() && f.getName().endsWith(".mp3") && f.length() > 4096L) {
+                    bytes += f.length();
+                    customCount++;
+                }
+            }
+        }
+        out.put("totalBytes", bytes);
+        out.put("fileCount", BUNDLED_RAW_MAP.size() + customCount);
+        out.put("downloaded", getAllDownloadedPaths());
+        return out;
+    }
+
+    public boolean importCustomAudioUri(Uri uri) {
+        Map<String, Object> res = importCustomAudioUri("custom_user", uri);
+        Object ok = res.get("ok");
+        return ok instanceof Boolean && (Boolean) ok;
+    }
+
     public Map<String, Object> importCustomAudioUri(String id, Uri uri) {
         Map<String, Object> res = new HashMap<>();
         try {
