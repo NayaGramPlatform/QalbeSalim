@@ -425,11 +425,10 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
           const SizedBox(height: 10),
           _buildEditorialPhotoBanner(
             assetPath: 'assets/images/islamic_baby_names_hero.jpg',
-            badge: QalbeLocaleService.t('baby_names_hero_badge'),
             title: QalbeLocaleService.t('baby_names_hero_title'),
             subtitle: QalbeLocaleService.t('baby_names_hero_sub'),
             accent: QalbePalette.royalBlue,
-            isDark: isDark,
+            showLoveGlow: false,
           ),
           const SizedBox(height: 12),
           // 2-way sub-tab: 144 Islamic Names vs Forbidden/Disliked Names with Proofs & Logic
