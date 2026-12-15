@@ -111,7 +111,7 @@ public final class QuranAudioEngine {
 
     private final Context appContext;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
+    private final ExecutorService ioExecutor = Executors.newCachedThreadPool();
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean cancelDownloadFlag = new AtomicBoolean(false);
     private final AtomicBoolean isDownloadingSurah = new AtomicBoolean(false);
@@ -280,6 +280,33 @@ public final class QuranAudioEngine {
         return "Alafasy_128kbps";
     }
 
+    private File findAnyCachedAyahFile(int surah, int ayah) {
+        File base = new File(appContext.getFilesDir(), "quran_audio");
+        if (!base.exists()) return null;
+        File[] dirs = base.listFiles();
+        if (dirs == null) return null;
+        String fname = String.format(Locale.US, "%03d%03d.mp3", surah, ayah);
+        for (File d : dirs) {
+            if (d.isDirectory()) {
+                File f = new File(d, fname);
+                if (f.exists() && f.length() > 2048L) return f;
+            }
+        }
+        return null;
+    }
+
+    public List<Integer> getCachedSurahNumbers(String reciterId) {
+        List<Integer> list = new ArrayList<>();
+        String safe = sanitizeReciter(reciterId);
+        for (int s = 1; s <= 114; s++) {
+            File f1 = audioFileFor(safe, s, 1);
+            if (f1.exists() && f1.length() > 2048L) {
+                list.add(s);
+            }
+        }
+        return list;
+    }
+
     private File audioFileFor(String reciterId, int surah, int ayah) {
         File dir = new File(new File(appContext.getFilesDir(), "quran_audio"), reciterId);
         if (!dir.exists()) {
@@ -354,7 +381,7 @@ public final class QuranAudioEngine {
                 conn.setInstanceFollowRedirects(false);
                 conn.setConnectTimeout(12000);
                 conn.setReadTimeout(22000);
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) QalbeSalim/3.4.21");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) QalbeSalim/3.4.22");
                 conn.setRequestProperty("Accept", "audio/mpeg, audio/*;q=0.9, */*;q=0.5");
                 conn.connect();
                 int code = conn.getResponseCode();
@@ -465,6 +492,26 @@ public final class QuranAudioEngine {
         currentSpeed = Math.max(0.75f, Math.min(2.0f, speed));
         currentVolume = Math.max(0.0f, Math.min(1.0f, volume));
 
+        // FAST PATH: If this ayah is ALREADY downloaded locally, play immediately (<50ms) with ZERO loading spin or thread queue wait!
+        File immediateLocal = audioFileFor(safeReciter, surah, ayah);
+        if (immediateLocal.exists() && immediateLocal.length() > 2048L) {
+            currentIsOffline = true;
+            final Uri fileUri = Uri.fromFile(immediateLocal);
+            mainHandler.post(() -> startExoPlayerUri(fileUri, token));
+            return true;
+        }
+
+        // Also check if another downloaded reciter already has this Surah cached when user is offline
+        if (!isNetworkAvailable()) {
+            File anyCached = findAnyCachedAyahFile(surah, ayah);
+            if (anyCached != null) {
+                currentIsOffline = true;
+                final Uri fileUri = Uri.fromFile(anyCached);
+                mainHandler.post(() -> startExoPlayerUri(fileUri, token));
+                return true;
+            }
+        }
+
         emitPlayback("loading", 0, 0, null);
 
         ioExecutor.execute(() -> {
@@ -482,7 +529,6 @@ public final class QuranAudioEngine {
                 boolean ok = downloadAyahFile(safeReciter, surah, ayah);
                 if (token != playToken) return;
                 if (!ok) {
-                    // Direct ExoPlayer HTTP stream fallback if file cache failed
                     final String streamUrl = buildFallbackUrl(safeReciter, surah, ayah);
                     logDiag("Cache download failed; trying direct ExoPlayer stream " + streamUrl);
                     currentIsOffline = false;

@@ -234,6 +234,11 @@ public class MainActivity extends FlutterFragmentActivity {
                                 ));
                                 break;
                             }
+                            case "quranGetCachedSurahs": {
+                                String reciterId = call.argument("reciterId");
+                                result.success(quranAudioEngine.getCachedSurahNumbers(reciterId));
+                                break;
+                            }
                             case "quranGetTotalCacheBytes": {
                                 result.success(quranAudioEngine.getTotalAudioCacheBytes());
                                 break;

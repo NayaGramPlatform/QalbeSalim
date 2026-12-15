@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/family_sunnah_library.dart';
@@ -15,7 +16,8 @@ class FamilySunnahScreen extends StatefulWidget {
   State<FamilySunnahScreen> createState() => _FamilySunnahScreenState();
 }
 
-class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
+class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTickerProviderStateMixin {
+  late final AnimationController _loveCtrl;
   int _section = 0;
   String _genderFilter = 'all';
   String _search = '';
@@ -23,7 +25,14 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
   final TextEditingController _searchCtrl = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _loveCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 3400))..repeat();
+  }
+
+  @override
   void dispose() {
+    _loveCtrl.dispose();
     _searchCtrl.dispose();
     super.dispose();
   }
@@ -535,6 +544,14 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
                 ),
               ),
         ] else if (_section == 1) ...[
+          _buildEditorialPhotoBanner(
+            assetPath: 'assets/images/parenting_family_warmth.jpg',
+            title: QalbeLocaleService.tr('মা-বাবার স্নেহ ও সুন্নাহময় নতুন জীবন', 'Warmth of Islamic Parenting & New Life'),
+            subtitle: QalbeLocaleService.tr('গর্ভাবস্থা থেকে নবজাতকের সুন্নাহ ও আধুনিক যত্ন', 'From pregnancy care to Sunnah welcoming of your newborn'),
+            accent: QalbePalette.emerald,
+            showLoveGlow: true,
+          ),
+          const SizedBox(height: 14),
           Text(
             QalbeLocaleService.tr('সন্তান জন্মের আগে (গর্ভাবস্থায়) করণীয়', 'Guidance During Pregnancy'),
             style: qalbeBnStyle(
@@ -557,26 +574,179 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> {
           const SizedBox(height: 10),
           for (final item in kPostBirthGuide) _guideCard(item, isDark, QalbePalette.cyan),
         ] else ...[
+          _buildEditorialPhotoBanner(
+            assetPath: 'assets/images/marital_love_hero.jpg',
+            title: QalbeLocaleService.tr('সাকীনা, মাওয়াদ্দাহ ও হালাল ভালোবাসা', 'Sakinah, Mawaddah & Halal Marital Love'),
+            subtitle: QalbeLocaleService.tr('وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً · প্রশান্ত, কোমল ও বরকতময় দাম্পত্য জীবন', '“And He placed between you affection and mercy” (Quran 30:21)'),
+            accent: const Color(0xFFEC4899),
+            showLoveGlow: true,
+          ),
+          const SizedBox(height: 14),
           Container(
-            margin: const EdgeInsets.only(bottom: 14),
-            padding: const EdgeInsets.all(14),
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF141B3A) : const Color(0xFFF3F0FF),
+              gradient: LinearGradient(
+                colors: isDark
+                    ? [const Color(0xFF1E173B), const Color(0xFF2B1330)]
+                    : [const Color(0xFFFFF1F5), const Color(0xFFF5F3FF)],
+              ),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.35)),
+              border: Border.all(color: const Color(0xFFEC4899).withValues(alpha: 0.35)),
             ),
-            child: Text(
-              QalbeLocaleService.tr('ইসলামে হালাল দাম্পত্য জীবন ইবাদত, পবিত্রতা ও প্রশান্তির মাধ্যম। নিচের প্রতিটি বিধান পবিত্র কোরআন, সহিহ হাদিস ও আধুনিক চিকিৎসা বিজ্ঞানের আলোকে শালীনভাবে সংকলিত।', 'In Islam, lawful married life is a path of worship, purity, and tranquility. Each ruling below is respectfully compiled from the Quran, Sahih Hadith, and medical guidance.'),
-              style: qalbeBnStyle(
-                fontSize: 12.5,
-                height: 1.55,
-                color: isDark ? QalbePalette.darkInk : QalbePalette.deepSapphire,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.favorite_rounded, color: Color(0xFFEC4899), size: 22),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    QalbeLocaleService.tr('ইসলামে হালাল দাম্পত্য জীবন ইবাদত, ভালোবাসা, পবিত্রতা ও প্রশান্তির মাধ্যম। নিচের প্রতিটি বিস্তারিত গাইড পবিত্র কোরআন, নবীজি ﷺ-এর কোমল সুন্নাহ এবং আধুনিক চিকিৎসা ও মনোবিজ্ঞানের আলোকে সাজানো হয়েছে।', 'In Islam, lawful married life is a sanctuary of love, worship, mercy, and peace. Each detailed guide below blends the Quran, Prophetic Sunnah, and modern family psychology.'),
+                    style: qalbeBnStyle(
+                      fontSize: 12.6,
+                      height: 1.55,
+                      color: isDark ? QalbePalette.darkInk : QalbePalette.deepSapphire,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final item in kMaritalIntimacyGuide) _guideCard(item, isDark, const Color(0xFFDB2777)),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildEditorialPhotoBanner({
+    required String assetPath,
+    required String title,
+    required String subtitle,
+    required Color accent,
+    required bool showLoveGlow,
+  }) {
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: accent.withValues(alpha: 0.28),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Image.asset(
+              assetPath,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.06),
+                    const Color(0xCC0D1829),
+                  ],
+                ),
               ),
             ),
           ),
-          for (final item in kMaritalIntimacyGuide) _guideCard(item, isDark, QalbePalette.violet),
+          if (showLoveGlow)
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: _loveCtrl,
+                builder: (_, __) {
+                  final t = _loveCtrl.value;
+                  final pulse = 0.85 + 0.22 * math.sin(t * 2 * math.pi);
+                  return IgnorePointer(
+                    child: Stack(
+                      children: [
+                        for (int i = 0; i < 6; i++)
+                          Positioned(
+                            right: 16.0 + (i * 34.0) % 130,
+                            bottom: 24.0 + (((t + i * 0.17) % 1.0) * 115.0),
+                            child: Opacity(
+                              opacity: (math.sin(((t + i * 0.17) % 1.0) * math.pi)).clamp(0.0, 0.85),
+                              child: Transform.scale(
+                                scale: 0.75 + (i % 3) * 0.18,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: const Color(0xFFFF6B9D).withValues(alpha: 0.7),
+                                        blurRadius: 12,
+                                      ),
+                                    ],
+                                  ),
+                                  child: Icon(
+                                    Icons.favorite_rounded,
+                                    size: 15 + (i % 3) * 4,
+                                    color: i.isEven ? const Color(0xFFFFB3C6) : const Color(0xFFFDE68A),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        Positioned(
+                          top: 12,
+                          right: 12,
+                          child: Transform.scale(
+                            scale: pulse,
+                            child: Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                gradient: const LinearGradient(
+                                  colors: [Color(0xFFEC4899), Color(0xFFF59E0B)],
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFFEC4899).withValues(alpha: 0.65),
+                                    blurRadius: 14,
+                                  ),
+                                ],
+                              ),
+                              child: const Icon(Icons.favorite_rounded, color: Colors.white, size: 16),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 14,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: qalbeBnStyle(color: Colors.white, fontSize: 16.2, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: qalbeBnStyle(color: const Color(0xFFFFE4E6), fontSize: 11.6, fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
         ],
-      ],
+      ),
     );
   }
 

@@ -866,22 +866,9 @@ public final class QalbeNativeEngine implements SensorEventListener {
             intent.putExtra(QalbeReminderReceiver.EXTRA_MODE, safeMode);
             intent.putExtra(QalbeReminderReceiver.EXTRA_DAY_OF_WEEK, dayOfWeek);
 
-            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                flags |= PendingIntent.FLAG_IMMUTABLE;
-            }
-            PendingIntent pi = PendingIntent.getBroadcast(activity, id, intent, flags);
-            am.cancel(pi);
-
-            Calendar cal = Calendar.getInstance();
-            cal.set(Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
-            cal.set(Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
-            cal.set(Calendar.SECOND, 0);
-            cal.set(Calendar.MILLISECOND, 0);
-            if (cal.getTimeInMillis() <= System.currentTimeMillis() + 5000L) {
-                cal.add(Calendar.DAY_OF_YEAR, 1);
-            }
-            am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+            QalbeBootReceiver.scheduleExactDaily(
+                    activity, id, hour, minute, intent, safeMode, false
+            );
             QalbeBootReceiver.persistAlarm(
                     activity, id, hour, minute, title, body, safeRoute,
                     azanPath, safeChannel, safeMode, dayOfWeek
@@ -1052,7 +1039,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.4.21 QS");
+        info.put("version", "3.4.22 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

@@ -113,6 +113,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     await QalbePlatformPrefs.init();
     await QuranAudioService.init();
     await AzanManagerService.init();
+    unawaited(AzanManagerService.syncAllPrayerAlarms());
     await ReminderManagerService.init();
     QalbeLocaleService.langNotifier.addListener(_syncHomeWidget);
     GlobalPrayerService.notifier.addListener(_syncHomeWidget);
@@ -413,47 +414,160 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const QalbeFloatingAudioBar(),
-                            NavigationBar(
-                          selectedIndex: _tab,
-                          onDestinationSelected: _selectTab,
-                          height: 66,
-                          backgroundColor: isDark ? QalbePalette.darkCard : Colors.white,
-                          indicatorColor: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.14),
-                          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-                          destinations: [
-                            NavigationDestination(
-                              icon: const Icon(Icons.home_outlined),
-                              selectedIcon: const Icon(Icons.home_rounded, color: QalbePalette.royalBlue),
-                              label: QalbeLocaleService.t('nav_home'),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: isDark ? const Color(0xFF0A1927) : Colors.white,
+                                border: Border(
+                                  top: BorderSide(
+                                    color: isDark
+                                        ? QalbePalette.darkBorder.withValues(alpha: 0.9)
+                                        : const Color(0xFFD8E8F4),
+                                    width: 1,
+                                  ),
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: isDark
+                                        ? Colors.black.withValues(alpha: 0.40)
+                                        : QalbePalette.deepSapphire.withValues(alpha: 0.08),
+                                    blurRadius: 18,
+                                    offset: const Offset(0, -4),
+                                  ),
+                                ],
+                              ),
+                              child: SafeArea(
+                                top: false,
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                                  child: Row(
+                                    children: [
+                                      _buildNavDockItem(
+                                        index: 0,
+                                        icon: Icons.home_outlined,
+                                        activeIcon: Icons.home_rounded,
+                                        label: QalbeLocaleService.t('nav_home'),
+                                        color: QalbePalette.royalBlue,
+                                        gradient: QalbePalette.primaryBtnGradient,
+                                        isDark: isDark,
+                                      ),
+                                      _buildNavDockItem(
+                                        index: 1,
+                                        icon: Icons.menu_book_outlined,
+                                        activeIcon: Icons.menu_book_rounded,
+                                        label: QalbeLocaleService.t('nav_quran'),
+                                        color: QalbePalette.cyan,
+                                        gradient: QalbePalette.sapphireGradient,
+                                        isDark: isDark,
+                                      ),
+                                      _buildNavDockItem(
+                                        index: 2,
+                                        icon: Icons.mosque_outlined,
+                                        activeIcon: Icons.mosque_rounded,
+                                        label: QalbeLocaleService.t('nav_prayer'),
+                                        color: QalbePalette.emerald,
+                                        gradient: QalbePalette.emeraldGradient,
+                                        isDark: isDark,
+                                      ),
+                                      _buildNavDockItem(
+                                        index: 3,
+                                        icon: Icons.favorite_outline_rounded,
+                                        activeIcon: Icons.favorite_rounded,
+                                        label: QalbeLocaleService.t('nav_learn'),
+                                        color: QalbePalette.violet,
+                                        gradient: QalbePalette.violetBtnGradient,
+                                        isDark: isDark,
+                                      ),
+                                      _buildNavDockItem(
+                                        index: 4,
+                                        icon: Icons.person_outline_rounded,
+                                        activeIcon: Icons.person_rounded,
+                                        label: QalbeLocaleService.t('nav_profile'),
+                                        color: QalbePalette.royalBlue,
+                                        gradient: QalbePalette.primaryBtnGradient,
+                                        isDark: isDark,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                            NavigationDestination(
-                              icon: const Icon(Icons.menu_book_outlined),
-                              selectedIcon: const Icon(Icons.menu_book_rounded, color: QalbePalette.cyan),
-                              label: QalbeLocaleService.t('nav_quran'),
-                            ),
-                            NavigationDestination(
-                              icon: const Icon(Icons.mosque_outlined),
-                              selectedIcon: const Icon(Icons.mosque_rounded, color: QalbePalette.emerald),
-                              label: QalbeLocaleService.t('nav_prayer'),
-                            ),
-                            NavigationDestination(
-                              icon: const Icon(Icons.school_outlined),
-                              selectedIcon: const Icon(Icons.school_rounded, color: QalbePalette.violet),
-                              label: QalbeLocaleService.t('nav_learn'),
-                            ),
-                            NavigationDestination(
-                              icon: const Icon(Icons.person_outline_rounded),
-                              selectedIcon: const Icon(Icons.person_rounded, color: QalbePalette.royalBlue),
-                              label: QalbeLocaleService.t('nav_profile'),
-                            ),
-                          ],
-                        ),
                           ],
                         ),
                       ),
                     ),
                   )),
       ),
+      ),
+    );
+  }
+
+  Widget _buildNavDockItem({
+    required int index,
+    required IconData icon,
+    required IconData activeIcon,
+    required String label,
+    required Color color,
+    required LinearGradient gradient,
+    required bool isDark,
+  }) {
+    final active = _tab == index;
+    return Expanded(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _selectTab(index),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          decoration: BoxDecoration(
+            color: active
+                ? color.withValues(alpha: isDark ? 0.18 : 0.10)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                padding: EdgeInsets.symmetric(horizontal: active ? 13 : 8, vertical: 5),
+                decoration: BoxDecoration(
+                  gradient: active ? gradient : null,
+                  borderRadius: BorderRadius.circular(99),
+                  boxShadow: active
+                      ? [
+                          BoxShadow(
+                            color: color.withValues(alpha: 0.35),
+                            blurRadius: 10,
+                            offset: const Offset(0, 3),
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Icon(
+                  active ? activeIcon : icon,
+                  size: active ? 21 : 20,
+                  color: active
+                      ? Colors.white
+                      : (isDark ? QalbePalette.darkMuted : const Color(0xFF64748B)),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(
+                  fontSize: active ? 11.2 : 10.6,
+                  fontWeight: active ? FontWeight.w900 : FontWeight.w600,
+                  color: active
+                      ? (isDark ? Colors.white : color)
+                      : (isDark ? QalbePalette.darkMuted : const Color(0xFF64748B)),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

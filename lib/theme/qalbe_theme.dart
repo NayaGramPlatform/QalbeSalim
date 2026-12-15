@@ -222,7 +222,9 @@ SunDaySchedule computeFullDaySchedule(
 
   PrayerWaqt toWaqt(String key, String nameBn, double hFloat) {
     final normalized = (hFloat + 24.0) % 24.0;
-    final totalMin = (normalized * 60.0).round() % 1440;
+    final baseMin = (normalized * 60.0).round();
+    final adj = GlobalPrayerService.offsetMinutesFor(key);
+    final totalMin = ((baseMin + adj) % 1440 + 1440) % 1440;
     return PrayerWaqt(
       key: key,
       nameBn: nameBn,

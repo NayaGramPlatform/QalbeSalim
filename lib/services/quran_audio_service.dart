@@ -421,6 +421,18 @@ class QuranAudioService {
     } catch (_) {}
   }
 
+  static Future<Set<int>> getCachedSurahs() async {
+    try {
+      final raw = await _ch.invokeMethod<List<dynamic>>('quranGetCachedSurahs', {
+        'reciterId': reciterIdNotifier.value,
+      });
+      if (raw == null) return <int>{};
+      return raw.map((e) => (e as num).toInt()).toSet();
+    } catch (_) {
+      return <int>{};
+    }
+  }
+
   static Future<int> getTotalCacheBytes() async {
     try {
       final res = await _method.invokeMethod<num>('quranGetTotalCacheBytes');

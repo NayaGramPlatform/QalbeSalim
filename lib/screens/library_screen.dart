@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
+import '../data/surah_library.dart';
+import '../services/quran_114_service.dart';
+import 'quran_audio_player_screen.dart';
+
 import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
@@ -19,10 +23,34 @@ class LibraryScreen extends StatefulWidget {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  int _tab = 0; // 0=Quran, 1=Hadith, 2=99 Names, 3=Science & Islam, 4=Akhirah
+  int _tab = 0; // 0=114 & 18 Surahs, 1=Articles & Science/Tech, 2=Hadith, 3=99 Names, 4=Akhirah
+  int _quranSubMode = 0; // 0=All 114 Surahs (first!), 1=18 Salah Surahs
+  int _articleSubMode = 0; // 0=Science, Logic & Tech (12), 1=Curated Tafsir Ayats (41)
   String _search = '';
   double _arabicSize = 23;
+  List<QuranSurahEntry> _all114 = const [];
+  bool _loading114 = true;
   final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _load114();
+  }
+
+  Future<void> _load114() async {
+    try {
+      final list = await Quran114Service.loadAll();
+      if (!mounted) return;
+      setState(() {
+        _all114 = list;
+        _loading114 = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading114 = false);
+    }
+  }
 
   @override
   void dispose() {
@@ -118,32 +146,394 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ),
         ),
 
-        // Horizontal Category Tabs
+        // Horizontal Category Tabs (114 Surahs FIRST, then Articles & Science/Logic, Hadith, 99 Names, Hereafter)
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Row(
             children: [
-              _tabBtn(isDark, 0, '${QalbeLocaleService.t('tab_quran')} (${toBnDigits(kQuranAyats.length)})', Icons.menu_book_rounded),
-              _tabBtn(isDark, 1, '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
-              _tabBtn(isDark, 2, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
-              _tabBtn(isDark, 3, QalbeLocaleService.tr('বিজ্ঞান ও ইসলাম', 'Science & Islam'), Icons.science_rounded),
-              _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও হৃদয়', 'Hereafter & Heart'), Icons.hourglass_bottom_rounded),
+              _tabBtn(isDark, 0, QalbeLocaleService.tr('১১৪ সূরা', '114 Surahs'), Icons.menu_book_rounded),
+              _tabBtn(isDark, 1, QalbeLocaleService.tr('আর্টিকেল ও বিজ্ঞান', 'Articles & Science'), Icons.science_rounded),
+              _tabBtn(isDark, 2, '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
+              _tabBtn(isDark, 3, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
+              _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও জানাজা', 'Hereafter & Janazah'), Icons.hourglass_bottom_rounded),
             ],
           ),
         ),
-
         Expanded(
           child: ValueListenableBuilder<List<QalbeBookmark>>(
             valueListenable: QalbeBookmarkService.notifier,
             builder: (_, __, ___) {
-              if (_tab == 0) return _buildQuranList(isDark, q);
-              if (_tab == 1) return _buildHadithList(isDark, q);
-              if (_tab == 2) return _buildNamesList(isDark, q);
-              if (_tab == 3) return _buildScienceList(isDark, q);
+              if (_tab == 0) return _buildSurahsDirectory(isDark, q);
+              if (_tab == 1) return _buildArticlesAndScience(isDark, q);
+              if (_tab == 2) return _buildHadithList(isDark, q);
+              if (_tab == 3) return _buildNamesList(isDark, q);
               return _buildGraveList(isDark, q);
             },
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSurahsDirectory(bool isDark, String q) {
+    final isBn = QalbeLocaleService.isBengali;
+    final filtered114 = _all114.where((s) {
+      if (q.isEmpty) return true;
+      return s.nameBn.toLowerCase().contains(q) ||
+          s.nameEn.toLowerCase().contains(q) ||
+          s.meaningEn.toLowerCase().contains(q) ||
+          s.nameAr.contains(_search.trim()) ||
+          s.number.toString() == q;
+    }).toList();
+
+    final filtered18 = kCompleteSurahs.where((s) {
+      if (q.isEmpty) return true;
+      return s.nameBn.toLowerCase().contains(q) ||
+          s.nameEn.toLowerCase().contains(q) ||
+          s.nameAr.contains(_search.trim()) ||
+          s.number.toString() == q;
+    }).toList();
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: _subModePill(
+                  isDark: isDark,
+                  active: _quranSubMode == 0,
+                  label: QalbeLocaleService.tr('সম্পূর্ণ ১১৪ সূরা', 'All 114 Surahs'),
+                  icon: Icons.auto_stories_rounded,
+                  onTap: () => setState(() => _quranSubMode = 0),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _subModePill(
+                  isDark: isDark,
+                  active: _quranSubMode == 1,
+                  label: QalbeLocaleService.tr('নামাজের ১৮ সূরা', '18 Salah Surahs'),
+                  icon: Icons.mosque_rounded,
+                  onTap: () => setState(() => _quranSubMode = 1),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              setState(() => _tab = 1);
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              decoration: BoxDecoration(
+                gradient: QalbePalette.violetBtnGradient,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: QalbePalette.violet.withValues(alpha: 0.22),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.science_rounded, color: Color(0xFFFDE68A), size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      QalbeLocaleService.tr(
+                        'বিস্তারিত তাফসির, কোরআন ও বিজ্ঞান-প্রযুক্তির যুক্তি পড়ুন',
+                        'Explore Detailed Tafsir, Quran, Science & Tech Essays',
+                      ),
+                      style: qalbeBnStyle(color: Colors.white, fontSize: 12.2, fontWeight: FontWeight.w800),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 14),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: _quranSubMode == 0
+              ? (_loading114
+                  ? const Center(child: CircularProgressIndicator())
+                  : ListView.builder(
+                      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 36),
+                      itemCount: filtered114.length,
+                      itemBuilder: (ctx, i) {
+                        final s = filtered114[i];
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          decoration: qalbeCardDecoration(isDark),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () {
+                              QalbeNativeBridge.playSound('click');
+                              Navigator.push(
+                                ctx,
+                                MaterialPageRoute(
+                                  builder: (_) => SurahReaderScreen(
+                                    initialSurahNumber: s.number,
+                                    startInAll114: true,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 40,
+                                    height: 40,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      gradient: QalbePalette.primaryBtnGradient,
+                                      borderRadius: BorderRadius.circular(13),
+                                    ),
+                                    child: Text(
+                                      toBnDigits(s.number),
+                                      style: qalbeBnStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          isBn ? s.nameBn : s.nameEn,
+                                          style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          '${s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani')} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
+                                          style: qalbeBnStyle(
+                                            fontSize: 11.5,
+                                            color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Text(
+                                    s.nameAr,
+                                    textDirection: TextDirection.rtl,
+                                    style: qalbeArabicStyle(
+                                      fontSize: 20,
+                                      height: 1.2,
+                                      color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  IconButton(
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: QalbeLocaleService.tr('তিলাওয়াত শুনুন', 'Listen Audio'),
+                                    icon: const Icon(Icons.play_circle_fill_rounded, color: QalbePalette.emerald, size: 28),
+                                    onPressed: () {
+                                      QalbeNativeBridge.playSound('click');
+                                      Navigator.push(
+                                        ctx,
+                                        MaterialPageRoute(
+                                          builder: (_) => QuranAudioPlayerScreen(
+                                            initialSurahNumber: s.number,
+                                            autoPlay: true,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ))
+              : ListView.builder(
+                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 36),
+                  itemCount: filtered18.length,
+                  itemBuilder: (ctx, i) {
+                    final s = filtered18[i];
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      decoration: qalbeCardDecoration(isDark),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () {
+                          QalbeNativeBridge.playSound('click');
+                          Navigator.push(
+                            ctx,
+                            MaterialPageRoute(
+                              builder: (_) => SurahReaderScreen(
+                                initialSurahNumber: s.number,
+                                startInAll114: false,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  gradient: QalbePalette.emeraldGradient,
+                                  borderRadius: BorderRadius.circular(13),
+                                ),
+                                child: Text(
+                                  toBnDigits(s.number),
+                                  style: qalbeBnStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      isBn ? s.nameBn : s.nameEn,
+                                      style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      '${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${isBn ? s.fazilatBn : s.nameEn}',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 11.5,
+                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                s.nameAr,
+                                textDirection: TextDirection.rtl,
+                                style: qalbeArabicStyle(
+                                  fontSize: 20,
+                                  height: 1.2,
+                                  color: isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _subModePill({
+    required bool isDark,
+    required bool active,
+    required String label,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        QalbeNativeBridge.playSound('toggle');
+        onTap();
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        decoration: BoxDecoration(
+          gradient: active ? QalbePalette.primaryBtnGradient : null,
+          color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: active
+                ? Colors.transparent
+                : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 16, color: active ? Colors.white : QalbePalette.royalBlue),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(
+                  fontSize: 12.2,
+                  fontWeight: FontWeight.w800,
+                  color: active ? Colors.white : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildArticlesAndScience(bool isDark, String q) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: _subModePill(
+                  isDark: isDark,
+                  active: _articleSubMode == 0,
+                  label: '${QalbeLocaleService.tr('বিজ্ঞান ও যুক্তি', 'Science & Logic')} (${toBnDigits(kQuranMiracles.length)})',
+                  icon: Icons.science_rounded,
+                  onTap: () => setState(() => _articleSubMode = 0),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _subModePill(
+                  isDark: isDark,
+                  active: _articleSubMode == 1,
+                  label: '${QalbeLocaleService.tr('আয়াত ও তাফসির', 'Tafsir Articles')} (${toBnDigits(kQuranAyats.length)})',
+                  icon: Icons.auto_awesome_rounded,
+                  onTap: () => setState(() => _articleSubMode = 1),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: _articleSubMode == 0
+              ? _buildScienceList(isDark, q)
+              : _buildQuranList(isDark, q),
         ),
       ],
     );
@@ -376,6 +766,67 @@ class _LibraryScreenState extends State<LibraryScreen> {
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
       children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 14),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: [
+              BoxShadow(
+                color: QalbePalette.royalBlue.withValues(alpha: 0.22),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Stack(
+            children: [
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Image.asset(
+                  'assets/images/quran_science_cosmos.jpg',
+                  fit: BoxFit.cover,
+                ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Colors.transparent, const Color(0xCC061A30)],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 14,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      QalbeLocaleService.tr(
+                        'কোরআন, বিজ্ঞান, যুক্তি ও আধুনিক প্রযুক্তি',
+                        'Quran, Science, Logic & Modern Technology',
+                      ),
+                      style: qalbeBnStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      QalbeLocaleService.tr(
+                        'মহাবিশ্ব, নিউরোসায়েন্স, বায়োমেট্রিক্স ও প্রকৌশলের আলোকে গভীর বিশ্লেষণ',
+                        'In-depth analysis through cosmology, neuroscience, biometrics & engineering',
+                      ),
+                      style: qalbeBnStyle(color: const Color(0xFFBAE6FD), fontSize: 11.8, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         Container(
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(14),

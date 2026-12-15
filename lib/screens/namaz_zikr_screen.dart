@@ -2,11 +2,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/offline_library.dart';
+import '../services/azan_manager_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/notification_center_sheet.dart';
+import '../widgets/prayer_edit_sheet.dart';
 import '../widgets/qalbe_components.dart';
 import '../services/global_prayer_service.dart';
 import 'digital_tasbih_screen.dart';
@@ -229,50 +231,83 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 fullSched.maghrib,
                 fullSched.isha,
               ])
-                Container(
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-                  decoration: BoxDecoration(
-                    gradient: w.key == nextKey ? QalbePalette.primaryBtnGradient : null,
-                    color: w.key == nextKey
-                        ? null
-                        : (isDark ? const Color(0xFF13283B) : const Color(0xFFF5F9FC)),
-                    borderRadius: BorderRadius.circular(13),
-                    border: w.key == nextKey
-                        ? Border(bottom: BorderSide(color: Colors.black.withValues(alpha: 0.22), width: 2))
-                        : null,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        w.key == nextKey
-                            ? Icons.notifications_active_rounded
-                            : Icons.schedule_rounded,
-                        size: 16,
-                        color: w.key == nextKey ? Colors.white : QalbePalette.cyan,
-                      ),
-                      const SizedBox(width: 9),
-                      Expanded(
-                        child: Text(
-                          w.key == 'maghrib' ? '${w.localizedName} (${QalbeLocaleService.t('prayer_iftar')})' : w.localizedName,
-                          style: qalbeBnStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
-                            color: w.key == nextKey ? Colors.white : null,
+                InkWell(
+                  borderRadius: BorderRadius.circular(13),
+                  onTap: () => showPrayerCustomizeSheet(context, w),
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                    decoration: BoxDecoration(
+                      gradient: w.key == nextKey ? QalbePalette.primaryBtnGradient : null,
+                      color: w.key == nextKey
+                          ? null
+                          : (isDark ? const Color(0xFF13283B) : const Color(0xFFF5F9FC)),
+                      borderRadius: BorderRadius.circular(13),
+                      border: w.key == nextKey
+                          ? Border(bottom: BorderSide(color: Colors.black.withValues(alpha: 0.22), width: 2))
+                          : null,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          w.key == nextKey
+                              ? Icons.notifications_active_rounded
+                              : Icons.schedule_rounded,
+                          size: 16,
+                          color: w.key == nextKey ? Colors.white : QalbePalette.cyan,
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                w.key == 'maghrib'
+                                    ? '${w.localizedName} (${QalbeLocaleService.t('prayer_iftar')})'
+                                    : w.localizedName,
+                                style: qalbeBnStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: w.key == nextKey ? Colors.white : null,
+                                ),
+                              ),
+                              if (const {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'}.contains(w.key))
+                                Text(
+                                  AzanManagerService.titleForId(
+                                    AzanManagerService.perPrayerAzan[w.key] ?? AzanManagerService.defaultAzanId,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: qalbeBnStyle(
+                                    fontSize: 10.5,
+                                    color: w.key == nextKey
+                                        ? Colors.white.withValues(alpha: 0.85)
+                                        : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                      ),
-                      Text(
-                        w.formatted12hBn,
-                        style: qalbeBnStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w900,
-                          color: w.key == nextKey
-                              ? Colors.white
-                              : (isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire),
+                        Text(
+                          w.formatted12hBn,
+                          style: qalbeBnStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w900,
+                            color: w.key == nextKey
+                                ? Colors.white
+                                : (isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 8),
+                        Icon(
+                          Icons.tune_rounded,
+                          size: 16,
+                          color: w.key == nextKey
+                              ? Colors.white.withValues(alpha: 0.9)
+                              : QalbePalette.royalBlue.withValues(alpha: 0.75),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               const SizedBox(height: 10),

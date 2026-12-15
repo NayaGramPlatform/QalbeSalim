@@ -163,7 +163,8 @@ class AzanManagerService {
     } catch (_) {}
   }
 
-  static bool isDownloaded(String id) => downloadedFilesNotifier.value.containsKey(id);
+  static bool isBundledVoice(String id) => kAzanVoices.any((v) => v.id == id);
+  static bool isDownloaded(String id) => isBundledVoice(id) || downloadedFilesNotifier.value.containsKey(id);
 
   static String titleForId(String id) {
     if (id == customAzanId) return QalbeLocaleService.t('azan_custom_active');
@@ -391,10 +392,12 @@ class AzanManagerService {
     try {
       final path = await _ch.invokeMethod<String>('azanGetLocalPath', {'id': id});
       if (path != null && path.isNotEmpty) return path;
+      if (isBundledVoice(id)) return 'raw://$id';
       final defPath = await _ch.invokeMethod<String>('azanGetLocalPath', {'id': defaultAzanId});
-      return (defPath != null && defPath.isNotEmpty) ? defPath : null;
+      if (defPath != null && defPath.isNotEmpty) return defPath;
+      return 'raw://$defaultAzanId';
     } catch (_) {
-      return null;
+      return isBundledVoice(id) ? 'raw://$id' : 'raw://$defaultAzanId';
     }
   }
 
@@ -416,16 +419,31 @@ class AzanManagerService {
       if (enabled) {
         final azanPath = await getLocalPathForPrayer(w.key);
         final channel = mode == 'silent'
-            ? 'qalbe_salim_silent_v1'
+            ? 'qalbe_salim_silent_channel'
             : mode == 'vibration'
-                ? 'qalbe_salim_vibrate_v1'
-                : 'qalbe_salim_namaz_v1';
+                ? 'qalbe_salim_vibe_channel'
+                : 'qalbe_salim_adhan_voice_v2';
+        final String bnAdhanTitle = switch (w.key) {
+          'fajr' => 'ফজরের আজান',
+          'dhuhr' => 'যোহরের আজান',
+          'asr' => 'আসরের আজান',
+          'maghrib' => 'মাগরিবের আজান',
+          'isha' => 'এশার আজান',
+          _ => '${w.localizedName} আজান',
+        };
+        final String bnAdhanBody = 'এখন ${w.localizedName} নামাজের সময় হয়েছে · $cityName (${w.formatted12hBn})';
+        final String notifTitle = QalbeLocaleService.isBengali
+            ? bnAdhanTitle
+            : '${w.localizedName} ${QalbeLocaleService.t('adhan_alert_title')}';
+        final String notifBody = QalbeLocaleService.isBengali
+            ? bnAdhanBody
+            : 'It is now time for ${w.localizedName} prayer · $cityName (${w.formatted12hBn})';
         await QalbeNativeBridge.scheduleDailyReminder(
           id: prayerId,
           hour: w.hour,
           minute: w.minute,
-          title: '${w.localizedName} • ${QalbeLocaleService.t('adhan_alert_title')}',
-          body: '$cityName • ${w.formatted12hBn} (${modeLabel(mode)})',
+          title: notifTitle,
+          body: notifBody,
           route: 'prayer_${w.key}',
           azanPath: azanPath,
           channelId: channel,

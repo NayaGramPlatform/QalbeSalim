@@ -6,29 +6,29 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.SharedPreferences;
+import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 
 import androidx.core.app.NotificationCompat;
 
 import java.io.File;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
-import java.util.Date;
-import java.util.Locale;
 
 /**
- * Qalbe Salim — Smart Prayer, Adhan & Worship Notification Receiver
- * Supports 4 authentic alert modes: full_azan, short_azan (22s), silent, vibration,
- * optional weekly day-of-week filtering (e.g. Friday Jumu'ah), and one-tap Stop Adhan action.
+ * Qalbe Salim — Reliable Exact-Time Prayer Adhan & Smart Reminder Receiver
+ * - Plays built-in res/raw Adhan MP3 (or custom user file) with PARTIAL_WAKE_LOCK + USAGE_ALARM
+ * - Clean light notification card with one-tap "আজান বন্ধ করুন / Stop Adhan" button
+ * - Automatically reschedules itself for tomorrow so every prayer rings daily without opening the app
  */
 public final class QalbeReminderReceiver extends BroadcastReceiver {
+    public static final String CHANNEL_ADHAN_ALERT = "qalbe_salim_adhan_voice_v2";
     public static final String CHANNEL_ID = "qalbe_salim_namaz_channel";
     public static final String CHANNEL_PRE_PRAYER = "qalbe_salim_pre_prayer_channel";
     public static final String CHANNEL_DAILY_WORSHIP = "qalbe_salim_daily_worship_channel";
@@ -44,11 +44,14 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
     public static final String EXTRA_AZAN_PATH = "reminder_azan_path";
     public static final String EXTRA_CHANNEL = "reminder_channel";
     public static final String EXTRA_MODE = "reminder_mode"; // full_azan | short_azan | silent | vibration
-    public static final String EXTRA_DAY_OF_WEEK = "reminder_day_of_week"; // 0 = daily, 1..7 = Calendar.SUNDAY..SATURDAY
+    public static final String EXTRA_DAY_OF_WEEK = "reminder_day_of_week";
+    public static final String EXTRA_HOUR = "reminder_hour";
+    public static final String EXTRA_MINUTE = "reminder_minute";
 
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
     private static MediaPlayer activeAzanPlayer;
     private static Runnable shortAzanStopRunnable;
+    private static PowerManager.WakeLock activeWakeLock;
 
     public static synchronized void stopActiveAzan() {
         if (shortAzanStopRunnable != null) {
@@ -65,20 +68,61 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             }
             activeAzanPlayer = null;
         }
+        if (activeWakeLock != null) {
+            try {
+                if (activeWakeLock.isHeld()) {
+                    activeWakeLock.release();
+                }
+            } catch (Throwable ignored) {
+            }
+            activeWakeLock = null;
+        }
     }
 
-    private static synchronized void playOfflineAzanIfPresent(Context ctx, String path, boolean shortClip) {
-        if (path == null || path.trim().isEmpty()) return;
-        File f = new File(path.trim());
-        if (!f.exists() || f.length() < 4096L) return;
+    private static synchronized boolean playAdhanNow(Context ctx, String pathOrRaw, boolean shortClip) {
         stopActiveAzan();
         try {
+            // Hold partial wakelock so MIUI/Android keeps playing Adhan cleanly when screen is locked
+            PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
+            if (pm != null) {
+                activeWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "QalbeSalim:AdhanPlayback");
+                activeWakeLock.setReferenceCounted(false);
+                activeWakeLock.acquire(4 * 60 * 1000L);
+            }
+
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
+                    .setUsage(AudioAttributes.USAGE_ALARM)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                     .build());
-            mp.setDataSource(ctx, Uri.fromFile(f));
+
+            boolean sourceSet = false;
+            if (pathOrRaw != null && !pathOrRaw.trim().isEmpty()) {
+                String clean = pathOrRaw.trim();
+                if (!clean.startsWith(AzanAudioEngine.RAW_PREFIX)) {
+                    File f = new File(clean);
+                    if (f.exists() && f.length() > 4096L) {
+                        mp.setDataSource(ctx, Uri.fromFile(f));
+                        sourceSet = true;
+                    }
+                }
+            }
+            if (!sourceSet) {
+                int rawRes = AzanAudioEngine.getBundledRawResId(pathOrRaw);
+                if (rawRes == 0) rawRes = R.raw.adhan_makkah_haram;
+                AssetFileDescriptor afd = ctx.getResources().openRawResourceFd(rawRes);
+                if (afd != null) {
+                    mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+                    afd.close();
+                    sourceSet = true;
+                }
+            }
+            if (!sourceSet) {
+                mp.release();
+                stopActiveAzan();
+                return false;
+            }
+
             mp.setOnCompletionListener(p -> stopActiveAzan());
             mp.setOnErrorListener((p, w, e) -> {
                 stopActiveAzan();
@@ -87,30 +131,33 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             mp.prepare();
             mp.start();
             activeAzanPlayer = mp;
+
             if (shortClip) {
                 shortAzanStopRunnable = QalbeReminderReceiver::stopActiveAzan;
-                mainHandler.postDelayed(shortAzanStopRunnable, 22_000L);
+                mainHandler.postDelayed(shortAzanStopRunnable, 25_000L);
             }
+            return true;
         } catch (Throwable ignored) {
             stopActiveAzan();
-        }
-    }
-
-    public static String formatTimestamp(long timeMs) {
-        try {
-            SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy · hh:mm a", Locale.getDefault());
-            return sdf.format(new Date(timeMs));
-        } catch (Throwable ignored) {
-            return "";
+            return false;
         }
     }
 
     public static void ensureChannels(NotificationManager nm) {
         if (nm == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
 
+        // Dedicated silent-ping high-importance Adhan banner channel so system beep never clashes with Muezzin voice
+        NotificationChannel adhan = new NotificationChannel(
+                CHANNEL_ADHAN_ALERT, "Prayer Adhan Alerts", NotificationManager.IMPORTANCE_HIGH);
+        adhan.setDescription("Exact-time prayer alerts with full Adhan voice and Stop button");
+        adhan.setSound(null, null);
+        adhan.enableVibration(true);
+        adhan.setVibrationPattern(new long[]{0, 250, 150, 250});
+        nm.createNotificationChannel(adhan);
+
         NotificationChannel prayer = new NotificationChannel(
-                CHANNEL_ID, "Prayer Times & Adhan", NotificationManager.IMPORTANCE_HIGH);
-        prayer.setDescription("Daily 5-waqt prayer times and Adhan alerts");
+                CHANNEL_ID, "Prayer Times & Alerts", NotificationManager.IMPORTANCE_HIGH);
+        prayer.setDescription("Daily 5-waqt prayer times and reminders");
         prayer.enableVibration(true);
         nm.createNotificationChannel(prayer);
 
@@ -135,11 +182,21 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
 
         NotificationChannel vibe = new NotificationChannel(
                 CHANNEL_VIBRATE, "Vibration Prayer Alerts", NotificationManager.IMPORTANCE_HIGH);
-        vibe.setDescription("Prayer notifications with vibration only (no loud audio)");
+        vibe.setDescription("Prayer notifications with vibration only");
         vibe.setSound(null, null);
         vibe.enableVibration(true);
         vibe.setVibrationPattern(new long[]{0, 350, 200, 350, 200, 450});
         nm.createNotificationChannel(vibe);
+    }
+
+    private static boolean isBengaliLanguage(Context ctx) {
+        try {
+            SharedPreferences sp = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE);
+            String lang = sp.getString("flutter.qalbe_language_code", "bn");
+            return lang == null || lang.startsWith("bn");
+        } catch (Throwable ignored) {
+            return true;
+        }
     }
 
     @Override
@@ -147,11 +204,38 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
         if (context == null || intent == null) return;
         if (ACTION_STOP_AZAN.equals(intent.getAction())) {
             stopActiveAzan();
+            try {
+                int cancelId = intent.getIntExtra(EXTRA_ID, -1);
+                if (cancelId != -1) {
+                    NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                    if (nm != null) nm.cancel(cancelId);
+                }
+            } catch (Throwable ignored) {
+            }
             return;
         }
         try {
-            // Optional weekly day-of-week filter (e.g. Calendar.FRIDAY = 6 for Jumu'ah)
+            int id = intent.getIntExtra(EXTRA_ID, 2001);
+            String title = intent.getStringExtra(EXTRA_TITLE);
+            String body = intent.getStringExtra(EXTRA_BODY);
+            String route = intent.getStringExtra(EXTRA_ROUTE);
+            String azanPath = intent.getStringExtra(EXTRA_AZAN_PATH);
+            String channelId = intent.getStringExtra(EXTRA_CHANNEL);
+            String mode = intent.getStringExtra(EXTRA_MODE);
             int targetDow = intent.getIntExtra(EXTRA_DAY_OF_WEEK, 0);
+            int schedHour = intent.getIntExtra(EXTRA_HOUR, -1);
+            int schedMin = intent.getIntExtra(EXTRA_MINUTE, -1);
+
+            // Auto-reschedule exact alarm for tomorrow (+1 day) so prayers ring every single day!
+            if (schedHour >= 0 && schedMin >= 0) {
+                Intent nextIntent = new Intent(context, QalbeReminderReceiver.class);
+                nextIntent.putExtras(intent);
+                QalbeBootReceiver.scheduleExactDaily(
+                        context, id, schedHour, schedMin, nextIntent,
+                        mode != null ? mode : "full_azan", true
+                );
+            }
+
             if (targetDow >= Calendar.SUNDAY && targetDow <= Calendar.SATURDAY) {
                 int todayDow = Calendar.getInstance().get(Calendar.DAY_OF_WEEK);
                 if (todayDow != targetDow) {
@@ -166,40 +250,23 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
                 return;
             }
 
-            int id = intent.getIntExtra(EXTRA_ID, 2001);
-            String title = intent.getStringExtra(EXTRA_TITLE);
-            String body = intent.getStringExtra(EXTRA_BODY);
-            String route = intent.getStringExtra(EXTRA_ROUTE);
-            String azanPath = intent.getStringExtra(EXTRA_AZAN_PATH);
-            String channelId = intent.getStringExtra(EXTRA_CHANNEL);
-            String mode = intent.getStringExtra(EXTRA_MODE);
             long nowMs = System.currentTimeMillis();
-
-            if (title == null || title.isEmpty()) title = "Qalbe Salim · Prayer & Zikr Reminder";
-            if (body == null || body.isEmpty()) body = "Keep your heart peaceful with Salah and remembrance of Allah.";
+            if (title == null || title.isEmpty()) title = "Qalbe Salim";
+            if (body == null || body.isEmpty()) body = "It is time for Salah and remembrance of Allah.";
             if (route == null || route.isEmpty()) route = "reminder_detail";
             if (mode == null || mode.isEmpty()) mode = "full_azan";
 
-            // Resolve channel from mode
-            if ("silent".equals(mode)) {
+            boolean playedAzan = false;
+            if ("full_azan".equals(mode) || "short_azan".equals(mode)) {
+                playedAzan = playAdhanNow(context, azanPath, "short_azan".equals(mode));
+                channelId = CHANNEL_ADHAN_ALERT;
+            } else if ("silent".equals(mode)) {
                 channelId = CHANNEL_SILENT;
             } else if ("vibration".equals(mode)) {
                 channelId = CHANNEL_VIBRATE;
             } else if (channelId == null || channelId.isEmpty()) {
                 channelId = CHANNEL_ID;
             }
-
-            boolean playedAzan = false;
-            if (("full_azan".equals(mode) || "short_azan".equals(mode)) && azanPath != null && !azanPath.isEmpty()) {
-                File f = new File(azanPath);
-                if (f.exists() && f.length() > 4096L) {
-                    playOfflineAzanIfPresent(context, azanPath, "short_azan".equals(mode));
-                    playedAzan = true;
-                }
-            }
-
-            String dateStamp = formatTimestamp(nowMs);
-            String richBody = dateStamp.isEmpty() ? body : (dateStamp + "\n" + body);
 
             Intent openIntent = new Intent(context, MainActivity.class);
             openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
@@ -215,25 +282,20 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             }
             PendingIntent pi = PendingIntent.getActivity(context, id + 10000, openIntent, flags);
 
-            Bitmap largeIcon = null;
-            try {
-                largeIcon = BitmapFactory.decodeResource(context.getResources(), R.mipmap.ic_launcher);
-            } catch (Throwable ignored) {
-            }
-
+            // Clean Light Card Notification matching user preference (no black background)
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
-                    .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                    .setColor(0xFF0B63CE)
+                    .setSmallIcon(R.drawable.ic_stat_qalbe)
+                    .setColor(0xFF0284C7)
                     .setContentTitle(title)
                     .setContentText(body)
-                    .setSubText(dateStamp)
                     .setWhen(nowMs)
                     .setShowWhen(true)
                     .setContentIntent(pi)
                     .setAutoCancel(true)
-                    .setPriority("silent".equals(mode) ? NotificationCompat.PRIORITY_LOW : NotificationCompat.PRIORITY_HIGH)
-                    .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                    .setStyle(new NotificationCompat.BigTextStyle().bigText(richBody));
+                    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                    .setPriority("silent".equals(mode) ? NotificationCompat.PRIORITY_LOW : NotificationCompat.PRIORITY_MAX)
+                    .setCategory(playedAzan ? NotificationCompat.CATEGORY_ALARM : NotificationCompat.CATEGORY_REMINDER)
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(body));
 
             if ("silent".equals(mode)) {
                 builder.setSilent(true);
@@ -241,12 +303,11 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             if (playedAzan) {
                 Intent stopI = new Intent(context, QalbeReminderReceiver.class);
                 stopI.setAction(ACTION_STOP_AZAN);
+                stopI.putExtra(EXTRA_ID, id);
                 PendingIntent stopPi = PendingIntent.getBroadcast(context, id + 20000, stopI, flags);
-                builder.addAction(android.R.drawable.ic_media_pause, "Stop Adhan", stopPi);
+                String stopLabel = isBengaliLanguage(context) ? "আজান বন্ধ করুন" : "Stop Adhan";
+                builder.addAction(0, stopLabel, stopPi);
                 builder.setDeleteIntent(stopPi);
-            }
-            if (largeIcon != null) {
-                builder.setLargeIcon(largeIcon);
             }
             nm.notify(id, builder.build());
         } catch (Throwable ignored) {

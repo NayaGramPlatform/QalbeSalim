@@ -200,6 +200,17 @@ class GlobalPrayerService {
   static bool hanafiAsr = true; // true = Hanafi (2x shadow), false = Shafi/Standard (1x shadow)
   static int hijriDayOffset = 0; // -2..+2 moon-sighting adjustment
   static bool dstEnabled = false; // Optional +1h Daylight Saving Time toggle for Europe/US/AU
+  static final Map<String, int> prayerOffsets = {
+    'sehri': 0,
+    'fajr': 0,
+    'sunrise': 0,
+    'dhuhr': 0,
+    'asr': 0,
+    'maghrib': 0,
+    'isha': 0,
+  };
+
+  static int offsetMinutesFor(String key) => prayerOffsets[key] ?? 0;
 
   static double get effectiveTzHours => currentCity.utcOffsetHours + (dstEnabled ? 1.0 : 0.0);
 
@@ -233,6 +244,9 @@ class GlobalPrayerService {
       hanafiAsr = p.getBool('qalbe_asr_hanafi') ?? true;
       hijriDayOffset = (p.getInt('qalbe_hijri_offset') ?? 0).clamp(-2, 2);
       dstEnabled = p.getBool('qalbe_dst_enabled') ?? false;
+      for (final k in prayerOffsets.keys) {
+        prayerOffsets[k] = (p.getInt('qalbe_prayer_offset_$k') ?? 0).clamp(-180, 180);
+      }
       notifier.value++;
     } catch (_) {}
   }
@@ -269,6 +283,29 @@ class GlobalPrayerService {
     notifier.value++;
     final p = await QalbeNativeBridge.getPrefs();
     await p.setInt('qalbe_hijri_offset', hijriDayOffset);
+  }
+
+  static Future<void> setPrayerOffset(String key, int minutes) async {
+    final clamped = minutes.clamp(-180, 180);
+    prayerOffsets[key] = clamped;
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      await p.setInt('qalbe_prayer_offset_$key', clamped);
+    } catch (_) {}
+  }
+
+  static Future<void> resetPrayerOffsets() async {
+    for (final k in prayerOffsets.keys) {
+      prayerOffsets[k] = 0;
+    }
+    notifier.value++;
+    try {
+      final p = await QalbeNativeBridge.getPrefs();
+      for (final k in prayerOffsets.keys) {
+        await p.remove('qalbe_prayer_offset_$k');
+      }
+    } catch (_) {}
   }
 
   static Future<void> setDst(bool enabled) async {

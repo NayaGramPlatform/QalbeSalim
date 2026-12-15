@@ -366,7 +366,9 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
     );
   }
 
-  void _showPlaylistSheet() {
+  Future<void> _showPlaylistSheet() async {
+    final cachedSet = await QuranAudioService.getCachedSurahs();
+    if (!mounted) return;
     String query = '';
     showModalBottomSheet<void>(
       context: context,
@@ -471,9 +473,39 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                               '${s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani')} · ${QalbeLocaleService.formatDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
                               style: qalbeBnStyle(fontSize: 11),
                             ),
-                            trailing: Text(
-                              s.nameAr,
-                              style: qalbeArabicStyle(fontSize: 18, height: 1.2),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (cachedSet.contains(s.number))
+                                  Container(
+                                    margin: const EdgeInsets.only(right: 8),
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: QalbePalette.emerald.withValues(alpha: 0.16),
+                                      borderRadius: BorderRadius.circular(99),
+                                      border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.5)),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(Icons.offline_pin_rounded, size: 12, color: QalbePalette.emerald),
+                                        const SizedBox(width: 3),
+                                        Text(
+                                          QalbeLocaleService.tr('অফলাইন', 'Offline'),
+                                          style: const TextStyle(
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w800,
+                                            color: QalbePalette.emerald,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                Text(
+                                  s.nameAr,
+                                  style: qalbeArabicStyle(fontSize: 18, height: 1.2),
+                                ),
+                              ],
                             ),
                             onTap: () {
                               QalbeNativeBridge.playSound('click');
@@ -689,42 +721,156 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                       ],
                                     ),
                                     const SizedBox(height: 18),
-                                    // Arabic Calligraphy Emblem
-                                    Container(
-                                      width: 118,
-                                      height: 118,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Colors.white.withValues(alpha: 0.14),
-                                        border: Border.all(
-                                          color: const Color(0xFFFDE68A).withValues(alpha: 0.65),
-                                          width: 2.2,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withValues(alpha: 0.22),
-                                            blurRadius: 20,
-                                            offset: const Offset(0, 8),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(10),
-                                        child: FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            surah.nameAr,
-                                            textDirection: TextDirection.rtl,
-                                            style: qalbeArabicStyle(
-                                              color: const Color(0xFFFDE68A),
-                                              fontSize: 32,
-                                              fontWeight: FontWeight.w700,
-                                              height: 1.3,
+                                    // Animated Luminous Sanctuary Emblem + Rotating Golden Halo + Live 24-Bar Equalizer
+                                    AnimatedBuilder(
+                                      animation: _waveCtrl,
+                                      builder: (_, __) {
+                                        final phase = _waveCtrl.value * 2 * math.pi;
+                                        final pulse = pb.isPlaying ? (1.0 + 0.06 * math.sin(phase)) : 1.0;
+                                        return Column(
+                                          children: [
+                                            SizedBox(
+                                              width: 152,
+                                              height: 152,
+                                              child: Stack(
+                                                alignment: Alignment.center,
+                                                children: [
+                                                  // Outer Breathing Cyan-Gold Aura Ring
+                                                  Transform.scale(
+                                                    scale: pulse * 1.08,
+                                                    child: Container(
+                                                      width: 146,
+                                                      height: 146,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                          color: const Color(0xFF67E8F9).withValues(alpha: pb.isPlaying ? 0.52 : 0.22),
+                                                          width: 1.8,
+                                                        ),
+                                                        boxShadow: pb.isPlaying
+                                                            ? [
+                                                                BoxShadow(
+                                                                  color: const Color(0xFF22D3EE).withValues(alpha: 0.35),
+                                                                  blurRadius: 26,
+                                                                  spreadRadius: 2,
+                                                                ),
+                                                              ]
+                                                            : null,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  // Rotating Orbital Dot Halo
+                                                  Transform.rotate(
+                                                    angle: pb.isPlaying ? phase : 0,
+                                                    child: SizedBox(
+                                                      width: 140,
+                                                      height: 140,
+                                                      child: Align(
+                                                        alignment: Alignment.topCenter,
+                                                        child: Container(
+                                                          width: 9,
+                                                          height: 9,
+                                                          decoration: const BoxDecoration(
+                                                            shape: BoxShape.circle,
+                                                            color: Color(0xFFFDE68A),
+                                                            boxShadow: [
+                                                              BoxShadow(color: Color(0xFFF59E0B), blurRadius: 8),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  // Photorealistic Sanctuary Medallion + Arabic Calligraphy
+                                                  Transform.scale(
+                                                    scale: pulse,
+                                                    child: Container(
+                                                      width: 124,
+                                                      height: 124,
+                                                      clipBehavior: Clip.antiAlias,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        border: Border.all(
+                                                          color: const Color(0xFFFDE68A).withValues(alpha: 0.85),
+                                                          width: 2.5,
+                                                        ),
+                                                        boxShadow: [
+                                                          BoxShadow(
+                                                            color: Colors.black.withValues(alpha: 0.32),
+                                                            blurRadius: 22,
+                                                            offset: const Offset(0, 8),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      child: Stack(
+                                                        fit: StackFit.expand,
+                                                        children: [
+                                                          Image.asset(
+                                                            'assets/images/spiritual_audio_sanctuary.jpg',
+                                                            fit: BoxFit.cover,
+                                                          ),
+                                                          Container(
+                                                            color: const Color(0x9906243D),
+                                                          ),
+                                                          Center(
+                                                            child: Padding(
+                                                              padding: const EdgeInsets.all(10),
+                                                              child: FittedBox(
+                                                                fit: BoxFit.scaleDown,
+                                                                child: Text(
+                                                                  surah.nameAr,
+                                                                  textDirection: TextDirection.rtl,
+                                                                  style: qalbeArabicStyle(
+                                                                    color: const Color(0xFFFDE68A),
+                                                                    fontSize: 32,
+                                                                    fontWeight: FontWeight.w700,
+                                                                    height: 1.3,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ),
-                                      ),
+                                            const SizedBox(height: 12),
+                                            // Live 22-Bar Harmonic Equalizer Wave
+                                            SizedBox(
+                                              height: 26,
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                children: List.generate(22, (i) {
+                                                  final norm = (i - 10.5).abs() / 10.5;
+                                                  final wave = pb.isPlaying
+                                                      ? (0.28 + 0.72 * (0.5 + 0.5 * math.sin(phase * 2 + i * 0.55))) * (1.0 - norm * 0.45)
+                                                      : 0.18;
+                                                  return Container(
+                                                    width: 3.4,
+                                                    height: (6 + wave * 20).clamp(5.0, 26.0),
+                                                    margin: const EdgeInsets.symmetric(horizontal: 1.8),
+                                                    decoration: BoxDecoration(
+                                                      borderRadius: BorderRadius.circular(99),
+                                                      gradient: LinearGradient(
+                                                        begin: Alignment.bottomCenter,
+                                                        end: Alignment.topCenter,
+                                                        colors: [
+                                                          const Color(0xFF22D3EE).withValues(alpha: 0.85),
+                                                          const Color(0xFFFDE68A),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  );
+                                                }),
+                                              ),
+                                            ),
+                                          ],
+                                        );
+                                      },
                                     ),
                                     const SizedBox(height: 14),
                                     Text(

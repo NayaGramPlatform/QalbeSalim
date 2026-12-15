@@ -7,6 +7,7 @@ import '../services/global_prayer_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/prayer_edit_sheet.dart';
 import '../widgets/islamic_pattern.dart';
 import 'smart_reminder_center_screen.dart';
 import 'world_prayer_settings_screen.dart';
@@ -407,6 +408,30 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                                         ),
                                         label: Text('${toBnDigits(dlPct)}%'),
                                       )
+                                    else if (AzanManagerService.isBundledVoice(track.id))
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: QalbePalette.emerald.withValues(alpha: isDark ? 0.22 : 0.12),
+                                          borderRadius: BorderRadius.circular(10),
+                                          border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.45)),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(Icons.offline_pin_rounded, size: 15, color: QalbePalette.emerald),
+                                            const SizedBox(width: 5),
+                                            Text(
+                                              QalbeLocaleService.tr('বিল্ট-ইন অফলাইন ✓', 'Built-in Offline ✓'),
+                                              style: const TextStyle(
+                                                fontSize: 11.5,
+                                                fontWeight: FontWeight.w800,
+                                                color: QalbePalette.emerald,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      )
                                     else if (isDl)
                                       OutlinedButton.icon(
                                         style: OutlinedButton.styleFrom(
@@ -419,7 +444,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                                         },
                                         icon: const Icon(Icons.offline_pin_rounded, size: 16),
                                         label: Text(
-                                          QalbeLocaleService.tr('অফলাইন ✓', 'Offline ✓'),
+                                          QalbeLocaleService.tr('কাস্টম অফলাইন ✓', 'Custom Offline ✓'),
                                           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                                         ),
                                       )
