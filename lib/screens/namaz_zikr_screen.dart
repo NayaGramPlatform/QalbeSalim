@@ -18,6 +18,7 @@ import 'world_prayer_settings_screen.dart';
 import 'azan_library_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'ramadan_calendar_screen.dart';
+import 'fajr_maghrib_daily_amal_screen.dart';
 
 class _TasbihPreset {
   final String id;
@@ -757,19 +758,78 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
 
         const SizedBox(height: 18),
 
-        // 3. Morning & Evening Masnoon Zikr
+        // 3. Dedicated Post-Fajr, Post-Maghrib & 24h Daily Sunnah Amal Banner
+        GestureDetector(
+          onTap: () {
+            QalbeNativeBridge.playSound('click');
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const FajrMaghribDailyAmalScreen()),
+            );
+          },
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 14),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Color(0xFF0A3A8A), Color(0xFF0284C7), Color(0xFF0EA5E9)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: QalbePalette.royalBlue.withValues(alpha: 0.22),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.wb_twilight_rounded, color: Colors.white, size: 26),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        QalbeLocaleService.t('fajr_maghrib_title'),
+                        style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Colors.white),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        QalbeLocaleService.t('fajr_maghrib_banner_sub'),
+                        style: qalbeBnStyle(fontSize: 11.5, color: Colors.white.withValues(alpha: 0.9)),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 16),
+              ],
+            ),
+          ),
+        ),
         Row(
           children: [
             Expanded(
               child: Text(
-                QalbeLocaleService.tr('সকাল-সন্ধ্যার মাসনুন জিকির', 'Morning & Evening Adhkar'),
-                style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                '${QalbeLocaleService.t('fajr_maghrib_title')} (${toBnDigits(visibleZikrs.length)})',
+                style: qalbeBnStyle(fontSize: 15.5, fontWeight: FontWeight.w900),
               ),
             ),
             SegmentedButton<String>(
               segments: [
-                ButtonSegment(value: 'morning', label: Text(QalbeLocaleService.tr('সকাল', 'Morning'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
-                ButtonSegment(value: 'evening', label: Text(QalbeLocaleService.tr('সন্ধ্যা', 'Evening'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700))),
+                ButtonSegment(value: 'morning', label: Text(QalbeLocaleService.t('after_fajr'), style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w700))),
+                ButtonSegment(value: 'evening', label: Text(QalbeLocaleService.t('after_maghrib'), style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w700))),
               ],
               selected: {_period},
               onSelectionChanged: (s) {

@@ -1039,7 +1039,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.4.22 QS");
+        info.put("version", "3.4.23 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

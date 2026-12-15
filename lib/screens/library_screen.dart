@@ -14,6 +14,7 @@ import '../theme/qalbe_theme.dart';
 import '../widgets/qalbe_components.dart';
 import 'janazah_guide_screen.dart';
 import 'surah_reader_screen.dart';
+import 'shirk_bidah_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -528,6 +529,48 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 ),
               ),
             ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: GestureDetector(
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ShirkBidahScreen()));
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF1E3A8A), Color(0xFF4F46E5)],
+                ),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.verified_user_rounded, color: Colors.white, size: 22),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          QalbeLocaleService.t('shirk_bidah_title'),
+                          style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: Colors.white),
+                        ),
+                        Text(
+                          QalbeLocaleService.t('shirk_bidah_tile_sub'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: qalbeBnStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.88)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 15),
+                ],
+              ),
+            ),
           ),
         ),
         Expanded(

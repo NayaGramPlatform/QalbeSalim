@@ -13,6 +13,8 @@ import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'azan_library_screen.dart';
+import 'fajr_maghrib_daily_amal_screen.dart';
+import 'shirk_bidah_screen.dart';
 import 'smart_reminder_center_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qibla_compass_screen.dart';
@@ -862,6 +864,36 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.wb_twilight_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.t('fajr_maghrib_tile_title'),
+        subtitle: QalbeLocaleService.t('fajr_maghrib_tile_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const FajrMaghribDailyAmalScreen(initialTab: 0)));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.schedule_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.t('daily_sunnah_tile_title'),
+        subtitle: QalbeLocaleService.t('daily_sunnah_tile_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const FajrMaghribDailyAmalScreen(initialTab: 1)));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.verified_user_rounded,
+        color: QalbePalette.violet,
+        title: QalbeLocaleService.t('shirk_bidah_tile_title'),
+        subtitle: QalbeLocaleService.t('shirk_bidah_tile_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ShirkBidahScreen()));
         },
       ),
       QalbeFeatureTile(

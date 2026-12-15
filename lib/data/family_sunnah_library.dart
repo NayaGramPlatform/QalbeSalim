@@ -1,12 +1,92 @@
+import '../services/locale_service.dart';
+import 'baby_names_extended_data.dart';
+export 'baby_names_extended_data.dart' show ForbiddenNameRule, kForbiddenNamingRules, kExtendedIslamicBabyNames, kOriginalBabyNameI18n;
+
 class IslamicBabyName {
   final int id;
   final String gender;
   final String arabic;
   final String bnName;
+  final String enName;
+  final String hiName;
   final String meaningBn;
+  final String meaningEn;
   final String noteBn;
-  const IslamicBabyName({required this.id, required this.gender, required this.arabic, required this.bnName, required this.meaningBn, required this.noteBn});
+  final String noteEn;
+
+  const IslamicBabyName({
+    required this.id,
+    required this.gender,
+    required this.arabic,
+    required this.bnName,
+    this.enName = '',
+    this.hiName = '',
+    required this.meaningBn,
+    this.meaningEn = '',
+    required this.noteBn,
+    this.noteEn = '',
+  });
+
+  String get resolvedEnName {
+    if (enName.isNotEmpty) return enName;
+    final m = kOriginalBabyNameI18n[id];
+    return (m != null && m.isNotEmpty) ? m[0] : bnName;
+  }
+
+  String get resolvedHiName {
+    if (hiName.isNotEmpty) return hiName;
+    final m = kOriginalBabyNameI18n[id];
+    return (m != null && m.length > 1) ? m[1] : resolvedEnName;
+  }
+
+  String get displayName {
+    final code = QalbeLocaleService.current;
+    if (QalbeLocaleService.isBengali) return bnName;
+    if (code == 'ar' || code == 'ur' || code == 'fa') return arabic;
+    if (code == 'hi') return resolvedHiName;
+    return resolvedEnName;
+  }
+
+  String get displayMeaning {
+    if (QalbeLocaleService.isBengali) return meaningBn;
+    if (meaningEn.isNotEmpty) return meaningEn;
+    final m = kOriginalBabyNameI18n[id];
+    return (m != null && m.length > 2) ? m[2] : meaningBn;
+  }
+
+  String get displayNote {
+    if (QalbeLocaleService.isBengali) return noteBn;
+    if (noteEn.isNotEmpty) return noteEn;
+    final m = kOriginalBabyNameI18n[id];
+    return (m != null && m.length > 3) ? m[3] : noteBn;
+  }
+
+  /// Script-aware first letter tailored to each country & alphabet!
+  String initialForCurrentLocale() {
+    final code = QalbeLocaleService.current;
+    if (QalbeLocaleService.isBengali) {
+      return bnName.isEmpty ? '' : bnName.substring(0, 1);
+    }
+    if (code == 'ar' || code == 'ur' || code == 'fa') {
+      final clean = arabic.replaceAll(RegExp(r'[ً-ٰٟ]'), '');
+      if (clean.isEmpty) return '';
+      final ch = clean.substring(0, 1);
+      if (ch == 'إ' || ch == 'أ' || ch == 'آ' || ch == 'ا') return 'أ';
+      return ch;
+    }
+    if (code == 'hi') {
+      final h = resolvedHiName;
+      return h.isEmpty ? '' : h.substring(0, 1);
+    }
+    final en = resolvedEnName.trim();
+    return en.isEmpty ? '' : en.substring(0, 1).toUpperCase();
+  }
 }
+
+List<IslamicBabyName> get kAllIslamicBabyNames => [
+  ...kIslamicBabyNames,
+  ...kExtendedIslamicBabyNames,
+];
 
 class SunnahGuideItem {
   final String id;
