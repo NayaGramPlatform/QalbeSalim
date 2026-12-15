@@ -51,10 +51,10 @@ def audit_offline_corpus() -> dict:
     asmaul_lib = (ROOT / "lib/data/asmaul_husna.dart").read_text(encoding="utf-8")
 
     ayats = len(re.findall(r"QuranAyat\(id:", offline_lib))
-    miracles = len(re.findall(r"QuranMiracle\(id:", offline_lib))
+    miracles = len(re.findall(r"QuranMiracle\(\s*id:", offline_lib))
     hadiths = len(re.findall(r"SahihHadith\(id:", offline_lib))
     graves = len(re.findall(r"GraveReminder\(titleBn:", offline_lib))
-    zikrs = len(re.findall(r"MasnoonZikr\(id:", offline_lib))
+    zikrs = len(re.findall(r"MasnoonZikr\(\s*id:", offline_lib))
     duas = len(re.findall(r"EssentialDua\(id:", offline_lib))
     names = len(re.findall(r"AllahName\(number:", asmaul_lib))
 

@@ -423,7 +423,7 @@ class QuranAudioService {
 
   static Future<Set<int>> getCachedSurahs() async {
     try {
-      final raw = await _ch.invokeMethod<List<dynamic>>('quranGetCachedSurahs', {
+      final raw = await _method.invokeMethod<List<dynamic>>('quranGetCachedSurahs', {
         'reciterId': reciterIdNotifier.value,
       });
       if (raw == null) return <int>{};

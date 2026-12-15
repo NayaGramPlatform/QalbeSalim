@@ -1066,7 +1066,18 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
               decoration: qalbeCardDecoration(isDark),
               child: Column(
                 children: rows.map((r) {
-                  return Container(
+                  final waqtObj = switch (r.key) {
+                    'sehri' => sched.sehriEnd,
+                    'fajr' => sched.fajr,
+                    'sunrise' => sched.sunrise,
+                    'dhuhr' => sched.dhuhr,
+                    'asr' => sched.asr,
+                    'maghrib' => sched.maghrib,
+                    _ => sched.isha,
+                  };
+                  return InkWell(
+                    onTap: () => showPrayerCustomizeSheet(context, waqtObj),
+                    child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
                       color: r.highlight
@@ -1105,8 +1116,11 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                             color: r.highlight ? QalbePalette.royalBlue : ink,
                           ),
                         ),
+                        const SizedBox(width: 8),
+                        Icon(Icons.tune_rounded, size: 17, color: QalbePalette.royalBlue.withValues(alpha: 0.75)),
                       ],
                     ),
+                  ),
                   );
                 }).toList(),
               ),

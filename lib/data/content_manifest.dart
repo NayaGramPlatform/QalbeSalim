@@ -6,9 +6,9 @@ class QalbeBuildManifest {
   static const String packageId = 'org.nayagram.qalbesalim';
   static const int totalAyats = 41;
   static const int totalHadiths = 24;
-  static const int totalMiracles = 8;
+  static const int totalMiracles = 12;
   static const int totalAsmaulHusna = 99;
   static const int totalDuas = 8;
-  static const int totalZikrs = 0;
+  static const int totalZikrs = 10;
   static const String corpusSha256Short = '85B3272F6D159A1E';
 }

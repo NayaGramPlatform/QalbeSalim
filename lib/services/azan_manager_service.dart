@@ -163,7 +163,8 @@ class AzanManagerService {
     } catch (_) {}
   }
 
-  static bool isBundledVoice(String id) => kAzanVoices.any((v) => v.id == id);
+  static List<AzanTrack> get allAvailableVoices => kAuthenticAzanLibrary;
+  static bool isBundledVoice(String id) => kAuthenticAzanLibrary.any((v) => v.id == id);
   static bool isDownloaded(String id) => isBundledVoice(id) || downloadedFilesNotifier.value.containsKey(id);
 
   static String titleForId(String id) {
