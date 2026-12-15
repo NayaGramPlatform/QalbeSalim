@@ -692,9 +692,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                       IconButton(
                         onPressed: () => _copyText(
                           'name-${n.id}',
-                          '${n.displayName} (${n.arabic})
-${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}
-${n.displayNote}',
+                          '${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}',
                           n.displayName,
                         ),
                         icon: Icon(
