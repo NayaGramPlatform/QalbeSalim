@@ -272,7 +272,7 @@ Future<void> showPrayerCustomizeSheet(BuildContext context, PrayerWaqt waqt) asy
                               overflow: TextOverflow.ellipsis,
                             ),
                             subtitle: Text(
-                              '${v.displayMuezzin} · ${v.displayRegion}',
+                              '${v.flag} ${v.displayMasjid} · ${v.styleTag}',
                               style: qalbeBnStyle(fontSize: 11, color: muted),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

@@ -226,6 +226,7 @@ const List<SunnahGuideItem> kMaritalIntimacyGuide = [
   ),
   SunnahGuideItem(
     id: 'marital_love_sunnah',
+    stage: 'marital',
     titleBn: 'নবীজি ﷺ-এর রোমান্টিক ও কোমল দাম্পত্য সুন্নাহ',
     arabic: 'خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ وَأَنَا خَيْرُكُمْ لِأَهْلِي',
     pronunciation: 'খাইরুকুম খাইরুকুম লিআহলিহী, ওয়া আনা খাইরুকুম লিআহলী।',
@@ -236,6 +237,7 @@ const List<SunnahGuideItem> kMaritalIntimacyGuide = [
   ),
   SunnahGuideItem(
     id: 'marital_mawaddah_sakinah',
+    stage: 'marital',
     titleBn: 'সাকীনা, মাওয়াদ্দাহ ও রাহমাহ: কোরআনের ৩ স্তম্ভে প্রশান্ত সংসার',
     arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
     pronunciation: 'ওয়া মিন আয়াতিহী আন খালাক্বা লাকুম মিন আনফুসিকুম আযওয়াজাল লিতাসকুনূ ইলাইহা ওয়া জা‘আলা বাইনাকুম মাওয়াদ্দাতাওঁ ওয়া রাহমাহ।',
@@ -246,6 +248,7 @@ const List<SunnahGuideItem> kMaritalIntimacyGuide = [
   ),
   SunnahGuideItem(
     id: 'marital_conflict_healing',
+    stage: 'marital',
     titleBn: 'মান-অভিমান ও মতভেদ নিরসনের প্রজ্ঞাপূর্ণ ইসলামী পদ্ধতি',
     arabic: 'وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَيَجْعَلَ اللَّهُ فِيهِ خَيْرًا كَثِيرًا',
     pronunciation: 'ওয়া ‘আশিরূহুন্না বিলমা‘রূফ, ফাইন কারিহতুমূহুন্না ফা‘আসা আন তাকরাহূ শাইআওঁ ওয়া ইয়াজ‘আলাল্লাহু ফীহি খাইরান কাছীরা।',
@@ -256,6 +259,7 @@ const List<SunnahGuideItem> kMaritalIntimacyGuide = [
   ),
   SunnahGuideItem(
     id: 'marital_shared_worship',
+    stage: 'marital',
     titleBn: 'একসাথে ইবাদত, তাহাজ্জুদ ও জান্নাতি সঙ্গীর দোয়া',
     arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
     pronunciation: 'রাব্বানা হাব লানা মিন আযওয়াজিনা ওয়া যুররিয়্যাতিনা ক্বুররাতা আ‘ইউনিওঁ ওয়াজ‘আলনা লিলমুত্তাক্বীনা ইমামা।',
