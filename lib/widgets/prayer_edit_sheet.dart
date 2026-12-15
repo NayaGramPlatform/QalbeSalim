@@ -281,7 +281,7 @@ Future<void> showPrayerCustomizeSheet(BuildContext context, PrayerWaqt waqt) asy
                               tooltip: QalbeLocaleService.tr('শুনুন', 'Preview'),
                               icon: const Icon(Icons.play_circle_fill_rounded, color: QalbePalette.royalBlue, size: 24),
                               onPressed: () {
-                                unawaited(AzanManagerService.preview(v));
+                                unawaited(AzanManagerService.preview(v.id, url: v.audioUrl, title: v.displayTitle));
                               },
                             ),
                             onTap: () {
