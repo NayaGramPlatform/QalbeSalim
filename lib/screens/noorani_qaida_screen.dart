@@ -302,7 +302,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                       child: Opacity(
                         opacity: 0.34,
                         child: Image.asset(
-                          'assets/images/noorani_qaida_hero.jpg',
+                          'assets/images/qaida_book_hero.jpg',
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                         ),
@@ -404,7 +404,10 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
             if (_tab == 0) ..._buildLettersTab(context, isDark),
             if (_tab == 1) ..._buildMakhrajTab(isDark),
             if (_tab == 2) ..._buildLessonList(kHarakatLessons, QalbePalette.royalBlue, isDark),
-            if (_tab == 3) ..._buildLessonList(kMurakkabatMaddLessons, QalbePalette.emerald, isDark),
+            if (_tab == 3) ...[
+              _buildMaddVisualChartCard(isDark),
+              ..._buildLessonList(kMurakkabatMaddLessons, QalbePalette.emerald, isDark),
+            ],
             if (_tab == 4) ..._buildLessonList(kTajweedPracticeLessons, QalbePalette.violet, isDark),
           ],
         ),
@@ -730,14 +733,22 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
               style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w900, color: QalbePalette.royalBlue),
             ),
             const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                'assets/images/makhraj_guide_visual.jpg',
-                height: 190,
-                width: double.infinity,
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: isDark ? QalbePalette.darkBg : const Color(0xFFFFFBF2),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.45), width: 1.4),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(13),
+                child: Image.asset(
+                  'assets/images/makhraj_guide_visual.jpg',
+                  height: 235,
+                  width: double.infinity,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -877,69 +888,286 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
     );
   }
 
+  Widget _buildMaddVisualChartCard(bool isDark) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF10203A) : const Color(0xFFFFFBF2),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0xFFD97706).withValues(alpha: 0.45),
+          width: 1.5,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFD97706).withValues(alpha: isDark ? 0.14 : 0.08),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: QalbePalette.emerald.withValues(alpha: isDark ? 0.25 : 0.12),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Text(
+                  QalbeLocaleService.tr('ভিজ্যুয়াল মাদ্দ চার্ট', 'Visual Madd Waveform Guide'),
+                  style: qalbeBnStyle(
+                    fontSize: 11.2,
+                    fontWeight: FontWeight.w900,
+                    color: QalbePalette.emerald,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                QalbeLocaleService.tr('২ · ৪ · ৬ হরকত', '2 · 4 · 6 Beats'),
+                style: qalbeBnStyle(
+                  fontSize: 11.4,
+                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFFD97706),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: Image.asset(
+              'assets/images/qaida_madd_chart.jpg',
+              width: double.infinity,
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            QalbeLocaleService.tr(
+              'নিচের প্রতিটি মাদ্দ ও মুরাক্কাবাত তখতিতে ৫টি করে সহীহ কুরআনি উদাহরণ দেওয়া হয়েছে—আঙুল দিয়ে গুনে অনুশীলন করুন।',
+              'Each Takhti page below includes 5 authentic Quranic word examples—practice aloud counting every beat steadily.',
+            ),
+            style: qalbeBnStyle(
+              fontSize: 12,
+              height: 1.45,
+              color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   List<Widget> _buildLessonList(List<QaidaLessonCard> items, Color accent, bool isDark) {
+    final isBn = QalbeLocaleService.isBengali;
+    final pageBg = isDark ? const Color(0xFF10203A) : const Color(0xFFFFFBF2);
+    final frameColor = const Color(0xFFC59B27);
     return items.map((item) {
       return Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(16),
-        decoration: qalbeCardDecoration(isDark),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: isDark ? 0.22 : 0.11),
-                borderRadius: BorderRadius.circular(9),
-              ),
-              child: Text(
-                item.displayBadge,
-                style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w800, color: accent),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(item.displayTitle, style: qalbeBnStyle(fontSize: 15.2, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              decoration: BoxDecoration(
-                color: accent.withValues(alpha: isDark ? 0.16 : 0.07),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: accent.withValues(alpha: 0.22)),
-              ),
-              child: Text(
-                item.arabicSample,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : const Color(0xFF0A3A66),
-                  height: 1.5,
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(item.displayDesc, style: qalbeBnStyle(fontSize: 13, height: 1.55)),
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              decoration: BoxDecoration(
-                color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                '✦ ${QalbeLocaleService.t('qaida_practice_prefix')}: ${item.practiceRow}',
-                style: qalbeBnStyle(
-                  fontSize: 13.6,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? QalbePalette.emerald : QalbePalette.emerald,
-                ),
-              ),
+        margin: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: pageBg,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: frameColor.withValues(alpha: isDark ? 0.42 : 0.55),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: accent.withValues(alpha: isDark ? 0.14 : 0.08),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
             ),
           ],
+        ),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: accent.withValues(alpha: isDark ? 0.28 : 0.22),
+              width: 1.1,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Book Header Ribbon: Takhti Number + Rule Category Badge
+              Row(
+                children: [
+                  if (item.displayTakhti.isNotEmpty) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [accent, accent.withValues(alpha: 0.78)],
+                        ),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Text(
+                        item.displayTakhti,
+                        style: qalbeBnStyle(
+                          fontSize: 10.8,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 7),
+                  ],
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: frameColor.withValues(alpha: isDark ? 0.22 : 0.14),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Text(
+                        item.displayBadge,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: qalbeBnStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? const Color(0xFFFDE68A) : const Color(0xFF92400E),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 9),
+              Text(
+                item.displayTitle,
+                style: qalbeBnStyle(
+                  fontSize: 15.6,
+                  fontWeight: FontWeight.w900,
+                  color: isDark ? Colors.white : const Color(0xFF0A2E5C),
+                ),
+              ),
+              const SizedBox(height: 10),
+              // Illuminated Arabic Plaque
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
+                decoration: BoxDecoration(
+                  color: isDark ? const Color(0xFF0A172E) : Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: frameColor.withValues(alpha: 0.40)),
+                ),
+                child: Text(
+                  item.arabicSample,
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0A3A66),
+                    height: 1.55,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                item.displayDesc,
+                style: qalbeBnStyle(
+                  fontSize: 13,
+                  height: 1.58,
+                  color: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF1E293B),
+                ),
+              ),
+              if (item.fiveExamples.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  isBn
+                      ? '✦ কুরআনি ৫টি উদাহরণ (অনুশীলন বোর্ড):'
+                      : '✦ 5 Quranic Practice Examples:',
+                  style: qalbeBnStyle(
+                    fontSize: 12.2,
+                    fontWeight: FontWeight.w900,
+                    color: accent,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Wrap(
+                  spacing: 7,
+                  runSpacing: 7,
+                  children: [
+                    for (int i = 0; i < item.fiveExamples.length; i++)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: isDark
+                              ? accent.withValues(alpha: 0.16)
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: accent.withValues(alpha: isDark ? 0.38 : 0.28),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 20,
+                              height: 20,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                toBnDigits(i + 1),
+                                style: qalbeBnStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w900,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 7),
+                            Text(
+                              item.fiveExamples[i],
+                              style: qalbeBnStyle(
+                                fontSize: 13.4,
+                                fontWeight: FontWeight.w800,
+                                color: isDark ? Colors.white : const Color(0xFF0A3A66),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ] else ...[
+                const SizedBox(height: 10),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '✦ ${QalbeLocaleService.t('qaida_practice_prefix')}: ${item.practiceRow}',
+                    style: qalbeBnStyle(
+                      fontSize: 13.6,
+                      fontWeight: FontWeight.w800,
+                      color: QalbePalette.emerald,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       );
     }).toList();

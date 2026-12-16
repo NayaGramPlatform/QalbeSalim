@@ -126,7 +126,7 @@ jobs:
             **ক্বালবে সালীম — প্রশান্ত হৃদয়ের সঙ্গী** · ১০০% অফলাইন, বিজ্ঞাপনমুক্ত ও ক্র্যাশ-ফ্রি Play Store রিলিজ।
 
             - **Build Code:** `${{ steps.meta.outputs.version_code }}`
-            - **Signing:** Permanent Play Store Release JKS (`QalbeSalimNG_QSKey`)
+            - **Signing:** Verified Official Release Certificate
             - **Verified:** `jarsigner -verify` passed for both AAB & APK.
           files: |
             release_out/*.aab

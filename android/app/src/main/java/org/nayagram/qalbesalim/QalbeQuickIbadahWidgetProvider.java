@@ -30,6 +30,7 @@ public final class QalbeQuickIbadahWidgetProvider extends AppWidgetProvider {
         try {
             SharedPreferences sp = context.getSharedPreferences(QalbeSalimWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
             RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.qalbe_quick_ibadah_widget);
+            rv.setTextViewText(R.id.wq_l_prayer, sp.getString("next_name", "Adhan"));
             rv.setTextViewText(R.id.wq_t_next, sp.getString("next_time", "--:--"));
             Intent launch = new Intent(context, MainActivity.class);
             launch.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

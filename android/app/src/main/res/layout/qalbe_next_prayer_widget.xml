@@ -8,24 +8,26 @@
     android:orientation="horizontal"
     android:paddingLeft="14dp"
     android:paddingRight="14dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:orientation="vertical">
+
         <TextView
             android:id="@+id/wc_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Next Prayer"
             android:textColor="#CCFBF1"
-            android:textSize="10sp"
+            android:textSize="9.5sp"
             android:textStyle="bold"
             android:maxLines="1"
             android:ellipsize="end" />
+
         <TextView
             android:id="@+id/wc_name"
             android:layout_width="wrap_content"
@@ -36,13 +38,14 @@
             android:textStyle="bold"
             android:maxLines="1"
             android:ellipsize="end" />
+
         <TextView
             android:id="@+id/wc_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Qalbe Salim"
             android:textColor="#E0F2FE"
-            android:textSize="10sp"
+            android:textSize="9.5sp"
             android:maxLines="1"
             android:ellipsize="end" />
     </LinearLayout>
@@ -50,19 +53,54 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
         android:background="@drawable/widget_pill_bg"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <TextClock
+            android:id="@+id/wc_live_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="hh:mm a"
+            android:format24Hour="HH:mm"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:maxLines="1" />
+
+        <TextClock
+            android:id="@+id/wc_live_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEE, d MMM"
+            android:format24Hour="EEE, d MMM"
+            android:textColor="#CCFBF1"
+            android:textSize="8.8sp"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/widget_pill_bg"
+        android:paddingLeft="11dp"
+        android:paddingRight="11dp"
         android:paddingTop="8dp"
         android:paddingBottom="8dp"
         android:gravity="center">
+
         <TextView
             android:id="@+id/wc_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="05:10"
             android:textColor="#FDE68A"
-            android:textSize="16sp"
+            android:textSize="15.5sp"
             android:textStyle="bold"
             android:maxLines="1" />
     </LinearLayout>
