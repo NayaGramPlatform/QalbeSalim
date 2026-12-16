@@ -104,7 +104,7 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                             ),
-                            child: const Icon(Icons.volunteer_activism_rounded, color: Color(0xFFFDE68A), size: 26),
+                            child: const Icon(Icons.volunteer_activism_rounded, color: Color(0xFFA5F3FC), size: 26),
                           ),
                           const SizedBox(width: 12),
                           Expanded(

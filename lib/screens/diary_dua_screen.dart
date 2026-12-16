@@ -248,13 +248,13 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFDE68A).withValues(alpha: 0.24),
+                        color: const Color(0xFFA5F3FC).withValues(alpha: 0.24),
                         borderRadius: BorderRadius.circular(99),
-                        border: Border.all(color: const Color(0xFFFDE68A).withValues(alpha: 0.50)),
+                        border: Border.all(color: const Color(0xFFA5F3FC).withValues(alpha: 0.50)),
                       ),
                       child: Text(
                         '⭐ ${QalbeLocaleService.t('about_title')}',
-                        style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: const Color(0xFFFEF08A)),
+                        style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: const Color(0xFFFFFFFF)),
                       ),
                     ),
                   ),
@@ -281,14 +281,16 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.bookmark_rounded, color: Color(0xFFFDE68A), size: 16),
+                              const Icon(Icons.bookmark_rounded, color: Color(0xFFA5F3FC), size: 16),
                               const SizedBox(width: 6),
                               Flexible(
-                                child: Text(
-                                  '${QalbeLocaleService.t('bookmarks')} (${toBnDigits(list.length)})',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    '${QalbeLocaleService.t('bookmarks')} (${toBnDigits(list.length)})',
+                                    maxLines: 1,
+                                    style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                                  ),
                                 ),
                               ),
                             ],
@@ -317,11 +319,13 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                             const Icon(Icons.notifications_active_rounded, color: Color(0xFF99F6E4), size: 16),
                             const SizedBox(width: 6),
                             Flexible(
-                              child: Text(
-                                QalbeLocaleService.t('notifications'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  QalbeLocaleService.t('notifications'),
+                                  maxLines: 1,
+                                  style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                                ),
                               ),
                             ),
                           ],

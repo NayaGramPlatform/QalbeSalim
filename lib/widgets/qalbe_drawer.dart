@@ -20,6 +20,10 @@ import '../screens/surah_reader_screen.dart';
 import '../screens/taqwa_shield_screen.dart';
 import '../screens/world_prayer_settings_screen.dart';
 import '../screens/zakat_calculator_screen.dart';
+import '../screens/islamic_calendar_days_screen.dart';
+import '../screens/qurbani_fitrah_screen.dart';
+import '../screens/roza_masala_screen.dart';
+import '../screens/all_features_hub_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -85,7 +89,7 @@ class QalbeDrawer extends StatelessWidget {
                             Text(
                               'قلب سليم',
                               style: qalbeArabicStyle(
-                                color: const Color(0xFFFDE68A),
+                                color: const Color(0xFFA5F3FC),
                                 fontSize: 18,
                                 height: 1.2,
                               ),
@@ -228,7 +232,7 @@ class QalbeDrawer extends StatelessWidget {
                   _item(
                     context,
                     icon: Icons.explore_rounded,
-                    color: QalbePalette.gold,
+                    color: QalbePalette.cyan,
                     title: QalbeLocaleService.t('qibla_compass'),
                     selected: false,
                     onTap: () {
@@ -276,7 +280,7 @@ class QalbeDrawer extends StatelessWidget {
                   _item(
                     context,
                     icon: Icons.wb_sunny_rounded,
-                    color: QalbePalette.gold,
+                    color: QalbePalette.cyan,
                     title: QalbeLocaleService.t('muslim_day_title'),
                     selected: false,
                     onTap: () {
@@ -335,8 +339,80 @@ class QalbeDrawer extends StatelessWidget {
                   ),
                   _item(
                     context,
-                    icon: Icons.history_edu_rounded,
+                    icon: Icons.grid_view_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.tr('সব ফিচার ও টুলস', 'All Features Hub'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AllFeaturesHubScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.nights_stay_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.tr('রোজার মাসআলা', 'Fasting Rules'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const RozaMasalaScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.card_giftcard_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.tr('কুরবানি ও ফিতরা', 'Qurbani & Fitrah'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const QurbaniFitrahScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.calendar_month_rounded,
                     color: QalbePalette.cyan,
+                    title: QalbeLocaleService.tr('৩-ক্যালেন্ডার (ইংরেজি · হিজরি · বাংলা)', '3-in-1 Calendar'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ThreeInOneCalendarScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.event_available_rounded,
+                    color: QalbePalette.violet,
+                    title: QalbeLocaleService.tr('ইসলামিক দিন ও কাউন্টডাউন', 'Islamic Days Countdown'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicDaysScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.flight_takeoff_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.tr('হজ ও উমরাহ গাইড', 'Hajj & Umrah Guide'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const HajjUmrahGuideScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.history_edu_rounded,
+                    color: QalbePalette.violet,
                     title: QalbeLocaleService.t('stories_title'),
                     selected: false,
                     onTap: () {

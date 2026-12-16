@@ -236,7 +236,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                                     Text(
                                       hijri,
                                       style: qalbeBnStyle(
-                                        color: const Color(0xFFFDE68A),
+                                        color: const Color(0xFFA5F3FC),
                                         fontSize: 16,
                                         fontWeight: FontWeight.w900,
                                       ),
@@ -306,7 +306,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Icon(Icons.mosque_rounded, color: Color(0xFFFDE68A), size: 20),
+                                    const Icon(Icons.mosque_rounded, color: Color(0xFFA5F3FC), size: 20),
                                     const SizedBox(width: 8),
                                     Expanded(
                                       child: Text(

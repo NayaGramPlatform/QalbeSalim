@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../data/noorani_qaida_data.dart';
 import '../services/locale_service.dart';
@@ -18,7 +19,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
   Color _zoneColor(String zone) {
     switch (zone) {
       case 'jawf':
-        return const Color(0xFFD97706); // Warm Gold
+        return QalbePalette.royalBlue; // Warm Gold
       case 'halq':
         return QalbePalette.royalBlue; // Sapphire Blue
       case 'lisan':
@@ -119,7 +120,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
                               decoration: BoxDecoration(
-                                color: (letter.isHeavy ? const Color(0xFFD97706) : QalbePalette.emerald)
+                                color: (letter.isHeavy ? QalbePalette.royalBlue : QalbePalette.emerald)
                                     .withValues(alpha: 0.14),
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -130,7 +131,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                                 style: qalbeBnStyle(
                                   fontSize: 10.8,
                                   fontWeight: FontWeight.w800,
-                                  color: letter.isHeavy ? const Color(0xFFD97706) : QalbePalette.emerald,
+                                  color: letter.isHeavy ? QalbePalette.royalBlue : QalbePalette.emerald,
                                 ),
                               ),
                             ),
@@ -190,7 +191,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
               _modalInfoBox(
                 isDark: isDark,
                 icon: Icons.warning_amber_rounded,
-                color: const Color(0xFFD97706),
+                color: QalbePalette.royalBlue,
                 title: QalbeLocaleService.t('qaida_caution_label'),
                 body: letter.displayCaution,
               ),
@@ -337,7 +338,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                             child: Text(
                               '📖 ${QalbeLocaleService.t('qaida_start_from_scratch')}',
                               style: qalbeBnStyle(
-                                color: const Color(0xFFFEF08A),
+                                color: const Color(0xFFFFFFFF),
                                 fontSize: 11.2,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -429,7 +430,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
           children: [
             Text(
               val,
-              style: qalbeBnStyle(color: const Color(0xFFFEF08A), fontSize: 16, fontWeight: FontWeight.w900),
+              style: qalbeBnStyle(color: const Color(0xFFFFFFFF), fontSize: 16, fontWeight: FontWeight.w900),
             ),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -668,7 +669,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                 Expanded(
                   child: Text(
                     QalbeLocaleService.t('qaida_similar_caution_title'),
-                    style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w900, color: const Color(0xFFD97706)),
+                    style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w900, color: QalbePalette.royalBlue),
                   ),
                 ),
               ],
@@ -679,7 +680,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD97706).withValues(alpha: isDark ? 0.14 : 0.07),
+                  color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.07),
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Row(
@@ -736,19 +737,39 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
             Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: isDark ? QalbePalette.darkBg : const Color(0xFFFFFBF2),
+                color: isDark ? QalbePalette.darkBg : const Color(0xFFF5FAFF),
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFD97706).withValues(alpha: 0.45), width: 1.4),
+                border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.45), width: 1.4),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(13),
                 child: Image.asset(
                   'assets/images/makhraj_guide_visual.jpg',
-                  height: 235,
+                  height: 230,
                   width: double.infinity,
                   fit: BoxFit.contain,
                   errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                 ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.06),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: QalbePalette.cyan.withValues(alpha: 0.25)),
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  _makhrajPinBadge('১', QalbeLocaleService.isBengali ? 'হালক (গলা): ء ه ع ح غ خ' : '1. Halq (Throat)', QalbePalette.cyan),
+                  _makhrajPinBadge('২', QalbeLocaleService.isBengali ? 'লিসান (জিহ্বা): ১৮ হরফ' : '2. Lisan (Tongue)', QalbePalette.royalBlue),
+                  _makhrajPinBadge('৩', QalbeLocaleService.isBengali ? 'জাওফ (তালু/ফাঁকা): ا و ي' : '3. Jawf (Palate)', QalbePalette.violet),
+                  _makhrajPinBadge('৪', QalbeLocaleService.isBengali ? 'শাফাতান (ঠোঁট): ف ب م و' : '4. Shafatan (Lips)', QalbePalette.emerald),
+                  _makhrajPinBadge('৫', QalbeLocaleService.isBengali ? 'খাইশূম (নাসিকা): গুন্নাহ' : '5. Khayshum (Nasal)', const Color(0xFF0D9488)),
+                ],
               ),
             ),
             const SizedBox(height: 10),
@@ -757,7 +778,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
               runSpacing: 7,
               children: [
                 _zonePill('all', QalbeLocaleService.t('all_label'), QalbePalette.royalBlue, isDark),
-                _zonePill('jawf', QalbeLocaleService.isBengali ? 'জাওফ (ফাঁকা)' : 'Al-Jawf', const Color(0xFFD97706), isDark),
+                _zonePill('jawf', QalbeLocaleService.isBengali ? 'জাওফ (ফাঁকা)' : 'Al-Jawf', QalbePalette.royalBlue, isDark),
                 _zonePill('halq', QalbeLocaleService.isBengali ? 'হালক (গলা)' : 'Throat', QalbePalette.royalBlue, isDark),
                 _zonePill('lisan', QalbeLocaleService.isBengali ? 'লিসান (জিহ্বা)' : 'Tongue', QalbePalette.emerald, isDark),
                 _zonePill('shafatan', QalbeLocaleService.isBengali ? 'শাফাতান (ঠোঁট)' : 'Lips', QalbePalette.cyan, isDark),
@@ -888,20 +909,83 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
     );
   }
 
+  Widget _makhrajPinBadge(String num, String text, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 18,
+            height: 18,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            child: Text(
+              num,
+              style: qalbeBnStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Colors.white),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            text,
+            style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w800, color: color),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMaddVisualChartCard(bool isDark) {
+    final isBn = QalbeLocaleService.isBengali;
+    final rows = [
+      (
+        isBn ? 'মাদ্দে আসলি ও বদল' : 'Madd Asli & Badal',
+        isBn ? '২ হরকত' : '2 Beats',
+        'قَالَ · قِيلَ · يَقُولُ · آمَنُوا',
+        2,
+        QalbePalette.emerald,
+      ),
+      (
+        isBn ? 'মাদ্দে মুত্তাসিল ও মুনফাসিল' : 'Muttasil & Munfasil',
+        isBn ? '৪–৫ হরকত' : '4–5 Beats',
+        'جَاءَ · السَّمَاءُ · يَا أَيُّهَا',
+        4,
+        QalbePalette.royalBlue,
+      ),
+      (
+        isBn ? 'মাদ্দে আরিদ ও লীন' : 'Madd Arid & Leen',
+        isBn ? '২/৪/৬ হরকত' : '2/4/6 Beats',
+        'الْعَالَمِينَ · خَوْفٍ · قُرَيْشٍ',
+        4,
+        QalbePalette.cyan,
+      ),
+      (
+        isBn ? 'মাদ্দে লাযিম' : 'Madd Lazim',
+        isBn ? 'পূর্ণ ৬ হরকত' : 'Full 6 Beats',
+        'وَلَا الضَّالِّينَ · الٓمٓ · الْحَاقَّةُ',
+        6,
+        QalbePalette.violet,
+      ),
+    ];
+
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF10203A) : const Color(0xFFFFFBF2),
+        color: isDark ? const Color(0xFF10203A) : const Color(0xFFF5FAFF),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: const Color(0xFFD97706).withValues(alpha: 0.45),
-          width: 1.5,
+          color: QalbePalette.royalBlue.withValues(alpha: 0.35),
+          width: 1.4,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFD97706).withValues(alpha: isDark ? 0.14 : 0.08),
+            color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.08),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -919,39 +1003,99 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                   borderRadius: BorderRadius.circular(9),
                 ),
                 child: Text(
-                  QalbeLocaleService.tr('ভিজ্যুয়াল মাদ্দ চার্ট', 'Visual Madd Waveform Guide'),
+                  QalbeLocaleService.tr('ভিজ্যুয়াল মাদ্দ ওয়েভ চার্ট', 'Visual Madd Waveform Guide'),
                   style: qalbeBnStyle(
-                    fontSize: 11.2,
+                    fontSize: 11.5,
                     fontWeight: FontWeight.w900,
                     color: QalbePalette.emerald,
                   ),
                 ),
               ),
               const Spacer(),
-              Text(
-                QalbeLocaleService.tr('২ · ৪ · ৬ হরকত', '2 · 4 · 6 Beats'),
-                style: qalbeBnStyle(
-                  fontSize: 11.4,
-                  fontWeight: FontWeight.w800,
-                  color: const Color(0xFFD97706),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.10),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Text(
+                  QalbeLocaleService.tr('২ · ৪–৫ · ৬ হরকত', '2 · 4–5 · 6 Beats'),
+                  style: qalbeBnStyle(
+                    fontSize: 11.2,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset(
-              'assets/images/qaida_madd_chart.jpg',
-              width: double.infinity,
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          const SizedBox(height: 12),
+          for (final r in rows)
+            Container(
+              margin: const EdgeInsets.only(bottom: 9),
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF0A172E) : Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: r.$5.withValues(alpha: 0.30)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          r.$1,
+                          style: qalbeBnStyle(
+                            fontSize: 12.6,
+                            fontWeight: FontWeight.w900,
+                            color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: r.$5,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          r.$2,
+                          style: qalbeBnStyle(
+                            fontSize: 10.6,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  SizedBox(
+                    height: 22,
+                    child: CustomPaint(
+                      painter: _MaddWavePainter(beats: r.$4, color: r.$5),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    r.$3,
+                    textAlign: TextAlign.right,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0A3A66),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
           Text(
             QalbeLocaleService.tr(
-              'নিচের প্রতিটি মাদ্দ ও মুরাক্কাবাত তখতিতে ৫টি করে সহীহ কুরআনি উদাহরণ দেওয়া হয়েছে—আঙুল দিয়ে গুনে অনুশীলন করুন।',
+              'নিচের প্রতিটি মাদ্দ ও মুরাক্কাবাত তখতিতে ৫টি করে সহীহ কুরআনি উদাহরণ দেওয়া হয়েছে—আঙুলের কর গুনে অনুশীলন করুন।',
               'Each Takhti page below includes 5 authentic Quranic word examples—practice aloud counting every beat steadily.',
             ),
             style: qalbeBnStyle(
@@ -967,8 +1111,8 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
 
   List<Widget> _buildLessonList(List<QaidaLessonCard> items, Color accent, bool isDark) {
     final isBn = QalbeLocaleService.isBengali;
-    final pageBg = isDark ? const Color(0xFF10203A) : const Color(0xFFFFFBF2);
-    final frameColor = const Color(0xFFC59B27);
+    final pageBg = isDark ? const Color(0xFF10203A) : const Color(0xFFF5FAFF);
+    final frameColor = QalbePalette.cyan;
     return items.map((item) {
       return Container(
         margin: const EdgeInsets.only(bottom: 16),
@@ -1037,7 +1181,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                         style: qalbeBnStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: isDark ? const Color(0xFFFDE68A) : const Color(0xFF92400E),
+                          color: isDark ? const Color(0xFF0284C7) : QalbePalette.deepSapphire,
                         ),
                       ),
                     ),
@@ -1172,4 +1316,60 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
       );
     }).toList();
   }
+}
+
+
+class _MaddWavePainter extends CustomPainter {
+  final int beats;
+  final Color color;
+
+  const _MaddWavePainter({required this.beats, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bgPaint = Paint()
+      ..color = color.withValues(alpha: 0.14)
+      ..strokeWidth = 2.0
+      ..style = PaintingStyle.stroke;
+
+    canvas.drawLine(
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+      bgPaint,
+    );
+
+    final activeRatio = (beats / 6.0).clamp(0.25, 1.0);
+    final waveWidth = size.width * activeRatio;
+    final wavePaint = Paint()
+      ..color = color
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+    const steps = 60;
+    final cycles = beats.toDouble();
+    for (int i = 0; i <= steps; i++) {
+      final t = i / steps;
+      final x = t * waveWidth;
+      final y = size.height / 2 + math.sin(t * cycles * math.pi * 2) * (size.height * 0.36);
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    canvas.drawPath(path, wavePaint);
+
+    // Draw beat marker dots
+    final dotPaint = Paint()..color = color;
+    for (int b = 1; b <= beats; b++) {
+      final bx = (b / beats) * waveWidth;
+      canvas.drawCircle(Offset(bx.clamp(3.0, size.width - 3.0), size.height / 2), 3.4, dotPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _MaddWavePainter oldDelegate) =>
+      oldDelegate.beats != beats || oldDelegate.color != color;
 }

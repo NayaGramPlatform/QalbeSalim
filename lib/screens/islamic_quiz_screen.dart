@@ -386,7 +386,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                       color: Colors.white.withValues(alpha: 0.16),
                       borderRadius: BorderRadius.circular(15),
                     ),
-                    child: const Icon(Icons.emoji_events_rounded, color: Color(0xFFFDE68A), size: 28),
+                    child: const Icon(Icons.emoji_events_rounded, color: Color(0xFFA5F3FC), size: 28),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -417,21 +417,21 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFDE68A).withValues(alpha: 0.22),
+                        color: const Color(0xFFA5F3FC).withValues(alpha: 0.22),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFFDE68A).withValues(alpha: 0.55)),
+                        border: Border.all(color: const Color(0xFFA5F3FC).withValues(alpha: 0.55)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.card_membership_rounded, color: Color(0xFFFDE68A), size: 16),
+                          const Icon(Icons.card_membership_rounded, color: Color(0xFFA5F3FC), size: 16),
                           const SizedBox(width: 5),
                           Text(
                             'সনদ',
                             style: qalbeBnStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
-                              color: const Color(0xFFFDE68A),
+                              color: const Color(0xFFA5F3FC),
                             ),
                           ),
                         ],
@@ -564,7 +564,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
       ),
       child: Column(
         children: [
-          Icon(icon, color: const Color(0xFFFDE68A), size: 17),
+          Icon(icon, color: const Color(0xFFA5F3FC), size: 17),
           const SizedBox(height: 3),
           Text(
             value,

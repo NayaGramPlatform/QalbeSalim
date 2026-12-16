@@ -36,6 +36,10 @@ import 'surah_reader_screen.dart';
 import 'world_prayer_settings_screen.dart';
 import 'taqwa_shield_screen.dart';
 import 'zakat_calculator_screen.dart';
+import 'islamic_calendar_days_screen.dart';
+import 'qurbani_fitrah_screen.dart';
+import 'roza_masala_screen.dart';
+import 'all_features_hub_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -262,6 +266,67 @@ class _HomeScreenState extends State<HomeScreen> {
           // 2c. Dedicated Adhan & Smart Reminder Banner Card (Part 6)
           _buildDedicatedAdhanCard(context, isDark),
 
+          const SizedBox(height: 12),
+
+          // 2d. Quick Access Bar: All Features Hub + 3-Calendar + Islamic Days + Roza & Qurbani
+          InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const AllFeaturesHubScreen()));
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D3A58)])
+                    : const LinearGradient(colors: [Color(0xFFE0F2FE), Color(0xFFECFEFF)]),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.28)),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      gradient: QalbePalette.primaryBtnGradient,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 21),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          QalbeLocaleService.tr('সব ফিচার ও ইসলামিক সেবা (২৮+)', 'All Features & Tools Hub (28+)'),
+                          style: qalbeBnStyle(
+                            fontSize: 13.6,
+                            fontWeight: FontWeight.w900,
+                            color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                          ),
+                        ),
+                        Text(
+                          QalbeLocaleService.tr('রোজার মাসআলা, কুরবানি, ৩-ক্যালেন্ডার, ইসলামিক দিন ও গল্প', 'Fasting, Qurbani, 3-Calendar, Islamic Days & Stories'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: qalbeBnStyle(
+                            fontSize: 11.2,
+                            fontWeight: FontWeight.w700,
+                            color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: QalbePalette.royalBlue),
+                ],
+              ),
+            ),
+          ),
+
           const SizedBox(height: 22),
 
           // 3. Complete Islamic Platform Feature Grid (Icon + Title + Short Description)
@@ -366,10 +431,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: QalbePalette.softGold.withValues(alpha: 0.25),
+                            color: const Color(0xFF06B6D4).withValues(alpha: 0.25),
                             borderRadius: BorderRadius.circular(99),
                             border: Border.all(
-                              color: QalbePalette.softGold.withValues(alpha: 0.55),
+                              color: const Color(0xFF06B6D4).withValues(alpha: 0.55),
                             ),
                           ),
                           child: Row(
@@ -378,7 +443,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               const Icon(
                                 Icons.notifications_active_rounded,
                                 size: 13,
-                                color: Color(0xFFFDE68A),
+                                color: Color(0xFFA5F3FC),
                               ),
                               const SizedBox(width: 4),
                               Text(
@@ -436,7 +501,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     Text(
                                       next.timeStr,
                                       style: qalbeBnStyle(
-                                        color: const Color(0xFFFDE68A),
+                                        color: const Color(0xFFA5F3FC),
                                         fontSize: 18,
                                         fontWeight: FontWeight.w800,
                                       ),
@@ -484,7 +549,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ValueListenableBuilder<DateTime>(
                     valueListenable: _clockNotifier,
                     builder: (_, now, __) {
-                      final nextName = computeNextPrayer(now).nameBn;
+                      final nextName = computeNextPrayer(now).localizedName;
                       return Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
                         decoration: BoxDecoration(
@@ -509,7 +574,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       w.localizedName,
                                       style: qalbeBnStyle(
                                         color: isNext
-                                            ? const Color(0xFFFDE68A)
+                                            ? const Color(0xFFA5F3FC)
                                             : const Color(0xFFCCFBF1),
                                         fontSize: 11,
                                         fontWeight: isNext ? FontWeight.w800 : FontWeight.w600,
@@ -689,7 +754,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(width: 8),
                   _miniStat(isDark, QalbeLocaleService.tr('সুন্নাহ', 'Sunnah'), '${toBnDigits(sunnahDone)}/${toBnDigits(5)}', QalbePalette.violet),
                   const SizedBox(width: 8),
-                  _miniStat(isDark, QalbeLocaleService.t('bookmarks'), toBnDigits(bms.length), QalbePalette.gold),
+                  _miniStat(isDark, QalbeLocaleService.t('bookmarks'), toBnDigits(bms.length), QalbePalette.royalBlue),
                 ],
               ),
               const SizedBox(height: 10),
@@ -871,7 +936,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       QalbeFeatureTile(
         icon: Icons.explore_rounded,
-        color: QalbePalette.gold,
+        color: QalbePalette.royalBlue,
         title: QalbeLocaleService.t('qibla_compass'),
         subtitle: QalbeLocaleService.t('qibla_sub'),
         onTap: () {
@@ -911,7 +976,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       QalbeFeatureTile(
         icon: Icons.wb_sunny_rounded,
-        color: const Color(0xFFD97706),
+        color: QalbePalette.cyan,
         title: QalbeLocaleService.t('muslim_day_title'),
         subtitle: QalbeLocaleService.t('muslim_day_sub'),
         onTap: () {
@@ -961,12 +1026,62 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       QalbeFeatureTile(
         icon: Icons.history_edu_rounded,
-        color: QalbePalette.cyan,
+        color: QalbePalette.violet,
         title: QalbeLocaleService.t('stories_title'),
-        subtitle: QalbeLocaleService.t('stories_sub'),
+        subtitle: QalbeLocaleService.tr('২৫+ নবী-রাসূল ও সাহাবা গল্প', '25+ Prophets & Sahaba Stories'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.nights_stay_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.tr('রোজার মাসআলা', 'Fasting Rules'),
+        subtitle: QalbeLocaleService.tr('ভাঙে কি?, নিয়ত, দোয়া ও ফজিলত', 'What breaks fast, Niyyah & Virtues'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const RozaMasalaScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.card_giftcard_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.tr('কুরবানি ও ফিতরা', 'Qurbani & Fitrah'),
+        subtitle: QalbeLocaleService.tr('নিয়ম, পশু, ফিতরা ও শরীক হিসাব', 'Rules, Animals & Share Calculator'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const QurbaniFitrahScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.calendar_month_rounded,
+        color: QalbePalette.cyan,
+        title: QalbeLocaleService.tr('৩-ক্যালেন্ডার', '3-in-1 Calendar'),
+        subtitle: QalbeLocaleService.tr('ইংরেজি, হিজরি ও বাংলা তারিখ', 'Gregorian, Hijri & Bangla'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ThreeInOneCalendarScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.event_available_rounded,
+        color: QalbePalette.violet,
+        title: QalbeLocaleService.tr('ইসলামিক দিন', 'Islamic Days'),
+        subtitle: QalbeLocaleService.tr('গুরুত্বপূর্ণ দিন ও দিন বাকি কাউন্টডাউন', 'Upcoming occasions & countdown'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicDaysScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.flight_takeoff_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.tr('হজ ও উমরাহ গাইড', 'Hajj & Umrah'),
+        subtitle: QalbeLocaleService.tr('ধাপে ধাপে ইহরাম, তাওয়াফ ও সাঈ', 'Step-by-step Ihram to Tawaf'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const HajjUmrahGuideScreen()));
         },
       ),
       QalbeFeatureTile(
@@ -1370,7 +1485,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: QalbeSecondaryButton(
                   label: QalbeLocaleService.t('nightly_muhasaba_tawbah'),
                   icon: Icons.favorite_border_rounded,
-                  color: _nightlyStatus == 'tawbah' ? QalbePalette.gold : QalbePalette.royalBlue,
+                  color: _nightlyStatus == 'tawbah' ? QalbePalette.royalBlue : QalbePalette.royalBlue,
                   onTap: () => _setNightly('tawbah'),
                 ),
               ),

@@ -658,7 +658,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
                     color: Colors.white.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.health_and_safety_rounded, color: Color(0xFFFEF08A), size: 22),
+                  child: const Icon(Icons.health_and_safety_rounded, color: Color(0xFFFFFFFF), size: 22),
                 ),
                 const SizedBox(width: 11),
                 Expanded(

@@ -427,7 +427,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 borderRadius: BorderRadius.circular(11),
                                 border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
                               ),
-                              child: const Icon(Icons.fingerprint_rounded, color: Color(0xFFFDE68A), size: 22),
+                              child: const Icon(Icons.fingerprint_rounded, color: Color(0xFFA5F3FC), size: 22),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
@@ -458,7 +458,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               onPressed: _toggleTasbihAudio,
                               icon: Icon(
                                 _tasbihAudioOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                                color: _tasbihAudioOn ? const Color(0xFFFDE68A) : Colors.white70,
+                                color: _tasbihAudioOn ? const Color(0xFFA5F3FC) : Colors.white70,
                                 size: 21,
                               ),
                             ),
@@ -468,7 +468,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 QalbeNativeBridge.playSound('click');
                                 Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()));
                               },
-                              icon: const Icon(Icons.open_in_full_rounded, color: Color(0xFFFDE68A), size: 20),
+                              icon: const Icon(Icons.open_in_full_rounded, color: Color(0xFFA5F3FC), size: 20),
                             ),
                             IconButton(
                               tooltip: QalbeLocaleService.tr('বর্তমান রাউন্ড রিসেট করুন', 'Reset Current Round'),
@@ -584,7 +584,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                     fontSize: 10.3,
                                     fontWeight: FontWeight.w700,
                                     color: active
-                                        ? const Color(0xFFFDE68A)
+                                        ? const Color(0xFFA5F3FC)
                                         : (isDark ? QalbePalette.brightCyan : QalbePalette.cyan),
                                   ),
                                 ),
@@ -642,7 +642,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               style: qalbeBnStyle(
                                 fontSize: 11.2,
                                 fontWeight: FontWeight.w800,
-                                color: isDark ? const Color(0xFFFDE68A) : const Color(0xFFB45309),
+                                color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFFB45309),
                               ),
                             ),
                           ),
@@ -735,7 +735,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                       child: Text(
                                         QalbeLocaleService.tr('ট্যাপ করে গুনুন', 'Tap to Count'),
                                         style: qalbeBnStyle(
-                                          color: const Color(0xFFFDE68A),
+                                          color: const Color(0xFFA5F3FC),
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
                                         ),

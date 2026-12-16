@@ -16,6 +16,7 @@ import '../widgets/qalbe_components.dart';
 import 'janazah_guide_screen.dart';
 import 'surah_reader_screen.dart';
 import 'shirk_bidah_screen.dart';
+import 'islamic_stories_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -169,6 +170,36 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
               _tabBtn(isDark, 3, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
               _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও জানাজা', 'Hereafter & Janazah'), Icons.hourglass_bottom_rounded),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.35)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.history_edu_rounded, size: 16, color: QalbePalette.violet),
+                      const SizedBox(width: 6),
+                      Text(
+                        QalbeLocaleService.tr('ইসলামিক গল্প (২৫+)', 'Islamic Stories (25+)'),
+                        style: qalbeBnStyle(
+                          fontSize: 12.2,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? Colors.white : QalbePalette.violet,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -258,7 +289,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.science_rounded, color: Color(0xFFFDE68A), size: 20),
+                  const Icon(Icons.science_rounded, color: Color(0xFFA5F3FC), size: 20),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -1043,9 +1074,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(13),
-                          border: Border.all(color: const Color(0x66FDE68A)),
+                          border: Border.all(color: const Color(0x66A5F3FC)),
                         ),
-                        child: const Icon(Icons.mosque_rounded, color: Color(0xFFFDE68A), size: 23),
+                        child: const Icon(Icons.mosque_rounded, color: Color(0xFFA5F3FC), size: 23),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

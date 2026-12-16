@@ -99,7 +99,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="05:10"
-            android:textColor="#FDE68A"
+            android:textColor="#A5F3FC"
             android:textSize="15.5sp"
             android:textStyle="bold"
             android:maxLines="1" />

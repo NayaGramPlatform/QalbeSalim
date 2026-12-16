@@ -936,7 +936,7 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFFEF08A),
+                          color: Color(0xFFFFFFFF),
                         ),
                       ),
                       const SizedBox(height: 4),

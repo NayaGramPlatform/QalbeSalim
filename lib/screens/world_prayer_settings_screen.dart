@@ -94,7 +94,7 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
                                   color: Colors.white.withValues(alpha: 0.16),
                                   borderRadius: BorderRadius.circular(13),
                                 ),
-                                child: const Icon(Icons.public_rounded, color: Color(0xFFFDE68A), size: 24),
+                                child: const Icon(Icons.public_rounded, color: Color(0xFFA5F3FC), size: 24),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
@@ -140,7 +140,7 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
                           const SizedBox(height: 12),
                           Text(
                             'হিজরি তারিখ: $hijri',
-                            style: qalbeBnStyle(color: const Color(0xFFFDE68A), fontSize: 12.5, fontWeight: FontWeight.w800),
+                            style: qalbeBnStyle(color: const Color(0xFFA5F3FC), fontSize: 12.5, fontWeight: FontWeight.w800),
                           ),
                           const SizedBox(height: 6),
                           Wrap(
@@ -252,24 +252,83 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
                     ),
                     const SizedBox(height: 8),
 
-                    // Optional DST Toggle
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      dense: true,
-                      title: Text(
-                        'ডে-লাইট সেভিং টাইম (DST +১ ঘণ্টা)',
-                        style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
+                    if (city.supportsDst)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        title: Text(
+                          QalbeLocaleService.tr('ডে-লাইট সেভিং টাইম (DST +১ ঘণ্টা)', 'Daylight Saving Time (DST +1h)'),
+                          style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
+                        ),
+                        subtitle: Text(
+                          QalbeLocaleService.tr('ইউরোপ, যুক্তরাষ্ট্র, কানাডা বা অস্ট্রেলিয়ার গ্রীষ্মকালীন সময়ের জন্য চালু করুন', 'Enable only during seasonal summer time in Europe, US, Canada or Australia'),
+                          style: qalbeBnStyle(fontSize: 11),
+                        ),
+                        value: GlobalPrayerService.dstEnabled,
+                        onChanged: (v) {
+                          QalbeNativeBridge.playSound('toggle');
+                          GlobalPrayerService.setDst(v);
+                        },
+                      )
+                    else
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.verified_rounded, color: QalbePalette.emerald, size: 17),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                QalbeLocaleService.tr(
+                                  '${city.cityBn} (${city.utcShortLabel}) — স্থায়ী মান সময় চালু আছে (DST প্রযোজ্য নয়)',
+                                  '${city.cityEn} (${city.utcShortLabel}) — Standard Time Locked (No DST)',
+                                ),
+                                style: qalbeBnStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: QalbePalette.emerald,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                      subtitle: Text(
-                        'ইউরোপ, যুক্তরাষ্ট্র, কানাডা বা অস্ট্রেলিয়ার গ্রীষ্মকালীন সময়ের জন্য চালু করুন',
-                        style: qalbeBnStyle(fontSize: 11),
+                    if (GlobalPrayerService.prayerOffsets.values.any((v) => v != 0)) ...[
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: QalbePalette.royalBlue,
+                            side: BorderSide(color: QalbePalette.royalBlue.withValues(alpha: 0.4)),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                          onPressed: () async {
+                            QalbeNativeBridge.playSound('click');
+                            await GlobalPrayerService.resetPrayerOffsets();
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    QalbeLocaleService.tr('সব ওয়াক্তের ম্যানুয়াল পরিবর্তন রিসেট হয়েছে।', 'All manual prayer time adjustments reset.'),
+                                    style: qalbeBnStyle(),
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                          label: Text(
+                            QalbeLocaleService.tr('সব ওয়াক্তের সময় ডিফল্টে রিসেট করুন', 'Reset All Prayer Time Offsets'),
+                            style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w800),
+                          ),
+                        ),
                       ),
-                      value: GlobalPrayerService.dstEnabled,
-                      onChanged: (v) {
-                        QalbeNativeBridge.playSound('toggle');
-                        GlobalPrayerService.setDst(v);
-                      },
-                    ),
+                    ],
                   ],
                 ),
               ),
@@ -277,7 +336,7 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
 
               // Global City Search
               Text(
-                'পৃথিবীর শহর ও দেশ নির্বাচন করুন (${toBnDigits(kWorldPrayerCities.length)}টি শহর)',
+                'বাংলাদেশের ৬৪ জেলা ও বিশ্ব শহর (${toBnDigits(kWorldPrayerCities.length)}টি)',
                 style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
               ),
               const SizedBox(height: 8),

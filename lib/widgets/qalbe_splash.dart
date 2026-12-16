@@ -105,7 +105,7 @@ class _QalbeSplashScreenState extends State<QalbeSplashScreen>
                           style: qalbeArabicStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFFFDE68A),
+                            color: const Color(0xFFA5F3FC),
                           ),
                         ),
                         const SizedBox(height: 6),

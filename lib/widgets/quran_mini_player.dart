@@ -98,14 +98,20 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                                   color: isDark ? Colors.white : QalbePalette.deepSapphire,
                                 ),
                               ),
-                              Text(
-                                '${QuranAudioService.currentReciter.displayName} · ${QalbeLocaleService.t('audio_live_sync')}',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(
-                                  fontSize: 10.8,
-                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
-                                  fontWeight: FontWeight.w700,
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    QuranAudioService.currentReciter.displayName,
+                                    maxLines: 1,
+                                    style: qalbeBnStyle(
+                                      fontSize: 11.0,
+                                      color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],

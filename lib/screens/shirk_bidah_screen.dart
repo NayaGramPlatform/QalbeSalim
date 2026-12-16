@@ -4,6 +4,7 @@ import '../data/shirk_bidah_data.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import 'islamic_stories_screen.dart';
 
 class ShirkBidahScreen extends StatefulWidget {
   final String initialCategory; // 'all' | 'tawheed' | 'shirk' | 'bidah' | 'tawbah'
@@ -61,7 +62,14 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final q = _search.trim().toLowerCase();
     final items = kShirkBidahTopics.where((t) {
-      if (_category != 'all' && t.category != _category) return false;
+      if (_category == 'stories') {
+        final combined = '${t.badgeBn} ${t.badgeEn} ${t.titleBn} ${t.titleEn}'.toLowerCase();
+        if (!combined.contains('গল্প') && !combined.contains('story') && !combined.contains('ঘটনা')) {
+          return false;
+        }
+      } else if (_category != 'all' && t.category != _category) {
+        return false;
+      }
       if (q.isEmpty) return true;
       return t.displayTitle.toLowerCase().contains(q) ||
           t.displayExplanation.toLowerCase().contains(q) ||
@@ -211,8 +219,46 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
                 const SizedBox(width: 8),
                 _catChip('bidah', QalbeLocaleService.t('cat_bidah'), Icons.balance_rounded, isDark),
                 const SizedBox(width: 8),
+                _catChip('stories', QalbeLocaleService.tr('গল্প ও ঘটনা', 'Stories'), Icons.history_edu_rounded, isDark),
+                const SizedBox(width: 8),
                 _catChip('tawbah', QalbeLocaleService.t('cat_tawbah'), Icons.favorite_rounded, isDark),
               ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          InkWell(
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+            },
+            borderRadius: BorderRadius.circular(14),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              decoration: BoxDecoration(
+                color: QalbePalette.violet.withValues(alpha: isDark ? 0.18 : 0.08),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.30)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.auto_stories_rounded, color: QalbePalette.violet, size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      QalbeLocaleService.tr(
+                        '২৫+ ঈমান জাগানিয়া শিক্ষণীয় গল্প পড়ুন (নবী-রাসূল ও সাহাবা)',
+                        'Read 25+ Inspiring Stories of Prophets & Companions',
+                      ),
+                      style: qalbeBnStyle(
+                        fontSize: 12.2,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : QalbePalette.violet,
+                      ),
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios_rounded, size: 13, color: QalbePalette.violet),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 14),

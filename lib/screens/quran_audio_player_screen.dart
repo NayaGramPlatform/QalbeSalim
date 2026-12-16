@@ -653,7 +653,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                     ? Icons.offline_pin_rounded
                                                     : Icons.cloud_done_rounded,
                                                 size: 14,
-                                                color: const Color(0xFFFDE68A),
+                                                color: const Color(0xFFA5F3FC),
                                               ),
                                               const SizedBox(width: 5),
                                               Text(
@@ -738,7 +738,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                           height: 9,
                                                           decoration: const BoxDecoration(
                                                             shape: BoxShape.circle,
-                                                            color: Color(0xFFFDE68A),
+                                                            color: Color(0xFFA5F3FC),
                                                             boxShadow: [
                                                               BoxShadow(color: Color(0xFFF59E0B), blurRadius: 8),
                                                             ],
@@ -757,7 +757,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                       decoration: BoxDecoration(
                                                         shape: BoxShape.circle,
                                                         border: Border.all(
-                                                          color: const Color(0xFFFDE68A).withValues(alpha: 0.85),
+                                                          color: const Color(0xFFA5F3FC).withValues(alpha: 0.85),
                                                           width: 2.5,
                                                         ),
                                                         boxShadow: [
@@ -787,7 +787,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                                   surah.nameAr,
                                                                   textDirection: TextDirection.rtl,
                                                                   style: qalbeArabicStyle(
-                                                                    color: const Color(0xFFFDE68A),
+                                                                    color: const Color(0xFFA5F3FC),
                                                                     fontSize: 32,
                                                                     fontWeight: FontWeight.w700,
                                                                     height: 1.3,
@@ -826,7 +826,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                         end: Alignment.topCenter,
                                                         colors: [
                                                           const Color(0xFF22D3EE).withValues(alpha: 0.85),
-                                                          const Color(0xFFFDE68A),
+                                                          const Color(0xFFA5F3FC),
                                                         ],
                                                       ),
                                                     ),
@@ -902,7 +902,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                               margin: const EdgeInsets.symmetric(horizontal: 2.2),
                                               decoration: BoxDecoration(
                                                 color: isPlaying
-                                                    ? const Color(0xFFFDE68A)
+                                                    ? const Color(0xFFA5F3FC)
                                                     : Colors.white.withValues(alpha: 0.35),
                                                 borderRadius: BorderRadius.circular(99),
                                               ),

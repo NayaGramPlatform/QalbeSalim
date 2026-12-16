@@ -58,12 +58,12 @@ class ReminderDetailScreen extends StatelessWidget {
                                   color: Colors.white.withValues(alpha: 0.18),
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
-                                    color: const Color(0xFFFDE68A).withValues(alpha: 0.5),
+                                    color: const Color(0xFFA5F3FC).withValues(alpha: 0.5),
                                   ),
                                 ),
                                 child: const Icon(
                                   Icons.notifications_active_rounded,
-                                  color: Color(0xFFFDE68A),
+                                  color: Color(0xFFA5F3FC),
                                   size: 26,
                                 ),
                               ),
@@ -115,7 +115,7 @@ class ReminderDetailScreen extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const Icon(Icons.schedule_rounded,
-                                    color: Color(0xFFFDE68A), size: 16),
+                                    color: Color(0xFFA5F3FC), size: 16),
                                 const SizedBox(width: 6),
                                 Text(
                                   '${QalbeLocaleService.t('reminder_scheduled_at')}: $formattedDateTime',

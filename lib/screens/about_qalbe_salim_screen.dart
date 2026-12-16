@@ -134,7 +134,7 @@ class AboutQalbeSalimScreen extends StatelessWidget {
                                     Text(
                                       'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})',
                                       style: qalbeBnStyle(
-                                        color: const Color(0xFFFEF08A),
+                                        color: const Color(0xFFFFFFFF),
                                         fontSize: 12.2,
                                         fontWeight: FontWeight.w800,
                                       ),

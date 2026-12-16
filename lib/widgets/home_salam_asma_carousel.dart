@@ -205,9 +205,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 520),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
+                      duration: const Duration(milliseconds: 620),
+                      switchInCurve: Curves.easeInOutCubic,
+                      switchOutCurve: Curves.easeInOutCubic,
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
                         child: SlideTransition(
@@ -320,14 +320,20 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                 ),
                                 const SizedBox(width: 5),
                                 Expanded(
-                                  child: Text(
-                                    '${activeCity.displayName} (${activeCity.utcLabel})',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: qalbeBnStyle(
-                                      fontSize: 11.4,
-                                      fontWeight: FontWeight.w800,
-                                      color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        '${activeCity.displayName} · ${activeCity.utcShortLabel}',
+                                        maxLines: 1,
+                                        style: qalbeBnStyle(
+                                          fontSize: 11.6,
+                                          fontWeight: FontWeight.w800,
+                                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -460,7 +466,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
           child: Text(
             '✨ ${QalbeLocaleService.t('salam_badge')}',
             style: qalbeBnStyle(
-              color: const Color(0xFFFDE68A),
+              color: const Color(0xFFA5F3FC),
               fontSize: 10.5,
               fontWeight: FontWeight.w800,
             ),
@@ -475,7 +481,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFFEF08A),
+              color: Color(0xFFFFFFFF),
               height: 1.35,
             ),
           ),
@@ -498,7 +504,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _dot(true, const Color(0xFFFDE68A)),
+            _dot(true, const Color(0xFFA5F3FC)),
             const SizedBox(width: 5),
             _dot(false, Colors.white54),
           ],
@@ -530,7 +536,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               child: Text(
                 '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${toBnDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${toBnDigits(15)})',
                 style: qalbeBnStyle(
-                  color: const Color(0xFFFDE68A),
+                  color: const Color(0xFFA5F3FC),
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
                 ),
@@ -549,7 +555,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 style: const TextStyle(
                   fontSize: 25,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFFFEF08A),
+                  color: Color(0xFFFFFFFF),
                   height: 1.2,
                 ),
               ),
@@ -603,12 +609,12 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                   decoration: BoxDecoration(
                     color: active
-                        ? const Color(0xFFFDE68A).withValues(alpha: 0.30)
+                        ? const Color(0xFFA5F3FC).withValues(alpha: 0.30)
                         : Colors.white.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: active
-                          ? const Color(0xFFFDE68A)
+                          ? const Color(0xFFA5F3FC)
                           : Colors.white.withValues(alpha: 0.22),
                       width: active ? 1.3 : 1.0,
                     ),
@@ -621,7 +627,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                       style: qalbeBnStyle(
                         fontSize: 11.2,
                         fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                        color: active ? const Color(0xFFFEF08A) : Colors.white.withValues(alpha: 0.85),
+                        color: active ? const Color(0xFFFFFFFF) : Colors.white.withValues(alpha: 0.85),
                       ),
                     ),
                   ),

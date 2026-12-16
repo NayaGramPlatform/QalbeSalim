@@ -914,7 +914,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                                   child: Icon(
                                     Icons.favorite_rounded,
                                     size: 15 + (i % 3) * 4,
-                                    color: i.isEven ? const Color(0xFFFFB3C6) : const Color(0xFFFDE68A),
+                                    color: i.isEven ? const Color(0xFFFFB3C6) : const Color(0xFFA5F3FC),
                                   ),
                                 ),
                               ),

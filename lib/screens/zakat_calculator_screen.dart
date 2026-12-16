@@ -124,7 +124,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
                             child: Text(
                               _isZakatDue ? 'যাকাত ফরজ হয়েছে (২.৫%)' : 'এখনো নিসাবের নিচে',
                               style: qalbeBnStyle(
-                                color: _isZakatDue ? const Color(0xFFFDE68A) : Colors.white,
+                                color: _isZakatDue ? const Color(0xFFA5F3FC) : Colors.white,
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w800,
                               ),

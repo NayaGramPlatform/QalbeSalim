@@ -198,7 +198,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                               ),
-                              child: const Icon(Icons.menu_book_rounded, color: Color(0xFFFDE68A), size: 23),
+                              child: const Icon(Icons.menu_book_rounded, color: Color(0xFFA5F3FC), size: 23),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -1175,7 +1175,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
         children: [
           Text(
             s.nameAr,
-            style: qalbeArabicStyle(fontSize: 26, height: 1.5, color: const Color(0xFFFDE68A)),
+            style: qalbeArabicStyle(fontSize: 26, height: 1.5, color: const Color(0xFFA5F3FC)),
           ),
           Text(
             '${s.nameBn} · ${s.nameEn}',

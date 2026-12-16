@@ -56,9 +56,9 @@ class _JanazahGuideScreenState extends State<JanazahGuideScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0x66FDE68A)),
+                            border: Border.all(color: const Color(0x66A5F3FC)),
                           ),
-                          child: const Icon(Icons.mosque_rounded, color: Color(0xFFFDE68A), size: 25),
+                          child: const Icon(Icons.mosque_rounded, color: Color(0xFFA5F3FC), size: 25),
                         ),
                         const SizedBox(width: 12),
                         Expanded(

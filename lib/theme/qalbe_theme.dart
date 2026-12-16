@@ -490,6 +490,120 @@ TextStyle qalbeArabicStyle({
 }
 
 /// 100% Offline Tabular Islamic (Hijri) Calendar Date in Bengali
+class HijriParts {
+  final int day;
+  final int month;
+  final int year;
+  final String monthBn;
+  final String monthEn;
+  const HijriParts({
+    required this.day,
+    required this.month,
+    required this.year,
+    required this.monthBn,
+    required this.monthEn,
+  });
+}
+
+HijriParts computeHijriParts(DateTime date, {int? dayOffset}) {
+  final adjustedDate = date.add(Duration(days: dayOffset ?? GlobalPrayerService.hijriDayOffset));
+  const monthsBn = [
+    'মুহাররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি',
+    'জুমাদাল উলা', 'জুমাদাস সানি', 'রজব', 'শাবান',
+    'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ',
+  ];
+  const monthsEn = [
+    'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
+    'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Shaban',
+    'Ramadan', 'Shawwal', 'Dhul Qadah', 'Dhul Hijjah',
+  ];
+  int day = adjustedDate.day;
+  int month = adjustedDate.month;
+  int year = adjustedDate.year;
+  if (month < 3) {
+    year -= 1;
+    month += 12;
+  }
+  final int a = year ~/ 100;
+  final int b = 2 - a + (a ~/ 4);
+  final int jd = (365.25 * (year + 4716)).floor() +
+      (30.6001 * (month + 1)).floor() +
+      day +
+      b -
+      1524;
+  int l = jd - 1948440 + 10632;
+  final int n = (l - 1) ~/ 10631;
+  l = l - 10631 * n + 354;
+  final int j = ((10985 - l) ~/ 5316) * ((50 * l) ~/ 17719) +
+      (l ~/ 5670) * ((43 * l) ~/ 15238);
+  l = l -
+      ((30 - j) ~/ 15) * ((17719 * j) ~/ 50) -
+      (j ~/ 16) * ((15238 * j) ~/ 43) +
+      29;
+  final int hMonth = ((24 * l) ~/ 709).clamp(1, 12);
+  final int hDay = l - (709 * hMonth) ~/ 24;
+  final int hYear = 30 * n + j - 30;
+  final idx = (hMonth - 1).clamp(0, 11);
+  return HijriParts(
+    day: hDay,
+    month: hMonth,
+    year: hYear,
+    monthBn: monthsBn[idx],
+    monthEn: monthsEn[idx],
+  );
+}
+
+/// Revised Bangladesh Bangla Calendar (Boishakh-Bhadra = 31 days, Ashwin-Chaitra = 30 days, Falgun = 31 in leap years)
+class BanglaDateParts {
+  final int day;
+  final int monthIndex;
+  final int year;
+  final String monthBn;
+  final String seasonBn;
+  const BanglaDateParts({
+    required this.day,
+    required this.monthIndex,
+    required this.year,
+    required this.monthBn,
+    required this.seasonBn,
+  });
+  String get formattedBn => '${toBnDigits(day)} $monthBn ${toBnDigits(year)}';
+}
+
+BanglaDateParts computeBanglaDate(DateTime date) {
+  const monthsBn = [
+    'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
+    'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র',
+  ];
+  const seasonsBn = [
+    'গ্রীষ্মকাল', 'গ্রীষ্মকাল', 'বর্ষাকাল', 'বর্ষাকাল', 'শরৎকাল', 'শরৎকাল',
+    'হেমন্তকাল', 'হেমন্তকাল', 'শীতকাল', 'শীতকাল', 'বসন্তকাল', 'বসন্তকাল',
+  ];
+  final d = DateTime(date.year, date.month, date.day);
+  final startsBeforePohela = d.isBefore(DateTime(d.year, 4, 14));
+  final bYear = startsBeforePohela ? d.year - 594 : d.year - 593;
+  final pohela = DateTime(startsBeforePohela ? d.year - 1 : d.year, 4, 14);
+  int diff = d.difference(pohela).inDays;
+  final int nextGregYear = (startsBeforePohela ? d.year : d.year + 1);
+  final bool isLeap = (nextGregYear % 4 == 0 && nextGregYear % 100 != 0) || (nextGregYear % 400 == 0);
+  final lengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, isLeap ? 31 : 30, 30];
+  int mIdx = 0;
+  for (int i = 0; i < 12; i++) {
+    if (diff < lengths[i]) {
+      mIdx = i;
+      break;
+    }
+    diff -= lengths[i];
+  }
+  return BanglaDateParts(
+    day: diff + 1,
+    monthIndex: mIdx,
+    year: bYear,
+    monthBn: monthsBn[mIdx],
+    seasonBn: seasonsBn[mIdx],
+  );
+}
+
 String computeHijriDateBn(DateTime date, {int? dayOffset}) {
   final adjustedDate = date.add(Duration(days: dayOffset ?? GlobalPrayerService.hijriDayOffset));
   const monthsBn = [
