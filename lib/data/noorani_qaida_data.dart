@@ -696,14 +696,8 @@ const List<QaidaLessonCard> kTajweedPracticeLessons = [
     titleBn: 'ইযহার · ইদগাম · ইকলাব · ইখফা',
     titleEn: 'Izhar · Idgham · Iqlab · Ikhfa',
     arabicSample: 'مِنْ خَوْفٍ | مَنْ يَعْمَلْ | مِنْ بَعْدِ | أَنْتُمْ',
-    descBn: '১) ইযহার (ء ه ع ح غ خ): স্পষ্ট পড়া।
-২) ইদগাম (ي ر م ل و ن): মিলিয়ে পড়া (ر ও ل ছাড়া বাকি ৪ হরফে গুন্নাহ)।
-৩) ইকলাব (ب): নূনকে মীম বানিয়ে গুন্নাহ।
-৪) ইখফা (বাকি ১৫ হরফ): নাকের বাঁশিতে গোপন গুন্নাহ।',
-    descEn: '1) Izhar (6 throat letters): crystal clear.
-2) Idgham (ي ر م ل و ن): merge smoothly.
-3) Iqlab (ب): flip to nasal Meem.
-4) Ikhfa (15 letters): conceal with 2-count Ghunnah.',
+    descBn: '১) ইযহার (ء ه ع ح غ خ): স্পষ্ট পড়া।\n২) ইদগাম (ي ر م ل و ن): মিলিয়ে পড়া (ر ও ل ছাড়া বাকি ৪ হরফে গুন্নাহ)।\n৩) ইকলাব (ب): নূনকে মীম বানিয়ে গুন্নাহ।\n৪) ইখফা (বাকি ১৫ হরফ): নাকের বাঁশিতে গোপন গুন্নাহ।',
+    descEn: '1) Izhar (6 throat letters): crystal clear.\n2) Idgham (ي ر م ل و ن): merge smoothly.\n3) Iqlab (ب): flip to nasal Meem.\n4) Ikhfa (15 letters): conceal with 2-count Ghunnah.',
     practiceRow: 'مِنْ خَوْفٍ · مَنْ يَّقُولُ · مِنْ رَّبِّهِمْ · مِنْ بَعْدِ · كُنْتُمْ',
     fiveExamples: [
       'مِنْ خَوْفٍ (ইযহার · স্পষ্ট)',
@@ -721,12 +715,8 @@ const List<QaidaLessonCard> kTajweedPracticeLessons = [
     titleBn: 'ইখফা শাফাউই · ইদগাম শাফাউই · ইযহার শাফাউই',
     titleEn: 'Labial Concealment, Merging & Clarity',
     arabicSample: 'تَرْمِيهِمْ بِحِجَارَةٍ | لَهُمْ مَا | أَنْتُمْ تَعْلَمُونَ',
-    descBn: '১) মীম সাকিনের পর বা (ب) এলে ২ হরকত গুন্নাহসহ ঠোঁট হালকা মিলিয়ে পড়া (ইখফা শাফাউই)।
-২) পরের হরফ মীম (م) হলে মিলিয়ে ২ হরকত গুন্নাহ (ইদগাম)।
-৩) অন্য ২৬ হরফে গুন্নাহ ছাড়া স্পষ্ট উচ্চারণ।',
-    descEn: '1) Before ب: 2-beat nasal Ghunnah.
-2) Before م: merge smoothly with Ghunnah.
-3) Before remaining 26 letters: clear without holding.',
+    descBn: '১) মীম সাকিনের পর বা (ب) এলে ২ হরকত গুন্নাহসহ ঠোঁট হালকা মিলিয়ে পড়া (ইখফা শাফাউই)।\n২) পরের হরফ মীম (م) হলে মিলিয়ে ২ হরকত গুন্নাহ (ইদগাম)।\n৩) অন্য ২৬ হরফে গুন্নাহ ছাড়া স্পষ্ট উচ্চারণ।',
+    descEn: '1) Before ب: 2-beat nasal Ghunnah.\n2) Before م: merge smoothly with Ghunnah.\n3) Before remaining 26 letters: clear without holding.',
     practiceRow: 'عَلَيْهِمْ بِوَكِيلٍ · لَهُمْ مَغْفِرَةٌ · أَنْتُمْ خَيْرٌ · لَكُمْ دِينُكُمْ · هُمْ يُوقِنُونَ',
     fiveExamples: [
       'تَرْمِيهِمْ بِحِجَارَةٍ (ইখফা শাফাউই)',
@@ -763,16 +753,8 @@ const List<QaidaLessonCard> kTajweedPracticeLessons = [
     titleBn: 'আয়াতের মাঝে থামার নিয়ম, চিহ্ন ও শ্বাস নেওয়া',
     titleEn: 'Essential Quranic Stopping & Pause Symbols',
     arabicSample: 'م (অবশ্যই থামুন) · ط (থামা উত্তম) · ج (উভয়) · لا (থামবেন না)',
-    descBn: '• م (লাযিম): অবশ্যই থামুন।
-• ط / قلى: থামা উত্তম।
-• ج: থামা ও মিলানো সমান জায়েয।
-• صلى: মিলিয়ে পড়া উত্তম।
-• لا: থামবেন না; শ্বাস ফুরালে আগের শব্দ থেকে পুনরায় পড়ুন।',
-    descEn: '• م: Compulsory stop.
-• ط / قلى: Better to stop.
-• ج: Equal choice.
-• صلى: Better to continue.
-• لا: Do not stop here.',
+    descBn: '• م (লাযিম): অবশ্যই থামুন।\n• ط / قلى: থামা উত্তম।\n• ج: থামা ও মিলানো সমান জায়েয।\n• صلى: মিলিয়ে পড়া উত্তম।\n• لا: থামবেন না; শ্বাস ফুরালে আগের শব্দ থেকে পুনরায় পড়ুন।',
+    descEn: '• م: Compulsory stop.\n• ط / قلى: Better to stop.\n• ج: Equal choice.\n• صلى: Better to continue.\n• لا: Do not stop here.',
     practiceRow: 'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ · إِيَّاكَ نَعْبُدُ · مَالِكِ يَوْمِ الدِّينِ',
     fiveExamples: [
       'م — ওয়াকফে লাযিম (অবশ্যই থামুন)',
