@@ -5,6 +5,7 @@ import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/ramadan_countdown_widget.dart';
 
 /// 1) 3-in-1 Calendar: Gregorian + Hijri + Bangladesh Bangla Date
 class ThreeInOneCalendarScreen extends StatefulWidget {
@@ -519,7 +520,13 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
               children: [
                 ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                  children: [for (final u in upcoming) _eventCard(u, isDark, isBn)],
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: LiveRamadanCountdownBanner(compact: true),
+                    ),
+                    for (final u in upcoming) _eventCard(u, isDark, isBn),
+                  ],
                 ),
                 ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
@@ -624,26 +631,26 @@ class HajjUmrahGuideScreen extends StatelessWidget {
     final steps = [
       (
         QalbeLocaleService.tr('১. ইহরাম ও তালবিয়াহ (মীকাত)', '1. Ihram & Talbiyah at Miqat'),
-        'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ',
+        'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ',
         QalbeLocaleService.tr(
-          'গোসল, সেলাইবিহীন সাদা ২ টুকরা কাপড় (পুরুষ), সাধারণ শালীন পোশাক (নারী), ওমরাহ/হজ্জের নিয়ত ও উচ্চস্বরে তালবিয়াহ পাঠ।',
-          'Perform Ghusl, wear Ihram garments, make Niyyah and recite the Talbiyah.',
+          'অর্থ: “আমি হাজির, হে আল্লাহ আমি হাজির! আমি হাজির, আপনার কোনো শরীক নেই, আমি হাজির! নিশ্চয় সকল প্রশংসা, নিয়ামত ও রাজত্ব আপনারই; আপনার কোনো শরীক নেই।”\n\nগোসল, সেলাইবিহীন সাদা ২ টুকরা কাপড় (পুরুষ), সাধারণ শালীন পোশাক (নারী), ওমরাহ/হজ্জের নিয়ত ও উচ্চস্বরে তালবিয়াহ পাঠ।',
+          'Meaning: “Here I am at Your service, O Allah! You have no partner; all praise, grace, and dominion belong to You.”\n\nPerform Ghusl, wear Ihram garments, make Niyyah and recite the Talbiyah.',
         ),
       ),
       (
         QalbeLocaleService.tr('২. তাওয়াফ (কাবা শরীফ ৭ চক্কর)', '2. Tawaf (7 Circuits around Ka‘bah)'),
         'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
         QalbeLocaleService.tr(
-          'হাজরে আসওয়াদ বরাবর থেকে শুরু করে বাম দিকে কাবা রেখে ৭ বার প্রদক্ষিণ ও শেষে মাকামে ইব্রাহীমের পেছনে ২ রাকাত নামাজ ও যমযম পান।',
-          'Circle the Ka‘bah 7 times counter-clockwise starting at Hajr al-Aswad, pray 2 Raka‘at at Maqam Ibrahim & drink Zamzam.',
+          'অর্থ: “হে আমাদের রব! আমাদেরকে দুনিয়াতে কল্যাণ দান করুন এবং আখিরাতেও কল্যাণ দান করুন; আর আমাদেরকে জাহান্নামের আযাব থেকে রক্ষা করুন।” (সূরা বাকারা ২:২০১)\n\nহাজরে আসওয়াদ বরাবর থেকে শুরু করে বাম দিকে কাবা রেখে ৭ বার প্রদক্ষিণ ও শেষে মাকামে ইব্রাহীমের পেছনে ২ রাকাত নামাজ ও যমযম পান।',
+          'Meaning: “Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.” (2:201)\n\nCircle the Ka‘bah 7 times counter-clockwise starting at Hajr al-Aswad, pray 2 Raka‘at at Maqam Ibrahim & drink Zamzam.',
         ),
       ),
       (
         QalbeLocaleService.tr('৩. সাঈ (সাফা ও মারওয়া পাহাড়ে ৭ বার)', '3. Sa‘i (Between Safa & Marwah)'),
         'إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ',
         QalbeLocaleService.tr(
-          'সাফা থেকে শুরু করে মারওয়ায় গিয়ে শেষ করে মোট ৭ বার হাঁটা (সবুজ বাতি চিহ্নিত অংশে পুরুষদের হালকা দৌড়ানো/রমল)।',
-          'Walk 7 laps starting at Safa and ending at Marwah.',
+          'অর্থ: “নিশ্চয় সাফা ও মারওয়া পাহাড় আল্লাহর নিদর্শনসমূহের অন্যতম।” (সূরা বাকারা ২:১৫৮)\n\nসাফা থেকে শুরু করে মারওয়ায় গিয়ে শেষ করে মোট ৭ বার হাঁটা (সবুজ বাতি চিহ্নিত অংশে পুরুষদের হালকা দৌড়ানো/রমল)।',
+          'Meaning: “Indeed, As-Safa and Al-Marwah are among the symbols of Allah.” (Al-Baqarah 2:158)\n\nWalk 7 laps starting at Safa and ending at Marwah.',
         ),
       ),
       (
@@ -656,10 +663,10 @@ class HajjUmrahGuideScreen extends StatelessWidget {
       ),
       (
         QalbeLocaleService.tr('৫. হজ্জের মূল স্তম্ভ: আরাফাহ ও মুযদালিফা', '5. Pillars of Hajj: Arafah & Muzdalifah'),
-        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ',
+        'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
         QalbeLocaleService.tr(
-          '৮ জিলহজ্জ মিনায় অবস্থান, ৯ জিলহজ্জ সূর্যাস্ত পর্যন্ত আরাফার ময়দানে রোনাজারি ও দোয়া (হজ্জের শ্রেষ্ঠ ফরয), রাতে মুযদালিফায় অবস্থান ও কঙ্কর সংগ্রহ, ১০ জিলহজ্জ জামারাতুল আকাবায় কঙ্কর নিক্ষেপ, কুরবানি, হলক ও তাওয়াফে যিয়ারত।',
-          'Stay at Mina (8th), stand at Arafah (9th till sunset), spend night at Muzdalifah, stone Jamrat (10th), offer sacrifice & Tawaf al-Ifadah.',
+          'অর্থ: “আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই; রাজত্ব তাঁরই, প্রশংসাও তাঁরই, এবং তিনি সব কিছুর ওপর সর্বশক্তিমান।” (আরাফার দিনের শ্রেষ্ঠ দোয়া — তিরমিযী)\n\n৮ জিলহজ্জ মিনায় অবস্থান, ৯ জিলহজ্জ সূর্যাস্ত পর্যন্ত আরাফার ময়দানে রোনাজারি ও দোয়া (হজ্জের শ্রেষ্ঠ ফরয), রাতে মুযদালিফায় অবস্থান ও কঙ্কর সংগ্রহ, ১০ জিলহজ্জ জামারাতুল আকাবায় কঙ্কর নিক্ষেপ, কুরবানি, হলক ও তাওয়াফে যিয়ারত।',
+          'Meaning: “There is no deity worthy of worship except Allah alone, with no partner; His is the dominion and praise, and He is Omnipotent.” (Best dua of Arafah)\n\nStay at Mina (8th), stand at Arafah (9th till sunset), spend night at Muzdalifah, stone Jamrat (10th), offer sacrifice & Tawaf al-Ifadah.',
         ),
       ),
     ];

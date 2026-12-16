@@ -1,0 +1,285 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import '../screens/ramadan_calendar_screen.dart';
+import '../services/global_prayer_service.dart';
+import '../services/locale_service.dart';
+import '../services/native_bridge.dart';
+import '../theme/qalbe_theme.dart';
+import 'islamic_pattern.dart';
+
+class LiveRamadanCountdownBanner extends StatefulWidget {
+  final bool compact;
+  final bool allowNavigate;
+
+  const LiveRamadanCountdownBanner({
+    super.key,
+    this.compact = false,
+    this.allowNavigate = true,
+  });
+
+  @override
+  State<LiveRamadanCountdownBanner> createState() => _LiveRamadanCountdownBannerState();
+}
+
+class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner> {
+  final ValueNotifier<DateTime> _tick = ValueNotifier<DateTime>(GlobalPrayerService.cityNow());
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) _tick.value = GlobalPrayerService.cityNow();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _tick.dispose();
+    super.dispose();
+  }
+
+  DateTime _nextGregorianForHijriMonthDay(DateTime now, int targetMonth, int targetDay) {
+    final today = DateTime(now.year, now.month, now.day);
+    for (int i = 0; i <= 380; i++) {
+      final candidate = today.add(Duration(days: i));
+      final h = computeHijriParts(candidate);
+      if (h.month == targetMonth && h.day == targetDay) {
+        return candidate;
+      }
+    }
+    return today.add(const Duration(days: 354));
+  }
+
+  String _formatDateLabel(DateTime dt, bool isBn) {
+    const monBn = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর',
+    ];
+    const monEn = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    final m = isBn ? monBn[dt.month - 1] : monEn[dt.month - 1];
+    return '${toBnDigits(dt.day)} $m ${toBnDigits(dt.year)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isBn = QalbeLocaleService.isBengali;
+
+    return ValueListenableBuilder<int>(
+      valueListenable: GlobalPrayerService.notifier,
+      builder: (_, __, ___) => ValueListenableBuilder<DateTime>(
+        valueListenable: _tick,
+        builder: (_, now, __) {
+          final todayH = computeHijriParts(now);
+          final inRamadan = todayH.month == 9;
+          final targetDate = inRamadan
+              ? _nextGregorianForHijriMonthDay(now, 10, 1) // Countdown to Eid al-Fitr
+              : _nextGregorianForHijriMonthDay(now, 9, 1); // Countdown to 1 Ramadan
+          final targetH = computeHijriParts(targetDate);
+          final diff = targetDate.isAfter(now) ? targetDate.difference(now) : Duration.zero;
+
+          final days = diff.inDays;
+          final hours = diff.inHours % 24;
+          final mins = diff.inMinutes % 60;
+          final secs = diff.inSeconds % 60;
+
+          final card = ClipRRect(
+            borderRadius: BorderRadius.circular(widget.compact ? 18 : 22),
+            child: Container(
+              padding: EdgeInsets.all(widget.compact ? 13 : 16),
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF0B2545), Color(0xFF0E4A5C), Color(0xFF0B5E57)],
+                      )
+                    : const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF0B3D91), Color(0xFF0E7490), Color(0xFF0D9488)],
+                      ),
+                border: Border.all(color: const Color(0xFF22D3EE).withValues(alpha: 0.35)),
+                boxShadow: [
+                  BoxShadow(
+                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.28 : 0.16),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
+              ),
+              child: Stack(
+                children: [
+                  const Positioned.fill(
+                    child: CustomPaint(
+                      painter: IslamicGeometricPainter(color: Color(0x14FFFFFF)),
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: widget.compact ? 34 : 38,
+                            height: widget.compact ? 34 : 38,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(11),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+                            ),
+                            child: const Icon(Icons.nights_stay_rounded, color: Color(0xFFA5F3FC), size: 19),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  inRamadan
+                                      ? QalbeLocaleService.tr(
+                                          'মাহে রমজান চলছে · ${toBnDigits(todayH.day)} রমজান',
+                                          'Ramadan Mubarak · Day ${todayH.day}',
+                                        )
+                                      : QalbeLocaleService.tr(
+                                          'মাহে রমজানের রিয়েল-টাইম কাউন্টডাউন',
+                                          'Live Ramadan Countdown',
+                                        ),
+                                  style: qalbeBnStyle(
+                                    color: Colors.white,
+                                    fontSize: widget.compact ? 13 : 14.2,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 1),
+                                Text(
+                                  inRamadan
+                                      ? QalbeLocaleService.tr(
+                                          'ঈদুল ফিতর (${_formatDateLabel(targetDate, isBn)}) আসতে বাকি',
+                                          'Time remaining until Eid al-Fitr (${_formatDateLabel(targetDate, isBn)})',
+                                        )
+                                      : QalbeLocaleService.tr(
+                                          '১ রমজান ${toBnDigits(targetH.year)} · সম্ভাব্য ${_formatDateLabel(targetDate, isBn)}',
+                                          '1 Ramadan ${targetH.year} AH · Est. ${_formatDateLabel(targetDate, isBn)}',
+                                        ),
+                                  style: qalbeBnStyle(
+                                    color: const Color(0xFFCCFBF1),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF10B981).withValues(alpha: 0.25),
+                              borderRadius: BorderRadius.circular(99),
+                              border: Border.all(color: const Color(0xFF6EE7B7).withValues(alpha: 0.45)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 6,
+                                  height: 6,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFF6EE7B7),
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  QalbeLocaleService.tr('লাইভ', 'LIVE'),
+                                  style: qalbeBnStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 11),
+                      Row(
+                        children: [
+                          _unitBox(toBnDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
+                          const SizedBox(width: 7),
+                          _unitBox(toBnDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hours')),
+                          const SizedBox(width: 7),
+                          _unitBox(toBnDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Mins')),
+                          const SizedBox(width: 7),
+                          _unitBox(toBnDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Secs')),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+
+          if (!widget.allowNavigate) return card;
+          return InkWell(
+            borderRadius: BorderRadius.circular(widget.compact ? 18 : 22),
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
+              );
+            },
+            child: card,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _unitBox(String val, String label) {
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: widget.compact ? 7 : 9, horizontal: 4),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.24),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
+        ),
+        child: Column(
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                val,
+                style: qalbeBnStyle(
+                  color: Colors.white,
+                  fontSize: widget.compact ? 17.5 : 20,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            const SizedBox(height: 1),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: qalbeBnStyle(
+                color: const Color(0xFFA5F3FC),
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -24,7 +25,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
   @override
   void initState() {
     super.initState();
-    _tabCtrl = TabController(length: 4, vsync: this);
+    _tabCtrl = TabController(length: 5, vsync: this);
   }
 
   @override
@@ -36,13 +37,25 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
     super.dispose();
   }
 
+  void _copy(String text, String label) {
+    QalbeNativeBridge.playSound('click');
+    Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$label ${QalbeLocaleService.tr('কপি হয়েছে', 'copied')}', style: qalbeBnStyle(color: Colors.white)),
+        backgroundColor: QalbePalette.emerald,
+        duration: const Duration(milliseconds: 1400),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          QalbeLocaleService.tr('কুরবানি ও ফিতরা', 'Qurbani & Fitrah Guide'),
+          QalbeLocaleService.tr('কুরবানির ইতিহাস ও ফিতরা', 'Qurbani History & Fitrah'),
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
         ),
       ),
@@ -69,7 +82,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                             borderRadius: BorderRadius.circular(99),
                           ),
                           child: Text(
-                            QalbeLocaleService.tr('নিয়ম, পশু, মাসআলা ও হিসাব', 'Rules, Animals, Masail & Calculator'),
+                            QalbeLocaleService.tr('ইতিহাস, নিয়ম, পশু, ফিতরা ও হিসাব', 'History, Rules, Animals, Fitrah & Calculator'),
                             style: qalbeBnStyle(color: const Color(0xFFA5F3FC), fontSize: 11, fontWeight: FontWeight.w800),
                           ),
                         ),
@@ -83,8 +96,8 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                         const SizedBox(height: 5),
                         Text(
                           QalbeLocaleService.tr(
-                            '"আল্লাহর কাছে এগুলোর গোশত ও রক্ত পৌঁছে না; বরং পৌঁছে তোমাদের তাকওয়া" · সূরা হজ্জ ২২:৩৭',
-                            '"Neither their meat nor blood reaches Allah, rather it is your piety that reaches Him" · Al-Hajj 22:37',
+                            'অর্থ: “আল্লাহর কাছে এগুলোর গোশত ও রক্ত পৌঁছে না; বরং পৌঁছে তোমাদের তাকওয়া।” · সূরা হজ্জ ২২:৩৭',
+                            'Meaning: “Neither their meat nor blood reaches Allah, rather it is your piety that reaches Him.” · Al-Hajj 22:37',
                           ),
                           textAlign: TextAlign.center,
                           style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.6, fontWeight: FontWeight.w700),
@@ -108,6 +121,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
           ),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               color: isDark ? QalbePalette.darkCard : Colors.white,
               borderRadius: BorderRadius.circular(14),
@@ -115,6 +129,8 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
             ),
             child: TabBar(
               controller: _tabCtrl,
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
               indicator: BoxDecoration(
                 gradient: QalbePalette.primaryBtnGradient,
                 borderRadius: BorderRadius.circular(11),
@@ -123,8 +139,10 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
               dividerColor: Colors.transparent,
               labelColor: Colors.white,
               unselectedLabelColor: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-              labelStyle: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 14),
+              labelStyle: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w800),
               tabs: [
+                Tab(text: QalbeLocaleService.tr('ইতিহাস', 'History')),
                 Tab(text: QalbeLocaleService.tr('কুরবানি', 'Qurbani')),
                 Tab(text: QalbeLocaleService.tr('পশু', 'Animals')),
                 Tab(text: QalbeLocaleService.tr('ফিতরা', 'Fitrah')),
@@ -137,6 +155,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
             child: TabBarView(
               controller: _tabCtrl,
               children: [
+                _buildHistoryTab(isDark),
                 _buildQurbaniTab(isDark),
                 _buildAnimalTab(isDark),
                 _buildFitrahTab(isDark),
@@ -164,13 +183,246 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
     );
   }
 
-  Widget _ruleCard(bool isDark, int num, String title, String body, Color color) {
+  Widget _historyStageCard({
+    required bool isDark,
+    required int num,
+    required String eraBadge,
+    required String title,
+    required String arabic,
+    required String meaning,
+    required String reference,
+    required String storyBody,
+    required String lesson,
+    required Color color,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: qalbeCardDecoration(isDark, accentBorder: color.withValues(alpha: 0.35)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 13,
+                backgroundColor: color,
+                child: Text(toBnDigits(num), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: isDark ? 0.22 : 0.10),
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Text(eraBadge, style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: color)),
+              ),
+              const Spacer(),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.copy_rounded, size: 17),
+                onPressed: () => _copy('$title\n\n$arabic\nঅর্থ: $meaning ($reference)\n\n$storyBody\n\nশিক্ষা: $lesson', title),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: qalbeBnStyle(
+              fontSize: 15.2,
+              fontWeight: FontWeight.w900,
+              color: isDark ? Colors.white : QalbePalette.deepSapphire,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: isDark ? 0.15 : 0.06),
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: color.withValues(alpha: 0.24)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  arabic,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
+                  style: qalbeArabicStyle(
+                    fontSize: 19,
+                    height: 1.8,
+                    color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  meaning,
+                  style: qalbeBnStyle(
+                    fontSize: 12.2,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  reference,
+                  textAlign: TextAlign.right,
+                  style: qalbeBnStyle(fontSize: 10.8, fontWeight: FontWeight.w800, color: color),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            storyBody,
+            style: qalbeBnStyle(fontSize: 13.2, height: 1.62),
+          ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(11),
+            decoration: BoxDecoration(
+              color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.auto_awesome_rounded, size: 17, color: QalbePalette.emerald),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    lesson,
+                    style: qalbeBnStyle(
+                      fontSize: 12.2,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? const Color(0xFFA7F3D0) : const Color(0xFF065F46),
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHistoryTab(bool isDark) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 26),
+      children: [
+        _historyStageCard(
+          isDark: isDark,
+          num: 1,
+          eraBadge: QalbeLocaleService.tr('পর্ব ১ · প্রথম মানবযুগ', 'Stage 1 · Dawn of Humanity'),
+          title: QalbeLocaleService.tr(
+            'মানব ইতিহাসের প্রথম কুরবানি: হাবিল ও কাবিলের ঘটনা',
+            'First Sacrifice in Human History: Habil & Qabil',
+          ),
+          arabic: 'وَاتْلُ عَلَيْهِمْ نَبَأَ ابْنَيْ آدَمَ بِالْحَقِّ إِذْ قَرَّبَا قُرْبَانًا فَتُقُبِّلَ مِنْ أَحَدِهِمَا وَلَمْ يُتَقَبَّلْ مِنَ الْآخَرِ ... قَالَ إِنَّمَا يَتَقَبَّلُ اللَّهُ مِنَ الْمُتَّقِينَ',
+          meaning: QalbeLocaleService.tr(
+            'অর্থ: “আর আপনি তাদেরকে আদমের দুই পুত্রের সত্য বৃত্তান্ত শোনান—যখন তারা উভয়ে কুরবানি পেশ করেছিল, তখন একজনের পক্ষ থেকে তা কবুল হলো এবং অপরজনের থেকে কবুল হলো না... সে (হাবিল) বলল: আল্লাহ তো কেবল মুত্তাকিদের (আল্লাহভীরুদের) থেকেই কুরবানি কবুল করেন।”',
+            'Meaning: “Recite to them the truth of Adam’s two sons when they offered a sacrifice, and it was accepted from one and not the other... He said: Indeed, Allah only accepts from the God-fearing.”',
+          ),
+          reference: QalbeLocaleService.tr('সূরা আল-মায়িদাহ · ৫:২৭', 'Surah Al-Maidah · 5:27'),
+          storyBody: QalbeLocaleService.tr(
+            'কুরবানির সূচনা পৃথিবীর শুরু থেকেই হযরত আদম (আ.)-এর দুই পুত্র হাবিল ও কাবিলের মাধ্যমে। হাবিল ছিলেন পশুপালক ও গভীর আল্লাহভীরু; তিনি আল্লাহর সন্তুষ্টির জন্য তাঁর পালের সবচেয়ে সুস্থ ও উৎকৃষ্ট দুম্বাটি কুরবানি হিসেবে নিবেদন করেন। অন্যদিকে কাবিল ছিলেন কৃষক; তিনি অহংকার ও অবহেলাবশত তাঁর শস্যের সবচেয়ে নিকৃষ্ট ও পচা অংশটি পেশ করেন। তখন আসমান থেকে আগুন নেমে হাবিলের কুরবানি গ্রহণ করে নেয় এবং কাবিলেরটি প্রত্যাখ্যাত হয়। কুরআনের এই ঘটনা প্রমাণ করে—কুরবানির মূল প্রাণ হলো মনের তাকওয়া ও নিখাদ ভালোবাসা, বাহ্যিক প্রদর্শনী নয়।',
+            'The earliest Qurbani recorded in the Quran occurred between Adam’s sons Habil and Qabil. Habil offered his finest, healthiest sheep with pure sincerity, while Qabil carelessly offered poor grain. Allah accepted Habil’s offering, establishing the eternal principle: sincerity and Taqwa define acceptance.',
+          ),
+          lesson: QalbeLocaleService.tr(
+            'শিক্ষা: পশু কেনা বা দান করার ক্ষেত্রে সেরা ও হালাল সম্পদ বেছে নেওয়াই তাকওয়ার পরিচয়।',
+            'Lesson: Always offer the finest of your lawful wealth purely for Allah’s sake.',
+          ),
+          color: QalbePalette.royalBlue,
+        ),
+        _historyStageCard(
+          isDark: isDark,
+          num: 2,
+          eraBadge: QalbeLocaleService.tr('পর্ব ২ · মিল্লাতে ইবরাহীম', 'Stage 2 · Ibrahim & Ismail (AS)'),
+          title: QalbeLocaleService.tr(
+            'হযরত ইবরাহীম (আ.) ও ইসমাঈল (আ.)-এর অভূতপূর্ব আত্মত্যাগ',
+            'The Supreme Sacrifice of Ibrahim & Ismail (AS)',
+          ),
+          arabic: 'فَلَمَّا بَلَغَ مَعَهُ السَّعْيَ قَالَ يَا بُنَيَّ إِنِّي أَرَىٰ فِي الْمَنَامِ أَنِّي أَذْبَحُكَ فَانظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِي إِن شَاءَ اللَّهُ مِنَ الصَّابِرِينَ ۝ وَفَدَيْنَاهُ بِذِبْحٍ عَظِيمٍ',
+          meaning: QalbeLocaleService.tr(
+            'অর্থ: “অতঃপর সে (ইসমাঈল) যখন পিতার সাথে চলাফেরা করার বয়সে পৌঁছাল, ইবরাহীম বললেন: হে প্রিয় বৎস! আমি স্বপ্নে দেখেছি যে তোমাকে জবেহ করছি; এখন তোমার অভিমত কী? সে বলল: হে আমার পিতা! আপনাকে যা আদেশ করা হয়েছে তা-ই করুন। ইনশাআল্লাহ আমাকে ধৈর্যশীলদের অন্তর্ভুক্ত পাবেন... আর আমি একটি মহান কুরবানির বিনিময়ে তাঁকে মুক্ত করলাম।”',
+            'Meaning: “When he reached the age of striving with him, he said: O my son, I saw in a dream that I am sacrificing you, so what is your view? He said: O father, do as you are commanded; you will find me patient, inshaAllah... And We ransomed him with a great sacrifice.”',
+          ),
+          reference: QalbeLocaleService.tr('সূরা আস-সাফফাত · ৩৭:১০২–১০৭', 'Surah As-Saffat · 37:102–107'),
+          storyBody: QalbeLocaleService.tr(
+            'হযরত ইবরাহীম (আ.) বৃদ্ধ বয়সে দোয়ার পর প্রিয় পুত্র ইসমাঈল (আ.)-কে লাভ করেন। মক্কার বিরান মরুভূমিতে তাঁকে রেখে আসার পর যখন বালক ইসমাঈল পিতার সাথে হাত লাগানোর বয়সে উপনীত হলেন, তখন ইবরাহীম (আ.) পরপর তিন রাত (৮, ৯ ও ১০ জিলহজ্জ) স্বপ্নে আদেশ পেলেন প্রাণপ্রিয় পুত্রকে আল্লাহর রাস্তায় কুরবানি করতে। পিতা-পুত্র উভয়ে আল্লাহর হুকুমে পূর্ণ আনুগত্যের শপথ নিলেন। মিনার প্রান্তরে যাওয়ার পথে শয়তান তিন জায়গায় (জামারাতে উলা, উস্তা ও আকাবা) প্ররোচনা দিলে প্রতিবারই তাঁরা ৭টি করে কঙ্কর মেরে শয়তানকে তাড়িয়ে দেন—যা আজও হজ্জের ওয়াজিব "রমি জামারাত" হিসেবে পালিত হয়। অবশেষে ইবরাহীম (আ.) চোখ বেঁধে ইসমাঈল (আ.)-এর গলায় ধারালো ছুরি চালালেন, কিন্তু আল্লাহর নির্দেশে ছুরি একটি পশমও কাটতে পারল না! আসমান থেকে হযরত জিবরাঈল (আ.) জান্নাতের একটি মহা দুম্বা নিয়ে এলেন এবং আল্লাহ তাআলা ইসমাঈল (আ.)-এর পরিবর্তে সেই দুম্বাটি কুরবানি হিসেবে কবুল করলেন।',
+            'After decades of prayer, Prophet Ibrahim (AS) was tested through three consecutive dreams on 8–10 Dhul Hijjah to sacrifice his beloved teenage son Ismail (AS). Both submitted completely. Along the road to Mina, Shaytan tried thrice to tempt them, and they pelted him with pebbles—commemorated today during Hajj. When Ibrahim laid Ismail down and drew the blade, Allah stayed the knife and sent Jibril (AS) with a noble ram from Paradise.',
+          ),
+          lesson: QalbeLocaleService.tr(
+            'শিক্ষা: নিজের প্রিয়তম প্রবৃত্তি ও অহংকারকে আল্লাহর হুকুমের সামনে জবেহ করে দেওয়ার নামই প্রকৃত কুরবানি।',
+            'Lesson: True Qurbani means sacrificing our ego and desires in complete obedience to Allah.',
+          ),
+          color: QalbePalette.emerald,
+        ),
+        _historyStageCard(
+          isDark: isDark,
+          num: 3,
+          eraBadge: QalbeLocaleService.tr('পর্ব ৩ · সুন্নাতে রাসূল ﷺ', 'Stage 3 · Sunnah of Prophet Muhammad ﷺ'),
+          title: QalbeLocaleService.tr(
+            'নবীজির ﷺ জীবনে কুরবানি ও বিদায় হজ্জে ১০০ উট জবেহ',
+            'Prophetic Sunnah & 100 Camels at Farewell Hajj',
+          ),
+          arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
+          meaning: QalbeLocaleService.tr(
+            'অর্থ: “অতএব আপনি আপনার প্রতিপালকের উদ্দেশ্যেই নামাজ পড়ুন এবং কুরবানি করুন।”',
+            'Meaning: “So pray to your Lord and sacrifice [to Him alone].”',
+          ),
+          reference: QalbeLocaleService.tr('সূরা আল-কাওসার ১০৮:২ · সহীহ বুখারী ৫৫৫৮ · মুসলিম ১২১৮', 'Al-Kawthar 108:2 · Bukhari 5558 · Muslim 1218'),
+          storyBody: QalbeLocaleService.tr(
+            'হযরত আনাস ইবনে মালিক (রা.) বর্ণনা করেন: রাসূলুল্লাহ ﷺ মদীনায় অবস্থানকালে ১০ বছর ধরে প্রতি বছর নিয়মিত দুটি শিংযুক্ত সাদা-কালো রঙের সুন্দর দুম্বা নিজ পবিত্র হাতে কুরবানি করতেন—একটি নিজের ও পরিবারের পক্ষ থেকে এবং অপরটি তাঁর উম্মতের সেইসব গরিব মানুষের পক্ষ থেকে যারা কুরবানি করতে পারেননি। এ ছাড়া বিদায় হজ্জে নবীজি ﷺ মোট ১০০টি উট কুরবানি করেছিলেন—যার ৬৩টি তিনি নিজ হাতে জবেহ করেন এবং বাকি ৩৭টি হযরত আলী (রা.)-কে জবেহ করার দায়িত্ব দেন। অতঃপর গোশতের সামান্য অংশ একসাথে রান্না করে ভক্ষণ করেন এবং পুরো গোশত গরিবদের মাঝে বণ্টন করে দেন।',
+            'Anas (RA) narrated that Prophet Muhammad ﷺ sacrificed two white-black horned rams every Eid with his own hands—one for his household and one for his Ummah who could not afford it. During his Farewell Hajj, he slaughtered 63 camels himself and instructed Ali (RA) to slaughter the remaining 37.',
+          ),
+          lesson: QalbeLocaleService.tr(
+            'শিক্ষা: কুরবানি কেবল সামর্থ্যবানদের আনুষ্ঠানিকতা নয়—বরং অসহায় মানুষের মুখে হাসি ফোটানো ও আল্লাহর শুকরিয়া আদায়ের শ্রেষ্ঠ ইবাদত।',
+            'Lesson: Qurbani brings joy to the needy and fulfills gratitude exclusively to Allah.',
+          ),
+          color: QalbePalette.cyan,
+        ),
+        _historyStageCard(
+          isDark: isDark,
+          num: 4,
+          eraBadge: QalbeLocaleService.tr('পর্ব ৪ · ফজিলত ও জবেহের দোয়া', 'Stage 4 · Rewards & Zabah Dua'),
+          title: QalbeLocaleService.tr(
+            'প্রতিটি পশমে সওয়াব ও কুরবানি জবেহের সহীহ দোয়া',
+            'Reward for Every Hair & Authentic Dua of Sacrifice',
+          ),
+          arabic: 'إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ ۝ بِسْمِ اللَّهِ اللَّهُ أَكْبَرُ، اللَّهُمَّ مِنْكَ وَلَكَ',
+          meaning: QalbeLocaleService.tr(
+            'উচ্চারণ: ইন্নী ওয়াজ্জাহতু ওয়াজহিয়া লিল্লাযী ফাতারাস সামাওয়াতি ওয়াল আরদা হানীফাও ওয়ামা আনা মিনাল মুশরিকীন। বিসমিল্লাহি আল্লাহু আকবার, আল্লাহুম্মা মিনকা ওয়ালাকা।\nঅর্থ: “আমি একনিষ্ঠ হয়ে সেই সত্তার দিকে মুখ ফেরালাম যিনি আকাশমণ্ডলী ও পৃথিবী সৃষ্টি করেছেন, আর আমি মুশরিকদের অন্তর্ভুক্ত নই। আল্লাহর নামে, আল্লাহ সর্বশ্রেষ্ঠ। হে আল্লাহ! এই পশু আপনারই দান এবং কেবল আপনারই সন্তুষ্টির জন্য।”',
+            'Meaning: “Indeed, I turn my face toward Him who created the heavens and the earth, inclining toward truth, and I am not of the polytheists. In the name of Allah, Allah is Greatest. O Allah, from You and for You.”',
+          ),
+          reference: QalbeLocaleService.tr('সুনানে আবু দাউদ ২৭৯৫ · ইবনে মাজাহ ৩১২৭', 'Abu Dawud 2795 · Ibn Majah 3127'),
+          storyBody: QalbeLocaleService.tr(
+            'সাহাবায়ে কেরাম জিজ্ঞেস করলেন: ইয়া রাসূলাল্লাহ! এই কুরবানি কী? নবীজি ﷺ বললেন: "এটি তোমাদের পিতা ইবরাহীম (আ.)-এর সুন্নাহ।" সাহাবীরা জিজ্ঞেস করলেন: এতে আমাদের জন্য কী সওয়াব আছে? তিনি বললেন: "পশুর প্রতিটি পশমের বিনিময়ে একটি করে নেকি রয়েছে!" (মুসনাদে আহমদ ও ইবনে মাজাহ)। জবেহের সময় পশুকে কিবলামুখী করে বাম কাতে শোয়ানো, ছুরি ভালোভাবে ধার দেওয়া (পশুর সামনে নয়) এবং দ্রুত ও কোমলভাবে জবেহ সম্পন্ন করা সুন্নাহ।',
+            'When the Companions asked what reward Qurbani carries, the Prophet ﷺ taught it is the Sunnah of Prophet Ibrahim (AS), carrying immense reward and gratitude. Always lay the animal facing Qiblah, sharpen the blade out of its sight, and invoke Allah’s Name cleanly.',
+          ),
+          lesson: QalbeLocaleService.tr(
+            'দোয়া ও নিয়ত: “আল্লাহুম্মা তাকাব্বাল মিন্নী” (আমার পক্ষ থেকে) বা শরীকদের নাম মনে মনে/উচ্চারণে স্মরণ করে জবেহ করুন।',
+            'Practice: Recite the dua calmly and ask Allah to accept the sacrifice from you and your family.',
+          ),
+          color: QalbePalette.violet,
+        ),
+      ],
+    );
+  }
+
+  Widget _ruleCard(bool isDark, int num, String title, String body, Color color, {String? arabic, String? meaning}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(15),
       decoration: qalbeCardDecoration(isDark, accentBorder: color.withValues(alpha: 0.3)),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
@@ -183,6 +435,34 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
               Expanded(child: Text(title, style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: color))),
             ],
           ),
+          if (arabic != null && arabic.isNotEmpty) ...[
+            const SizedBox(height: 9),
+            Container(
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: isDark ? 0.14 : 0.06),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    arabic,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.right,
+                    style: qalbeArabicStyle(fontSize: 18.5, height: 1.75, color: isDark ? Colors.white : QalbePalette.deepSapphire),
+                  ),
+                  if (meaning != null && meaning.isNotEmpty) ...[
+                    const SizedBox(height: 5),
+                    Text(
+                      meaning,
+                      style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w700, height: 1.5),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 8),
           Text(body, style: qalbeBnStyle(fontSize: 13, height: 1.58)),
         ],
@@ -209,14 +489,39 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
           2,
           QalbeLocaleService.tr('চুল ও নখ না কাটার সুন্নাহ', 'Trimming Hair & Nails'),
           QalbeLocaleService.tr(
-            'জিলহজ্জের চাঁদ ওঠা থেকে কুরবানি করা পর্যন্ত নিজের হাত-পায়ের নখ, চুল ও অবাঞ্ছিত লোম না কাটা মুস্তাহাব (সহীহ মুসলিম ১৯৭৭)।',
-            'It is Sunnah for the one offering Qurbani to refrain from cutting hair and nails from the 1st of Dhul Hijjah until sacrifice.',
+            'জিলহজ্জের চাঁদ ওঠা থেকে কুরবানি করা পর্যন্ত নিজের হাত-পায়ের নখ, চুল ও অবাঞ্ছিত লোম না কাটা মুস্তাহাব (সহীহ মুসলিম ১৯৭৭)। পরিবারের অন্যদের জন্য এটি বাধ্যতামূলক নয়, তবে কুরবানিদাতার জন্য অত্যন্ত ফজিলতপূর্ণ সুন্নাহ।',
+            'It is Sunnah for the one offering Qurbani to refrain from cutting hair and nails from the 1st of Dhul Hijjah until sacrifice (Muslim 1977).',
           ),
           QalbePalette.royalBlue,
         ),
         _ruleCard(
           isDark,
           3,
+          QalbeLocaleService.tr('তাকবীরে তাশরীকের সময় ও দোয়া', 'Takbeer al-Tashreeq'),
+          QalbeLocaleService.tr(
+            '৯ জিলহজ্জ ফজর থেকে ১৩ জিলহজ্জ আসর পর্যন্ত প্রতি ফরজ নামাজের পর (পুরুষরা মধ্যম উচ্চস্বরে ও নারীরা অনুচ্চস্বরে) কমপক্ষে একবার এই তাকবীর পাঠ করা ওয়াজিব।',
+            'Recite aloud (men) or softly (women) after every obligatory prayer from 9th Dhul Hijjah Fajr to 13th Dhul Hijjah Asr.',
+          ),
+          QalbePalette.violet,
+          arabic: 'اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ',
+          meaning: QalbeLocaleService.tr(
+            'অর্থ: “আল্লাহ সর্বশ্রেষ্ঠ, আল্লাহ সর্বশ্রেষ্ঠ; আল্লাহ ছাড়া কোনো ইলাহ নেই। আল্লাহ সর্বশ্রেষ্ঠ, আল্লাহ সর্বশ্রেষ্ঠ এবং সকল প্রশংসা আল্লাহরই জন্য।”',
+            'Meaning: “Allah is the Greatest, Allah is the Greatest; there is no deity worthy of worship except Allah; Allah is the Greatest and all praise belongs to Him.”',
+          ),
+        ),
+        _ruleCard(
+          isDark,
+          4,
+          QalbeLocaleService.tr('শরীক নির্বাচন ও হালাল উপার্জনের শর্ত', 'Choosing Partners & Halal Wealth'),
+          QalbeLocaleService.tr(
+            'গরু, মহিষ বা উটে সর্বোচ্চ ৭ জন শরীক হওয়া যায় (আকিকার ভাগও কুরবানির সাথে নেওয়া যায়)। তবে শর্ত হলো—সকল শরীকের উপার্জন হালাল হতে হবে এবং সবার নিয়ত কেবল আল্লাহর সন্তুষ্টি হতে হবে। কোনো এক শরীকের নিয়ত শুধু গোশত খাওয়া হলে কারও কুরবানি সহীহ হবে না।',
+            'Up to 7 people can share a cow/camel (including Aqeeqah shares). Every partner must intend worship solely for Allah with lawful earnings.',
+          ),
+          QalbePalette.deepSapphire,
+        ),
+        _ruleCard(
+          isDark,
+          5,
           QalbeLocaleService.tr('গোশত বণ্টন ও চামড়ার বিধান', 'Meat Distribution & Hide Ruling'),
           QalbeLocaleService.tr(
             'কুরবানির গোশত ৩ ভাগ করা মুস্তাহাব: ১/৩ নিজের পরিবার, ১/৩ আত্মীয়-প্রতিবেশী এবং ১/৩ দরিদ্রদের। কসাইকে গোশত বা চামড়া পারিশ্রমিক হিসেবে দেওয়া যাবে না; চামড়ার মূল্য কেবল দরিদ্র ও যাকাতযোগ্য খাতে দান করতে হবে।',
@@ -252,6 +557,16 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
           ),
           const Color(0xFFDC2626),
         ),
+        _ruleCard(
+          isDark,
+          3,
+          QalbeLocaleService.tr('উত্তম পশুর সুন্নাহ গুণাবলি', 'Recommended Sunnah Qualities'),
+          QalbeLocaleService.tr(
+            'হৃষ্টপুষ্ট, নিরোগ, শিংযুক্ত ও সুন্দর আকৃতির পশু কুরবানি করা সর্বোত্তম। জন্মগতভাবে শিং না থাকলে কুরবানি জায়েয, তবে শিং গোড়া থেকে ভেঙে মস্তিষ্কে ক্ষতি হলে তা জায়েয নয়।',
+            'A healthy, well-fed, unblemished animal is most beloved in Qurbani.',
+          ),
+          QalbePalette.royalBlue,
+        ),
       ],
     );
   }
@@ -263,22 +578,37 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
         _ruleCard(
           isDark,
           1,
+          QalbeLocaleService.tr('সাদাকাতুল ফিতর ওয়াজিব হওয়ার দলীল', 'Hadith Proof of Sadaqatul Fitr'),
+          QalbeLocaleService.tr(
+            'অর্থবিত্তশালী প্রত্যেক স্বাধীন মুসলিম—ছোট-বড়, নারী-পুরুষ সবার ওপর ফিতরা ওয়াজিব, যাতে রোজার অনর্থক ত্রুটি পবিত্র হয় এবং ঈদের দিন গরিবরাও আনন্দে শরীক হতে পারে।',
+            'Sadaqatul Fitr purifies the fasting person from idle mistakes and feeds the needy on Eid day.',
+          ),
+          QalbePalette.royalBlue,
+          arabic: 'فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ طُهْرَةً لِلصَّائِمِ مِنَ اللَّغْوِ وَالرَّفَثِ وَطُعْمَةً لِلْمَسَاكِينِ',
+          meaning: QalbeLocaleService.tr(
+            'অর্থ: “রাসূলুল্লাহ ﷺ সাদাকাতুল ফিতর ফরয করেছেন রোজাদারের অনর্থক কথা ও অশ্লীলতার কাফফারা (পবিত্রতা) হিসেবে এবং মিসকিনদের আহারের ব্যবস্থা হিসেবে।” (আবু দাউদ ১৬০৯ · ইবনে মাজাহ ১৮২৭)',
+            'Meaning: “The Messenger of Allah ﷺ enjoined Zakat al-Fitr as purification for the fasting person from idle and obscene talk, and as food for the poor.” (Abu Dawud 1609)',
+          ),
+        ),
+        _ruleCard(
+          isDark,
+          2,
           QalbeLocaleService.tr('সাদাকাতুল ফিতর কার ওপর ওয়াজিব', 'Who Must Pay Fitrah'),
           QalbeLocaleService.tr(
             'ঈদুল ফিতরের দিন সুবহে সাদিকের সময় নেসাব পরিমাণ সম্পদের মালিক প্রত্যেক স্বাধীন মুসলিম নিজের এবং নিজের অধীনস্থ নাবালেগ সন্তানদের পক্ষ থেকে ফিতরা আদায় করবেন। ঈদের নামাজের আগেই আদায় করা উত্তম।',
             'Obligatory on every Muslim possessing Nisab at dawn of Eid al-Fitr for themselves and dependents, paid prior to Eid prayer.',
           ),
-          QalbePalette.royalBlue,
+          QalbePalette.emerald,
         ),
         _ruleCard(
           isDark,
-          2,
+          3,
           QalbeLocaleService.tr('ফিতরার পরিমাণ (খাদ্য ও অর্থ)', 'Fitrah Quantity'),
           QalbeLocaleService.tr(
             '• গম বা আটা: অর্ধ সা‘ (প্রায় ১.৬৫ কেজি) বা সমমূল্য।\n• যব, খেজুর, কিশমিশ বা পনির: এক সা‘ (প্রায় ৩.৩০ কেজি) বা সমমূল্য।\nসামর্থ্য অনুযায়ী খেজুর বা কিশমিশের হারে দেওয়া অধিক সওয়াবের।',
             'Wheat: ~1.65 kg (half Sa‘); Dates, Barley, Raisins or Cheese: ~3.3 kg (1 full Sa‘) or equivalent market value.',
           ),
-          QalbePalette.emerald,
+          QalbePalette.cyan,
         ),
       ],
     );

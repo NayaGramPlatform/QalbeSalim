@@ -11,6 +11,7 @@ import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/home_salam_asma_carousel.dart';
 import '../widgets/notification_center_sheet.dart';
+import '../widgets/ramadan_countdown_widget.dart';
 import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
@@ -40,6 +41,7 @@ import 'islamic_calendar_days_screen.dart';
 import 'qurbani_fitrah_screen.dart';
 import 'roza_masala_screen.dart';
 import 'all_features_hub_screen.dart';
+import 'youth_guidance_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -256,7 +258,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // 2. Pillars / Muslim Day Prayer Times Hero Card
           _buildPrayerHeroCard(context, fullSchedule),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
+          const LiveRamadanCountdownBanner(),
+          const SizedBox(height: 14),
 
           // 2b. Personal Ibadah Dashboard Strip + Last Reading Resume
           _buildPersonalDashboardCard(context, isDark, completedNamaz),
@@ -301,7 +305,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          QalbeLocaleService.tr('সব ফিচার ও ইসলামিক সেবা (২৮+)', 'All Features & Tools Hub (28+)'),
+                          QalbeLocaleService.tr('সব ফিচার ও ইসলামিক সেবা (২৯+)', 'All Features & Tools Hub (29+)'),
                           style: qalbeBnStyle(
                             fontSize: 13.6,
                             fontWeight: FontWeight.w900,
@@ -1107,6 +1111,16 @@ class _HomeScreenState extends State<HomeScreen> {
         title: QalbeLocaleService.t('family_sunnah_title'),
         subtitle: QalbeLocaleService.t('family_sunnah_sub'),
         onTap: () => widget.onJumpTab(3),
+      ),
+      QalbeFeatureTile(
+        icon: Icons.psychology_alt_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.tr('যৌবন ও প্রশ্নোত্তর', 'Youth Q&A'),
+        subtitle: QalbeLocaleService.tr('চরিত্র, ফিকহ, আলোচনা ও দোয়া', 'Chastity, Fiqh, Talks & Duas'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const YouthGuidanceScreen()));
+        },
       ),
       QalbeFeatureTile(
         icon: Icons.shield_rounded,

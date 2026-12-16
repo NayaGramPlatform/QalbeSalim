@@ -9,6 +9,7 @@ import '../theme/qalbe_theme.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'ramadan_calendar_screen.dart';
+import 'youth_guidance_screen.dart';
 
 class FamilySunnahScreen extends StatefulWidget {
   const FamilySunnahScreen({super.key});
@@ -469,7 +470,39 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             _tabChip(2, QalbeLocaleService.tr('দাম্পত্য বিধান', 'Marriage'), Icons.favorite_rounded, isDark),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        InkWell(
+          onTap: () {
+            QalbeNativeBridge.playSound('click');
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const YouthGuidanceScreen()));
+          },
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+            decoration: BoxDecoration(
+              color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.3)),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.psychology_alt_rounded, color: QalbePalette.emerald, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    QalbeLocaleService.tr(
+                      'যৌবন, চরিত্র সুরক্ষা, মযী-মনী ফিকহ ও বিবাহ প্রস্তুতি (প্রশ্নোত্তর)',
+                      'Youth Guidance, Purity Fiqh & Marriage Prep Q&A',
+                    ),
+                    style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w800, color: isDark ? Colors.white : QalbePalette.emerald),
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios_rounded, size: 13, color: QalbePalette.emerald),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         if (_section == 0) ...[
           Text(
             QalbeLocaleService.tr('সন্তানের নাম রাখার ইসলামি নিয়ম', 'Islamic Rules for Naming a Child'),
@@ -930,7 +963,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFFEC4899), Color(0xFFF59E0B)],
+                                  colors: [Color(0xFFEC4899), Color(0xFF7C3AED)],
                                 ),
                                 boxShadow: [
                                   BoxShadow(

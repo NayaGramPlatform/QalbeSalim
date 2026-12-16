@@ -170,7 +170,7 @@ class AboutQalbeSalimScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: isDark
                       ? [const Color(0xFF1E293B), const Color(0xFF0F2942)]
-                      : [const Color(0xFFFFFBEB), const Color(0xFFF0F9FF)],
+                      : [const Color(0xFFECFDF5), const Color(0xFFF0F9FF)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),

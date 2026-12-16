@@ -24,6 +24,7 @@ import '../screens/islamic_calendar_days_screen.dart';
 import '../screens/qurbani_fitrah_screen.dart';
 import '../screens/roza_masala_screen.dart';
 import '../screens/all_features_hub_screen.dart';
+import '../screens/youth_guidance_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -335,6 +336,18 @@ class QalbeDrawer extends StatelessWidget {
                       QalbeNativeBridge.playSound('click');
                       Navigator.pop(context);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatCalculatorScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.psychology_alt_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.tr('যৌবন, চরিত্র ও প্রশ্নোত্তর', 'Youth Guidance & Q&A'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const YouthGuidanceScreen()));
                     },
                   ),
                   _item(

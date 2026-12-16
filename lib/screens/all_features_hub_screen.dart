@@ -28,6 +28,7 @@ import 'shirk_bidah_screen.dart';
 import 'smart_reminder_center_screen.dart';
 import 'surah_reader_screen.dart';
 import 'world_prayer_settings_screen.dart';
+import 'youth_guidance_screen.dart';
 import 'zakat_calculator_screen.dart';
 
 class _HubFeature {
@@ -209,6 +210,16 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
     ),
     _HubFeature(
       category: 'knowledge',
+      titleBn: 'যৌবন, চরিত্র ও প্রশ্নোত্তর',
+      titleEn: 'Youth Guidance & Q&A',
+      subBn: 'দৃষ্টি, ফিকহ, তাওবা, আলোচনা ও বিবাহ প্রস্তুতি',
+      subEn: 'Chastity, purity fiqh, mindset & marriage prep',
+      icon: Icons.psychology_alt_rounded,
+      color: QalbePalette.emerald,
+      builder: () => const YouthGuidanceScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
       titleBn: 'শিরক, বিদআত ও আকীদা গল্প',
       titleEn: 'Aqeedah, Shirk & Stories',
       subBn: '৫৮+ দলীলসমৃদ্ধ প্রবন্ধ ও ঈমানি গল্প',
@@ -271,9 +282,9 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
     ),
     _HubFeature(
       category: 'ramadan_hajj',
-      titleBn: 'কুরবানি ও ফিতরা',
-      titleEn: 'Qurbani & Fitrah',
-      subBn: 'নিয়ম, পশু, ফিতরা ও শরীক হিসাব',
+      titleBn: 'কুরবানির ইতিহাস ও ফিতরা',
+      titleEn: 'Qurbani History & Fitrah',
+      subBn: 'হাবিল-কাবিল, ইবরাহীম আ., নিয়ম ও হিসাব',
       subEn: 'Rules, animal criteria & calculator',
       icon: Icons.card_giftcard_rounded,
       color: QalbePalette.emerald,

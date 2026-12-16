@@ -4,6 +4,7 @@ import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/ramadan_countdown_widget.dart';
 
 class _RozaBreakItem {
   final String titleBn;
@@ -305,6 +306,10 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
                 ),
               ),
             ),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: LiveRamadanCountdownBanner(compact: true),
           ),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 16),

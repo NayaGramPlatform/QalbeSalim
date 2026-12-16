@@ -344,7 +344,7 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 onPressed: () => _copy(
-                  '${topic.displayTitle}\n\n${topic.arabicProof}\n(${topic.reference})\n\n${topic.displayExplanation}\n\n${topic.displayLogic}\n\n${topic.displayAction}',
+                  '${topic.displayTitle}\n\n${topic.arabicProof}\n${topic.displayProofMeaning}\n(${topic.reference})\n\n${topic.displayExplanation}\n\n${topic.displayLogic}\n\n${topic.displayAction}',
                 ),
               ),
             ],
@@ -379,13 +379,31 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
                     color: isDark ? Colors.white : QalbePalette.deepSapphire,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isDark ? Colors.black.withValues(alpha: 0.24) : Colors.white.withValues(alpha: 0.85),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: accent.withValues(alpha: 0.22)),
+                  ),
+                  child: Text(
+                    topic.displayProofMeaning,
+                    style: qalbeBnStyle(
+                      fontSize: 12.6,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? const Color(0xFFE0F2FE) : QalbePalette.deepSapphire,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
                 Text(
                   topic.reference,
                   textAlign: TextAlign.right,
                   style: qalbeBnStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                     color: accent,
                   ),
                 ),
@@ -394,11 +412,20 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
           ),
           const SizedBox(height: 10),
           Text(
+            QalbeLocaleService.tr('তাফসীর ও বিস্তারিত ব্যাখ্যা:', 'Detailed Tafsir & Explanation:'),
+            style: qalbeBnStyle(
+              fontSize: 11.8,
+              fontWeight: FontWeight.w900,
+              color: accent,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
             topic.displayExplanation,
             style: qalbeBnStyle(
               fontSize: 13.5,
               color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
-              height: 1.6,
+              height: 1.62,
             ),
           ),
           const SizedBox(height: 10),

@@ -7,6 +7,7 @@ import '../theme/qalbe_theme.dart';
 import 'world_prayer_settings_screen.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/qalbe_components.dart';
+import '../widgets/ramadan_countdown_widget.dart';
 
 class RamadanCalendarScreen extends StatefulWidget {
   const RamadanCalendarScreen({super.key});
@@ -16,7 +17,7 @@ class RamadanCalendarScreen extends StatefulWidget {
 }
 
 class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
-  final ValueNotifier<DateTime> _nowNotifier = ValueNotifier<DateTime>(DateTime.now());
+  final ValueNotifier<DateTime> _nowNotifier = ValueNotifier<DateTime>(GlobalPrayerService.cityNow());
   Timer? _timer;
   int _tab = 0; // 0 = Ramadan Sehri/Iftar, 1 = Hijri Calendar & Sacred Days
 
@@ -87,7 +88,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) _nowNotifier.value = DateTime.now();
+      if (mounted) _nowNotifier.value = GlobalPrayerService.cityNow();
     });
   }
 
@@ -248,7 +249,9 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
             ),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
+          const LiveRamadanCountdownBanner(compact: true, allowNavigate: false),
+          const SizedBox(height: 14),
 
           // Segment Switcher
           Row(

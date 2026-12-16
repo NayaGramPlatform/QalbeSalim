@@ -284,15 +284,30 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                               ),
                             ),
                           ),
-                          child: Text(
-                            item.arabicQuote,
-                            textDirection: TextDirection.rtl,
-                            textAlign: TextAlign.right,
-                            style: qalbeArabicStyle(
-                              fontSize: (QalbeReadingPrefs.arabicSize - 4).clamp(17.0, 28.0),
-                              height: 1.8,
-                              color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                item.arabicQuote,
+                                textDirection: TextDirection.rtl,
+                                textAlign: TextAlign.right,
+                                style: qalbeArabicStyle(
+                                  fontSize: (QalbeReadingPrefs.arabicSize - 4).clamp(17.0, 28.0),
+                                  height: 1.8,
+                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                item.arabicMeaningBn,
+                                style: qalbeBnStyle(
+                                  fontSize: 12.2,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark ? const Color(0xFFE0F2FE) : QalbePalette.deepSapphire,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 12),

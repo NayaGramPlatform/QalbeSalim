@@ -856,8 +856,8 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
             title: isBn ? 'প্রতিদিনের ছোট সুন্নাহও ইবাদতে রূপ নেয়' : 'Everyday Habits Become Acts of Worship',
             arabic: 'مَنْ أَحْيَا سُنَّةً مِنْ سُنَّتِي فَقَدْ أَحَبَّنِي',
             body: isBn
-                ? 'খাওয়া, পান করা, ঘুমানো, পোশাক পরা ও সালাম দেওয়ার মতো দৈনন্দিন কাজগুলো সুন্নাহর নিয়তে করলে সারাদিন সওয়াব লেখা হতে থাকে।'
-                : 'Turning daily habits — waking, eating, smiling, greeting, and sleeping — into Sunnah fills all 24 hours with reward.',
+                ? 'অর্থ: “যে ব্যক্তি আমার কোনো একটি সুন্নাহ জীবিত করল, সে যেন আমাকেই ভালোবাসল।” (তিরমিযী ২৬৭৮)\n\nখাওয়া, পান করা, ঘুমানো, পোশাক পরা ও সালাম দেওয়ার মতো দৈনন্দিন কাজগুলো সুন্নাহর নিয়তে করলে সারাদিন সওয়াব লেখা হতে থাকে।'
+                : 'Meaning: “Whoever revives one of my Sunnah practices truly loves me.”\n\nTurning daily habits — waking, eating, smiling, greeting, and sleeping — into Sunnah fills all 24 hours with reward.',
           ),
           _virtueCard(
             isDark: isDark,
@@ -866,8 +866,8 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
             title: isBn ? 'ফিতনা ও বিদআত থেকে মুক্তির নিরাপদ আশ্রয়' : 'Safe Refuge from Confusion & Innovation',
             arabic: 'عَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ',
             body: isBn
-                ? 'যুগ যতই বদলাক, রাসূলুল্লাহ ﷺ-এর সহীহ সুন্নাহ আঁকড়ে ধরলে দুনিয়ায় মানসিক প্রশান্তি ও আখিরাতে নাজাত নিশ্চিত হয়। (আবু দাউদ ৪৬০৭)'
-                : 'Holding firmly to the authentic Sunnah brings peace of heart in this life and salvation in the Hereafter. (Abu Dawud 4607)',
+                ? 'অর্থ: “তোমাদের ওপর আবশ্যক হলো আমার সুন্নাহ এবং আমার হিদায়াতপ্রাপ্ত খোলাফায়ে রাশেদীনের সুন্নাহকে আঁকড়ে ধরা।” (আবু দাউদ ৪৬০৭)\n\nযুগ যতই বদলাক, রাসূলুল্লাহ ﷺ-এর সহীহ সুন্নাহ আঁকড়ে ধরলে দুনিয়ায় মানসিক প্রশান্তি ও আখিরাতে নাজাত নিশ্চিত হয়।'
+                : 'Meaning: “Adhere firmly to my Sunnah and the Sunnah of the rightly guided Caliphs.” (Abu Dawud 4607)\n\nHolding firmly to the authentic Sunnah brings peace of heart in this life and salvation in the Hereafter.',
           ),
         ],
       ],
