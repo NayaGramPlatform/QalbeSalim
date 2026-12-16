@@ -560,7 +560,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
 
   // Repeat mode: 0 = normal surah play, 1 = repeat ayah 3x, 2 = loop ayah, 3 = loop surah
   int _repeatMode = 0;
-  int _ayahRepeatCount = 0;
   double _playbackSpeed = QuranAudioService.speed;
   SurahAudioCacheStatus? _cacheStatus;
   String? _audioErrorBanner;
@@ -611,53 +610,30 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
   void _onAudioEvent() {
     final pb = QuranAudioService.playbackNotifier.value;
     if (pb.surah != widget.surah.number) return;
-
     if (pb.state == 'error') {
       if (mounted) {
         setState(() => _audioErrorBanner = QuranAudioService.errorMessageBn(pb.errorCode));
       }
       return;
     }
-
     if (pb.state == 'playing' || pb.state == 'loading') {
       _handledCompletionForCurrent = false;
-      if (_audioErrorBanner != null && mounted) {
+      final newIdx = widget.surah.ayahs.indexWhere((a) => a.number == pb.ayah);
+      if (newIdx >= 0 && newIdx != _activeAyahIdx && mounted) {
+        setState(() {
+          _activeAyahIdx = newIdx;
+          _audioErrorBanner = null;
+        });
+        _saveLast(newIdx);
+      } else if (_audioErrorBanner != null && mounted) {
         setState(() => _audioErrorBanner = null);
       }
       return;
     }
-
     if (pb.state == 'completed' && !_handledCompletionForCurrent) {
       _handledCompletionForCurrent = true;
+      // Global QuranAudioService now handles seamless background Ayah-to-Ayah auto-advance!
       _refreshCacheStatus();
-      _handleAyahCompleted();
-    }
-  }
-
-  void _handleAyahCompleted() {
-    if (!mounted) return;
-    if (_repeatMode == 2) {
-      // Loop current ayah
-      _playAyahAtIndex(_activeAyahIdx);
-      return;
-    }
-    if (_repeatMode == 1 && _ayahRepeatCount < 2) {
-      // Repeat ayah 3x
-      _ayahRepeatCount++;
-      _playAyahAtIndex(_activeAyahIdx);
-      return;
-    }
-    _ayahRepeatCount = 0;
-
-    if (_activeAyahIdx + 1 < widget.surah.ayahs.length) {
-      setState(() => _activeAyahIdx++);
-      _saveLast(_activeAyahIdx);
-      _playAyahAtIndex(_activeAyahIdx);
-    } else if (_repeatMode == 3) {
-      // Loop entire Surah
-      setState(() => _activeAyahIdx = 0);
-      _saveLast(0);
-      _playAyahAtIndex(0);
     }
   }
 
@@ -693,7 +669,6 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     } else if (sameAyah && pb.isPaused) {
       unawaited(QuranAudioService.resume());
     } else {
-      _ayahRepeatCount = 0;
       _playAyahAtIndex(_activeAyahIdx);
     }
   }
@@ -709,8 +684,14 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
   void _cycleRepeat() {
     setState(() {
       _repeatMode = (_repeatMode + 1) % 4;
-      _ayahRepeatCount = 0;
     });
+    const map = [
+      QuranRepeatMode.normal,
+      QuranRepeatMode.ayah3x,
+      QuranRepeatMode.ayahLoop,
+      QuranRepeatMode.surahLoop,
+    ];
+    QuranAudioService.setRepeatMode(map[_repeatMode]);
   }
 
   String get _repeatLabel {

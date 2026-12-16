@@ -12,6 +12,7 @@ import '../widgets/notification_center_sheet.dart';
 import 'azan_library_screen.dart';
 import 'language_selector_screen.dart';
 import 'privacy_transparency_screen.dart';
+import 'about_qalbe_salim_screen.dart';
 import 'world_prayer_settings_screen.dart';
 
 /// Dedicated Platform Settings Center organizing all 11 core configuration areas
@@ -614,13 +615,25 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                     ),
                   ),
 
-                  // 11. About Qalbe Salim — Privacy & Transparency Center
+                  // 11. About Qalbe Salim, Play Store Rating & Official Channels
                   _sectionCard(
                     isDark: isDark,
                     icon: Icons.info_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: '11. ${QalbeLocaleService.t('about_title')}',
+                    subtitle: 'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber}) · Telegram · YouTube · ⭐ Play Store',
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutQalbeSalimScreen()));
+                    },
+                  ),
+                  // 12. Privacy & Transparency Center
+                  _sectionCard(
+                    isDark: isDark,
+                    icon: Icons.verified_user_rounded,
                     color: QalbePalette.emerald,
-                    title: '11. ${QalbeLocaleService.t('set_about_title')}',
-                    subtitle: 'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber}) · ${QalbeLocaleService.t('privacy_center_short')}',
+                    title: '12. ${QalbeLocaleService.t('privacy_center_short')}',
+                    subtitle: 'alorpoth.family@gmail.com · ${QalbeLocaleService.t('privacy_zero_tracking_short')}',
                     onTap: () {
                       QalbeNativeBridge.playSound('click');
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyTransparencyScreen()));

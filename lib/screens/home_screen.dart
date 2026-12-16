@@ -8,6 +8,7 @@ import '../services/native_bridge.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/home_salam_asma_carousel.dart';
 import '../widgets/notification_center_sheet.dart';
 import '../widgets/qalbe_components.dart';
 import 'bookmarks_screen.dart';
@@ -15,6 +16,8 @@ import 'islamic_quiz_screen.dart';
 import 'azan_library_screen.dart';
 import 'fajr_maghrib_daily_amal_screen.dart';
 import 'shirk_bidah_screen.dart';
+import 'noorani_qaida_screen.dart';
+import 'ruqyah_shariyyah_screen.dart';
 import 'smart_reminder_center_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qibla_compass_screen.dart';
@@ -183,73 +186,11 @@ class _HomeScreenState extends State<HomeScreen> {
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         padding: const EdgeInsets.fromLTRB(18, 14, 18, 36),
         children: [
-          // 1. Welcome Greeting Strip
+          // 1. Animated Salam (3s) + 5 Names of Allah (5s) Hero Carousel & Live Country Clock
           Padding(
-            padding: const EdgeInsets.only(bottom: 10, left: 2, right: 2),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        QalbeLocaleService.t('greeting'),
-                        style: qalbeBnStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
-                        ),
-                      ),
-                      Text(
-                        '${computeHijriDateBn(localToday)} · ${activeCity.displayName} (${activeCity.utcLabel})',
-                        style: qalbeBnStyle(
-                          fontSize: 11.5,
-                          color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                InkWell(
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
-                    );
-                  },
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: QalbePalette.violet.withValues(alpha: 0.28),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.nights_stay_rounded,
-                          size: 14,
-                          color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          '${QalbeLocaleService.t('prayer_iftar')} ${fullSchedule.maghrib.formatted12hBn}',
-                          style: qalbeBnStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w800,
-                            color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.only(bottom: 12),
+            child: HomeSalamAsmaCarousel(
+              iftarTimeFormatted: fullSchedule.maghrib.formatted12hBn,
             ),
           ),
 
@@ -844,6 +785,26 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.school_rounded,
+        color: const Color(0xFF0284C7),
+        title: QalbeLocaleService.t('noorani_qaida_title'),
+        subtitle: QalbeLocaleService.t('noorani_qaida_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const NooraniQaidaScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.health_and_safety_rounded,
+        color: const Color(0xFF0F766E),
+        title: QalbeLocaleService.t('ruqyah_title'),
+        subtitle: QalbeLocaleService.t('ruqyah_sub'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const RuqyahShariyyahScreen()));
         },
       ),
       QalbeFeatureTile(

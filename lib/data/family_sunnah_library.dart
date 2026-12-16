@@ -13,6 +13,7 @@ class IslamicBabyName {
   final String meaningEn;
   final String noteBn;
   final String noteEn;
+  final String category; // prophet, sahabi, allah_name, quranic, classic
 
   const IslamicBabyName({
     required this.id,
@@ -25,7 +26,28 @@ class IslamicBabyName {
     this.meaningEn = '',
     required this.noteBn,
     this.noteEn = '',
+    this.category = 'classic',
   });
+
+  String get resolvedCategory {
+    if (category != 'classic') return category;
+    final en = resolvedEnName.toLowerCase();
+    final nb = noteBn;
+    final ne = noteEn.toLowerCase();
+    if (en.startsWith('abdul') || en.startsWith('abd ') || en.startsWith('amat') || bnName.startsWith('আব্দু') || bnName.startsWith('আবদু')) {
+      return 'allah_name';
+    }
+    if (nb.contains('নবী') || nb.contains('রাসূল') || ne.contains('prophet')) {
+      return 'prophet';
+    }
+    if (nb.contains('সাহাবি') || nb.contains('সাহাবী') || nb.contains('খলিফা') || nb.contains('উম্মুল মুমিনীন') || ne.contains('companion') || ne.contains('caliph')) {
+      return 'sahabi';
+    }
+    if (nb.contains('কোরআন') || nb.contains('কুরআন') || nb.contains('জান্নাত') || ne.contains('quran') || ne.contains('paradise')) {
+      return 'quranic';
+    }
+    return 'classic';
+  }
 
   String get resolvedEnName {
     if (enName.isNotEmpty) return enName;

@@ -167,9 +167,9 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
       titleEn: '12. Contact & Support',
       titleBn: '১২. যোগাযোগ ও সাপোর্ট',
       bodyEn:
-          'Maintained by: Qalbe Salim / NayaGram Labs\nPackage ID: org.nayagram.qalbesalim\nVersion: v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})\nSource & Issue Tracker: github.com/NayaGramPlatform/QalbeSalim\nSupport Email: nayagram.hq@gmail.com',
+          'Maintained by: Qalbe Salim / NayaGram Labs\nPackage ID: org.nayagram.qalbesalim\nVersion: v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})\nOfficial Email: alorpoth.family@gmail.com\nTelegram: https://t.me/QalbeSalimOfficial\nYouTube: https://youtube.com/@qalbesalimofficial',
       bodyBn:
-          'পরিচালনায়: Qalbe Salim / NayaGram Labs\nপ্যাকেজ আইডি: org.nayagram.qalbesalim\nভার্সন: v${QalbeBuildManifest.appVersion} (বিল্ড ${QalbeBuildManifest.buildNumber})\nগিটহাব ও ফিডব্যাক: github.com/NayaGramPlatform/QalbeSalim\nসাপোর্ট ইমেইল: nayagram.hq@gmail.com',
+          'পরিচালনায়: Qalbe Salim / NayaGram Labs\nপ্যাকেজ আইডি: org.nayagram.qalbesalim\nভার্সন: v${QalbeBuildManifest.appVersion} (বিল্ড ${QalbeBuildManifest.buildNumber})\nঅফিশিয়াল ইমেইল: alorpoth.family@gmail.com\nটেলিগ্রাম চ্যানেল: https://t.me/QalbeSalimOfficial\nইউটিউব চ্যানেল: https://youtube.com/@qalbesalimofficial',
     ),
     _TransparencyItem(
       number: 13,

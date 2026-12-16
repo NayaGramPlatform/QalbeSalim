@@ -7,6 +7,7 @@ import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/qalbe_components.dart';
+import 'ruqyah_shariyyah_screen.dart';
 
 class FajrMaghribDailyAmalScreen extends StatefulWidget {
   final int initialTab; // 0 = Post-Fajr & Post-Maghrib Adhkar, 1 = 24h Daily Sunnah Routine
@@ -21,6 +22,8 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
   String _periodFilter = 'morning'; // 'morning' (Post-Fajr first!), 'evening' (Post-Maghrib), 'all'
   final Map<String, int> _zikrCounts = {};
   final Set<String> _completedDaily = {};
+  int _dailySubTab = 0; // 0: Today's Sunnah Checklist (30), 1: Key Duas, 2: Virtues
+  final Set<String> _expandedDailyIds = {'day_01_wake'};
 
   String get _todayKey {
     final now = DateTime.now();
@@ -607,160 +610,456 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
 
   Widget _buildDailyRoutineTab(bool isDark) {
     final total = kDailySunnahRoutine.length;
-    final done = _completedDaily.length;
-    final ratio = total == 0 ? 0.0 : done / total;
+    final doneCount = _completedDaily.length;
+    final progress = total == 0 ? 0.0 : (doneCount / total).clamp(0.0, 1.0);
+    final isBn = QalbeLocaleService.isBengali;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
         _buildHeroBanner(
-          imageAsset: 'assets/images/daily_sunnah_routine_hero.jpg',
+          imagePath: 'assets/images/daily_sunnah_routine_hero.jpg',
+          accent: QalbePalette.emerald,
           badge: QalbeLocaleService.t('daily_sunnah_badge'),
-          title: QalbeLocaleService.t('daily_sunnah_title'),
-          subtitle: QalbeLocaleService.t('daily_sunnah_subtitle'),
-          progressLabel: '${toBnDigits(done)} / ${toBnDigits(total)}',
-          progress: ratio,
+          title: QalbeLocaleService.t('daily_sunnah_hero_title'),
+          subtitle: QalbeLocaleService.t('daily_sunnah_hero_sub'),
+          trailingStat: '${toBnDigits(doneCount)}/${toBnDigits(total)}',
         ),
-        const SizedBox(height: 14),
-        for (final step in kDailySunnahRoutine)
-          _buildDailyStepCard(step, isDark),
+        const SizedBox(height: 12),
+
+        // 1-tap Ruqyah Shar'iyyah Banner Card
+        InkWell(
+          onTap: () {
+            QalbeNativeBridge.playSound('click');
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const RuqyahShariyyahScreen()));
+          },
+          borderRadius: BorderRadius.circular(18),
+          child: Container(
+            padding: const EdgeInsets.all(13),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(colors: [Color(0xFF065F46), Color(0xFF0E7490)]),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.health_and_safety_rounded, color: Color(0xFFFEF08A), size: 22),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        QalbeLocaleService.t('ruqyah_title'),
+                        style: qalbeBnStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900),
+                      ),
+                      Text(
+                        QalbeLocaleService.t('ruqyah_sub'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.4, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 15),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 3 Crisp Sub-Tabs: Today's Sunnah (30) | Key Duas | Virtues
+        Row(
+          children: [
+            _dailySubTabBtn(0, isBn ? 'আজকের সুন্নাহ (${toBnDigits(total)})' : 'Sunnah ($total)', isDark),
+            const SizedBox(width: 7),
+            _dailySubTabBtn(1, isBn ? 'দোয়াসমূহ' : 'Duas', isDark),
+            const SizedBox(width: 7),
+            _dailySubTabBtn(2, isBn ? 'ফজিলত' : 'Virtues', isDark),
+          ],
+        ),
+        const SizedBox(height: 12),
+
+        if (_dailySubTab == 0) ...[
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: qalbeCardDecoration(isDark),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.wb_sunny_rounded, color: QalbePalette.emerald, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        QalbeLocaleService.t('daily_sunnah_progress_label'),
+                        style: qalbeBnStyle(fontSize: 13.4, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                    Text(
+                      '${toBnDigits((progress * 100).round())}%',
+                      style: qalbeBnStyle(fontSize: 14, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(99),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 8,
+                    backgroundColor: QalbePalette.emerald.withValues(alpha: 0.14),
+                    valueColor: const AlwaysStoppedAnimation<Color>(QalbePalette.emerald),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (final step in kDailySunnahRoutine) _buildDailyStepCard(step, isDark),
+        ] else if (_dailySubTab == 1) ...[
+          for (final step in kDailySunnahRoutine.where((s) => s.arabic.isNotEmpty))
+            Container(
+              margin: const EdgeInsets.only(bottom: 11),
+              padding: const EdgeInsets.all(15),
+              decoration: qalbeCardDecoration(isDark),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          step.displayTitle,
+                          style: qalbeBnStyle(fontSize: 14.2, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          Clipboard.setData(ClipboardData(text: '${step.arabic}\n${step.displayMeaning}\n(${step.reference})'));
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: QalbePalette.emerald,
+                              content: Text(QalbeLocaleService.t('copied_to_clipboard')),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.emerald),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    step.arabic,
+                    textAlign: TextAlign.right,
+                    textDirection: TextDirection.rtl,
+                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.7),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.cyan.withValues(alpha: isDark ? 0.14 : 0.08),
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Text(step.displayPronunciation, style: qalbeBnStyle(fontSize: 12.4, fontWeight: FontWeight.w700, height: 1.45)),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(step.displayMeaning, style: qalbeBnStyle(fontSize: 12.6, height: 1.45)),
+                  const SizedBox(height: 5),
+                  Text(step.reference, style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+                ],
+              ),
+            ),
+        ] else ...[
+          _virtueCard(
+            isDark: isDark,
+            icon: Icons.favorite_rounded,
+            color: QalbePalette.emerald,
+            title: isBn ? 'সুন্নাহ অনুসরণ আল্লাহর ভালোবাসা পাওয়ার পথ' : 'Following the Sunnah Brings Allah’s Love',
+            arabic: 'قُلْ إِنْ كُنْتُمْ تُحِبُّونَ اللَّهَ فَاتَّبِعُونِي يُحْبِبْكُمُ اللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ',
+            body: isBn
+                ? 'বলুন, তোমরা যদি আল্লাহকে ভালোবাসো, তবে আমার অনুসরণ করো; তাহলে আল্লাহ তোমাদের ভালোবাসবেন এবং তোমাদের গুনাহ ক্ষমা করবেন। (সূরা আলে-ইমরান ৩:৩১)'
+                : 'Say: If you truly love Allah, then follow me; Allah will love you and forgive your sins. (Surah Al-Imran 3:31)',
+          ),
+          _virtueCard(
+            isDark: isDark,
+            icon: Icons.auto_awesome_rounded,
+            color: QalbePalette.royalBlue,
+            title: isBn ? 'প্রতিদিনের ছোট সুন্নাহও ইবাদতে রূপ নেয়' : 'Everyday Habits Become Acts of Worship',
+            arabic: 'مَنْ أَحْيَا سُنَّةً مِنْ سُنَّتِي فَقَدْ أَحَبَّنِي',
+            body: isBn
+                ? 'খাওয়া, পান করা, ঘুমানো, পোশাক পরা ও সালাম দেওয়ার মতো দৈনন্দিন কাজগুলো সুন্নাহর নিয়তে করলে সারাদিন সওয়াব লেখা হতে থাকে।'
+                : 'Turning daily habits — waking, eating, smiling, greeting, and sleeping — into Sunnah fills all 24 hours with reward.',
+          ),
+          _virtueCard(
+            isDark: isDark,
+            icon: Icons.shield_rounded,
+            color: QalbePalette.violet,
+            title: isBn ? 'ফিতনা ও বিদআত থেকে মুক্তির নিরাপদ আশ্রয়' : 'Safe Refuge from Confusion & Innovation',
+            arabic: 'عَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ',
+            body: isBn
+                ? 'যুগ যতই বদলাক, রাসূলুল্লাহ ﷺ-এর সহীহ সুন্নাহ আঁকড়ে ধরলে দুনিয়ায় মানসিক প্রশান্তি ও আখিরাতে নাজাত নিশ্চিত হয়। (আবু দাউদ ৪৬০৭)'
+                : 'Holding firmly to the authentic Sunnah brings peace of heart in this life and salvation in the Hereafter. (Abu Dawud 4607)',
+          ),
+        ],
       ],
     );
   }
 
-  Widget _buildDailyStepCard(DailySunnahStep step, bool isDark) {
-    final checked = _completedDaily.contains(step.id);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
-      decoration: qalbeCardDecoration(
-        isDark,
-        accentBorder: checked
-            ? QalbePalette.emerald.withValues(alpha: 0.65)
-            : QalbePalette.royalBlue.withValues(alpha: 0.22),
+  Widget _dailySubTabBtn(int idx, String label, bool isDark) {
+    final active = _dailySubTab == idx;
+    return Expanded(
+      child: InkWell(
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          setState(() => _dailySubTab = idx);
+        },
+        borderRadius: BorderRadius.circular(13),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+          decoration: BoxDecoration(
+            color: active ? QalbePalette.emerald : (isDark ? QalbePalette.darkCard : Colors.white),
+            borderRadius: BorderRadius.circular(13),
+            border: Border.all(
+              width: active ? 1.5 : 1.2,
+              color: active
+                  ? QalbePalette.emerald
+                  : (isDark ? QalbePalette.darkBorder : const Color(0xFFBBD3EB)),
+            ),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: qalbeBnStyle(
+                fontSize: 12.2,
+                fontWeight: FontWeight.w800,
+                color: active ? Colors.white : (isDark ? Colors.white : QalbePalette.emerald),
+              ),
+            ),
+          ),
+        ),
       ),
+    );
+  }
+
+  Widget _virtueCard({
+    required bool isDark,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String arabic,
+    required String body,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: qalbeCardDecoration(isDark),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              GestureDetector(
-                onTap: () => _toggleDailyStep(step.id),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: checked ? QalbePalette.emerald : Colors.transparent,
-                    borderRadius: BorderRadius.circular(9),
-                    border: Border.all(
-                      color: checked ? QalbePalette.emerald : QalbePalette.royalBlue,
-                      width: 2,
-                    ),
-                  ),
-                  child: checked
-                      ? const Icon(Icons.check_rounded, size: 18, color: Colors.white)
-                      : null,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      step.displayTime,
-                      style: qalbeBnStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: QalbePalette.cyan,
-                      ),
-                    ),
-                    Text(
-                      step.displayTitle,
-                      style: qalbeBnStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.copy_rounded, size: 18),
-                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                onPressed: () => _copyText('${step.displayTitle}\n\n${step.arabic}\n\n${step.displayPronunciation}\n\n${step.displayMeaning}\n\n(${step.reference})'),
-              ),
+              Icon(icon, color: color, size: 20),
+              const SizedBox(width: 8),
+              Expanded(child: Text(title, style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: color))),
             ],
           ),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF0F213D) : const Color(0xFFF0F9FF),
-              borderRadius: BorderRadius.circular(12),
+              color: color.withValues(alpha: isDark ? 0.16 : 0.07),
+              borderRadius: BorderRadius.circular(13),
             ),
             child: Text(
-              step.arabic,
+              arabic,
+              textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
-              textAlign: TextAlign.right,
-              style: qalbeArabicStyle(
-                fontSize: 20,
-                height: 1.85,
-                color: isDark ? const Color(0xFFE0F2FE) : QalbePalette.deepSapphire,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, height: 1.65),
+            ),
+          ),
+          const SizedBox(height: 9),
+          Text(body, style: qalbeBnStyle(fontSize: 13, height: 1.5)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDailyStepCard(DailySunnahStep step, bool isDark) {
+    final done = _completedDaily.contains(step.id);
+    final expanded = _expandedDailyIds.contains(step.id);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: isDark ? QalbePalette.darkCard : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: done
+              ? QalbePalette.emerald
+              : (isDark ? QalbePalette.darkBorder : const Color(0xFFD5E4F2)),
+          width: done ? 1.5 : 1.1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              setState(() {
+                if (expanded) {
+                  _expandedDailyIds.remove(step.id);
+                } else {
+                  _expandedDailyIds.add(step.id);
+                }
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => _toggleDailyStep(step.id),
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: done ? QalbePalette.emerald : Colors.transparent,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: done ? QalbePalette.emerald : QalbePalette.lightMuted,
+                          width: 1.8,
+                        ),
+                      ),
+                      child: done ? const Icon(Icons.check_rounded, size: 17, color: Colors.white) : null,
+                    ),
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          step.displayTimeSlot,
+                          style: qalbeBnStyle(
+                            fontSize: 10.8,
+                            fontWeight: FontWeight.w800,
+                            color: done ? QalbePalette.emerald : QalbePalette.royalBlue,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          step.displayTitle,
+                          style: qalbeBnStyle(
+                            fontSize: 13.8,
+                            fontWeight: FontWeight.w800,
+                            decoration: done ? TextDecoration.lineThrough : null,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    expanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                    color: QalbePalette.royalBlue,
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(
-            step.displayPronunciation,
-            style: qalbeBnStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
-              color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            step.displayMeaning,
-            style: qalbeBnStyle(
-              fontSize: 13,
-              color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: QalbePalette.violet.withValues(alpha: isDark ? 0.16 : 0.07),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  step.displayAction,
-                  style: qalbeBnStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white : QalbePalette.deepSapphire,
-                    height: 1.45,
+          if (expanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Divider(height: 10),
+                  if (step.arabic.isNotEmpty) ...[
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.07),
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Text(
+                        step.arabic,
+                        textAlign: TextAlign.right,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                          height: 1.7,
+                          color: isDark ? Colors.white : const Color(0xFF0A3A66),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  if (step.displayPronunciation.isNotEmpty) ...[
+                    Text(
+                      step.displayPronunciation,
+                      style: qalbeBnStyle(
+                        fontSize: 12.2,
+                        fontWeight: FontWeight.w700,
+                        color: QalbePalette.cyan,
+                        height: 1.45,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                  ],
+                  Text(step.displayMeaning, style: qalbeBnStyle(fontSize: 12.8, height: 1.48)),
+                  const SizedBox(height: 7),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.07),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '✦ ${step.displayAction}',
+                      style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700, height: 1.4),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  step.reference,
-                  style: qalbeBnStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: QalbePalette.violet,
+                  const SizedBox(height: 7),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          step.reference,
+                          style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: QalbePalette.emerald),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: QalbePalette.emerald.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        child: Text(
+                          QalbeLocaleService.isBengali ? 'সহীহ' : 'Sahih',
+                          style: qalbeBnStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: QalbePalette.emerald),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );

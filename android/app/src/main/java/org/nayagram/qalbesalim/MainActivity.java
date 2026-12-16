@@ -309,6 +309,17 @@ public class MainActivity extends FlutterFragmentActivity {
                                 result.success(nativeEngine.openAppNotificationSettings());
                                 break;
                             }
+                            case "openExternalUrl": {
+                                String url = call.argument("url");
+                                result.success(nativeEngine.openExternalUrl(url));
+                                break;
+                            }
+                            case "sharePlainText": {
+                                String text = call.argument("text");
+                                String subject = call.argument("subject");
+                                result.success(nativeEngine.sharePlainText(text, subject));
+                                break;
+                            }
                             case "cancelReminder": {
                                 Number id = call.argument("id");
                                 result.success(nativeEngine.cancelReminder(id != null ? id.intValue() : 2001));

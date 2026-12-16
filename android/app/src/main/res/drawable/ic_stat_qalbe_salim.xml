@@ -3,16 +3,16 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Crescent Moon (top-left) -->
+    <!-- Bold Mosque Crescent + Star (Upper Section, Full-Bleed) -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M11.6,2.2C8.4,2.4 5.9,5.1 5.9,8.4c0,3.4 2.8,6.2 6.2,6.2c1.7,0 3.3,-0.7 4.4,-1.8c-0.6,0.2 -1.2,0.3 -1.9,0.3c-3.1,0 -5.6,-2.5 -5.6,-5.6C9.0,5.2 10.1,3.3 11.6,2.2z" />
-    <!-- Five-point Islamic Star (top-right) -->
+        android:pathData="M11.4,1.0C7.3,1.3 4.2,4.7 4.2,8.9c0,4.3 3.5,7.8 7.8,7.8c2.2,0 4.2,-0.9 5.6,-2.4c-0.8,0.3 -1.7,0.4 -2.6,0.4c-3.9,0 -7.0,-3.1 -7.0,-7.0C8.0,4.8 9.4,2.4 11.4,1.0z" />
+    <!-- Crisp Islamic 5-Point Star -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M16.4,3.2l0.7,1.5l1.6,0.2l-1.2,1.1l0.3,1.6l-1.4,-0.8l-1.4,0.8l0.3,-1.6l-1.2,-1.1l1.6,-0.2z" />
-    <!-- Open Holy Quran Book (bottom) -->
+        android:pathData="M17.2,2.1l0.95,2.05l2.25,0.3l-1.65,1.55l0.42,2.22l-1.97,-1.08l-1.97,1.08l0.42,-2.22l-1.65,-1.55l2.25,-0.3z" />
+    <!-- Bold Open Holy Quran Book (Lower Section, Wide & High Visibility) -->
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M3.2,15.3c2.8,-0.6 5.8,0.1 8.1,1.6v4.6c-2.3,-1.3 -5.1,-1.9 -8.1,-1.4V15.3zM20.8,15.3v4.8c-3.0,-0.5 -5.8,0.1 -8.1,1.4v-4.6C15.0,15.4 18.0,14.7 20.8,15.3z" />
+        android:pathData="M1.4,16.1c3.4,-0.8 7.0,0.0 9.9,1.9v5.1c-2.9,-1.6 -6.3,-2.3 -9.9,-1.7V16.1zM22.6,16.1v5.3c-3.6,-0.6 -7.0,0.1 -9.9,1.7v-5.1C15.6,16.1 19.2,15.3 22.6,16.1z" />
 </vector>

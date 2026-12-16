@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/family_sunnah_library.dart';
+import '../services/baby_names_loader.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -20,20 +21,32 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
   late final AnimationController _loveCtrl;
   int _section = 0;
   String _genderFilter = 'all';
+  String _categoryFilter = 'all'; // all, prophet, sahabi, allah_name, quranic
   String _letterFilter = 'all';
-  int _namesSubTab = 0; // 0 = 144 Islamic Names, 1 = Forbidden Names (Evidence & Logic)
+  int _namesSubTab = 0; // 0 = All Halal Names (746+), 1 = Favorites, 2 = Forbidden Names
   String _search = '';
   String? _copiedId;
+  int _featuredOffset = 0;
+  int _visibleLimit = 60;
   final TextEditingController _searchCtrl = TextEditingController();
+
+  void _onNamesChanged() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
     _loveCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 3400))..repeat();
+    BabyNamesLoader.namesNotifier.addListener(_onNamesChanged);
+    BabyNamesLoader.favoritesNotifier.addListener(_onNamesChanged);
+    BabyNamesLoader.ensureLoaded();
   }
 
   @override
   void dispose() {
+    BabyNamesLoader.namesNotifier.removeListener(_onNamesChanged);
+    BabyNamesLoader.favoritesNotifier.removeListener(_onNamesChanged);
     _loveCtrl.dispose();
     _searchCtrl.dispose();
     super.dispose();
@@ -221,20 +234,25 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final query = _search.trim().toLowerCase();
-    final allNames = kAllIslamicBabyNames;
-    final totalBoyCount = allNames.where((n) => n.gender == 'boy').length;
-    final totalGirlCount = allNames.where((n) => n.gender == 'girl').length;
+    final allNames = BabyNamesLoader.allNames;
+    final favSet = BabyNamesLoader.favorites;
+    final basePool = _namesSubTab == 1
+        ? allNames.where((n) => favSet.contains(n.id)).toList()
+        : allNames;
+    final totalBoyCount = basePool.where((n) => n.gender == 'boy').length;
+    final totalGirlCount = basePool.where((n) => n.gender == 'girl').length;
 
     // Build script-aware alphabet list tailored to the active language
     final availableLettersSet = <String>{};
-    for (final n in allNames) {
+    for (final n in basePool) {
       if (_genderFilter != 'all' && n.gender != _genderFilter) continue;
+      if (_categoryFilter != 'all' && n.resolvedCategory != _categoryFilter) continue;
       final init = n.initialForCurrentLocale();
       if (init.isNotEmpty) availableLettersSet.add(init);
     }
-    const bnOrder = ['অ', 'আ', 'ই', 'উ', 'এ', 'ক', 'খ', 'গ', 'জ', 'ত', 'দ', 'ন', 'ফ', 'ব', 'ম', 'য', 'র', 'ল', 'শ', 'স', 'হ'];
-    const hiOrder = ['अ', 'आ', 'इ', 'ई', 'उ', 'क', 'क़', 'ख', 'ज', 'ज़', 'त', 'द', 'न', 'फ', 'फ़', 'ब', 'म', 'य', 'र', 'ल', 'व', 'श', 'स', 'ह'];
-    const arOrder = ['أ', 'ب', 'ت', 'ج', 'ح', 'خ', 'د', 'ر', 'ز', 'س', 'ش', 'ص', 'ط', 'ع', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
+    const bnOrder = ['অ', 'আ', 'ই', 'ঈ', 'উ', 'এ', 'ও', 'ক', 'খ', 'গ', 'চ', 'জ', 'ত', 'থ', 'দ', 'ধ', 'ন', 'প', 'ফ', 'ব', 'ভ', 'ম', 'য', 'র', 'ল', 'শ', 'স', 'হ'];
+    const hiOrder = ['अ', 'आ', 'इ', 'ई', 'उ', 'ए', 'ओ', 'क', 'क़', 'ख', 'ग', 'च', 'ज', 'ज़', 'त', 'थ', 'द', 'ध', 'न', 'प', 'फ', 'फ़', 'ब', 'म', 'य', 'र', 'ल', 'व', 'श', 'स', 'ह'];
+    const arOrder = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
     final availableLetters = availableLettersSet.toList()
       ..sort((a, b) {
         final code = QalbeLocaleService.current;
@@ -254,8 +272,9 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
         ? _letterFilter
         : 'all';
 
-    final filteredNames = allNames.where((n) {
+    final filteredNames = basePool.where((n) {
       if (_genderFilter != 'all' && n.gender != _genderFilter) return false;
+      if (_categoryFilter != 'all' && n.resolvedCategory != _categoryFilter) return false;
       if (effectiveLetter != 'all' && n.initialForCurrentLocale() != effectiveLetter) return false;
       if (query.isEmpty) return true;
       return n.bnName.toLowerCase().contains(query) ||
@@ -268,11 +287,19 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
           n.displayNote.toLowerCase().contains(query);
     }).toList();
 
+    final daySeed = DateTime.now().year * 366 + DateTime.now().month * 31 + DateTime.now().day;
+    final featuredName = allNames.isNotEmpty
+        ? allNames[(daySeed + _featuredOffset) % allNames.length]
+        : null;
+    final visibleNames = filteredNames.length > _visibleLimit
+        ? filteredNames.sublist(0, _visibleLimit)
+        : filteredNames;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+          padding: const EdgeInsets.fromLTRB(0, 4, 0, 10),
           child: Row(
             children: [
               Expanded(
@@ -283,17 +310,27 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                   },
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
                     decoration: BoxDecoration(
                       gradient: QalbePalette.primaryBtnGradient,
                       borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.quiz_rounded, color: Colors.white, size: 17),
-                        const SizedBox(width: 6),
-                        Text(QalbeLocaleService.tr('কুইজ', 'Quiz'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        const Icon(Icons.quiz_rounded, color: Colors.white, size: 16),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              QalbeLocaleService.tr('কুইজ', 'Quiz'),
+                              maxLines: 1,
+                              style: qalbeBnStyle(color: Colors.white, fontSize: 12.2, fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -308,17 +345,27 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                   },
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
                     decoration: BoxDecoration(
                       gradient: QalbePalette.violetBtnGradient,
                       borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.nights_stay_rounded, color: Colors.white, size: 17),
-                        const SizedBox(width: 6),
-                        Text(QalbeLocaleService.t('ramadan_mode'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        const Icon(Icons.nights_stay_rounded, color: Colors.white, size: 16),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              QalbeLocaleService.t('ramadan_mode'),
+                              maxLines: 1,
+                              style: qalbeBnStyle(color: Colors.white, fontSize: 12.2, fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -333,17 +380,27 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                   },
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 8),
                     decoration: BoxDecoration(
                       gradient: QalbePalette.emeraldGradient,
                       borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.bookmark_rounded, color: Colors.white, size: 17),
-                        const SizedBox(width: 6),
-                        Text(QalbeLocaleService.tr('বুকমার্ক', 'Saved'), style: qalbeBnStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w800)),
+                        const Icon(Icons.bookmark_rounded, color: Colors.white, size: 16),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              QalbeLocaleService.tr('বুকমার্ক', 'Saved'),
+                              maxLines: 1,
+                              style: qalbeBnStyle(color: Colors.white, fontSize: 12.2, fontWeight: FontWeight.w800),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -431,74 +488,123 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             showLoveGlow: false,
           ),
           const SizedBox(height: 12),
-          // 2-way sub-tab: 144 Islamic Names vs Forbidden/Disliked Names with Proofs & Logic
+          // Featured Name of the Day Hero Card
+          if (featuredName != null) ...[
+            _buildFeaturedNameCard(featuredName, favSet.contains(featuredName.id), isDark),
+            const SizedBox(height: 12),
+          ],
+          // 3-way sub-tab: Halal Names (746+) | Favorites | Forbidden Names
           Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: isDark ? QalbePalette.darkCard : Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+              border: Border.all(color: isDark ? QalbePalette.darkBorder : const Color(0xFFCBD5E1), width: 1.2),
             ),
             child: Row(
               children: [
                 Expanded(
+                  flex: 4,
                   child: GestureDetector(
                     onTap: () {
                       QalbeNativeBridge.playSound('toggle');
-                      setState(() => _namesSubTab = 0);
+                      setState(() {
+                        _namesSubTab = 0;
+                        _visibleLimit = 60;
+                      });
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                       decoration: BoxDecoration(
                         gradient: _namesSubTab == 0
                             ? const LinearGradient(colors: [QalbePalette.royalBlue, QalbePalette.skyBlue])
                             : null,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(
-                        '${QalbeLocaleService.t('baby_names_valid_tab')} (${toBnDigits(allNames.length)})',
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: qalbeBnStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800,
-                          color: _namesSubTab == 0
-                              ? Colors.white
-                              : (isDark ? QalbePalette.darkInk : QalbePalette.deepSapphire),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${QalbeLocaleService.t('baby_names_valid_tab')} (${toBnDigits(allNames.length)})',
+                          maxLines: 1,
+                          style: qalbeBnStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: _namesSubTab == 0
+                                ? Colors.white
+                                : (isDark ? QalbePalette.darkInk : QalbePalette.deepSapphire),
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 4),
                 Expanded(
+                  flex: 3,
                   child: GestureDetector(
                     onTap: () {
                       QalbeNativeBridge.playSound('toggle');
-                      setState(() => _namesSubTab = 1);
+                      setState(() {
+                        _namesSubTab = 1;
+                        _visibleLimit = 60;
+                      });
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
                       decoration: BoxDecoration(
                         gradient: _namesSubTab == 1
+                            ? const LinearGradient(colors: [Color(0xFFEC4899), Color(0xFF8B5CF6)])
+                            : null,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '♥ ${QalbeLocaleService.t('baby_fav_tab')} (${toBnDigits(favSet.length)})',
+                          maxLines: 1,
+                          style: qalbeBnStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: _namesSubTab == 1
+                                ? Colors.white
+                                : (isDark ? QalbePalette.darkInk : const Color(0xFF9D174D)),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Expanded(
+                  flex: 4,
+                  child: GestureDetector(
+                    onTap: () {
+                      QalbeNativeBridge.playSound('toggle');
+                      setState(() => _namesSubTab = 2);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                      decoration: BoxDecoration(
+                        gradient: _namesSubTab == 2
                             ? const LinearGradient(colors: [Color(0xFFDC2626), Color(0xFFEA580C)])
                             : null,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(
-                        '${QalbeLocaleService.t('baby_names_forbidden_tab')} (${toBnDigits(kForbiddenNamingRules.length)})',
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: qalbeBnStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w800,
-                          color: _namesSubTab == 1
-                              ? Colors.white
-                              : (isDark ? QalbePalette.darkInk : const Color(0xFF991B1B)),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${QalbeLocaleService.t('baby_names_forbidden_tab')} (${toBnDigits(kForbiddenNamingRules.length)})',
+                          maxLines: 1,
+                          style: qalbeBnStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: _namesSubTab == 2
+                                ? Colors.white
+                                : (isDark ? QalbePalette.darkInk : const Color(0xFF991B1B)),
+                          ),
                         ),
                       ),
                     ),
@@ -508,7 +614,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             ),
           ),
           const SizedBox(height: 12),
-          if (_namesSubTab == 1) ...[
+          if (_namesSubTab == 2) ...[
             Container(
               padding: const EdgeInsets.all(14),
               margin: const EdgeInsets.only(bottom: 12),
@@ -542,7 +648,10 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
           ] else ...[
             TextField(
               controller: _searchCtrl,
-              onChanged: (v) => setState(() => _search = v),
+              onChanged: (v) => setState(() {
+                _search = v;
+                _visibleLimit = 60;
+              }),
               decoration: InputDecoration(
                 hintText: QalbeLocaleService.t('baby_names_search_hint'),
                 hintStyle: qalbeBnStyle(fontSize: 13),
@@ -552,7 +661,10 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                         onPressed: () {
                           QalbeNativeBridge.playSound('click');
                           _searchCtrl.clear();
-                          setState(() => _search = '');
+                          setState(() {
+                            _search = '';
+                            _visibleLimit = 60;
+                          });
                         },
                         icon: const Icon(Icons.close_rounded),
                       )
@@ -562,7 +674,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(
-                    color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder,
+                    color: isDark ? QalbePalette.darkBorder : const Color(0xFFCBD5E1),
                   ),
                 ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -571,12 +683,31 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             const SizedBox(height: 10),
             Row(
               children: [
-                _genderChip('all', '${QalbeLocaleService.tr('সব', 'All')} (${toBnDigits(allNames.length)})', isDark),
+                _genderChip('all', '${QalbeLocaleService.tr('সব', 'All')} (${toBnDigits(basePool.length)})', isDark),
                 const SizedBox(width: 8),
                 _genderChip('boy', '${QalbeLocaleService.tr('ছেলে', 'Boys')} (${toBnDigits(totalBoyCount)})', isDark),
                 const SizedBox(width: 8),
                 _genderChip('girl', '${QalbeLocaleService.tr('মেয়ে', 'Girls')} (${toBnDigits(totalGirlCount)})', isDark),
               ],
+            ),
+            const SizedBox(height: 10),
+            // Category Filter Chips (All, Prophets, Sahaba, Names of Allah, Quranic)
+            SizedBox(
+              height: 36,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: [
+                  _categoryChip('all', QalbeLocaleService.t('baby_cat_all'), isDark),
+                  const SizedBox(width: 6),
+                  _categoryChip('prophet', QalbeLocaleService.t('baby_cat_prophet'), isDark),
+                  const SizedBox(width: 6),
+                  _categoryChip('sahabi', QalbeLocaleService.t('baby_cat_sahabi'), isDark),
+                  const SizedBox(width: 6),
+                  _categoryChip('allah_name', QalbeLocaleService.t('baby_cat_allah'), isDark),
+                  const SizedBox(width: 6),
+                  _categoryChip('quranic', QalbeLocaleService.t('baby_cat_quranic'), isDark),
+                ],
+              ),
             ),
             const SizedBox(height: 10),
             // Script-Aware Regional Alphabet Filter Bar (Bn অ-হ / Ar أ-ي / Hi अ-ह / Latin A-Z)
@@ -601,113 +732,39 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                 decoration: qalbeCardDecoration(isDark),
                 child: Center(
                   child: Text(
-                    QalbeLocaleService.tr('কোনো নাম পাওয়া যায়নি। অন্য অক্ষর বা শব্দ দিয়ে খুঁজুন।', 'No names found. Try another letter or search term.'),
+                    _namesSubTab == 1
+                        ? QalbeLocaleService.t('baby_fav_empty')
+                        : QalbeLocaleService.tr('কোনো নাম পাওয়া যায়নি। অন্য অক্ষর বা শব্দ দিয়ে খুঁজুন।', 'No names found. Try another letter or search term.'),
+                    textAlign: TextAlign.center,
                     style: qalbeBnStyle(
                       color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                     ),
                   ),
                 ),
               )
-            else
-              for (final n in filteredNames)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(14),
-                  decoration: qalbeCardDecoration(
-                    isDark,
-                    accentBorder: (n.gender == 'boy' ? QalbePalette.skyBlue : QalbePalette.emerald)
-                        .withValues(alpha: 0.35),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: (n.gender == 'boy' ? QalbePalette.skyBlue : QalbePalette.emerald)
-                              .withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          n.initialForCurrentLocale(),
-                          style: qalbeBnStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w900,
-                            color: n.gender == 'boy' ? QalbePalette.skyBlue : QalbePalette.emerald,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Wrap(
-                              spacing: 8,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                Text(
-                                  n.displayName,
-                                  style: qalbeBnStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w800,
-                                    color: isDark ? Colors.white : QalbePalette.deepSapphire,
-                                  ),
-                                ),
-                                if (n.displayName != n.arabic)
-                                  Text(
-                                    n.arabic,
-                                    style: qalbeArabicStyle(
-                                      fontSize: 17,
-                                      height: 1.2,
-                                      color: n.gender == 'boy'
-                                          ? (isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue)
-                                          : QalbePalette.emerald,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              '${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}',
-                              style: qalbeBnStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              n.displayNote,
-                              style: qalbeBnStyle(
-                                fontSize: 11.5,
-                                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      IconButton(
-                        onPressed: () => _copyText(
-                          'name-${n.id}',
-                          '${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}',
-                          n.displayName,
-                        ),
-                        icon: Icon(
-                          _copiedId == 'name-${n.id}'
-                              ? Icons.check_circle_rounded
-                              : Icons.copy_rounded,
-                          size: 19,
-                          color: _copiedId == 'name-${n.id}'
-                              ? QalbePalette.emerald
-                              : QalbePalette.cyan,
-                        ),
-                      ),
-                    ],
+            else ...[
+              for (final n in visibleNames) _buildBabyNameCard(n, favSet.contains(n.id), isDark),
+              if (filteredNames.length > visibleNames.length)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, bottom: 8),
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      QalbeNativeBridge.playSound('click');
+                      setState(() => _visibleLimit += 80);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      side: BorderSide(color: QalbePalette.royalBlue.withValues(alpha: 0.65), width: 1.4),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
+                    icon: const Icon(Icons.expand_more_rounded, color: QalbePalette.royalBlue),
+                    label: Text(
+                      '${QalbeLocaleService.t('baby_show_more')} (${toBnDigits(filteredNames.length - visibleNames.length)})',
+                      style: qalbeBnStyle(fontWeight: FontWeight.w800, color: QalbePalette.royalBlue),
+                    ),
                   ),
                 ),
+            ],
           ],
         ] else if (_section == 1) ...[
           _buildEditorialPhotoBanner(
@@ -962,6 +1019,342 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildFeaturedNameCard(IslamicBabyName n, bool isFav, bool isDark) {
+    final isBoy = n.gender == 'boy';
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: isBoy
+              ? const [Color(0xFF0F3D8C), Color(0xFF0284C7), Color(0xFF0EA5E9)]
+              : const [Color(0xFF065F46), Color(0xFF059669), Color(0xFF0D9488)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+        boxShadow: [
+          BoxShadow(
+            color: (isBoy ? QalbePalette.royalBlue : QalbePalette.emerald).withValues(alpha: 0.28),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(99),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+                ),
+                child: Text(
+                  '✨ ${QalbeLocaleService.t('baby_featured_title')}',
+                  style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
+                ),
+              ),
+              const Spacer(),
+              InkWell(
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  setState(() => _featuredOffset += 7);
+                },
+                borderRadius: BorderRadius.circular(99),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(99),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.shuffle_rounded, color: Colors.white, size: 14),
+                      const SizedBox(width: 4),
+                      Text(
+                        QalbeLocaleService.tr('অন্য নাম', 'Next'),
+                        style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      n.displayName,
+                      style: qalbeBnStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Colors.white),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}',
+                      style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.94)),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      n.displayNote,
+                      style: qalbeBnStyle(fontSize: 11.5, color: Colors.white.withValues(alpha: 0.82)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                n.arabic,
+                style: qalbeArabicStyle(fontSize: 26, color: Colors.white, height: 1.3),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              InkWell(
+                onTap: () {
+                  QalbeNativeBridge.vibrate('tasbih_tick');
+                  BabyNamesLoader.toggleFavorite(n.id);
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: isFav ? const Color(0xFFEC4899) : Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded, color: Colors.white, size: 15),
+                      const SizedBox(width: 5),
+                      Text(
+                        QalbeLocaleService.t('baby_fav_tab'),
+                        style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              InkWell(
+                onTap: () => _copyText(
+                  'feat-${n.id}',
+                  '${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}',
+                  n.displayName,
+                ),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.copy_rounded, color: Colors.white, size: 14),
+                      const SizedBox(width: 4),
+                      Text(QalbeLocaleService.tr('কপি', 'Copy'), style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              InkWell(
+                onTap: () {
+                  QalbeNativeBridge.playSound('click');
+                  QalbeNativeBridge.sharePlainText(
+                    '✨ ${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}\n— Qalbe Salim',
+                    n.displayName,
+                  );
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.share_rounded, color: Colors.white, size: 14),
+                      const SizedBox(width: 4),
+                      Text(QalbeLocaleService.tr('শেয়ার', 'Share'), style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _categoryChip(String value, String label, bool isDark) {
+    final active = _categoryFilter == value;
+    return GestureDetector(
+      onTap: () {
+        QalbeNativeBridge.playSound('toggle');
+        setState(() {
+          _categoryFilter = value;
+          _visibleLimit = 60;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: active ? QalbePalette.emerald : (isDark ? QalbePalette.darkCard : Colors.white),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: active ? QalbePalette.emerald : (isDark ? QalbePalette.darkBorder : const Color(0xFFCBD5E1)),
+            width: 1.2,
+          ),
+        ),
+        child: Text(
+          label,
+          style: qalbeBnStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: active ? Colors.white : (isDark ? QalbePalette.darkInk : QalbePalette.deepSapphire),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBabyNameCard(IslamicBabyName n, bool isFav, bool isDark) {
+    final accent = n.gender == 'boy' ? QalbePalette.skyBlue : QalbePalette.emerald;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: qalbeCardDecoration(
+        isDark,
+        accentBorder: accent.withValues(alpha: 0.38),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              n.initialForCurrentLocale(),
+              style: qalbeBnStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w900,
+                color: accent,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      n.displayName,
+                      style: qalbeBnStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                      ),
+                    ),
+                    if (n.displayName != n.arabic)
+                      Text(
+                        n.arabic,
+                        style: qalbeArabicStyle(
+                          fontSize: 17,
+                          height: 1.2,
+                          color: n.gender == 'boy'
+                              ? (isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue)
+                              : QalbePalette.emerald,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  '${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}',
+                  style: qalbeBnStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  n.displayNote,
+                  style: qalbeBnStyle(
+                    fontSize: 11.5,
+                    color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                onPressed: () {
+                  QalbeNativeBridge.vibrate('tasbih_tick');
+                  BabyNamesLoader.toggleFavorite(n.id);
+                },
+                icon: Icon(
+                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  size: 19,
+                  color: isFav ? const Color(0xFFEC4899) : (isDark ? QalbePalette.darkMuted : const Color(0xFF94A3B8)),
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _copyText(
+                  'name-${n.id}',
+                  '${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}',
+                  n.displayName,
+                ),
+                icon: Icon(
+                  _copiedId == 'name-${n.id}' ? Icons.check_circle_rounded : Icons.copy_rounded,
+                  size: 18,
+                  color: _copiedId == 'name-${n.id}' ? QalbePalette.emerald : QalbePalette.cyan,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

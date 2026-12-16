@@ -201,6 +201,30 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
         nm.createNotificationChannel(vibe);
     }
 
+    private static int resolveNotificationColor(String channelId, String mode, int id, boolean playedAzan, String route) {
+        if (playedAzan || CHANNEL_ADHAN_ALERT.equals(channelId)) {
+            // Rotate rich spiritual hues across the 5 prayers (Emerald, Royal Blue, Cyan, Violet, Teal)
+            int[] prayerHues = new int[]{0xFF059669, 0xFF0284C7, 0xFF0891B2, 0xFF7C3AED, 0xFF0D9488};
+            return prayerHues[Math.abs(id) % prayerHues.length];
+        }
+        if (CHANNEL_PRE_PRAYER.equals(channelId)) {
+            return 0xFF0891B2; // Luminous Cyan
+        }
+        if (CHANNEL_DAILY_WORSHIP.equals(channelId)) {
+            return 0xFF7C3AED; // Royal Violet
+        }
+        if ("vibration".equals(mode) || CHANNEL_VIBRATE.equals(channelId)) {
+            return 0xFF4F46E5; // Indigo
+        }
+        if ("silent".equals(mode) || CHANNEL_SILENT.equals(channelId)) {
+            return 0xFF0D9488; // Deep Teal
+        }
+        if ("audio_player".equals(route) || "quran".equals(route)) {
+            return 0xFF0284C7; // Sapphire Blue
+        }
+        return 0xFF059669; // Emerald Green
+    }
+
     private static boolean isBengaliLanguage(Context ctx) {
         try {
             SharedPreferences sp = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE);
@@ -294,10 +318,13 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             }
             PendingIntent pi = PendingIntent.getActivity(context, id + 10000, openIntent, flags);
 
-            // Clean Light Card Notification matching user preference (no black background)
+            // Pick distinct luminous accent color per notification category
+            int accentColor = resolveNotificationColor(channelId, mode, id, playedAzan, route);
+
+            // Clean Light Card Notification with crisp monochrome vector icon & category color
             NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
-                    .setSmallIcon(R.mipmap.ic_launcher)
-                    .setColor(0xFF0284C7)
+                    .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
+                    .setColor(accentColor)
                     .setContentTitle(title)
                     .setContentText(body)
                     .setWhen(nowMs)
@@ -319,7 +346,7 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
                 PendingIntent stopPi = PendingIntent.getBroadcast(context, id + 20000, stopI, flags);
                 String stopLabel = isBengaliLanguage(context) ? "আজান বন্ধ করুন" : "Stop Adhan";
                 builder.addAction(0, stopLabel, stopPi);
-                builder.setDeleteIntent(stopPi);
+                // Do NOT attach setDeleteIntent(stopPi): clearing/swiping notification must NOT stop Adhan!
             }
             nm.notify(id, builder.build());
         } catch (Throwable ignored) {

@@ -34,7 +34,6 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
   bool _loadingSurahs = true;
   int _surahNum = 1;
   int _ayahNum = 1;
-  int _repeatCounter = 0;
   SurahAudioCacheStatus? _cacheStatus;
   String? _errorBanner;
 
@@ -151,49 +150,20 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
       return;
     }
 
-    if (pb.state == 'completed' && pb.surah == _surahNum && pb.ayah == _ayahNum) {
-      _handleAyahCompleted();
-    }
-  }
-
-  void _handleAyahCompleted() {
-    final s = _currentSurah;
-    if (s == null) return;
-    final mode = QuranAudioService.repeatModeNotifier.value;
-
-    if (mode == QuranRepeatMode.ayahLoop) {
-      unawaited(_playCurrent());
-      return;
-    }
-    if (mode == QuranRepeatMode.ayah3x && _repeatCounter < 2) {
-      _repeatCounter++;
-      unawaited(_playCurrent());
-      return;
-    }
-    _repeatCounter = 0;
-
-    if (_ayahNum < s.ayahs.length) {
-      setState(() => _ayahNum++);
-      unawaited(_playCurrent());
-    } else {
-      // Reached end of surah
-      if (QuranAudioService.sleepEndOfSurahNotifier.value) {
-        QuranAudioService.sleepEndOfSurahNotifier.value = false;
-        unawaited(QuranAudioService.stop());
-        return;
-      }
-      if (mode == QuranRepeatMode.surahLoop) {
-        setState(() => _ayahNum = 1);
-        unawaited(_playCurrent());
-      } else if (_surahNum < _surahs.length) {
-        setState(() {
-          _surahNum++;
-          _ayahNum = 1;
-        });
+    if ((pb.state == 'playing' || pb.state == 'loading') &&
+        (pb.surah != _surahNum || pb.ayah != _ayahNum) &&
+        pb.surah >= 1 &&
+        pb.surah <= _surahs.length) {
+      final changedSurah = pb.surah != _surahNum;
+      setState(() {
+        _surahNum = pb.surah;
+        _ayahNum = pb.ayah;
+      });
+      if (changedSurah) {
         unawaited(_refreshCacheStatus());
-        unawaited(_playCurrent());
       }
     }
+    // Global QuranAudioService now owns continuous Ayah-to-Ayah background auto-advance!
   }
 
   Future<void> _playCurrent() async {
@@ -218,7 +188,6 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
     } else if (isSame && pb.isPaused) {
       unawaited(QuranAudioService.resume());
     } else {
-      _repeatCounter = 0;
       unawaited(_playCurrent());
     }
   }
@@ -227,7 +196,6 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
     QalbeNativeBridge.playSound('click');
     final s = _currentSurah;
     if (s == null) return;
-    _repeatCounter = 0;
     if (_ayahNum < s.ayahs.length) {
       setState(() => _ayahNum++);
     } else if (_surahNum < _surahs.length) {
@@ -243,7 +211,6 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
   void _prevAyah() {
     QalbeNativeBridge.playSound('click');
     if (_surahs.isEmpty) return;
-    _repeatCounter = 0;
     if (_ayahNum > 1) {
       setState(() => _ayahNum--);
     } else if (_surahNum > 1) {
@@ -513,8 +480,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                               setState(() {
                                 _surahNum = s.number;
                                 _ayahNum = 1;
-                                _repeatCounter = 0;
-                              });
+                                                        });
                               unawaited(_refreshCacheStatus());
                               unawaited(_playCurrent());
                             },
@@ -1381,79 +1347,92 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                       // 5. Secondary Control Row (Speed | Repeat | Download | Sleep Timer | Stop)
                       const SizedBox(height: 18),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                         decoration: qalbeCardDecoration(isDark),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _controlChip(
-                              icon: Icons.speed_rounded,
-                              label: '${QuranAudioService.speed}x',
-                              color: QalbePalette.royalBlue,
-                              onTap: _cycleSpeed,
-                            ),
-                            ValueListenableBuilder<QuranRepeatMode>(
-                              valueListenable: QuranAudioService.repeatModeNotifier,
-                              builder: (_, mode, __) => _controlChip(
-                                icon: mode == QuranRepeatMode.ayahLoop
-                                    ? Icons.repeat_one_rounded
-                                    : Icons.repeat_rounded,
-                                label: _repeatLabel(mode),
-                                color: mode == QuranRepeatMode.normal
-                                    ? (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted)
-                                    : QalbePalette.emerald,
-                                onTap: _cycleRepeat,
+                            Expanded(
+                              child: _controlChip(
+                                icon: Icons.speed_rounded,
+                                label: '${QuranAudioService.speed}x',
+                                color: QalbePalette.royalBlue,
+                                onTap: _cycleSpeed,
                               ),
                             ),
-                            ValueListenableBuilder<SurahDownloadProgress?>(
-                              valueListenable: QuranAudioService.downloadNotifier,
-                              builder: (_, dl, __) {
-                                final downloadingThis = dl != null && dl.active && dl.surah == surah.number;
-                                final complete = _cacheStatus?.isComplete ?? false;
-                                return _controlChip(
-                                  icon: downloadingThis
-                                      ? Icons.downloading_rounded
-                                      : (complete ? Icons.offline_pin_rounded : Icons.download_rounded),
-                                  label: downloadingThis
-                                      ? '${dl.downloaded}/${dl.total}'
-                                      : (complete
-                                          ? QalbeLocaleService.t('offline_ready')
-                                          : QalbeLocaleService.t('download_surah')),
-                                  color: complete ? QalbePalette.emerald : QalbePalette.cyan,
-                                  onTap: () async {
-                                    QalbeNativeBridge.playSound('click');
-                                    if (downloadingThis) {
-                                      await QuranAudioService.cancelDownload();
-                                    } else if (complete) {
-                                      await QuranAudioService.deleteSurahAudio(
-                                        surah: surah.number,
-                                        totalAyahs: surah.ayahs.length,
-                                      );
-                                      await _refreshCacheStatus();
-                                    } else {
-                                      await QuranAudioService.downloadSurah(
-                                        surah: surah.number,
-                                        totalAyahs: surah.ayahs.length,
-                                      );
-                                    }
-                                  },
-                                );
-                              },
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: ValueListenableBuilder<QuranRepeatMode>(
+                                valueListenable: QuranAudioService.repeatModeNotifier,
+                                builder: (_, mode, __) => _controlChip(
+                                  icon: mode == QuranRepeatMode.ayahLoop
+                                      ? Icons.repeat_one_rounded
+                                      : Icons.repeat_rounded,
+                                  label: _repeatLabel(mode),
+                                  color: mode == QuranRepeatMode.normal
+                                      ? (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted)
+                                      : QalbePalette.emerald,
+                                  onTap: _cycleRepeat,
+                                ),
+                              ),
                             ),
-                            _controlChip(
-                              icon: Icons.bedtime_rounded,
-                              label: QalbeLocaleService.t('sleep_timer'),
-                              color: QalbePalette.violet,
-                              onTap: _showSleepTimerSheet,
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: ValueListenableBuilder<SurahDownloadProgress?>(
+                                valueListenable: QuranAudioService.downloadNotifier,
+                                builder: (_, dl, __) {
+                                  final downloadingThis = dl != null && dl.active && dl.surah == surah.number;
+                                  final complete = _cacheStatus?.isComplete ?? false;
+                                  return _controlChip(
+                                    icon: downloadingThis
+                                        ? Icons.downloading_rounded
+                                        : (complete ? Icons.offline_pin_rounded : Icons.download_rounded),
+                                    label: downloadingThis
+                                        ? '${dl.downloaded}/${dl.total}'
+                                        : (complete
+                                            ? QalbeLocaleService.t('offline_ready')
+                                            : QalbeLocaleService.t('download_surah')),
+                                    color: complete ? QalbePalette.emerald : QalbePalette.cyan,
+                                    onTap: () async {
+                                      QalbeNativeBridge.playSound('click');
+                                      if (downloadingThis) {
+                                        await QuranAudioService.cancelDownload();
+                                      } else if (complete) {
+                                        await QuranAudioService.deleteSurahAudio(
+                                          surah: surah.number,
+                                          totalAyahs: surah.ayahs.length,
+                                        );
+                                        await _refreshCacheStatus();
+                                      } else {
+                                        await QuranAudioService.downloadSurah(
+                                          surah: surah.number,
+                                          totalAyahs: surah.ayahs.length,
+                                        );
+                                      }
+                                    },
+                                  );
+                                },
+                              ),
                             ),
-                            _controlChip(
-                              icon: Icons.stop_circle_outlined,
-                              label: QalbeLocaleService.t('stop'),
-                              color: const Color(0xFFE11D48),
-                              onTap: () {
-                                QalbeNativeBridge.playSound('click');
-                                unawaited(QuranAudioService.stop());
-                              },
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: _controlChip(
+                                icon: Icons.bedtime_rounded,
+                                label: QalbeLocaleService.t('sleep_timer'),
+                                color: QalbePalette.violet,
+                                onTap: _showSleepTimerSheet,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: _controlChip(
+                                icon: Icons.stop_circle_outlined,
+                                label: QalbeLocaleService.t('stop'),
+                                color: const Color(0xFFE11D48),
+                                onTap: () {
+                                  QalbeNativeBridge.playSound('click');
+                                  unawaited(QuranAudioService.stop());
+                                },
+                              ),
                             ),
                           ],
                         ),
@@ -1475,21 +1454,28 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withValues(alpha: 0.24)),
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 3),
+            Icon(icon, color: color, size: 20),
+            const SizedBox(height: 4),
             SizedBox(
-              width: 58,
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: qalbeBnStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color),
+              height: 15,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: qalbeBnStyle(fontSize: 10.2, fontWeight: FontWeight.w800, color: color),
+                ),
               ),
             ),
           ],
@@ -1498,7 +1484,6 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
     );
   }
 }
-
 
 /// Subtle animated audio-wave indicator synchronized with active Quran recitation.
 class _AudioWaveBars extends StatefulWidget {

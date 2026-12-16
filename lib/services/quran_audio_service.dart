@@ -191,6 +191,26 @@ class QuranAudioService {
   static StreamSubscription<dynamic>? _sub;
   static double _speed = 1.0;
   static double _volume = 1.0;
+  static String? _activeSurahTitle;
+  static int _activeSurahForTitle = 1;
+  static String? _lastCompletedKey;
+  static int _ayah3xCounter = 0;
+
+  /// Exact Ayah counts for all 114 Surahs (1-indexed via totalAyahsForSurah)
+  static const List<int> kSurahAyahCounts = <int>[
+    7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128,
+    111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73,
+    54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60,
+    49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52,
+    44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19,
+    26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3,
+    6, 3, 5, 4, 5, 6,
+  ];
+
+  static int totalAyahsForSurah(int surah) {
+    if (surah < 1 || surah > kSurahAyahCounts.length) return 7;
+    return kSurahAyahCounts[surah - 1];
+  }
 
   static double get speed => _speed;
   static double get volume => _volume;
@@ -215,7 +235,7 @@ class QuranAudioService {
       if (raw is! Map) return;
       final type = raw['type']?.toString();
       if (type == 'playback') {
-        playbackNotifier.value = QuranAudioPlaybackState(
+        final nextPb = QuranAudioPlaybackState(
           state: raw['state']?.toString() ?? 'idle',
           surah: (raw['surah'] as num?)?.toInt() ?? 1,
           ayah: (raw['ayah'] as num?)?.toInt() ?? 1,
@@ -225,6 +245,16 @@ class QuranAudioService {
           isOffline: raw['isOffline'] == true,
           errorCode: raw['errorCode']?.toString(),
         );
+        playbackNotifier.value = nextPb;
+        if (nextPb.state == 'playing' || nextPb.state == 'loading') {
+          _lastCompletedKey = null;
+        } else if (nextPb.state == 'completed') {
+          final doneKey = '${nextPb.surah}:${nextPb.ayah}:${nextPb.reciterId}';
+          if (_lastCompletedKey != doneKey) {
+            _lastCompletedKey = doneKey;
+            unawaited(_handleGlobalAyahCompleted(nextPb));
+          }
+        }
       } else if (type == 'download') {
         final done = raw['done'] == true;
         final err = raw['errorCode']?.toString();
@@ -242,7 +272,13 @@ class QuranAudioService {
       } else if (type == 'remote_command') {
         final cmd = raw['command']?.toString() ?? '';
         if (cmd.isNotEmpty) {
-          _remoteCmdController.add(cmd);
+          if (_remoteCmdController.hasListener) {
+            _remoteCmdController.add(cmd);
+          } else if (cmd == 'next') {
+            unawaited(playNextAyah());
+          } else if (cmd == 'prev') {
+            unawaited(playPreviousAyah());
+          }
         }
       }
     }, onError: (_) {});
@@ -265,15 +301,30 @@ class QuranAudioService {
     required int surah,
     required int ayah,
     String? surahTitle,
+    bool resetRepeatCounter = false,
   }) async {
     await init();
+    if (resetRepeatCounter) {
+      _ayah3xCounter = 0;
+    }
+    _lastCompletedKey = null;
+    if (surahTitle != null && surahTitle.isNotEmpty) {
+      _activeSurahTitle = surahTitle;
+      _activeSurahForTitle = surah;
+    } else if (_activeSurahForTitle != surah) {
+      _activeSurahTitle = null;
+      _activeSurahForTitle = surah;
+    }
+    final resolvedTitle = (_activeSurahForTitle == surah && _activeSurahTitle != null)
+        ? _activeSurahTitle!
+        : '${QalbeLocaleService.t('surah_label')} $surah';
     try {
       final reciter = currentReciter;
       final ok = await _method.invokeMethod<bool>('quranPlayAyah', {
         'reciterId': reciter.id,
         'surah': surah,
         'ayah': ayah,
-        'surahTitle': surahTitle ?? '${QalbeLocaleService.t('surah_label')} $surah',
+        'surahTitle': resolvedTitle,
         'reciterTitle': reciter.displayName,
         'speed': _speed,
         'volume': _volume,
@@ -281,6 +332,66 @@ class QuranAudioService {
       return ok ?? false;
     } catch (_) {
       return false;
+    }
+  }
+
+  static Future<void> _handleGlobalAyahCompleted(QuranAudioPlaybackState pb) async {
+    final total = totalAyahsForSurah(pb.surah);
+    final mode = repeatModeNotifier.value;
+
+    if (mode == QuranRepeatMode.ayahLoop) {
+      await playAyah(surah: pb.surah, ayah: pb.ayah);
+      return;
+    }
+    if (mode == QuranRepeatMode.ayah3x && _ayah3xCounter < 2) {
+      _ayah3xCounter++;
+      await playAyah(surah: pb.surah, ayah: pb.ayah);
+      return;
+    }
+    _ayah3xCounter = 0;
+
+    if (pb.ayah < total) {
+      await playAyah(surah: pb.surah, ayah: pb.ayah + 1);
+      return;
+    }
+
+    // Reached final Ayah of Surah
+    if (sleepEndOfSurahNotifier.value) {
+      sleepEndOfSurahNotifier.value = false;
+      await stop();
+      return;
+    }
+    if (mode == QuranRepeatMode.surahLoop) {
+      await playAyah(surah: pb.surah, ayah: 1);
+      return;
+    }
+    if (pb.surah < 114) {
+      _activeSurahTitle = null;
+      await playAyah(surah: pb.surah + 1, ayah: 1);
+    }
+  }
+
+  static Future<void> playNextAyah() async {
+    final pb = playbackNotifier.value;
+    _ayah3xCounter = 0;
+    final total = totalAyahsForSurah(pb.surah);
+    if (pb.ayah < total) {
+      await playAyah(surah: pb.surah, ayah: pb.ayah + 1);
+    } else if (pb.surah < 114) {
+      _activeSurahTitle = null;
+      await playAyah(surah: pb.surah + 1, ayah: 1);
+    }
+  }
+
+  static Future<void> playPreviousAyah() async {
+    final pb = playbackNotifier.value;
+    _ayah3xCounter = 0;
+    if (pb.ayah > 1) {
+      await playAyah(surah: pb.surah, ayah: pb.ayah - 1);
+    } else if (pb.surah > 1) {
+      final prevSurah = pb.surah - 1;
+      _activeSurahTitle = null;
+      await playAyah(surah: prevSurah, ayah: totalAyahsForSurah(prevSurah));
     }
   }
 

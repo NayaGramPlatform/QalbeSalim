@@ -1036,10 +1036,53 @@ public final class QalbeNativeEngine implements SensorEventListener {
         }
     }
 
+    public boolean openExternalUrl(String url) {
+        if (url == null || url.trim().isEmpty()) return false;
+        String clean = url.trim();
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(clean));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(i);
+            return true;
+        } catch (Throwable firstErr) {
+            // Fallback for market:// links when Play Store app isn't installed
+            if (clean.startsWith("market://details?id=")) {
+                try {
+                    String pkg = clean.substring("market://details?id=".length());
+                    Intent web = new Intent(Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/apps/details?id=" + pkg));
+                    web.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    activity.startActivity(web);
+                    return true;
+                } catch (Throwable ignored) {
+                }
+            }
+            return false;
+        }
+    }
+
+    public boolean sharePlainText(String text, String subject) {
+        if (text == null || text.trim().isEmpty()) return false;
+        try {
+            Intent sendIntent = new Intent(Intent.ACTION_SEND);
+            sendIntent.setType("text/plain");
+            if (subject != null && !subject.trim().isEmpty()) {
+                sendIntent.putExtra(Intent.EXTRA_SUBJECT, subject.trim());
+            }
+            sendIntent.putExtra(Intent.EXTRA_TEXT, text);
+            Intent chooser = Intent.createChooser(sendIntent, subject != null ? subject : "Share");
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            activity.startActivity(chooser);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public Map<String, Object> getEngineInfo() {
         Map<String, Object> info = new HashMap<>();
         info.put("engine", "QalbeNativeEngine-Java");
-        info.put("version", "3.4.23 QS");
+        info.put("version", "3.4.24 QS");
         info.put("sdkInt", Build.VERSION.SDK_INT);
         info.put("hasCompassSensor", rotationSensor != null
                 || geomagneticRotationSensor != null

@@ -20,17 +20,68 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   Timer? _timer;
   int _tab = 0; // 0 = Ramadan Sehri/Iftar, 1 = Hijri Calendar & Sacred Days
 
+  // Each entry: (hijriMonth, hijriDay, hijriLabelBn, hijriLabelEn, titleBn, titleEn, descBn, descEn)
   static const _sacredDays = [
-    ('১০ মুহাররম', 'পবিত্র আশুরা', 'নফল রোজা (৯-১০ বা ১০-১১ মুহাররম) ও তওবা-ইস্তেগফার'),
-    ('১২ রবিউল আউয়াল', 'সীরাতুন নবী ﷺ স্মরণ', 'দরূদ শরীফ পাঠ ও রাসূলুল্লাহ ﷺ-এর জীবনাদর্শ অধ্যয়ন'),
-    ('২৭ রজব', 'ইসরা ও মেরাজ স্মরণ', 'পাঁচ ওয়াক্ত নামাজের গুরুত্ব ও কৃতজ্ঞতা'),
-    ('১৫ শাবান', 'শবে বরাত (নিসফে শাবান)', 'তওবা, দুআ, ক্ষমা প্রার্থনা ও হিংসা-বিদ্বেষ ত্যাগ'),
-    ('১ রমজান', 'পবিত্র মাহে রমজান শুরু', 'ফরজ সিয়াম, তারাবিহ, কুরআন তিলাওয়াত ও দান-সদকা'),
-    ('২১–২৯ রমজান (বেজোড় রাত)', 'লাইলাতুল কদর অন্বেষণ', 'এক হাজার মাসের চেয়েও উত্তম রাত (সূরা কদর ৯৭:৩)'),
-    ('১ শাওয়াল', 'ঈদুল ফিতর ও ফিতরা', 'সদকাতুল ফিতর আদায় ও শাওয়ালের ৬ নফল রোজা'),
-    ('৯ জিলহজ', 'আরাফার দিন', 'নফল রোজায় বিগত ও আগামী ১ বছরের গুনাহ মাফ (সহীহ মুসলিম)'),
-    ('১০ জিলহজ', 'ঈদুল আযহা ও কুরবানি', 'তাকবীরে তাশরীক ও আল্লাহর সন্তুষ্টির জন্য কুরবানি'),
+    (1, 1, '১ মুহাররম', '1 Muharram', 'ইসলামিক নববর্ষ (হিজরি নববর্ষ)', 'Islamic New Year (Hijri)', 'নতুন হিজরি বছরের শুরু, আত্মসমালোচনা ও কল্যাণের দোয়া', 'Start of the new Hijri year, reflection, and supplication for barakah'),
+    (1, 10, '১০ মুহাররম', '10 Muharram', 'পবিত্র আশুরা', 'Day of Ashura', 'নফল রোজা (৯-১০ বা ১০-১১ মুহাররম) ও তওবা-ইস্তেগফার', 'Voluntary fasting (9–10 or 10–11 Muharram) & sincere repentance'),
+    (3, 12, '১২ রবিউল আউয়াল', '12 Rabi al-Awwal', 'সীরাতুন নবী ﷺ স্মরণ', 'Seerah of Prophet Muhammad ﷺ', 'দরূদ শরীফ পাঠ ও রাসূলুল্লাহ ﷺ-এর জীবনাদর্শ অধ্যয়ন', 'Sending Salawat & studying the authentic life of Prophet Muhammad ﷺ'),
+    (7, 27, '২৭ রজব', '27 Rajab', 'ইসরা ও মেরাজ স্মরণ', 'Al-Isra wal-Mi‘raj', 'পাঁচ ওয়াক্ত নামাজের গুরুত্ব ও মহান আল্লাহর প্রতি কৃতজ্ঞতা', 'Reflecting on the gift of the five daily prayers & gratitude'),
+    (8, 15, '১৫ শাবান', '15 Sha‘ban', 'নিসফে শাবান (শবে বরাত)', 'Mid-Sha‘ban (Laylat al-Bara‘ah)', 'তওবা, দুআ, ক্ষমা প্রার্থনা ও হিংসা-বিদ্বেষ ত্যাগ', 'Repentance, seeking forgiveness, and purifying the heart of malice'),
+    (9, 1, '১ রমজান', '1 Ramadan', 'পবিত্র মাহে রমজান শুরু', 'Start of Holy Ramadan', 'ফরজ সিয়াম, তারাবিহ, কুরআন তিলাওয়াত ও দান-সদকা', 'Obligatory fasting, Taraweeh, Quran recitation & charity'),
+    (9, 27, '২১–২৯ রমজান (বেজোড় রাত)', '21–29 Ramadan (Odd Nights)', 'লাইলাতুল কদর অন্বেষণ', 'Laylat al-Qadr (Night of Decree)', 'এক হাজার মাসের চেয়েও উত্তম রাত (সূরা কদর ৯৭:৩)', 'Better than a thousand months (Surah Al-Qadr 97:3)'),
+    (10, 1, '১ শাওয়াল', '1 Shawwal', 'পবিত্র ঈদুল ফিতর ও ফিতরা', 'Eid al-Fitr', 'সদকাতুল ফিতর আদায়, ঈদের নামাজ ও শাওয়ালের ৬ নফল রোজা', 'Zakat al-Fitr, Eid prayer, joy & 6 voluntary fasts of Shawwal'),
+    (12, 9, '৯ জিলহজ', '9 Dhul-Hijjah', 'পবিত্র আরাফার দিন', 'Day of Arafah', 'নফল রোজায় বিগত ও আগামী ১ বছরের গুনাহ মাফ (সহীহ মুসলিম)', 'Fasting expiates sins of the previous & coming year (Sahih Muslim)'),
+    (12, 10, '১০ জিলহজ', '10 Dhul-Hijjah', 'পবিত্র ঈদুল আযহা ও কুরবানি', 'Eid al-Adha', 'তাকবীরে তাশরীক, ঈদের নামাজ ও আল্লাহর সন্তুষ্টির জন্য কুরবানি', 'Takbeer Tashreeq, Eid prayer & Qurbani for the pleasure of Allah'),
   ];
+
+  /// Astronomical/Tabular Islamic-to-Gregorian conversion (returns upcoming occurrence on/after today)
+  DateTime _nextGregorianForHijri(int hMonth, int hDay, DateTime ref) {
+    DateTime hijriToGregorian(int hy, int hm, int hd) {
+      final jd = ((11 * hy + 3) ~/ 30) +
+          354 * hy +
+          30 * hm -
+          ((hm - 1) ~/ 2) +
+          hd +
+          1948440 -
+          385;
+      int l = jd + 68569;
+      final n = (4 * l) ~/ 146097;
+      l = l - ((146097 * n + 3) ~/ 4);
+      final i = (4000 * (l + 1)) ~/ 1461001;
+      l = l - ((1461 * i) ~/ 4) + 31;
+      final j = (80 * l) ~/ 2447;
+      final day = l - ((2447 * j) ~/ 80);
+      l = j ~/ 11;
+      final month = j + 2 - 12 * l;
+      final year = 100 * (n - 49) + i + l;
+      return DateTime(year, month, day);
+    }
+
+    // Estimate current Hijri year from ref Gregorian year
+    final approxHy = ((ref.year - 622) * 33 ~/ 32) + 1;
+    final todayOnly = DateTime(ref.year, ref.month, ref.day);
+    for (int hy = approxHy - 1; hy <= approxHy + 2; hy++) {
+      final candidate = hijriToGregorian(hy, hMonth, hDay);
+      if (!candidate.isBefore(todayOnly.subtract(const Duration(days: 2)))) {
+        return candidate;
+      }
+    }
+    return hijriToGregorian(approxHy, hMonth, hDay);
+  }
+
+  String _formatGregorianBadge(DateTime dt) {
+    const monBn = [
+      'জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে',
+    ];
+    const monEn = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    final isBn = QalbeLocaleService.isBengali;
+    final mon = isBn ? monBn[dt.month - 1] : monEn[dt.month - 1];
+    return '${toBnDigits(dt.day)} $mon ${toBnDigits(dt.year)}';
+  }
 
   @override
   void initState() {
@@ -234,44 +285,96 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
           else
             Column(
               children: _sacredDays.map((d) {
+                final isBn = QalbeLocaleService.isBengali;
+                final gregDate = _nextGregorianForHijri(d.$1, d.$2, today);
+                final gregLabel = _formatGregorianBadge(gregDate);
+                final daysLeft = gregDate.difference(DateTime(today.year, today.month, today.day)).inDays;
                 return Container(
-                  margin: const EdgeInsets.only(bottom: 10),
+                  margin: const EdgeInsets.only(bottom: 11),
                   padding: const EdgeInsets.all(14),
                   decoration: qalbeCardDecoration(isDark),
-                  child: Row(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: QalbePalette.violet.withValues(alpha: isDark ? 0.24 : 0.12),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          d.$1,
-                          style: qalbeBnStyle(
-                            color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(d.$2, style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w800)),
-                            const SizedBox(height: 3),
-                            Text(
-                              d.$3,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: QalbePalette.violet.withValues(alpha: isDark ? 0.24 : 0.12),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.25)),
+                            ),
+                            child: Text(
+                              isBn ? d.$3 : d.$4,
                               style: qalbeBnStyle(
-                                fontSize: 12.5,
-                                height: 1.45,
-                                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                fontSize: 11.4,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
-                          ],
+                          ),
+                          const SizedBox(width: 8),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.10),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.25)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.event_rounded,
+                                  size: 12.5,
+                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  gregLabel,
+                                  style: qalbeBnStyle(
+                                    color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                    fontSize: 11.4,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Spacer(),
+                          if (daysLeft >= 0)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: QalbePalette.emerald.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                daysLeft == 0
+                                    ? (isBn ? 'আজ' : 'Today')
+                                    : (isBn ? '${toBnDigits(daysLeft)} দিন বাকি' : '${daysLeft}d left'),
+                                style: qalbeBnStyle(
+                                  color: QalbePalette.emerald,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 9),
+                      Text(
+                        isBn ? d.$5 : d.$6,
+                        style: qalbeBnStyle(fontSize: 14.8, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        isBn ? d.$7 : d.$8,
+                        style: qalbeBnStyle(
+                          fontSize: 12.5,
+                          height: 1.48,
+                          color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                         ),
                       ),
                     ],

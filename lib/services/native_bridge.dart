@@ -274,6 +274,27 @@ class QalbeNativeBridge {
     }
   }
 
+  static Future<bool> openExternalUrl(String url) async {
+    try {
+      final res = await _channel.invokeMethod<bool>('openExternalUrl', {'url': url});
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> sharePlainText(String text, {String subject = 'Qalbe Salim'}) async {
+    try {
+      final res = await _channel.invokeMethod<bool>('sharePlainText', {
+        'text': text,
+        'subject': subject,
+      });
+      return res ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   static Future<bool> syncHomeWidget({
     required String brand,
     required String subtitle,

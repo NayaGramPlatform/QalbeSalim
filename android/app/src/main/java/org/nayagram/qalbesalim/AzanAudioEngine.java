@@ -42,7 +42,7 @@ import java.util.concurrent.Executors;
 public final class AzanAudioEngine {
 
     private static final String USER_AGENT =
-            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36 QalbeSalim/3.4.23";
+            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36 QalbeSalim/3.4.24";
     private static final String GLOBAL_SAFE_MIRROR = "https://cdn.aladhan.com/audio/adhans/a1.mp3";
     public static final String RAW_PREFIX = "raw://";
 
