@@ -1183,7 +1183,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                   QalbeNativeBridge.playSound('click');
                   QalbeNativeBridge.sharePlainText(
                     '✨ ${n.displayName} (${n.arabic})\n${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}\n${n.displayNote}\n— Qalbe Salim',
-                    n.displayName,
+                    subject: n.displayName,
                   );
                 },
                 borderRadius: BorderRadius.circular(12),

@@ -178,7 +178,6 @@ class _HomeScreenState extends State<HomeScreen> {
       valueListenable: GlobalPrayerService.notifier,
       builder: (_, __, ___) {
         final localToday = GlobalPrayerService.cityNow(today);
-        final activeCity = GlobalPrayerService.currentCity;
         final fullSchedule = computeFullDaySchedule(localToday);
         return ValueListenableBuilder<String>(
       valueListenable: QalbeLocaleService.langNotifier,

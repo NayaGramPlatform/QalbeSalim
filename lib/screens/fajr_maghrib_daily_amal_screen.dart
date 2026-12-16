@@ -619,12 +619,12 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
         _buildHeroBanner(
-          imagePath: 'assets/images/daily_sunnah_routine_hero.jpg',
-          accent: QalbePalette.emerald,
+          imageAsset: 'assets/images/daily_sunnah_routine_hero.jpg',
           badge: QalbeLocaleService.t('daily_sunnah_badge'),
           title: QalbeLocaleService.t('daily_sunnah_hero_title'),
           subtitle: QalbeLocaleService.t('daily_sunnah_hero_sub'),
-          trailingStat: '${toBnDigits(doneCount)}/${toBnDigits(total)}',
+          progressLabel: '${QalbeLocaleService.t('daily_sunnah_progress_label')}: ${toBnDigits(doneCount)}/${toBnDigits(total)}',
+          progress: total == 0 ? 0.0 : doneCount / total,
         ),
         const SizedBox(height: 12),
 
@@ -955,7 +955,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          step.displayTimeSlot,
+                          step.displayTime,
                           style: qalbeBnStyle(
                             fontSize: 10.8,
                             fontWeight: FontWeight.w800,
@@ -968,6 +968,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
                           style: qalbeBnStyle(
                             fontSize: 13.8,
                             fontWeight: FontWeight.w800,
+                          ).copyWith(
                             decoration: done ? TextDecoration.lineThrough : null,
                           ),
                         ),

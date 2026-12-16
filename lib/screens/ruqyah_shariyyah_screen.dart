@@ -205,10 +205,7 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
   void _copy(BuildContext context, _RuqyahEntry item) {
     QalbeNativeBridge.playSound('click');
     Clipboard.setData(ClipboardData(
-      text: '${item.arabic}
-
-${QalbeLocaleService.isBengali ? item.meaningBn : item.meaningEn}
-(${item.ref})',
+      text: '${item.arabic}\n\n${QalbeLocaleService.isBengali ? item.meaningBn : item.meaningEn}\n(${item.ref})',
     ));
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(

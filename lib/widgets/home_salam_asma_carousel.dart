@@ -337,7 +337,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                 Icon(
                                   Icons.calendar_today_rounded,
                                   size: 12.5,
-                                  color: isDark ? QalbePalette.brightEmerald : QalbePalette.emerald,
+                                  color: isDark ? QalbePalette.emerald : QalbePalette.emerald,
                                 ),
                                 const SizedBox(width: 5),
                                 Expanded(

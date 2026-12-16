@@ -236,8 +236,7 @@ class AboutQalbeSalimScreen extends StatelessWidget {
                         onPressed: () {
                           QalbeNativeBridge.playSound('click');
                           unawaited(QalbeNativeBridge.sharePlainText(
-                            'Qalbe Salim — Offline Quran, Prayer Times, Adhan, Noorani Qaida & Islamic Guide:
-$kPlayStoreWeb',
+                            'Qalbe Salim — Offline Quran, Prayer Times, Adhan, Noorani Qaida & Islamic Guide:\n$kPlayStoreWeb',
                             subject: 'Qalbe Salim Islamic App',
                           ));
                         },

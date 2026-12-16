@@ -45,7 +45,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 14),
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         decoration: BoxDecoration(
-          color: isDark ? QalbePalette.darkSurface : Colors.white,
+          color: isDark ? QalbePalette.darkBg : Colors.white,
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: accent.withValues(alpha: 0.35), width: 1.4),
         ),
@@ -625,7 +625,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
               decoration: BoxDecoration(
-                color: isDark ? QalbePalette.darkSurface : Colors.white,
+                color: isDark ? QalbePalette.darkBg : Colors.white,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Text(
@@ -684,7 +684,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                       decoration: BoxDecoration(
-                        color: isDark ? QalbePalette.darkSurface : Colors.white,
+                        color: isDark ? QalbePalette.darkBg : Colors.white,
                         borderRadius: BorderRadius.circular(9),
                       ),
                       child: Text(
@@ -935,7 +935,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                 style: qalbeBnStyle(
                   fontSize: 13.6,
                   fontWeight: FontWeight.w800,
-                  color: isDark ? QalbePalette.brightEmerald : QalbePalette.emerald,
+                  color: isDark ? QalbePalette.emerald : QalbePalette.emerald,
                 ),
               ),
             ),

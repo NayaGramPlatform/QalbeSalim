@@ -496,14 +496,8 @@ const List<QaidaLessonCard> kTajweedPracticeLessons = [
     badgeBn: 'নূন সাকিন ও তানভীন (৪ নিয়ম)', badgeEn: 'Noon Sakin & Tanween (4 Rules)',
     titleBn: 'ইযহার · ইদগাম · ইকলাব · ইখফা', titleEn: 'Izhar · Idgham · Iqlab · Ikhfa',
     arabicSample: 'مِنْ خَوْفٍ | مَنْ يَعْمَلْ | مِنْ بَعْدِ | أَنْتُمْ',
-    descBn: '১) ইযহার (ء ه ع ح غ خ): গুন্নাহ ছাড়া স্পষ্ট পড়া।
-২) ইদগাম (ي ر م ل و ن): মিলিয়ে পড়া (ر ل-এ গুন্নাহ ছাড়া)।
-৩) ইকলাব (ب): নূনকে মীমে বদলে গুন্নাহ।
-৪) ইখফা (বাকি ১৫ হরফ): নাকের বাঁশিতে লুকিয়ে গুন্নাহ।',
-    descEn: '1) Izhar (6 throat letters): crystal clear.
-2) Idgham (ي ر م ل و ن): merge smoothly.
-3) Iqlab (ب): convert to nasal Meem.
-4) Ikhfa (15 letters): conceal with 2-count Ghunnah.',
+    descBn: '১) ইযহার (ء ه ع ح غ خ): গুন্নাহ ছাড়া স্পষ্ট পড়া।\n২) ইদগাম (ي ر م ل و ن): মিলিয়ে পড়া (ر ل-এ গুন্নাহ ছাড়া)।\n৩) ইকলাব (ب): নূনকে মীমে বদলে গুন্নাহ।\n৪) ইখফা (বাকি ১৫ হরফ): নাকের বাঁশিতে লুকিয়ে গুন্নাহ।',
+    descEn: '1) Izhar (6 throat letters): crystal clear.\n2) Idgham (ي ر م ل و ن): merge smoothly.\n3) Iqlab (ب): convert to nasal Meem.\n4) Ikhfa (15 letters): conceal with 2-count Ghunnah.',
     practiceRow: 'مِنْ رَّبِّهِمْ · سَمِيعٌ بَصِيرٌ · كُنْتُمْ',
   ),
   QaidaLessonCard(
@@ -518,16 +512,8 @@ const List<QaidaLessonCard> kTajweedPracticeLessons = [
     badgeBn: 'ওয়াকফ (থামার চিহ্নসমূহ)', badgeEn: 'Waqf (Quranic Pause Signs)',
     titleBn: 'আয়াতের মাঝে থামার নিয়ম ও চিহ্ন', titleEn: 'Essential Quranic Stopping Symbols',
     arabicSample: 'م (অবশ্যই থামুন) · ط (থামা উত্তম) · ج (থামা/চলা উভয়) · لا (থামবেন না)',
-    descBn: '• م (মীম): এখানে থামা জরুরি, নতুবা অর্থ বদলে যেতে পারে।
-• ط / قلى: এখানে থামা উত্তম।
-• ج: থামা ও মিলিয়ে পড়া উভয়ই জায়েয।
-• صلى: মিলিয়ে পড়া উত্তম।
-• لا: এখানে থামা উচিত নয়; থামলে আগের শব্দ থেকে পুনরায় মিলিয়ে পড়ুন।',
-    descEn: '• م: Mandatory stop.
-• ط / قلى: Preferred stop.
-• ج: Permissible stop or continue.
-• صلى: Continuing is preferred.
-• لا: Do not stop here.',
+    descBn: '• م (মীম): এখানে থামা জরুরি, নতুবা অর্থ বদলে যেতে পারে।\n• ط / قلى: এখানে থামা উত্তম।\n• ج: থামা ও মিলিয়ে পড়া উভয়ই জায়েয।\n• صلى: মিলিয়ে পড়া উত্তম।\n• لا: এখানে থামা উচিত নয়; থামলে আগের শব্দ থেকে পুনরায় মিলিয়ে পড়ুন।',
+    descEn: '• م: Mandatory stop.\n• ط / قلى: Preferred stop.\n• ج: Permissible stop or continue.\n• صلى: Continuing is preferred.\n• لا: Do not stop here.',
     practiceRow: 'ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ',
   ),
 ];
