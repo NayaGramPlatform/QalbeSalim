@@ -48,7 +48,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
       if (mounted) _clockNotifier.value = DateTime.now();
     });
 
-    // Smooth 1-second phase controller: 3s Salam -> 5s (5 Names of Allah) -> repeat
+    // Calm readable cadence: 3s Salam -> 6s (3 curated Names of Allah, 2s each) -> repeat across 15 curated names
     _carouselTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       setState(() {
@@ -60,13 +60,13 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             _asmaStepInBatch = 0;
           }
         } else {
-          if (_tickInPhase >= 5) {
+          if (_tickInPhase >= 6) {
             _showingSalam = true;
             _tickInPhase = 0;
-            _asmaBatchIndex = (_asmaBatchIndex + 1) % 19;
+            _asmaBatchIndex = (_asmaBatchIndex + 1) % 5; // 5 batches x 3 names = 15 curated names
             _asmaStepInBatch = 0;
           } else {
-            _asmaStepInBatch = _tickInPhase.clamp(0, 4);
+            _asmaStepInBatch = (_tickInPhase ~/ 2).clamp(0, 2);
           }
         }
       });
@@ -81,11 +81,24 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     super.dispose();
   }
 
-  List<AllahName> get _currentFiveNames {
-    final start = (_asmaBatchIndex * 5) % kAsmaulHusna.length;
+  // 15 Most Beloved & Frequently Reflected Names of Allah (clear, memorable & easy to understand)
+  static const List<int> _curated15Numbers = [1, 2, 3, 4, 5, 14, 17, 18, 19, 30, 46, 47, 48, 52, 68];
+
+  List<AllahName> get _curated15Names {
+    final list = <AllahName>[];
+    for (final numId in _curated15Numbers) {
+      final idx = (numId - 1).clamp(0, kAsmaulHusna.length - 1);
+      list.add(kAsmaulHusna[idx]);
+    }
+    return list;
+  }
+
+  List<AllahName> get _currentBatchNames {
+    final curated = _curated15Names;
+    final start = (_asmaBatchIndex * 3) % curated.length;
     return List<AllahName>.generate(
-      5,
-      (i) => kAsmaulHusna[(start + i) % kAsmaulHusna.length],
+      3,
+      (i) => curated[(start + i) % curated.length],
     );
   }
 
@@ -122,8 +135,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final fiveNames = _currentFiveNames;
-    final activeAllahName = fiveNames[_asmaStepInBatch.clamp(0, 4)];
+    final batchNames = _currentBatchNames;
+    final activeAllahName = batchNames[_asmaStepInBatch.clamp(0, 2)];
     final activeCity = GlobalPrayerService.currentCity;
 
     return Column(
@@ -210,7 +223,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                           : _buildAsmaSlide(
                               key: ValueKey('asma_${_asmaBatchIndex}_$_asmaStepInBatch'),
                               activeName: activeAllahName,
-                              fiveNames: fiveNames,
+                              batchNames: batchNames,
                             ),
                     ),
                   ),
@@ -497,7 +510,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
   Widget _buildAsmaSlide({
     required Key key,
     required AllahName activeName,
-    required List<AllahName> fiveNames,
+    required List<AllahName> batchNames,
   }) {
     return Column(
       key: key,
@@ -515,7 +528,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
               ),
               child: Text(
-                '✦ ${QalbeLocaleService.t('asmaul_carousel_label')} (${toBnDigits(activeName.number)}/${toBnDigits(99)})',
+                '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${toBnDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${toBnDigits(15)})',
                 style: qalbeBnStyle(
                   color: const Color(0xFFFDE68A),
                   fontSize: 10.5,
@@ -572,35 +585,44 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
           ],
         ),
         const SizedBox(height: 8),
-        // 5 Names Progress Strip (shows all 5 names of this batch, highlighting the active one!)
+        // 3 Interactive Curated Name Pills (big, readable, tappable!)
         Row(
-          children: List.generate(fiveNames.length, (i) {
-            final item = fiveNames[i];
+          children: List.generate(batchNames.length, (i) {
+            final item = batchNames[i];
             final active = i == _asmaStepInBatch;
             return Expanded(
-              child: Container(
-                margin: EdgeInsets.only(right: i < 4 ? 4 : 0),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-                decoration: BoxDecoration(
-                  color: active
-                      ? const Color(0xFFFDE68A).withValues(alpha: 0.28)
-                      : Colors.white.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _asmaStepInBatch = i;
+                    _tickInPhase = i * 2;
+                  });
+                },
+                child: Container(
+                  margin: EdgeInsets.only(right: i < batchNames.length - 1 ? 6 : 0),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  decoration: BoxDecoration(
                     color: active
-                        ? const Color(0xFFFDE68A)
-                        : Colors.white.withValues(alpha: 0.18),
+                        ? const Color(0xFFFDE68A).withValues(alpha: 0.30)
+                        : Colors.white.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: active
+                          ? const Color(0xFFFDE68A)
+                          : Colors.white.withValues(alpha: 0.22),
+                      width: active ? 1.3 : 1.0,
+                    ),
                   ),
-                ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    item.arabic,
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                      color: active ? const Color(0xFFFEF08A) : Colors.white70,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${item.arabic} · ${item.displayName}',
+                      maxLines: 1,
+                      style: qalbeBnStyle(
+                        fontSize: 11.2,
+                        fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+                        color: active ? const Color(0xFFFEF08A) : Colors.white.withValues(alpha: 0.85),
+                      ),
                     ),
                   ),
                 ),

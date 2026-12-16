@@ -22,7 +22,8 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
   String _periodFilter = 'morning'; // 'morning' (Post-Fajr first!), 'evening' (Post-Maghrib), 'all'
   final Map<String, int> _zikrCounts = {};
   final Set<String> _completedDaily = {};
-  int _dailySubTab = 0; // 0: Today's Sunnah Checklist (30), 1: Key Duas, 2: Virtues
+  int _dailySubTab = 0; // 0: Today's Sunnah Checklist (85), 1: Key Duas, 2: Virtues
+  int _sunnahRange = 0; // 0: All (85), 1: 1-30, 2: 31-60, 3: 61-85
   final Set<String> _expandedDailyIds = {'day_01_wake'};
 
   String get _todayKey {
@@ -608,6 +609,13 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
     );
   }
 
+  List<DailySunnahStep> _filteredDailySunnahSteps() {
+    if (_sunnahRange == 1) return kDailySunnahRoutine.take(30).toList();
+    if (_sunnahRange == 2) return kDailySunnahRoutine.skip(30).take(30).toList();
+    if (_sunnahRange == 3) return kDailySunnahRoutine.skip(60).toList();
+    return kDailySunnahRoutine;
+  }
+
   Widget _buildDailyRoutineTab(bool isDark) {
     final total = kDailySunnahRoutine.length;
     final doneCount = _completedDaily.length;
@@ -725,8 +733,56 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
               ],
             ),
           ),
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final item in <MapEntry<int, String>>[
+                  MapEntry(0, isBn ? 'সব (${toBnDigits(total)})' : 'All ($total)'),
+                  MapEntry(1, isBn ? '১–৩০ · মূল রুটিন' : '1–30 · Core Routine'),
+                  MapEntry(2, isBn ? '৩১–৬০ · ইবাদত ও আদব' : '31–60 · Worship & Adab'),
+                  MapEntry(3, isBn ? '৬১–৮৫ · সামাজিক ও রাত' : '61–85 · Social & Night'),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: InkWell(
+                      onTap: () {
+                        QalbeNativeBridge.playSound('click');
+                        setState(() => _sunnahRange = item.key);
+                      },
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: _sunnahRange == item.key
+                              ? QalbePalette.emerald
+                              : (isDark ? const Color(0xFF13223D) : Colors.white),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: _sunnahRange == item.key
+                                ? QalbePalette.emerald
+                                : QalbePalette.emerald.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Text(
+                          item.value,
+                          style: qalbeBnStyle(
+                            fontSize: 11.6,
+                            fontWeight: FontWeight.w800,
+                            color: _sunnahRange == item.key
+                                ? Colors.white
+                                : (isDark ? const Color(0xFFD1FAE5) : const Color(0xFF065F46)),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           const SizedBox(height: 12),
-          for (final step in kDailySunnahRoutine) _buildDailyStepCard(step, isDark),
+          for (final step in _filteredDailySunnahSteps()) _buildDailyStepCard(step, isDark),
         ] else if (_dailySubTab == 1) ...[
           for (final step in kDailySunnahRoutine.where((s) => s.arabic.isNotEmpty))
             Container(

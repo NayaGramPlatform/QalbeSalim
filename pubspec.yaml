@@ -38,4 +38,5 @@ flutter:
     - assets/data/quran_114.json.gz
     - assets/data/quran_wbw.json.gz
     - assets/data/baby_names_560.json.gz
+    - assets/data/hadiths_360.json.gz
     - assets/i18n/translations.json

@@ -4,6 +4,7 @@ import '../data/asmaul_husna.dart';
 import '../data/offline_library.dart';
 import '../data/surah_library.dart';
 import '../services/quran_114_service.dart';
+import '../services/hadith_library_loader.dart';
 import 'quran_audio_player_screen.dart';
 
 import '../services/bookmark_service.dart';
@@ -27,6 +28,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   int _tab = 0; // 0=114 & 18 Surahs, 1=Articles & Science/Tech, 2=Hadith, 3=99 Names, 4=Akhirah
   int _quranSubMode = 0; // 0=All 114 Surahs (first!), 1=18 Salah Surahs
   int _articleSubMode = 0; // 0=Science, Logic & Tech (12), 1=Curated Tafsir Ayats (41)
+  String _hadithCategory = 'all';
   String _search = '';
   double _arabicSize = 23;
   List<QuranSurahEntry> _all114 = const [];
@@ -37,6 +39,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   void initState() {
     super.initState();
     _load114();
+    HadithLibraryLoader.ensureLoaded();
   }
 
   Future<void> _load114() async {
@@ -155,7 +158,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
             children: [
               _tabBtn(isDark, 0, QalbeLocaleService.tr('১১৪ সূরা', '114 Surahs'), Icons.menu_book_rounded),
               _tabBtn(isDark, 1, QalbeLocaleService.tr('আর্টিকেল ও বিজ্ঞান', 'Articles & Science'), Icons.science_rounded),
-              _tabBtn(isDark, 2, '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(kSahihHadiths.length)})', Icons.auto_stories_rounded),
+              ValueListenableBuilder<List<SahihHadith>>(
+                valueListenable: HadithLibraryLoader.hadithsNotifier,
+                builder: (_, hadiths, __) => _tabBtn(
+                  isDark,
+                  2,
+                  '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(hadiths.length)})',
+                  Icons.auto_stories_rounded,
+                ),
+              ),
               _tabBtn(isDark, 3, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
               _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও জানাজা', 'Hereafter & Janazah'), Icons.hourglass_bottom_rounded),
             ],
@@ -675,37 +686,116 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildHadithList(bool isDark, String q) {
-    final items = q.isEmpty
-        ? kSahihHadiths
-        : kSahihHadiths
-            .where((h) =>
-                h.titleBn.toLowerCase().contains(q) ||
-                h.textBn.toLowerCase().contains(q) ||
-                h.source.toLowerCase().contains(q))
-            .toList();
-    if (items.isEmpty) {
-      return QalbeEmptyState(
-        icon: Icons.search_off_rounded,
-        title: QalbeLocaleService.tr('কোনো হাদিস পাওয়া যায়নি', 'No Hadith found'),
-        subtitle: QalbeLocaleService.tr('অন্য শব্দ দিয়ে খুঁজে দেখুন।', 'Try searching with another keyword.'),
-      );
-    }
-    return ListView.builder(
-      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
-      itemCount: items.length,
-      itemBuilder: (_, i) {
-        final h = items[i];
-        return _readingCard(
-          isDark: isDark,
-          bookmarkId: 'hadith_${h.id}',
-          bookmarkType: 'hadith',
-          header: '${QalbeLocaleService.tr('সূত্র', 'Source')}: ${h.source}',
-          badgeColor: QalbePalette.emerald,
-          title: h.titleBn,
-          arabic: h.arabic,
-          body: h.textBn,
-          copyText: '${h.titleBn}\n${h.arabic}\n${h.textBn}\n— ${h.source}',
+    return ValueListenableBuilder<List<SahihHadith>>(
+      valueListenable: HadithLibraryLoader.hadithsNotifier,
+      builder: (_, allHadiths, __) {
+        final categories = <MapEntry<String, String>>[
+          MapEntry('all', QalbeLocaleService.tr('সব', 'All')),
+          MapEntry('iman', QalbeLocaleService.tr('ঈমান', 'Iman')),
+          MapEntry('salah', QalbeLocaleService.tr('নামাজ', 'Salah')),
+          MapEntry('quran', QalbeLocaleService.tr('কুরআন ও জিকির', 'Quran & Dhikr')),
+          MapEntry('character', QalbeLocaleService.tr('চরিত্র', 'Character')),
+          MapEntry('family', QalbeLocaleService.tr('পরিবার', 'Family')),
+          MapEntry('charity', QalbeLocaleService.tr('দান ও রিজিক', 'Charity')),
+          MapEntry('dua', QalbeLocaleService.tr('দোয়া ও তাওবা', 'Dua & Tawbah')),
+          MapEntry('knowledge', QalbeLocaleService.tr('ইলম', 'Knowledge')),
+          MapEntry('fasting', QalbeLocaleService.tr('রোজা ও জুমা', 'Fasting & Jumuah')),
+          MapEntry('akhirah', QalbeLocaleService.tr('আখিরাত', 'Hereafter')),
+        ];
+
+        final catFiltered = _hadithCategory == 'all'
+            ? allHadiths
+            : allHadiths.where((h) => h.resolvedCategory == _hadithCategory).toList();
+
+        final items = q.isEmpty
+            ? catFiltered
+            : catFiltered
+                .where((h) =>
+                    h.titleBn.toLowerCase().contains(q) ||
+                    h.titleEn.toLowerCase().contains(q) ||
+                    h.textBn.toLowerCase().contains(q) ||
+                    h.textEn.toLowerCase().contains(q) ||
+                    h.arabic.contains(_search.trim()) ||
+                    h.source.toLowerCase().contains(q))
+                .toList();
+
+        return Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Row(
+                children: categories.map((entry) {
+                  final key = entry.key;
+                  final active = _hadithCategory == key;
+                  final count = key == 'all'
+                      ? allHadiths.length
+                      : allHadiths.where((h) => h.resolvedCategory == key).length;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: InkWell(
+                      onTap: () {
+                        QalbeNativeBridge.playSound('click');
+                        setState(() => _hadithCategory = key);
+                      },
+                      borderRadius: BorderRadius.circular(18),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? QalbePalette.emerald
+                              : (isDark ? const Color(0xFF13223D) : Colors.white),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: active
+                                ? QalbePalette.emerald
+                                : QalbePalette.emerald.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Text(
+                          '${entry.value} (${toBnDigits(count)})',
+                          style: qalbeBnStyle(
+                            fontSize: 11.8,
+                            fontWeight: FontWeight.w800,
+                            color: active
+                                ? Colors.white
+                                : (isDark ? const Color(0xFFD1FAE5) : const Color(0xFF065F46)),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+            Expanded(
+              child: items.isEmpty
+                  ? QalbeEmptyState(
+                      icon: Icons.search_off_rounded,
+                      title: QalbeLocaleService.tr('কোনো হাদিস পাওয়া যায়নি', 'No Hadith found'),
+                      subtitle: QalbeLocaleService.tr('অন্য শব্দ বা ক্যাটাগরি বেছে নিন।', 'Try another keyword or category.'),
+                    )
+                  : ListView.builder(
+                      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+                      padding: const EdgeInsets.fromLTRB(18, 6, 18, 36),
+                      itemCount: items.length,
+                      itemBuilder: (_, i) {
+                        final h = items[i];
+                        return _readingCard(
+                          isDark: isDark,
+                          bookmarkId: 'hadith_${h.id}',
+                          bookmarkType: 'hadith',
+                          header: '#${toBnDigits(i + 1)} · ${QalbeLocaleService.tr('সূত্র', 'Source')}: ${h.source}',
+                          badgeColor: QalbePalette.emerald,
+                          title: h.displayTitle,
+                          arabic: h.arabic,
+                          body: h.displayText,
+                          copyText: '${h.displayTitle}\n${h.arabic}\n${h.displayText}\n— ${h.source}',
+                        );
+                      },
+                    ),
+            ),
+          ],
         );
       },
     );

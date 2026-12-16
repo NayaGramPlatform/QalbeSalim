@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/offline_library.dart';
+import '../services/hadith_library_loader.dart';
 import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
@@ -77,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    HadithLibraryLoader.ensureLoaded();
     _load();
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) _clockNotifier.value = DateTime.now();
@@ -170,7 +172,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final today = DateTime.now();
     final daySeed = today.year * 366 + today.month * 31 + today.day;
     final dailyAyat = kQuranAyats[daySeed % kQuranAyats.length];
-    final dailyHadith = kSahihHadiths[daySeed % kSahihHadiths.length];
+    final allHadiths = HadithLibraryLoader.allHadiths;
+    final dailyHadith = allHadiths[daySeed % allHadiths.length];
     final dailyDua = kEssentialDuas[daySeed % kEssentialDuas.length];
     final completedNamaz = _namaz.values.where((v) => v).length;
 

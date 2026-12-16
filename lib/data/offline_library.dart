@@ -29,10 +29,44 @@ class QuranMiracle {
 class SahihHadith {
   final int id;
   final String titleBn;
+  final String titleEn;
   final String arabic;
   final String textBn;
+  final String textEn;
   final String source;
-  const SahihHadith({required this.id, required this.titleBn, required this.arabic, required this.textBn, required this.source});
+  final String category;
+
+  const SahihHadith({
+    required this.id,
+    required this.titleBn,
+    this.titleEn = '',
+    required this.arabic,
+    required this.textBn,
+    this.textEn = '',
+    required this.source,
+    this.category = 'general',
+  });
+
+  String get displayTitle =>
+      (!QalbeLocaleService.isBengali && titleEn.isNotEmpty) ? titleEn : titleBn;
+
+  String get displayText =>
+      (!QalbeLocaleService.isBengali && textEn.isNotEmpty) ? textEn : textBn;
+
+  String get resolvedCategory {
+    if (category != 'general' && category.isNotEmpty) return category;
+    final t = '$titleBn $textBn'.toLowerCase();
+    if (t.contains('নামাজ') || t.contains('সালাত') || t.contains('অজু') || t.contains('মসজিদ') || t.contains('সিজদা')) return 'salah';
+    if (t.contains('কোরআন') || t.contains('কুরআন') || t.contains('জিকির') || t.contains('সুবহানাল্লাহ') || t.contains('তাসবিহ')) return 'quran';
+    if (t.contains('রোজা') || t.contains('সিয়াম') || t.contains('রমজান') || t.contains('জুমা')) return 'fasting';
+    if (t.contains('দান') || t.contains('সদকা') || t.contains('যাকাত') || t.contains('রিজিক') || t.contains('হালাল')) return 'charity';
+    if (t.contains('মা') || t.contains('বাবা') || t.contains('পিতা') || t.contains('স্ত্রী') || t.contains('সন্তান') || t.contains('পরিবার') || t.contains('প্রতিবেশী') || t.contains('আত্মীয়')) return 'family';
+    if (t.contains('দোয়া') || t.contains('তাওবা') || t.contains('ইস্তেগফার') || t.contains('ক্ষমা') || t.contains('দরুদ')) return 'dua';
+    if (t.contains('জ্ঞান') || t.contains('ইলম') || t.contains('আলেম') || t.contains('শিক্ষা')) return 'knowledge';
+    if (t.contains('জান্নাত') || t.contains('জাহান্নাম') || t.contains('কিয়ামত') || t.contains('কবর') || t.contains('মৃত্যু') || t.contains('আখিরাত')) return 'akhirah';
+    if (t.contains('ঈমান') || t.contains('নিয়ত') || t.contains('তাওয়াক্কুল') || t.contains('ইসলাম') || t.contains('আল্লাহর ভালোবাসা')) return 'iman';
+    return 'character';
+  }
 }
 
 class GraveReminder {
