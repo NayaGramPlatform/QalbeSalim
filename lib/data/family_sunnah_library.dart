@@ -43,6 +43,9 @@ class IslamicBabyName {
     if (nb.contains('সাহাবি') || nb.contains('সাহাবী') || nb.contains('খলিফা') || nb.contains('উম্মুল মুমিনীন') || ne.contains('companion') || ne.contains('caliph')) {
       return 'sahabi';
     }
+    if (nb.contains('অলি') || nb.contains('বুযুর্গ') || nb.contains('তাবেঈ') || nb.contains('ইমাম') || nb.contains('মুহাদ্দিস') || nb.contains('ফকিহ') || ne.contains('saint') || ne.contains('imam') || ne.contains('scholar') || ne.contains('tabi')) {
+      return 'awliya';
+    }
     if (nb.contains('কোরআন') || nb.contains('কুরআন') || nb.contains('জান্নাত') || ne.contains('quran') || ne.contains('paradise')) {
       return 'quranic';
     }

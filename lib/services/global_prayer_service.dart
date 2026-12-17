@@ -278,6 +278,24 @@ class GlobalPrayerService {
 
   static int offsetMinutesFor(String key) => prayerOffsets[key] ?? 0;
 
+  static bool get isSouthAsiaCity {
+    final c = currentCity.countryBn;
+    return c == 'বাংলাদেশ' ||
+        c == 'ভারত' ||
+        c == 'পাকিস্তান' ||
+        c == 'শ্রীলঙ্কা' ||
+        c == 'নেপাল' ||
+        currentCity.id.startsWith('bd_') ||
+        currentCity.id.startsWith('in_') ||
+        currentCity.id.startsWith('pk_');
+  }
+
+  /// Regional moon-sighting offset for Ramadan countdown (Middle East Feb 8 -> Bangladesh/South Asia Feb 9)
+  static int get regionalRamadanDayShift {
+    if (hijriDayOffset != 0) return hijriDayOffset;
+    return isSouthAsiaCity ? 1 : 0;
+  }
+
   static double get effectiveTzHours => currentCity.utcOffsetHours + ((dstEnabled && currentCity.supportsDst) ? 1.0 : 0.0);
 
   static PrayerMethodSpec get methodSpec => kPrayerMethodSpecs[method]!;

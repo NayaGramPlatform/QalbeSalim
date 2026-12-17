@@ -334,8 +334,8 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
     ),
     _HubFeature(
       category: 'calc',
-      titleBn: 'পারিবারিক সুন্নাহ ও ৮৫০+ শিশুর নাম',
-      titleEn: 'Family Sunnah & 850+ Names',
+      titleBn: 'পারিবারিক সুন্নাহ ও ১২০০+ শিশুর নাম',
+      titleEn: 'Family Sunnah & 1200+ Names',
       subBn: 'অর্থসহ নাম, দাম্পত্য সুন্নাহ ও লালন-পালন',
       subEn: 'Baby names, marriage & parenting',
       icon: Icons.family_restroom_rounded,

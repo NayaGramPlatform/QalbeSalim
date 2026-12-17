@@ -108,18 +108,22 @@ String toBnDigits(Object value) {
   return QalbeLocaleService.formatDigits(value);
 }
 
+/// Exact 24-hour chronological serial (00:00 AM -> 23:59 PM):
+/// 00:00-01:29 মধ্যরাত -> 01:30-03:59 শেষ রাত (তাহাজ্জুদ) -> 04:00-05:59 ভোর
+/// -> 06:00-09:59 সকাল -> 10:00-11:59 বেলা -> 12:00-15:29 দুপুর
+/// -> 15:30-17:09 বিকাল -> 17:10-18:29 সন্ধ্যা -> 18:30-22:29 রাত -> 22:30-23:59 গভীর রাত
 String qalbeTimePeriodBn(int hour, [int minute = 0]) {
   final total = ((hour * 60 + minute) % 1440 + 1440) % 1440;
-  if (total < 90) return 'মধ্যরাত';                   // 00:00 - 01:29 AM
-  if (total < 240) return 'শেষ রাত';                  // 01:30 - 03:59 AM (তাহাজ্জুদ প্রহর)
-  if (total < 360) return 'ভোর';                      // 04:00 - 05:59 AM
-  if (total < 630) return 'সকাল';                     // 06:00 - 10:29 AM
-  if (total < 720) return 'বেলা';                     // 10:30 - 11:59 AM
-  if (total < 930) return 'দুপুর';                    // 12:00 - 15:29 PM
-  if (total < 1030) return 'বিকাল';                   // 15:30 - 17:09 PM
-  if (total < 1110) return 'সন্ধ্যা';                 // 17:10 - 18:29 PM
-  if (total < 1350) return 'রাত';                     // 18:30 - 22:29 PM
-  return 'গভীর রাত';                                  // 22:30 - 23:59 PM
+  if (total < 90) return 'মধ্যরাত';                   // 12:00 AM - 01:29 AM
+  if (total < 240) return 'শেষ রাত';                  // 01:30 AM - 03:59 AM
+  if (total < 360) return 'ভোর';                      // 04:00 AM - 05:59 AM
+  if (total < 600) return 'সকাল';                     // 06:00 AM - 09:59 AM
+  if (total < 720) return 'বেলা';                     // 10:00 AM - 11:59 AM
+  if (total < 930) return 'দুপুর';                    // 12:00 PM - 03:29 PM
+  if (total < 1030) return 'বিকাল';                   // 03:30 PM - 05:09 PM
+  if (total < 1110) return 'সন্ধ্যা';                 // 05:10 PM - 06:29 PM
+  if (total < 1350) return 'রাত';                     // 06:30 PM - 10:29 PM
+  return 'গভীর রাত';                                  // 10:30 PM - 11:59 PM
 }
 
 String qalbeTimePeriodDetailBn(int hour, [int minute = 0]) {
@@ -134,7 +138,7 @@ String qalbeTimePeriodLocalized(int hour, [int minute = 0]) {
   if (total < 90) return 'Midnight';
   if (total < 240) return 'Last Third · Tahajjud';
   if (total < 360) return 'Dawn';
-  if (total < 630) return 'Morning';
+  if (total < 600) return 'Morning';
   if (total < 720) return 'Forenoon';
   if (total < 930) return 'Midday';
   if (total < 1030) return 'Afternoon';
@@ -160,20 +164,7 @@ class PrayerWaqt {
 
   String get amPm => hour >= 12 ? 'PM' : 'AM';
 
-  String get periodBn {
-    if (key == 'maghrib') return 'সন্ধ্যা';
-    if (key == 'isha') return hour >= 22 || hour < 2 ? 'গভীর রাত' : 'রাত';
-    if (key == 'tahajjud') return 'শেষ রাত';
-    if (key == 'midnight') return 'মধ্যরাত';
-    if (key == 'ishraq') return 'সকাল';
-    if (key == 'fajr' || key == 'sehri') {
-      final total = hour * 60 + minute;
-      if (total < 90) return 'মধ্যরাত';
-      if (total < 240) return 'শেষ রাত';
-      return 'ভোর';
-    }
-    return qalbeTimePeriodBn(hour, minute);
-  }
+  String get periodBn => qalbeTimePeriodBn(hour, minute);
 
   String get formatted12hBn {
     final h12 = hour % 12 == 0 ? 12 : hour % 12;

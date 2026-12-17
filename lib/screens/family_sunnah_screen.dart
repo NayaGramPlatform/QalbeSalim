@@ -749,6 +749,8 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                   const SizedBox(width: 6),
                   _categoryChip('sahabi', QalbeLocaleService.t('baby_cat_sahabi'), isDark),
                   const SizedBox(width: 6),
+                  _categoryChip('awliya', QalbeLocaleService.tr('অলি ও ইমাম', 'Awliya & Imams'), isDark),
+                  const SizedBox(width: 6),
                   _categoryChip('allah_name', QalbeLocaleService.t('baby_cat_allah'), isDark),
                   const SizedBox(width: 6),
                   _categoryChip('quranic', QalbeLocaleService.t('baby_cat_quranic'), isDark),
@@ -1293,6 +1295,34 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
 
   Widget _buildBabyNameCard(IslamicBabyName n, bool isFav, bool isDark) {
     final accent = n.gender == 'boy' ? QalbePalette.skyBlue : QalbePalette.emerald;
+    final cat = n.resolvedCategory;
+    final String heritageLabel;
+    final Color heritageColor;
+    switch (cat) {
+      case 'prophet':
+        heritageLabel = QalbeLocaleService.tr('নবী/রাসূল', 'Prophet');
+        heritageColor = QalbePalette.royalBlue;
+        break;
+      case 'sahabi':
+        heritageLabel = QalbeLocaleService.tr('সাহাবী/সাহাবিয়া', 'Companion');
+        heritageColor = QalbePalette.emerald;
+        break;
+      case 'awliya':
+        heritageLabel = QalbeLocaleService.tr('অলি ও ইমাম', 'Awliya / Imam');
+        heritageColor = QalbePalette.violet;
+        break;
+      case 'allah_name':
+        heritageLabel = QalbeLocaleService.tr('আল্লাহর নামযুক্ত', 'Divine Attribute');
+        heritageColor = QalbePalette.cyan;
+        break;
+      case 'quranic':
+        heritageLabel = QalbeLocaleService.tr('কুরআনিক', 'Quranic');
+        heritageColor = QalbePalette.skyBlue;
+        break;
+      default:
+        heritageLabel = QalbeLocaleService.tr('হালাল আরবি', 'Halal Arabic');
+        heritageColor = isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted;
+    }
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
@@ -1350,7 +1380,24 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                       ),
                   ],
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 5),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: heritageColor.withValues(alpha: isDark ? 0.16 : 0.09),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: heritageColor.withValues(alpha: 0.32)),
+                  ),
+                  child: Text(
+                    heritageLabel,
+                    style: qalbeBnStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white.withValues(alpha: 0.9) : heritageColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
                 Text(
                   '${QalbeLocaleService.tr('অর্থ', 'Meaning')}: ${n.displayMeaning}',
                   style: qalbeBnStyle(

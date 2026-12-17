@@ -426,6 +426,27 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                         ),
                       ],
                     ),
+                    const SizedBox(height: 8),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF0A1A2B) : Colors.white.withValues(alpha: 0.78),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        QalbeLocaleService.tr(
+                          '২৪ ঘণ্টার সিরিয়াল: মধ্যরাত (১২-১:৩০ AM) ➔ শেষ রাত·তাহাজ্জুদ (১:৩০-৪ AM) ➔ ভোর (৪-৬ AM) ➔ সকাল (৬-১০ AM) ➔ বেলা (১০-১২ AM) ➔ দুপুর (১২-৩:৩০ PM) ➔ বিকাল (৩:৩০-৫:১০ PM) ➔ সন্ধ্যা (৫:১০-৬:৩০ PM) ➔ রাত (৬:৩০-১০:৩০ PM) ➔ গভীর রাত (১০:৩০-১২ PM)',
+                          '24h Order: Midnight ➔ Last Third/Tahajjud ➔ Dawn ➔ Morning ➔ Forenoon ➔ Midday ➔ Afternoon ➔ Evening ➔ Night ➔ Late Night',
+                        ),
+                        style: qalbeBnStyle(
+                          fontSize: 10.2,
+                          height: 1.4,
+                          fontWeight: FontWeight.w600,
+                          color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

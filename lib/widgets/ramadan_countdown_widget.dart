@@ -75,12 +75,24 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
       builder: (_, __, ___) => ValueListenableBuilder<DateTime>(
         valueListenable: _tick,
         builder: (_, now, __) {
-          final todayH = computeHijriParts(now);
+          final regionalOffset = GlobalPrayerService.hijriDayOffset != 0
+              ? GlobalPrayerService.hijriDayOffset
+              : (GlobalPrayerService.isSouthAsiaCity ? -1 : 0);
+          final todayH = computeHijriParts(now, dayOffset: regionalOffset);
           final inRamadan = todayH.month == 9;
-          final targetDate = inRamadan
-              ? _nextGregorianForHijriMonthDay(now, 10, 1) // Countdown to Eid al-Fitr
-              : _nextGregorianForHijriMonthDay(now, 9, 1); // Countdown to 1 Ramadan
-          final targetH = computeHijriParts(targetDate);
+          DateTime findTarget(int m, int d) {
+            final today = DateTime(now.year, now.month, now.day);
+            for (int i = 0; i <= 380; i++) {
+              final cand = today.add(Duration(days: i));
+              final h = computeHijriParts(cand, dayOffset: regionalOffset);
+              if (h.month == m && h.day == d) return cand;
+            }
+            return _nextGregorianForHijriMonthDay(now, m, d);
+          }
+          final targetDate = inRamadan ? findTarget(10, 1) : findTarget(9, 1);
+          final targetH = computeHijriParts(targetDate, dayOffset: regionalOffset);
+          final meTarget = _nextGregorianForHijriMonthDay(now, inRamadan ? 10 : 9, 1);
+          final bdTarget = meTarget.add(const Duration(days: 1));
           final diff = targetDate.isAfter(now) ? targetDate.difference(now) : Duration.zero;
 
           final days = diff.inDays;
@@ -160,16 +172,28 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                                 Text(
                                   inRamadan
                                       ? QalbeLocaleService.tr(
-                                          'ঈদুল ফিতর (${_formatDateLabel(targetDate, isBn)}) আসতে বাকি',
-                                          'Time remaining until Eid al-Fitr (${_formatDateLabel(targetDate, isBn)})',
+                                          'সম্ভাব্য ঈদ (${_formatDateLabel(targetDate, isBn)}) · চাঁদ দেখার ওপর নির্ভরশীল',
+                                          'Est. Eid (${_formatDateLabel(targetDate, isBn)}) · Subject to moon sighting',
                                         )
                                       : QalbeLocaleService.tr(
-                                          '১ রমজান ${toBnDigits(targetH.year)} · সম্ভাব্য ${_formatDateLabel(targetDate, isBn)}',
-                                          '1 Ramadan ${targetH.year} AH · Est. ${_formatDateLabel(targetDate, isBn)}',
+                                          '${GlobalPrayerService.currentCity.displayName}: সম্ভাব্য ${_formatDateLabel(targetDate, isBn)} (১ রমজান ${toBnDigits(targetH.year)})',
+                                          '${GlobalPrayerService.currentCity.displayName}: Est. ${_formatDateLabel(targetDate, isBn)} (1 Ramadan ${targetH.year})',
                                         ),
                                   style: qalbeBnStyle(
                                     color: const Color(0xFFCCFBF1),
-                                    fontSize: 11,
+                                    fontSize: 10.8,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  QalbeLocaleService.tr(
+                                    'মধ্যপ্রাচ্য: ${_formatDateLabel(meTarget, true)} · বাংলাদেশ: ${_formatDateLabel(bdTarget, true)} (চাঁদ দেখার ওপর নির্ভরশীল)',
+                                    'Middle East: ${_formatDateLabel(meTarget, false)} · Bangladesh: ${_formatDateLabel(bdTarget, false)} (Moon sighting)',
+                                  ),
+                                  style: qalbeBnStyle(
+                                    color: const Color(0xFFA5F3FC),
+                                    fontSize: 9.8,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
