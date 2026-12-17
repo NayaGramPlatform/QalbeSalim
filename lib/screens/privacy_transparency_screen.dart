@@ -68,9 +68,9 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
       titleEn: '3. Privacy Policy',
       titleBn: '৩. প্রাইভেসি পলিসি',
       bodyEn:
-          'Qalbe Salim is designed as a 100% local-first application. It requires no account signup, contains zero advertising SDKs, zero third-party analytics trackers, and does not sell, rent, or transmit your personal diary, bookmarks, prayer streaks, or PIN to any server.',
+          'Qalbe Salim is designed as a 100% local-first application covered by independent Policy Revision QS-PRV-2.0. It requires no account signup, contains zero advertising SDKs, zero third-party analytics trackers, and never transmits your personal diary, bookmarks, prayer streaks, or PIN to any server.',
       bodyBn:
-          'ক্বালবে সালীম ১০০% লোকাল-ফার্স্ট অ্যাপ হিসেবে তৈরি। এতে কোনো অ্যাকাউন্ট লগইন প্রয়োজন নেই, কোনো বিজ্ঞাপন SDK বা থার্ড-পার্টি ট্র্যাকার নেই। আপনার গোপন ডায়েরি, বুকমার্ক, নামাজের হিসাব বা পিন কখনোই কোনো সার্ভারে পাঠানো হয় না।',
+          'ক্বালবে সালীম ১০০% লোকাল-ফার্স্ট অ্যাপ, যা স্বতন্ত্র প্রাইভেসি পলিসি ভার্সন QS-PRV-2.0 দ্বারা সুরক্ষিত। এতে কোনো অ্যাকাউন্ট লগইন, বিজ্ঞাপন SDK বা ট্র্যাকার নেই। আপনার গোপন ডায়েরি, বুকমার্ক, নামাজের হিসাব বা পিন কখনোই কোনো সার্ভারে পাঠানো হয় না।',
     ),
     _TransparencyItem(
       number: 4,
@@ -79,9 +79,9 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
       titleEn: '4. Data Collection & Usage (Audited)',
       titleBn: '৪. ডেটা সংগ্রহ ও ব্যবহার (অডিটকৃত)',
       bodyEn:
-          '• Stored ONLY locally on your device (SharedPreferences & private app files): selected language, city/timezone choice, prayer checklist, tasbih counters, bookmarks, private diary notes, SHA-256 hashed optional PIN, and user-downloaded Quran/Azan MP3 files.\n• External network calls: ONLY when you explicitly stream or download Quran recitation audio (EveryAyah / Islamic Network) or Azan recordings (IslamCan / Aladhan CDN). No personal identifiers are attached.',
+          '• Stored ONLY locally on your device (SharedPreferences & private app files): selected language, world city/timezone coordinates (for offline 5-waqt, Sehri, Iftar & Tahajjud astronomy), prayer checklist, tasbih counters, bookmarks, private diary notes, SHA-256 hashed optional PIN, 3 local notification channel alerts, and user-downloaded Quran/Azan audio.\n• External network calls: ONLY when you explicitly stream or download Quran recitation audio (EveryAyah / Islamic Network) or Azan recordings (IslamCan / Aladhan CDN). No personal identifiers are attached.',
       bodyBn:
-          '• শুধুমাত্র আপনার ফোনের লোকাল স্টোরেজে সংরক্ষিত হয়: নির্বাচিত ভাষা, শহরের টাইমজোন, নামাজ ও তাসবিহ কাউন্টার, বুকমার্ক, গোপন ডায়েরি, SHA-256 হ্যাশকৃত অ্যাপ লক পিন এবং আপনার ডাউনলোড করা কোরআন/আযান অডিও।\n• ইন্টারনেট ব্যবহার: কেবল তখনই যখন আপনি নিজ ইচ্ছায় কোরআন তেলাওয়াত বা আযান অডিও স্ট্রিম/ডাউনলোড করেন। কোনো ব্যক্তিগত তথ্য পাঠানো হয় না।',
+          '• শুধুমাত্র আপনার ফোনের লোকাল স্টোরেজে সংরক্ষিত হয়: নির্বাচিত ভাষা, শহরের টাইমজোন (অফলাইন ৫ ওয়াক্ত, সাহরি, ইফতার ও তাহাজ্জুদ গণনার জন্য), নামাজ ও তাসবিহ কাউন্টার, বুকমার্ক, গোপন ডায়েরি, SHA-256 হ্যাশকৃত পিন, ৩ ধরনের লোকাল নোটিফিকেশন ও ডাউনলোড করা কোরআন/আযান অডিও।\n• ইন্টারনেট ব্যবহার: কেবল তখনই যখন আপনি নিজ ইচ্ছায় কোরআন তেলাওয়াত বা আযান অডিও স্ট্রিম/ডাউনলোড করেন। কোনো ব্যক্তিগত তথ্য পাঠানো হয় না।',
     ),
     _TransparencyItem(
       number: 5,
@@ -174,7 +174,7 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
     _TransparencyItem(
       number: 13,
       icon: Icons.gavel_rounded,
-      color: QalbePalette.gold,
+      color: QalbePalette.violet,
       titleEn: '13. Terms of Use',
       titleBn: '১৩. ব্যবহারের শর্তাবলি',
       bodyEn:
@@ -287,7 +287,7 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber})',
+                              'v${QalbeBuildManifest.appVersion} (Build ${QalbeBuildManifest.buildNumber}) · Policy QS-PRV-2.0',
                               style: qalbeBnStyle(
                                 color: const Color(0xFFBAE6FD),
                                 fontSize: 11.5,
@@ -379,6 +379,29 @@ class _PrivacyTransparencyScreenState extends State<PrivacyTransparencyScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  FilledButton.icon(
+                    onPressed: () {
+                      QalbeNativeBridge.playSound('click');
+                      QalbeNativeBridge.openExternalUrl(
+                        'https://nayagramplatform.github.io/PrivacyArticleCenter/qalbe-salim/',
+                      );
+                    },
+                    icon: const Icon(Icons.public_rounded, size: 18),
+                    label: Text(
+                      QalbeLocaleService.tr(
+                        'অনলাইন প্রাইভেসি পলিসি পেজ খুলুন (QS-PRV-2.0)',
+                        'Open Online Privacy Policy (QS-PRV-2.0)',
+                      ),
+                      style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                    ),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: QalbePalette.emerald,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
+                    ),
+                  ),
+                  const SizedBox(height: 9),
                   OutlinedButton.icon(
                     onPressed: _clearAudioCaches,
                     icon: const Icon(Icons.cleaning_services_rounded, size: 18),

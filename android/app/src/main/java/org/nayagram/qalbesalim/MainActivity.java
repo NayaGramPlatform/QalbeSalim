@@ -265,7 +265,8 @@ public class MainActivity extends FlutterFragmentActivity {
                                 String title = call.argument("title");
                                 String body = call.argument("body");
                                 String route = call.argument("route");
-                                result.success(nativeEngine.showLocalNotification(title, body, route));
+                                String channelId = call.argument("channelId");
+                                result.success(nativeEngine.showLocalNotification(title, body, route, channelId));
                                 break;
                             }
                             case "scheduleDailyReminder": {

@@ -461,7 +461,7 @@ class AzanManagerService {
             title: '${w.localizedName} • $prePrayerMinutes ${QalbeLocaleService.t('adhan_min_before')}',
             body: '${QalbeLocaleService.t('adhan_prepare_wudu')} • $cityName (${w.formatted12hBn})',
             route: 'prayer_${w.key}',
-            channelId: 'qalbe_salim_pre_prayer_v2',
+            channelId: 'qalbe_salim_pre_prayer_v3',
             mode: 'vibration',
           );
           scheduled++;

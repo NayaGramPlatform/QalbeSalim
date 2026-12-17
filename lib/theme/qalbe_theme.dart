@@ -109,13 +109,38 @@ String toBnDigits(Object value) {
 }
 
 String qalbeTimePeriodBn(int hour, [int minute = 0]) {
-  final total = hour * 60 + minute;
-  if (total >= 240 && total < 360) return 'ভোর';     // 04:00 - 05:59
-  if (total >= 360 && total < 720) return 'সকাল';    // 06:00 - 11:59
-  if (total >= 720 && total < 930) return 'দুপুর';    // 12:00 - 15:29
-  if (total >= 930 && total < 1030) return 'বিকাল';   // 15:30 - 17:09
-  if (total >= 1030 && total < 1110) return 'সন্ধ্যা'; // 17:10 - 18:29
-  return 'রাত';                                      // 18:30 - 03:59
+  final total = ((hour * 60 + minute) % 1440 + 1440) % 1440;
+  if (total < 90) return 'মধ্যরাত';                   // 00:00 - 01:29 AM
+  if (total < 240) return 'শেষ রাত';                  // 01:30 - 03:59 AM (তাহাজ্জুদ প্রহর)
+  if (total < 360) return 'ভোর';                      // 04:00 - 05:59 AM
+  if (total < 630) return 'সকাল';                     // 06:00 - 10:29 AM
+  if (total < 720) return 'বেলা';                     // 10:30 - 11:59 AM
+  if (total < 930) return 'দুপুর';                    // 12:00 - 15:29 PM
+  if (total < 1030) return 'বিকাল';                   // 15:30 - 17:09 PM
+  if (total < 1110) return 'সন্ধ্যা';                 // 17:10 - 18:29 PM
+  if (total < 1350) return 'রাত';                     // 18:30 - 22:29 PM
+  return 'গভীর রাত';                                  // 22:30 - 23:59 PM
+}
+
+String qalbeTimePeriodDetailBn(int hour, [int minute = 0]) {
+  final total = ((hour * 60 + minute) % 1440 + 1440) % 1440;
+  if (total >= 90 && total < 240) return 'শেষ রাত · তাহাজ্জুদ';
+  return qalbeTimePeriodBn(hour, minute);
+}
+
+String qalbeTimePeriodLocalized(int hour, [int minute = 0]) {
+  if (QalbeLocaleService.isBengali) return qalbeTimePeriodDetailBn(hour, minute);
+  final total = ((hour * 60 + minute) % 1440 + 1440) % 1440;
+  if (total < 90) return 'Midnight';
+  if (total < 240) return 'Last Third · Tahajjud';
+  if (total < 360) return 'Dawn';
+  if (total < 630) return 'Morning';
+  if (total < 720) return 'Forenoon';
+  if (total < 930) return 'Midday';
+  if (total < 1030) return 'Afternoon';
+  if (total < 1110) return 'Evening';
+  if (total < 1350) return 'Night';
+  return 'Late Night';
 }
 
 class PrayerWaqt {
@@ -137,8 +162,16 @@ class PrayerWaqt {
 
   String get periodBn {
     if (key == 'maghrib') return 'সন্ধ্যা';
-    if (key == 'isha') return 'রাত';
-    if (key == 'fajr' || key == 'sehri') return hour < 4 ? 'রাত' : 'ভোর';
+    if (key == 'isha') return hour >= 22 || hour < 2 ? 'গভীর রাত' : 'রাত';
+    if (key == 'tahajjud') return 'শেষ রাত';
+    if (key == 'midnight') return 'মধ্যরাত';
+    if (key == 'ishraq') return 'সকাল';
+    if (key == 'fajr' || key == 'sehri') {
+      final total = hour * 60 + minute;
+      if (total < 90) return 'মধ্যরাত';
+      if (total < 240) return 'শেষ রাত';
+      return 'ভোর';
+    }
     return qalbeTimePeriodBn(hour, minute);
   }
 
@@ -179,19 +212,25 @@ class SunDaySchedule {
   final PrayerWaqt sehriEnd;
   final PrayerWaqt fajr;
   final PrayerWaqt sunrise;
+  final PrayerWaqt ishraqStart;
   final PrayerWaqt dhuhr;
   final PrayerWaqt asr;
   final PrayerWaqt maghrib; // Iftar time
   final PrayerWaqt isha;
+  final PrayerWaqt islamicMidnight;
+  final PrayerWaqt tahajjudStart;
 
   const SunDaySchedule({
     required this.sehriEnd,
     required this.fajr,
     required this.sunrise,
+    required this.ishraqStart,
     required this.dhuhr,
     required this.asr,
     required this.maghrib,
     required this.isha,
+    required this.islamicMidnight,
+    required this.tahajjudStart,
   });
 
   List<PrayerWaqt> get fiveWaqts => [fajr, dhuhr, asr, maghrib, isha];
@@ -267,14 +306,23 @@ SunDaySchedule computeFullDaySchedule(
     );
   }
 
+  final double rawNightH = (fajrH + 24.0) - maghribH;
+  final double nightHours = (rawNightH > 2.0 && rawNightH < 20.0) ? rawNightH : 9.5;
+  final double midnightH = maghribH + (nightHours * 0.5);
+  final double tahajjudH = maghribH + (nightHours * (2.0 / 3.0));
+  final double ishraqH = sunriseH + (15.0 / 60.0);
+
   return SunDaySchedule(
     sehriEnd: toWaqt('sehri', 'সাহরি শেষ', sehriH),
     fajr: toWaqt('fajr', 'ফজর', fajrH),
     sunrise: toWaqt('sunrise', 'সূর্যোদয়', sunriseH),
+    ishraqStart: toWaqt('ishraq', 'ইশরাক / চাশত', ishraqH),
     dhuhr: toWaqt('dhuhr', 'যোহর', dhuhrH),
     asr: toWaqt('asr', 'আসর', asrH),
     maghrib: toWaqt('maghrib', 'মাগরিব', maghribH),
     isha: toWaqt('isha', 'এশা', ishaH),
+    islamicMidnight: toWaqt('midnight', 'শরয়ী মধ্যরাত', midnightH),
+    tahajjudStart: toWaqt('tahajjud', 'তাহাজ্জুদ শুরু', tahajjudH),
   );
 }
 

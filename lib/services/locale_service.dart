@@ -196,6 +196,12 @@ class QalbeLocaleService {
         return t('prayer_sahri');
       case 'iftar':
         return t('prayer_iftar');
+      case 'tahajjud':
+        return tr('তাহাজ্জুদ (শেষ প্রহর)', 'Tahajjud (Last Third)');
+      case 'midnight':
+        return tr('শরয়ী মধ্যরাত', 'Islamic Midnight');
+      case 'ishraq':
+        return tr('ইশরাক / দুহা', 'Ishraq / Duha');
       default:
         return key;
     }

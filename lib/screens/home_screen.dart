@@ -410,22 +410,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Row(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.16),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Text(
-                          '${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hPeriodBn} · ${QalbeLocaleService.t('sunrise')} ${full.sunrise.formatted12hPeriodBn}',
-                          style: qalbeBnStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Text(
+                            '${QalbeLocaleService.tr('তাহাজ্জুদ', 'Tahajjud')} ${full.tahajjudStart.formatted12hAmPm} · ${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hAmPm}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 10.8,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       InkWell(
                         onTap: () {
                           QalbeNativeBridge.playSound('click');

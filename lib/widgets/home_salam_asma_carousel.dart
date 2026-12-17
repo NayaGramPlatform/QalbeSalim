@@ -123,11 +123,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     final mm = toBnDigits(dt.minute.toString().padLeft(2, '0'));
     final ss = toBnDigits(dt.second.toString().padLeft(2, '0'));
     final amPm = dt.hour >= 12 ? 'PM' : 'AM';
-    if (QalbeLocaleService.isBengali) {
-      final periodBn = qalbeTimePeriodBn(dt.hour, dt.minute);
-      return '$periodBn $hh:$mm:$ss $amPm';
-    }
-    return '$hh:$mm:$ss $amPm';
+    final period = qalbeTimePeriodLocalized(dt.hour, dt.minute);
+    return '$period · $hh:$mm:$ss $amPm';
   }
 
   @override
@@ -312,7 +309,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                               const Icon(Icons.schedule_rounded, color: Colors.white, size: 15),
                               const SizedBox(width: 6),
                               ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 165),
+                                constraints: const BoxConstraints(maxWidth: 192),
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(

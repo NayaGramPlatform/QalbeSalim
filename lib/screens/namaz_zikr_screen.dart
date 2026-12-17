@@ -324,6 +324,111 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                     ),
                   ),
                 ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: isDark
+                        ? [const Color(0xFF102A43), const Color(0xFF1E1B4B)]
+                        : [const Color(0xFFE0F2FE), const Color(0xFFEDE9FE)],
+                  ),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: QalbePalette.violet.withValues(alpha: isDark ? 0.35 : 0.22),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.nights_stay_rounded, size: 16, color: QalbePalette.violet),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            QalbeLocaleService.tr(
+                              'তাহাজ্জুদ, ইশরাক ও রাতের শেষ প্রহর (${activeCity.displayName})',
+                              'Tahajjud, Ishraq & Night Third (${activeCity.displayName})',
+                            ),
+                            style: qalbeBnStyle(
+                              fontSize: 12.2,
+                              fontWeight: FontWeight.w800,
+                              color: isDark ? Colors.white : QalbePalette.violet,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF0B1F33) : Colors.white,
+                              borderRadius: BorderRadius.circular(11),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  QalbeLocaleService.tr('তাহাজ্জুদ (শেষ প্রহর)', 'Tahajjud (Last 1/3)'),
+                                  style: qalbeBnStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: QalbePalette.violet,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${fullSched.tahajjudStart.formatted12hPeriodBn} – ${fullSched.sehriEnd.formatted12hAmPm}',
+                                  style: qalbeBnStyle(
+                                    fontSize: 11.4,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: isDark ? const Color(0xFF0B1F33) : Colors.white,
+                              borderRadius: BorderRadius.circular(11),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  QalbeLocaleService.tr('ইশরাক · মধ্যরাত', 'Ishraq · Midnight'),
+                                  style: qalbeBnStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: QalbePalette.cyan,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${fullSched.ishraqStart.formatted12hAmPm} · ${fullSched.islamicMidnight.formatted12hAmPm}',
+                                  style: qalbeBnStyle(
+                                    fontSize: 11.4,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 10),
               Row(
                 children: [

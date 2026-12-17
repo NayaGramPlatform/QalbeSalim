@@ -43,7 +43,8 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
   String _fmtTime(int h, int m) {
     final suffix = h >= 12 ? 'PM' : 'AM';
     final h12 = (h % 12 == 0) ? 12 : h % 12;
-    return '${toBnDigits(h12.toString().padLeft(2, '0'))}:${toBnDigits(m.toString().padLeft(2, '0'))} $suffix';
+    final period = qalbeTimePeriodLocalized(h, m);
+    return '$period · ${toBnDigits(h12.toString().padLeft(2, '0'))}:${toBnDigits(m.toString().padLeft(2, '0'))} $suffix';
   }
 
   String _fmtDate(DateTime d) {
@@ -506,13 +507,13 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                           ),
                           Divider(height: 1, color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
                           SwitchListTile(
-                            secondary: const Icon(Icons.wb_twilight_rounded, color: QalbePalette.gold),
+                            secondary: const Icon(Icons.wb_twilight_rounded, color: QalbePalette.cyan),
                             title: Text(
                               '${QalbeLocaleService.t('rem_sehri_title')} & ${QalbeLocaleService.t('rem_iftar_title')}',
                               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5, color: ink),
                             ),
                             value: ReminderManagerService.ramadanEnabled,
-                            activeColor: QalbePalette.gold,
+                            activeColor: QalbePalette.cyan,
                             onChanged: (v) async {
                               await ReminderManagerService.setRamadanReminder(v);
                               await _refreshReliability();
@@ -730,21 +731,93 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                 icon: const Icon(Icons.notifications_outlined, size: 17),
                                 label: Text(QalbeLocaleService.t('adhan_open_notif_btn')),
                               ),
-                              FilledButton.icon(
-                                style: FilledButton.styleFrom(backgroundColor: QalbePalette.emerald),
-                                onPressed: () async {
-                                  await QalbeNativeBridge.showLocalNotification(
-                                    QalbeLocaleService.t('rem_center_title'),
-                                    QalbeLocaleService.t('rem_test_sent'),
-                                    route: 'reminder_detail',
-                                  );
-                                  if (!mounted) return;
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text(QalbeLocaleService.t('rem_test_sent'))),
-                                  );
-                                },
-                                icon: const Icon(Icons.send_rounded, size: 16),
-                                label: Text(QalbeLocaleService.t('rem_test_notif_btn')),
+                              const SizedBox(width: double.infinity, height: 4),
+                              SizedBox(
+                                width: double.infinity,
+                                child: Container(
+                                  padding: const EdgeInsets.all(11),
+                                  decoration: BoxDecoration(
+                                    color: isDark ? const Color(0xFF0E2236) : const Color(0xFFF0F9FF),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: QalbePalette.cyan.withValues(alpha: 0.25),
+                                    ),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        QalbeLocaleService.tr(
+                                          '৩ ধরনের নোটিফিকেশন সাউন্ড (শুনুন ও টেস্ট করুন)',
+                                          '3 Notification Chimes (Preview & Test)',
+                                        ),
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w800,
+                                          color: ink,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      Wrap(
+                                        spacing: 8,
+                                        runSpacing: 8,
+                                        children: [
+                                          FilledButton.icon(
+                                            style: FilledButton.styleFrom(
+                                              backgroundColor: QalbePalette.emerald,
+                                              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                                            ),
+                                            onPressed: () async {
+                                              await QalbeNativeBridge.playSound('notif_prayer');
+                                              await QalbeNativeBridge.showLocalNotification(
+                                                QalbeLocaleService.tr('নামাজের সময় অ্যালার্ট', 'Prayer Time Chime'),
+                                                QalbeLocaleService.tr('ওয়াক্তের নামাজের স্নিগ্ধ নোটিফিকেশন সাউন্ড।', 'Warm Mosque Chime for daily prayer alerts.'),
+                                                route: 'namaz_zikr',
+                                                channelId: 'qalbe_salim_namaz_v3',
+                                              );
+                                            },
+                                            icon: const Icon(Icons.mosque_rounded, size: 15),
+                                            label: Text(QalbeLocaleService.tr('১. নামাজ সাউন্ড', '1. Prayer Chime')),
+                                          ),
+                                          FilledButton.icon(
+                                            style: FilledButton.styleFrom(
+                                              backgroundColor: QalbePalette.cyan,
+                                              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                                            ),
+                                            onPressed: () async {
+                                              await QalbeNativeBridge.playSound('notif_pre_prayer');
+                                              await QalbeNativeBridge.showLocalNotification(
+                                                QalbeLocaleService.tr('পূর্ব-প্রস্তুতি রিমাইন্ডার', 'Pre-Prayer Wudu Alert'),
+                                                QalbeLocaleService.tr('ওযু ও জামাতের প্রস্তুতির শান্ত সুর।', 'Gentle droplet bell before prayer time.'),
+                                                route: 'namaz_zikr',
+                                                channelId: 'qalbe_salim_pre_prayer_v3',
+                                              );
+                                            },
+                                            icon: const Icon(Icons.water_drop_rounded, size: 15),
+                                            label: Text(QalbeLocaleService.tr('২. প্রস্তুতি সাউন্ড', '2. Pre-Prayer')),
+                                          ),
+                                          FilledButton.icon(
+                                            style: FilledButton.styleFrom(
+                                              backgroundColor: QalbePalette.violet,
+                                              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                                            ),
+                                            onPressed: () async {
+                                              await QalbeNativeBridge.playSound('notif_worship');
+                                              await QalbeNativeBridge.showLocalNotification(
+                                                QalbeLocaleService.tr('কোরআন, হাদিস ও জুমআ অ্যালার্ট', 'Daily Worship Chime'),
+                                                QalbeLocaleService.tr('দৈনিক তেলাওয়াত, যিকির ও জুমআর প্রশান্ত সুর।', 'Serene chime for Quran, Hadith & Jumuah.'),
+                                                route: 'reminder_detail',
+                                                channelId: 'qalbe_salim_worship_v3',
+                                              );
+                                            },
+                                            icon: const Icon(Icons.auto_awesome_rounded, size: 15),
+                                            label: Text(QalbeLocaleService.tr('৩. আমল ও জুমআ', '3. Worship')),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ),
@@ -861,7 +934,7 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = ok ? QalbePalette.emerald : QalbePalette.gold;
+    final c = ok ? QalbePalette.emerald : QalbePalette.violet;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(

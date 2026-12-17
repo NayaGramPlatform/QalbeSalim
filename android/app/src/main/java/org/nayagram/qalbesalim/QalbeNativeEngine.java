@@ -178,6 +178,15 @@ public final class QalbeNativeEngine implements SensorEventListener {
                         soundIds.put(key, sid);
                     }
                 }
+                try {
+                    int s1 = sp.load(activity, R.raw.qalbe_notif_prayer, 1);
+                    if (s1 > 0) soundIds.put("notif_prayer", s1);
+                    int s2 = sp.load(activity, R.raw.qalbe_notif_pre_prayer, 1);
+                    if (s2 > 0) soundIds.put("notif_pre_prayer", s2);
+                    int s3 = sp.load(activity, R.raw.qalbe_notif_worship, 1);
+                    if (s3 > 0) soundIds.put("notif_worship", s3);
+                } catch (Throwable ignored) {
+                }
                 soundPool = sp;
             } catch (Throwable ignored) {
             }
@@ -189,14 +198,18 @@ public final class QalbeNativeEngine implements SensorEventListener {
         if ("complete".equals(type) || "victory".equals(type) || "tasbih_complete".equals(type)) return "tasbih_complete";
         if ("qibla".equals(type)) return "qibla";
         if ("toggle".equals(type)) return "toggle";
+        if ("notif_prayer".equals(type) || "notif_pre_prayer".equals(type) || "notif_worship".equals(type)) {
+            return type;
+        }
         return "click";
     }
 
     public boolean playSound(String type) {
-        if (!soundEnabled) {
+        final String key = normalizeSoundKey(type == null ? "click" : type);
+        final boolean isNotifPreview = key.startsWith("notif_");
+        if (!soundEnabled && !isNotifPreview) {
             return false;
         }
-        final String key = normalizeSoundKey(type == null ? "click" : type);
         final float vol = Math.max(0.15f, Math.min(0.85f, soundVolume));
         try {
             SoundPool sp = soundPool;
@@ -744,6 +757,10 @@ public final class QalbeNativeEngine implements SensorEventListener {
     }
 
     public boolean showLocalNotification(String title, String body, String route) {
+        return showLocalNotification(title, body, route, null);
+    }
+
+    public boolean showLocalNotification(String title, String body, String route, String channelId) {
         try {
             ensureNotificationChannel();
             if (!requestNotificationPermissionIfNeeded()) {
@@ -751,6 +768,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
             }
             NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;
+            QalbeReminderReceiver.ensureChannels(activity, nm);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !nm.areNotificationsEnabled()) {
                 return false;
             }
@@ -783,9 +801,22 @@ public final class QalbeNativeEngine implements SensorEventListener {
             } catch (Throwable ignored) {
             }
 
-            NotificationCompat.Builder builder = new NotificationCompat.Builder(activity, NAMAZ_CHANNEL_ID)
+            String resolvedCh = NAMAZ_CHANNEL_ID;
+            int resolvedColor = 0xFF059669;
+            if (QalbeReminderReceiver.CHANNEL_PRE_PRAYER.equals(channelId)
+                    || "qalbe_salim_pre_prayer_v2".equals(channelId)
+                    || "pre_prayer".equals(channelId)) {
+                resolvedCh = QalbeReminderReceiver.CHANNEL_PRE_PRAYER;
+                resolvedColor = 0xFF0891B2;
+            } else if (QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP.equals(channelId)
+                    || "qalbe_salim_worship_v2".equals(channelId)
+                    || "worship".equals(channelId)) {
+                resolvedCh = QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP;
+                resolvedColor = 0xFF7C3AED;
+            }
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(activity, resolvedCh)
                     .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                    .setColor(0xFF0B63CE)
+                    .setColor(resolvedColor)
                     .setContentTitle(t)
                     .setContentText(b)
                     .setSubText(dateStamp)

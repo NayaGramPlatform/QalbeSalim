@@ -202,7 +202,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_quran_title'),
         body: QalbeLocaleService.t('rem_quran_body'),
         route: 'quran_daily',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
     } else {
@@ -229,7 +229,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_hadith_title'),
         body: QalbeLocaleService.t('rem_hadith_body'),
         route: 'hadith_daily',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
     } else {
@@ -256,7 +256,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_zikr_title'),
         body: QalbeLocaleService.t('rem_zikr_body'),
         route: 'tasbih_daily',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
     } else {
@@ -284,7 +284,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_jumuah_title'),
         body: QalbeLocaleService.t('rem_jumuah_body'),
         route: 'jumuah_weekly',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
         dayOfWeek: 6, // Calendar.FRIDAY
       );
@@ -311,7 +311,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_sehri_title'),
         body: '$city • ${sched.sehriEnd.formatted12hBn}',
         route: 'ramadan_sehri',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
       await QalbeNativeBridge.scheduleDailyReminder(
@@ -321,7 +321,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_iftar_title'),
         body: '$city • ${sched.maghrib.formatted12hBn}',
         route: 'ramadan_iftar',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
     } else {
@@ -346,7 +346,7 @@ class ReminderManagerService {
         title: QalbeLocaleService.t('rem_islamic_days_title'),
         body: '${QalbeLocaleService.t(nextDay.titleKey)} • ${nextDay.daysRemaining} ${QalbeLocaleService.t('rem_days_left')}',
         route: 'islamic_days',
-        channelId: 'qalbe_salim_worship_v2',
+        channelId: 'qalbe_salim_worship_v3',
         mode: 'vibration',
       );
     } else {
@@ -414,7 +414,7 @@ class ReminderManagerService {
       title: r.title,
       body: r.note.isNotEmpty ? r.note : QalbeLocaleService.t('rem_custom_default_body'),
       route: 'custom_reminder',
-      channelId: 'qalbe_salim_worship_v2',
+      channelId: 'qalbe_salim_worship_v3',
       mode: 'vibration',
       dayOfWeek: r.dayOfWeek,
     );

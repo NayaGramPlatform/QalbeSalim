@@ -111,7 +111,7 @@ class QalbeNativeBridge {
   }
 
   static Future<void> playSound([String type = 'click']) async {
-    if (!_soundEnabled) return;
+    if (!_soundEnabled && !type.startsWith('notif_')) return;
     try {
       final ok = await _channel.invokeMethod<bool>('playSound', {'type': type});
       if (ok != true) {
@@ -185,12 +185,14 @@ class QalbeNativeBridge {
     String title,
     String body, {
     String route = 'reminder_detail',
+    String? channelId,
   }) async {
     try {
       final res = await _channel.invokeMethod<bool>('showLocalNotification', {
         'title': title,
         'body': body,
         'route': route,
+        if (channelId != null) 'channelId': channelId,
       });
       return res ?? false;
     } catch (_) {

@@ -560,14 +560,23 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
             children: [
               AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
-                padding: EdgeInsets.symmetric(horizontal: active ? 13 : 8, vertical: 5),
+                padding: EdgeInsets.symmetric(horizontal: active ? 14 : 10, vertical: 5),
                 decoration: BoxDecoration(
                   gradient: active ? gradient : null,
+                  color: active
+                      ? null
+                      : color.withValues(alpha: isDark ? 0.22 : 0.12),
                   borderRadius: BorderRadius.circular(99),
+                  border: active
+                      ? null
+                      : Border.all(
+                          color: color.withValues(alpha: isDark ? 0.38 : 0.22),
+                          width: 0.85,
+                        ),
                   boxShadow: active
                       ? [
                           BoxShadow(
-                            color: color.withValues(alpha: 0.35),
+                            color: color.withValues(alpha: 0.38),
                             blurRadius: 10,
                             offset: const Offset(0, 3),
                           ),
@@ -576,10 +585,10 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                 ),
                 child: Icon(
                   active ? activeIcon : icon,
-                  size: active ? 21 : 20,
+                  size: active ? 21 : 19,
                   color: active
                       ? Colors.white
-                      : (isDark ? QalbePalette.darkMuted : const Color(0xFF64748B)),
+                      : (isDark ? Color.lerp(color, Colors.white, 0.38) : color),
                 ),
               ),
               const SizedBox(height: 4),
@@ -589,10 +598,12 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                 overflow: TextOverflow.ellipsis,
                 style: qalbeBnStyle(
                   fontSize: active ? 11.2 : 10.6,
-                  fontWeight: active ? FontWeight.w900 : FontWeight.w600,
+                  fontWeight: active ? FontWeight.w900 : FontWeight.w700,
                   color: active
                       ? (isDark ? Colors.white : color)
-                      : (isDark ? QalbePalette.darkMuted : const Color(0xFF64748B)),
+                      : (isDark
+                          ? Colors.white.withValues(alpha: 0.88)
+                          : color.withValues(alpha: 0.90)),
                 ),
               ),
             ],
