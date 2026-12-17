@@ -566,6 +566,126 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
       'aBn': 'হাদিসে আছে: \'তোমরা চাঁদ দেখে রোজা রাখো এবং চাঁদ দেখে ঈদ করো; আকাশ মেঘলা থাকলে শাবান ৩০ দিন পূর্ণ করো\' (বুখারী ১৯০৯)। আঞ্চলিক চাঁদ দেখার ভিত্তিতেই দেশভেদে ১ দিন পার্থক্য হতে পারে।',
       'aEn': 'Fast upon sighting the Ramadan crescent and break for Eid upon sighting Shawwal\'s crescent (Bukhari 1909)—regional sighting can differ by 1 day.',
     },
+    {
+      'qBn': 'ডায়াবেটিক রোগীদের জন্য ইনসুলিন ও সুগার টেস্ট',
+      'qEn': 'Insulin Injection & Blood Sugar Testing for Diabetics',
+      'aBn': 'রোজা অবস্থায় চামড়ার নিচে ইনসুলিন নিলে এবং আঙুলের মাথা থেকে এক ফোঁটা রক্ত নিয়ে ব্লাড সুগার পরীক্ষা করলে রোজা ভাঙে না। তবে চিকিৎসকের পরামর্শে রোজা রাখা প্রাণঘাতী হলে রোজা ছেড়ে পরে কাজা বা স্থায়ী অক্ষমতায় ফিদয়া দেবেন।',
+      'aEn': 'Taking subcutaneous insulin or pricking a finger to check blood glucose does not break the fast; consult a doctor if fasting risks severe hypoglycemia.',
+    },
+    {
+      'qBn': 'কন্টাক্ট লেন্স বা চোখের কৃত্রিম অশ্রু ড্রপ ব্যবহার',
+      'qEn': 'Contact Lenses & Artificial Tears Eye Drops',
+      'aBn': 'চোখে কন্টাক্ট লেন্স পরলে বা সাধারণ চোখের ড্রপ দিলে রোজা ভাঙে না—যদিও ড্রপ দেওয়ার পর গলায় তীব্র স্বাদ অনুভূত না হওয়া উচিত (তবে কুরআন-হাদিস ও অধিকাংশ ফকীহর মতে চোখ খাদ্যনালী নয়)।',
+      'aEn': 'Wearing contact lenses or using plain lubricating eye drops does not break the fast.',
+    },
+    {
+      'qBn': 'রোজাদার অবস্থায় কানে ড্রপ বা কানের ময়লা পরিষ্কার',
+      'qEn': 'Ear Drops or Ear Wax Cleaning While Fasting',
+      'aBn': 'কানের পর্দা অক্ষত থাকলে কানে ড্রপ দেওয়া বা ময়লা পরিষ্কারে রোজা ভাঙে না; তবে কানের পর্দা ছিদ্র হয়ে ভেতরে গলায় ওষুধ পৌঁছালে সতর্কতা হিসেবে কাজা করা উত্তম।',
+      'aEn': 'If the eardrum is intact, ear drops or cleaning do not break the fast.',
+    },
+    {
+      'qBn': 'রক্ত পরীক্ষা (CBC) বনাম শিরায় স্যালাইন ও ডায়ালাইসিস',
+      'qEn': 'Blood Tests vs IV Nourishment & Kidney Dialysis',
+      'aBn': 'ল্যাবে রক্ত পরীক্ষার জন্য অল্প রক্ত দিলে রোজা ভাঙে না। কিন্তু কিডনি ডায়ালাইসিসে (বিশেষত পেরিটোনিয়াল ডায়ালাইসিস বা রক্তের সাথে পুষ্টি-স্যালাইন মিশে শরীরে প্রবেশ করলে) রোজা ভেঙে যায়; তাই রোগী পরে কাজা বা ফিদয়া আদায় করবেন।',
+      'aEn': 'Routine blood sampling does not break the fast, whereas dialysis involving nutrient/fluid infusion into the abdomen or bloodstream invalidates it.',
+    },
+    {
+      'qBn': 'অস্ত্রোপচারে অবশ করার ইনজেকশন (Anesthesia)',
+      'qEn': 'Local vs General Anesthesia During Surgery',
+      'aBn': 'দাঁত বা ছোট অপারেশনের জন্য স্থানীয় (Local) অবশ করার ইনজেকশন নিলে রোজা ভাঙে না। কিন্তু পূর্ণ অজ্ঞান (General Anesthesia) হয়ে পুরো দিন বা অধিকাংশ সময় বেহুঁশ থাকলে রোজা ভেঙে যায় এবং পরে কাজা করতে হয়।',
+      'aEn': 'Local anesthesia does not break the fast, whereas general anesthesia lasting throughout the day requires making up the fast.',
+    },
+    {
+      'qBn': 'মুখের লিপ-বাম, ভ্যাসলিন বা ত্বকের ক্রিম-লোশন',
+      'qEn': 'Lip Balm, Vaseline, Creams & Lotions',
+      'aBn': 'ঠোঁট ফাটা রোধে ভ্যাসলিন বা শরীরে লোশন-তেল মাখলে রোজা ভাঙে না—তবে লক্ষ্য রাখবেন যেন জিহ্বা দিয়ে চেটে ঠোঁটের বাম গিলে ফেলা না হয়।',
+      'aEn': 'Applying lip balm, oil, or skin cream does not break the fast as long as none is licked and swallowed.',
+    },
+    {
+      'qBn': 'রোজায় কোমল পানীয়, মুখে গন্ধ হলে মাউথওয়াশ বা স্প্রে',
+      'qEn': 'Mouthwash & Breath Sprays While Fasting',
+      'aBn': 'মুখে তরল মাউথওয়াশ নিয়ে ভালো করে ফেলে দিলে এবং বিন্দুমাত্র ভেতরে না গেলে রোজা ভাঙে না, তবে গিলে ফেলার ঝুঁকি থাকায় দিনের বেলা মিসওয়াক ব্যবহারই সর্বোত্তম।',
+      'aEn': 'Rinsing and spitting out mouthwash completely without swallowing does not break the fast, though dry Miswak is far safer.',
+    },
+    {
+      'qBn': 'রোজাদার অবস্থায় রান্নার ধোঁয়া বা ভাপ নাকে গেলে',
+      'qEn': 'Cooking Steam or Smoke Entering Nose/Throat',
+      'aBn': 'স্বাভাবিক রান্নার ঘ্রাণ বা ভাপ অনিচ্ছায় নাকে গেলে রোজা ভাঙে না; তবে ইচ্ছা করে গরম ভাপ বা আগরবাতি-সিগারেটের ঘন ধোঁয়া মুখ ভরে টেনে গলায় নিলে রোজা ভেঙে যাবে।',
+      'aEn': 'Accidental cooking aroma or steam does not break the fast, but intentionally inhaling thick smoke or vapor invalidates it.',
+    },
+    {
+      'qBn': 'হাতেপায়ের নখ বা চুল কাটা ও অবাঞ্ছিত লোম পরিষ্কার',
+      'qEn': 'Trimming Nails, Haircut or Grooming While Fasting',
+      'aBn': 'রোজা অবস্থায় চুল কাটা, নখ কাটা, গোঁফ ছাঁটা বা শরীর পরিচ্ছন্ন রাখায় কোনো বাধা নেই এবং এতে রোজার সামান্যও ক্ষতি হয় না।',
+      'aEn': 'Cutting nails, getting a haircut, and personal grooming are completely permissible and do not affect fasting.',
+    },
+    {
+      'qBn': 'রোজা রেখে স্ত্রীর সাথে স্বাভাবিক আদর ও ভালোবাসা',
+      'qEn': 'Normal Affection & Kissing Spouse While Fasting',
+      'aBn': 'আয়েশা (রা.) বর্ণনা করেন, রাসূল ﷺ রোজা অবস্থায় স্ত্রীকে চুম্বন করতেন, তবে তিনি নিজের প্রবৃত্তি সম্পূর্ণ নিয়ন্ত্রণে রাখতেন (বুখারী ১৯২৭)। তাই আত্মনিয়ন্ত্রণ থাকলে জায়েজ, আর উত্তেজনার ভয় থাকলে দিনের বেলা বিরত থাকাই ওয়াজিব।',
+      'aEn': 'Permissible if one has full self-control (Bukhari 1927); otherwise, it should be avoided during fasting hours out of caution.',
+    },
+    {
+      'qBn': 'খাবারের কণা দাঁতের ফাঁকে আটকে থাকলে ও গিলে ফেললে',
+      'qEn': 'Food Particle Stuck Between Teeth',
+      'aBn': 'সাহরির পর ভালো করে কুলি করা সুন্নত; ছোলার দানার চেয়ে ছোট অতি সামান্য কণা অনিচ্ছায় গলায় গেলে রোজা ভাঙে না। কিন্তু ছোলা-পরিমাণ বা বড় কণা ইচ্ছা করে চিবিয়ে গিললে রোজা ভেঙে যায়।',
+      'aEn': 'Tiny sub-chickpea residue swallowed unintentionally does not break the fast, whereas deliberately swallowing a noticeable food bit breaks it.',
+    },
+    {
+      'qBn': 'অল্প বয়সী শিশুদের রোজা রাখার প্রশিক্ষণ',
+      'qEn': 'Training Young Children to Fast in Ramadan',
+      'aBn': 'বালেগ হওয়ার আগে রোজা ফরয নয়; তবে ৭–১০ বছর বয়স থেকেই সাহাবীগণ শিশুদের সক্ষমতা অনুযায়ী আধা বেলা বা পূর্ণ দিনের রোজার অভ্যাস করাতেন (বুখারী ১৯৬০)।',
+      'aEn': 'Fasting is not obligatory before puberty, though Companions gently trained capable children to fast as tolerated (Bukhari 1960).',
+    },
+    {
+      'qBn': 'তারাবিহ ২০ রাকাত না ৮ রাকাত—বিতর্ক নয়, ইবাদতে মনোযোগ',
+      'qEn': 'Tarawih Rakaats & Avoiding Sectarian Arguments',
+      'aBn': 'খুলাফায়ে রাশেদীনের সুন্নত অনুযায়ী অধিকাংশ মসজিদে ও চার মাযহাবে ২০ রাকাত তারাবিহ এবং হাদিসের আলোকে কেউ ৮ রাকাত পড়েন; উভয়ই কল্যাণকর নফল ইবাদত—ঝগড়া না করে একাগ্রতা ও কুরআন তেলাওয়াতে মনোনিবেশ করুন।',
+      'aEn': 'Both 20 rakaats (practice of Umar RA & 4 Madhhabs) and 8 rakaats are rooted in Sunnah; focus on humility and Quran rather than disputes.',
+    },
+    {
+      'qBn': 'কাজের চাপ বা কঠিন পরীক্ষার অজুহাতে রোজা ছাড়া যাবে কি?',
+      'qEn': 'Can Fasting Be Skipped Due to Exams or Daily Work?',
+      'aBn': 'সাধারণ পরীক্ষা বা নিয়মিত কর্মব্যস্ততা শরঈ ওযর নয়; বরং সাহরি পুষ্টিকর করে সময়ের সঠিক পরিকল্পনা করলে আল্লাহর সাহায্যে রোজা রেখেই উত্তম কাজ ও পরীক্ষা দেওয়া সম্ভব। কেবল প্রাণহানির আশঙ্কায় তীব্র অসুস্থতায় ছাড় প্রযোজ্য।',
+      'aEn': 'Normal work or school exams are not valid excuses to skip fasting; manage energy with nutritious Suhoor and seek Allahs ease.',
+    },
+    {
+      'qBn': 'অন্য শহরে বা বিমানে ভ্রমণ করলে ইফতার কখন হবে?',
+      'qEn': 'Iftar Timing While Traveling or Flying by Airplane',
+      'aBn': 'রোজাদার যে স্থানেই অবস্থান করুন না কেন, তাঁর নিজের চোখের সামনে সূর্য সম্পূর্ণ অস্ত যাওয়া বা স্থানীয় আসল সূর্যাস্তের সময় অনুযায়ীই ইফতার ও সাহরি নির্ধারিত হবে—পুরনো শহরের সময় অনুযায়ী নয়।',
+      'aEn': 'Suhoor and Iftar always follow the actual sunrise and sunset of the location or altitude where the fasting person currently is.',
+    },
+    {
+      'qBn': 'রোজার মাসে মিথ্যা কথা, গীবত ও ঝগড়া করার পরিণাম',
+      'qEn': 'Impact of Lying, Backbiting & Quarreling on Fasting',
+      'aBn': 'নবীজি ﷺ বলেছেন: "যে ব্যক্তি মিথ্যা কথা ও মন্দ কাজ ত্যাগ করল না, তার পানাহার বর্জনে আল্লাহর কোনো প্রয়োজন নেই" (বুখারী ১৯০৩)। এতে রোজা ফরয আদায় হলেও সওয়াব নষ্ট হয়ে যায়।',
+      'aEn': 'Although hunger avoids Qaza, lying and backbiting strip away the spiritual reward of the fast (Bukhari 1903).',
+    },
+    {
+      'qBn': 'মহিলাদের রমজানের ছুটে যাওয়া রোজা কখন কাজা করতে হবে?',
+      'qEn': 'Making Up Missed Fasts Due to Menstruation',
+      'aBn': 'হায়েয বা নেফাসের কারণে যত দিন রোজা ছুটেছে, পরবর্তী রমজান আসার আগেই বছরের যেকোনো সুবিধাজনক সময়ে (নিষিদ্ধ দিন ছাড়া) তা ধারাবাহিক বা বিরতি দিয়ে কাজা আদায় করা ফরয।',
+      'aEn': 'Missed Ramadan days due to menstruation or postnatal bleeding must be made up before the next Ramadan arrives.',
+    },
+    {
+      'qBn': 'রমজানের পবিত্রতায় গরিব প্রতিবেশী ও ইফতার দানের সওয়াব',
+      'qEn': 'Reward of Feeding Poor Neighbors & Sharing Iftar',
+      'aBn': 'রাসূল ﷺ বলেছেন: "যে ব্যক্তি কোনো রোজাদারকে ইফতার করাবে, সে তার সমপরিমাণ সওয়াব পাবে, এতে রোজাদারের সওয়াব বিন্দুমাত্র কমবে না" (তিরমিযী ৮০৭)।',
+      'aEn': 'Whoever provides Iftar for a fasting person earns an equal reward without diminishing the fasting persons reward (Tirmidhi 807).',
+    },
+    {
+      'qBn': 'শেষ দশকের বেজোড় রাতে নফল নামাজ ও ইস্তিগফারের আমল',
+      'qEn': 'Worship Schedule for the Last 10 Odd Nights',
+      'aBn': 'নবীজি ﷺ রমজানের শেষ দশকে নিজে কোমর বেঁধে ইবাদতে মগ্ন হতেন, পরিবারকে জাগিয়ে দিতেন এবং রাত্রি জাগরণ করতেন (বুখারী ২০২৪)। প্রতি রাতে অন্তত ২ রাকাত তাহাজ্জুদ, কুরআন ও শবে কদরের দোয়া করুন।',
+      'aEn': 'Following the Prophetic Sunnah (Bukhari 2024), tighten your belt in the last ten nights with Tahajjud, Quran, and seeking pardon.',
+    },
+    {
+      'qBn': 'শাওয়ালের ৬টি সুন্নত রোজার ফজিলত ও নিয়ম',
+      'qEn': 'Virtue & Ruling of Fasting 6 Days of Shawwal',
+      'aBn': 'ঈদুল ফিতরের দিন বাদ দিয়ে শাওয়াল মাসে (একটানা বা বিরতি দিয়ে) ৬টি রোজা রাখলে পূর্ণ ১ বছর রোজা রাখার সওয়াব পাওয়া যায় (সহীহ মুসলিম ১১৬৪)।',
+      'aEn': 'Fasting Ramadan followed by any six days in Shawwal (after Eid day) brings the reward of fasting a full lifetime (Muslim 1164).',
+    },
   ];
 
   static const List<Map<String, String>> _fazilatHadiths = [
@@ -628,109 +748,111 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
           style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
         ),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Container(
-                padding: const EdgeInsets.all(15),
-                decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
-                child: Stack(
-                  children: [
-                    const Positioned.fill(
-                      child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
-                    ),
-                    Column(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(99),
-                          ),
-                          child: Text(
-                            QalbeLocaleService.tr('কুরআন ও হানাফি/জমহুর ফিকহ অনুযায়ী', 'Quran & Authentic Fiqh Guide'),
-                            style: qalbeBnStyle(color: const Color(0xFFA5F3FC), fontSize: 11, fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ',
-                          textAlign: TextAlign.center,
-                          textDirection: TextDirection.rtl,
-                          style: qalbeArabicStyle(fontSize: 21, color: Colors.white, height: 1.5),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          QalbeLocaleService.tr(
-                            '"হে মুমিনগণ! তোমাদের ওপর রোজা ফরয করা হয়েছে" · সূরা বাকারা ২:১৮৩',
-                            '"O believers, fasting has been prescribed upon you" · Al-Baqarah 2:183',
-                          ),
-                          textAlign: TextAlign.center,
-                          style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.8, fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            _heroStat(toBnDigits(safeCount), QalbeLocaleService.tr('ভাঙে না', 'Valid')),
-                            const SizedBox(width: 8),
-                            _heroStat(toBnDigits(breakCount), QalbeLocaleService.tr('ভেঙে যায়', 'Breaks Fast')),
-                            const SizedBox(width: 8),
-                            _heroStat(toBnDigits(_masalas.length), QalbeLocaleService.tr('মাসআলা', 'Q&A Rules')),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
-            child: LiveRamadanCountdownBanner(compact: true),
-          ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: isDark ? QalbePalette.darkCard : Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
-            ),
-            child: TabBar(
-              controller: _tabCtrl,
-              indicator: BoxDecoration(
-                gradient: QalbePalette.primaryBtnGradient,
-                borderRadius: BorderRadius.circular(11),
-              ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: Colors.white,
-              unselectedLabelColor: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-              labelStyle: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800),
-              tabs: [
-                Tab(text: QalbeLocaleService.tr('ভাঙে কি?', 'Breaks?')),
-                Tab(text: QalbeLocaleService.tr('মাসআলা', 'Rules')),
-                Tab(text: QalbeLocaleService.tr('নিয়ত ও দোয়া', 'Duas')),
-                Tab(text: QalbeLocaleService.tr('ফজিলত', 'Virtues')),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: TabBarView(
-              controller: _tabCtrl,
+      body: NestedScrollView(
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+        headerSliverBuilder: (ctx, innerScrolled) => [
+          SliverToBoxAdapter(
+            child: Column(
               children: [
-                _buildBreaksTab(isDark),
-                _buildMasalaTab(isDark),
-                _buildNiyyahTab(isDark),
-                _buildFazilatTab(isDark),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      padding: const EdgeInsets.all(15),
+                      decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+                      child: Stack(
+                        children: [
+                          const Positioned.fill(
+                            child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
+                          ),
+                          Column(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(99),
+                                ),
+                                child: Text(
+                                  QalbeLocaleService.tr('কুরআন ও হানাফি/জমহুর ফিকহ অনুযায়ী', 'Quran & Authentic Fiqh Guide'),
+                                  style: qalbeBnStyle(color: const Color(0xFFA5F3FC), fontSize: 11, fontWeight: FontWeight.w800),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ',
+                                textAlign: TextAlign.center,
+                                textDirection: TextDirection.rtl,
+                                style: qalbeArabicStyle(fontSize: 21, color: Colors.white, height: 1.5),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                QalbeLocaleService.tr(
+                                  '"হে মুমিনগণ! তোমাদের ওপর রোজা ফরয করা হয়েছে" · সূরা বাকারা ২:১৮৩',
+                                  '"O believers, fasting has been prescribed upon you" · Al-Baqarah 2:183',
+                                ),
+                                textAlign: TextAlign.center,
+                                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.8, fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                children: [
+                                  _heroStat(toBnDigits(safeCount), QalbeLocaleService.tr('ভাঙে না', 'Valid')),
+                                  const SizedBox(width: 8),
+                                  _heroStat(toBnDigits(breakCount), QalbeLocaleService.tr('ভেঙে যায়', 'Breaks Fast')),
+                                  const SizedBox(width: 8),
+                                  _heroStat(toBnDigits(_masalas.length), QalbeLocaleService.tr('মাসআলা', 'Q&A Rules')),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+                  child: LiveRamadanCountdownBanner(compact: true),
+                ),
               ],
+            ),
+          ),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _RozaTabBarDelegate(
+              isDark: isDark,
+              tabBar: TabBar(
+                controller: _tabCtrl,
+                labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                indicator: BoxDecoration(
+                  gradient: QalbePalette.primaryBtnGradient,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                indicatorSize: TabBarIndicatorSize.tab,
+                dividerColor: Colors.transparent,
+                labelColor: Colors.white,
+                unselectedLabelColor: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                tabs: [
+                  Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(QalbeLocaleService.tr('ভাঙে কি?', 'Breaks?'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)))),
+                  Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(QalbeLocaleService.tr('মাসআলা', 'Rules'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)))),
+                  Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(QalbeLocaleService.tr('নিয়ত ও দোয়া', 'Duas'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)))),
+                  Tab(child: FittedBox(fit: BoxFit.scaleDown, child: Text(QalbeLocaleService.tr('ফজিলত', 'Virtues'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)))),
+                ],
+              ),
             ),
           ),
         ],
+        body: TabBarView(
+          controller: _tabCtrl,
+          children: [
+            _buildBreaksTab(isDark),
+            _buildMasalaTab(isDark),
+            _buildNiyyahTab(isDark),
+            _buildFazilatTab(isDark),
+          ],
+        ),
       ),
     );
   }
@@ -893,8 +1015,8 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
               decoration: InputDecoration(
                 isDense: true,
                 hintText: QalbeLocaleService.tr(
-                  '৬০টি মাসআলার মধ্যে খুঁজুন (যেমন: তারাবিহ, শবে কদর, ফিতরা, সফর)...',
-                  'Search 60 Ramadan rules (Tarawih, Qadr, Fitrana, Travel)...',
+                  '${toBnDigits(_masalas.length)}টি মাসআলার মধ্যে খুঁজুন (যেমন: তারাবিহ, ইনসুলিন, শবে কদর, ফিতরা)...',
+                  'Search ${_masalas.length} Ramadan rules (Tarawih, Insulin, Qadr, Fitrana)...',
                 ),
                 hintStyle: qalbeBnStyle(fontSize: 12.2),
                 prefixIcon: const Icon(Icons.search_rounded, color: QalbePalette.royalBlue, size: 20),
@@ -1072,4 +1194,37 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
       ],
     );
   }
+}
+
+
+class _RozaTabBarDelegate extends SliverPersistentHeaderDelegate {
+  final bool isDark;
+  final TabBar tabBar;
+
+  const _RozaTabBarDelegate({required this.isDark, required this.tabBar});
+
+  @override
+  double get minExtent => 58;
+
+  @override
+  double get maxExtent => 58;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return Container(
+      color: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+      child: Container(
+        decoration: BoxDecoration(
+          color: isDark ? QalbePalette.darkCard : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+        ),
+        child: tabBar,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant _RozaTabBarDelegate oldDelegate) => oldDelegate.isDark != isDark;
 }

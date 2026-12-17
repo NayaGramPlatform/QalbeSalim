@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'locale_service.dart';
+import 'quran_114_service.dart';
 import 'native_bridge.dart';
 
 class QuranReciter {
@@ -315,9 +316,19 @@ class QuranAudioService {
       _activeSurahTitle = null;
       _activeSurahForTitle = surah;
     }
+    String defaultSurahName() {
+      if (QalbeLocaleService.isBengali && surah >= 1 && surah <= Quran114Service.kSurahNamesBn.length) {
+        return Quran114Service.kSurahNamesBn[surah - 1];
+      }
+      final cached = Quran114Service.cachedSurahs;
+      if (surah >= 1 && surah <= cached.length) {
+        return 'Surah ${cached[surah - 1].nameEn}';
+      }
+      return '${QalbeLocaleService.t('surah_label')} $surah';
+    }
     final resolvedTitle = (_activeSurahForTitle == surah && _activeSurahTitle != null)
         ? _activeSurahTitle!
-        : '${QalbeLocaleService.t('surah_label')} $surah';
+        : defaultSurahName();
     try {
       final reciter = currentReciter;
       final ok = await _method.invokeMethod<bool>('quranPlayAyah', {

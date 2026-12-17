@@ -270,9 +270,9 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
               itemCount: cards.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                mainAxisExtent: 84,
+                mainAxisSpacing: 11,
+                crossAxisSpacing: 11,
+                mainAxisExtent: 122,
               ),
               itemBuilder: (_, idx) {
                 final c = cards[idx];
@@ -280,51 +280,60 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                   onTap: c.onTap,
                   borderRadius: BorderRadius.circular(18),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                    padding: const EdgeInsets.all(13),
                     decoration: qalbeCardDecoration(
                       isDark,
                       accentBorder: c.color.withValues(alpha: isDark ? 0.36 : 0.22),
                     ),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: c.color.withValues(alpha: isDark ? 0.24 : 0.12),
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          child: Icon(c.icon, color: c.color, size: 22),
+                        Row(
+                          children: [
+                            Container(
+                              width: 38,
+                              height: 38,
+                              decoration: BoxDecoration(
+                                color: c.color.withValues(alpha: isDark ? 0.24 : 0.12),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(c.icon, color: c.color, size: 20),
+                            ),
+                            const Spacer(),
+                            Icon(
+                              Icons.arrow_forward_ios_rounded,
+                              size: 13,
+                              color: isDark ? QalbePalette.darkMuted : const Color(0xFF94A3B8),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                c.title,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(
-                                  fontSize: 13.0,
-                                  fontWeight: FontWeight.w800,
-                                  color: isDark ? Colors.white : QalbePalette.deepSapphire,
-                                ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              c.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(
+                                fontSize: 13.0,
+                                height: 1.22,
+                                fontWeight: FontWeight.w800,
+                                color: isDark ? Colors.white : QalbePalette.deepSapphire,
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                c.subtitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: qalbeBnStyle(
-                                  fontSize: 10.8,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              c.subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(
+                                fontSize: 10.8,
+                                fontWeight: FontWeight.w600,
+                                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

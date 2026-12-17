@@ -562,7 +562,8 @@ public final class QuranAudioEngine {
     }
 
     private void syncForegroundNotification(boolean playing, long durationMs, long positionMs) {
-        String title = currentSurahTitle + " · Ayah " + currentAyah;
+        String ayahTag = (currentSurahTitle != null && currentSurahTitle.contains("সূরা")) ? ("আয়াত " + currentAyah) : ("Ayah " + currentAyah);
+        String title = currentSurahTitle + " · " + ayahTag;
         String subtitle = currentReciterTitle + (currentIsOffline ? " · Offline" : "");
         QuranPlaybackService.syncState(appContext, title, subtitle, playing, durationMs, positionMs);
     }

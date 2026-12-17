@@ -44,7 +44,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
     final today = DateTime(now.year, now.month, now.day);
     for (int i = 0; i <= 380; i++) {
       final candidate = today.add(Duration(days: i));
-      final h = computeHijriParts(candidate);
+      final h = computeHijriParts(candidate, dayOffset: 0);
       if (h.month == targetMonth && h.day == targetDay) {
         return candidate;
       }
@@ -75,9 +75,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
       builder: (_, __, ___) => ValueListenableBuilder<DateTime>(
         valueListenable: _tick,
         builder: (_, now, __) {
-          final regionalOffset = GlobalPrayerService.hijriDayOffset != 0
-              ? GlobalPrayerService.hijriDayOffset
-              : (GlobalPrayerService.isSouthAsiaCity ? -1 : 0);
+          final regionalOffset = GlobalPrayerService.isSouthAsiaCity ? -1 : 0;
           final todayH = computeHijriParts(now, dayOffset: regionalOffset);
           final inRamadan = todayH.month == 9;
           DateTime findTarget(int m, int d) {

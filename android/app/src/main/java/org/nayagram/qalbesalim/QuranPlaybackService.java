@@ -109,7 +109,7 @@ public final class QuranPlaybackService extends Service {
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             bgPaint.setShader(new LinearGradient(
                     0f, 0f, size, size,
-                    new int[]{0xFF0284C7, 0xFF0891B2, 0xFF059669},
+                    new int[]{0xFF0A2540, 0xFF0F3460, 0xFF064E3B},
                     new float[]{0f, 0.55f, 1f},
                     Shader.TileMode.CLAMP
             ));
@@ -133,12 +133,12 @@ public final class QuranPlaybackService extends Service {
             moonPaint.setColor(0xFFFFFFFF);
             canvas.drawCircle(size * 0.48f, size * 0.42f, 44f, moonPaint);
             Paint cutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            cutPaint.setColor(0xFF0684B5);
+            cutPaint.setColor(0xFF0F3460);
             canvas.drawCircle(size * 0.54f, size * 0.39f, 36f, cutPaint);
 
             // Accent star dot
             Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            starPaint.setColor(0xFFFDE68A);
+            starPaint.setColor(0xFF38BDF8);
             canvas.drawCircle(size * 0.62f, size * 0.34f, 9f, starPaint);
 
             // Clean brand pill at bottom
@@ -257,7 +257,7 @@ public final class QuranPlaybackService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                .setColor(0xFF0284C7)
+                .setColor(0xFF0F3460)
                 .setColorized(true)
                 .setContentTitle(title)
                 .setContentText(subtitle)

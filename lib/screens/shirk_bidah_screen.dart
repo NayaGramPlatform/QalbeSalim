@@ -246,7 +246,7 @@ class _ShirkBidahScreenState extends State<ShirkBidahScreen> {
                   Expanded(
                     child: Text(
                       QalbeLocaleService.tr(
-                        '২৫+ ঈমান জাগানিয়া শিক্ষণীয় গল্প পড়ুন (নবী-রাসূল ও সাহাবা)',
+                        '৭০+ ঈমান জাগানিয়া সত্য ঘটনা ও মুজিযা পড়ুন (নবী, সাহাবা ও ইতিহাস)',
                         'Read 25+ Inspiring Stories of Prophets & Companions',
                       ),
                       style: qalbeBnStyle(

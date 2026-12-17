@@ -381,54 +381,47 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                     const SizedBox(height: 9),
                     Row(
                       children: [
+                        const Icon(
+                          Icons.calendar_today_rounded,
+                          size: 13,
+                          color: QalbePalette.emerald,
+                        ),
+                        const SizedBox(width: 6),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Text(
+                            gregorianFull,
+                            style: qalbeBnStyle(
+                              fontSize: 12.4,
+                              fontWeight: FontWeight.w800,
+                              color: isDark ? Colors.white : QalbePalette.lightInk,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Row(
                             children: [
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.calendar_today_rounded,
-                                    size: 12.5,
-                                    color: QalbePalette.emerald,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Expanded(
-                                    child: Text(
-                                      gregorianFull,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: qalbeBnStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w800,
-                                        color: isDark ? Colors.white : QalbePalette.lightInk,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                              Icon(
+                                Icons.dark_mode_rounded,
+                                size: 13,
+                                color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
                               ),
-                              const SizedBox(height: 2),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.dark_mode_rounded,
-                                    size: 12.5,
-                                    color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  hijriFull,
+                                  maxLines: 2,
+                                  style: qalbeBnStyle(
+                                    fontSize: 11.6,
+                                    fontWeight: FontWeight.w700,
+                                    color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                                   ),
-                                  const SizedBox(width: 5),
-                                  Expanded(
-                                    child: Text(
-                                      hijriFull,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: qalbeBnStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
                             ],
                           ),

@@ -7,17 +7,34 @@ import '../data/family_sunnah_library.dart';
 
 class BabyNamesLoader {
   static const String _favKey = 'qalbe_fav_baby_names_v1';
-
   static final ValueNotifier<List<IslamicBabyName>> namesNotifier =
       ValueNotifier<List<IslamicBabyName>>(kAllIslamicBabyNames);
   static final ValueNotifier<Set<int>> favoritesNotifier =
       ValueNotifier<Set<int>>(<int>{});
-
   static bool _loaded = false;
   static bool _loading = false;
 
   static List<IslamicBabyName> get allNames => namesNotifier.value;
   static Set<int> get favorites => favoritesNotifier.value;
+
+  static String _normBnKey(String raw) {
+    var s = raw.trim().toLowerCase();
+    s = s
+        .replaceAll('য\u09bc', 'য়')
+        .replaceAll('য়', 'য়')
+        .replaceAll('ঈ', 'ই')
+        .replaceAll('ী', 'ি')
+        .replaceAll('ঊ', 'উ')
+        .replaceAll('ূ', 'ু')
+        .replaceAll('‘', '')
+        .replaceAll("'", '')
+        .replaceAll('-', '')
+        .replaceAll(' ', '');
+    if (s.endsWith('হ') && s.length > 2) {
+      s = s.substring(0, s.length - 1);
+    }
+    return s;
+  }
 
   static Future<void> ensureLoaded() async {
     if (_loaded || _loading) return;
@@ -28,22 +45,29 @@ class BabyNamesLoader {
       final decoded = utf8.decode(gzip.decode(bytes.buffer.asUint8List()));
       final rawList = jsonDecode(decoded);
       if (rawList is List) {
-        final merged = <IslamicBabyName>[...kAllIslamicBabyNames];
-        final seenKeys = <String>{};
-        for (final n in merged) {
-          seenKeys.add(n.bnName.trim().toLowerCase());
-          seenKeys.add(n.resolvedEnName.trim().toLowerCase());
+        final merged = <IslamicBabyName>[];
+        final seenBnKeys = <String>{};
+        final seenEnKeys = <String>{};
+
+        for (final n in kAllIslamicBabyNames) {
+          final kBn = _normBnKey(n.bnName);
+          final kEn = n.resolvedEnName.trim().toLowerCase();
+          if (kBn.isNotEmpty && seenBnKeys.contains(kBn)) continue;
+          if (kBn.isNotEmpty) seenBnKeys.add(kBn);
+          if (kEn.isNotEmpty) seenEnKeys.add(kEn);
+          merged.add(n);
         }
+
         for (final item in rawList) {
           if (item is! Map) continue;
           final bn = (item['bn'] ?? '').toString().trim();
           final en = (item['en'] ?? '').toString().trim();
           if (bn.isEmpty || en.isEmpty) continue;
-          final kBn = bn.toLowerCase();
+          final kBn = _normBnKey(bn);
           final kEn = en.toLowerCase();
-          if (seenKeys.contains(kBn) && seenKeys.contains(kEn)) continue;
-          seenKeys.add(kBn);
-          seenKeys.add(kEn);
+          if (seenBnKeys.contains(kBn) || (seenBnKeys.contains(kBn) && seenEnKeys.contains(kEn))) continue;
+          seenBnKeys.add(kBn);
+          seenEnKeys.add(kEn);
           merged.add(
             IslamicBabyName(
               id: (item['id'] is int) ? item['id'] as int : (300 + merged.length),
@@ -64,7 +88,6 @@ class BabyNamesLoader {
       }
       _loaded = true;
     } catch (_) {
-      // Fallback safely to bundled 144 names if asset load fails in widget tests
       namesNotifier.value = kAllIslamicBabyNames;
     } finally {
       _loading = false;

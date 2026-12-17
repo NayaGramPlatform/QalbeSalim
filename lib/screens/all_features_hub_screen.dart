@@ -200,7 +200,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
     ),
     _HubFeature(
       category: 'knowledge',
-      titleBn: 'ইসলামিক গল্প (২৫+)',
+      titleBn: 'ইসলামিক গল্প (৭০+)',
       titleEn: 'Islamic Stories (25+)',
       subBn: 'নবী-রাসূল ও সাহাবায়ে কেরামের সত্য ঘটনা',
       subEn: 'Inspiring stories of Prophets & Sahaba',
@@ -483,7 +483,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
               crossAxisCount: 2,
               mainAxisSpacing: 11,
               crossAxisSpacing: 11,
-              mainAxisExtent: 126,
+              mainAxisExtent: 152,
             ),
             itemBuilder: (_, idx) {
               final f = list[idx];
@@ -508,12 +508,12 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                         ),
                         child: Icon(f.icon, color: f.color, size: 20),
                       ),
-                      const Spacer(),
+                      const SizedBox(height: 10),
                       Text(
                         isBn ? f.titleBn : f.titleEn,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w900),
+                        style: qalbeBnStyle(fontSize: 12.8, height: 1.25, fontWeight: FontWeight.w900),
                       ),
                       const SizedBox(height: 2),
                       Text(

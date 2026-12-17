@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/asmaul_husna.dart';
+import '../data/akhirat_khutbah_data.dart';
 import '../data/offline_library.dart';
 import '../data/surah_library.dart';
 import '../services/quran_114_service.dart';
@@ -31,6 +32,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   int _articleSubMode = 0; // 0=Science, Logic & Tech (12), 1=Curated Tafsir Ayats (41)
   String _hadithCategory = 'all';
   String _search = '';
+  String _expandedKhutbahId = 'akh_01_death';
   double _arabicSize = 23;
   List<QuranSurahEntry> _all114 = const [];
   bool _loading114 = true;
@@ -202,7 +204,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       const Icon(Icons.history_edu_rounded, size: 16, color: QalbePalette.violet),
                       const SizedBox(width: 6),
                       Text(
-                        QalbeLocaleService.tr('ইসলামিক গল্প (২৫+)', 'Islamic Stories (25+)'),
+                        QalbeLocaleService.tr('ইসলামিক গল্প (৭০+)', 'Islamic Stories (70+)'),
                         style: qalbeBnStyle(
                           fontSize: 12.2,
                           fontWeight: FontWeight.w800,
@@ -1046,86 +1048,358 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Widget _buildGraveList(bool isDark, String q) {
+    final khutbahs = q.isEmpty
+        ? kAkhiratKhutbahs
+        : kAkhiratKhutbahs
+            .where((k) =>
+                k.titleBn.toLowerCase().contains(q) ||
+                k.subtitleBn.toLowerCase().contains(q) ||
+                k.bayanBn.toLowerCase().contains(q) ||
+                k.refsBn.toLowerCase().contains(q))
+            .toList();
     final items = q.isEmpty
         ? kGraveReminders
         : kGraveReminders
             .where((g) => g.titleBn.toLowerCase().contains(q) || g.bodyBn.toLowerCase().contains(q))
             .toList();
+    final totalCount = 1 + khutbahs.length + (khutbahs.isNotEmpty && items.isNotEmpty ? 1 : 0) + items.length;
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
-      itemCount: items.length + 1,
+      itemCount: totalCount,
       itemBuilder: (ctx, i) {
         if (i == 0) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF0A2A43), Color(0xFF0F4C5C), Color(0xFF0B5D51)],
-                ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border(
-                  top: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
-                  bottom: BorderSide(color: Colors.black.withValues(alpha: 0.30), width: 3),
-                ),
-                boxShadow: const [
-                  BoxShadow(color: Color(0x280A2A43), blurRadius: 14, offset: Offset(0, 6)),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF0A2A43), Color(0xFF0F4C5C), Color(0xFF0B5D51)],
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border(
+                      top: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
+                      bottom: BorderSide(color: Colors.black.withValues(alpha: 0.30), width: 3),
+                    ),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x280A2A43), blurRadius: 14, offset: Offset(0, 6)),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(13),
-                          border: Border.all(color: const Color(0x66A5F3FC)),
-                        ),
-                        child: const Icon(Icons.mosque_rounded, color: Color(0xFFA5F3FC), size: 23),
+                      Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(13),
+                              border: Border.all(color: const Color(0x66A5F3FC)),
+                            ),
+                            child: const Icon(Icons.mosque_rounded, color: Color(0xFFA5F3FC), size: 23),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  QalbeLocaleService.tr('জানাজার নামাজ ও কবর যিয়ারত গাইড', 'Janazah Prayer & Grave Visit Guide'),
+                                  style: qalbeBnStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  QalbeLocaleService.tr('৪ তাকবীর, প্রাপ্তবয়স্ক ও শিশুর দোয়া এবং দাফনের সুন্নত', '4 Takbirs, adult & child supplications, and Sunnah of burial'),
+                                  style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              QalbeLocaleService.tr('জানাজার নামাজ ও কবর যিয়ারত গাইড', 'Janazah Prayer & Grave Visit Guide'),
-                              style: qalbeBnStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              QalbeLocaleService.tr('৪ তাকবীর, প্রাপ্তবয়স্ক ও শিশুর দোয়া এবং দাফনের সুন্নত', '4 Takbirs, adult & child supplications, and Sunnah of burial'),
-                              style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.5),
-                            ),
-                          ],
+                      const SizedBox(height: 12),
+                      QalbePrimaryButton(
+                        label: QalbeLocaleService.tr('জানাজার নামাজের পূর্ণ নিয়ম দেখুন', 'Open Complete Janazah Guide'),
+                        icon: Icons.auto_stories_rounded,
+                        gradient: QalbePalette.primaryBtnGradient,
+                        onTap: () => Navigator.push(
+                          ctx,
+                          MaterialPageRoute(builder: (_) => const JanazahGuideScreen()),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  QalbePrimaryButton(
-                    label: QalbeLocaleService.tr('জানাজার নামাজের পূর্ণ নিয়ম দেখুন', 'Open Complete Janazah Guide'),
-                    icon: Icons.auto_stories_rounded,
-                    gradient: const LinearGradient(colors: [Color(0xFFD97706), Color(0xFFB45309)]),
-                    onTap: () => Navigator.push(
-                      ctx,
-                      MaterialPageRoute(builder: (_) => const JanazahGuideScreen()),
+                ),
+              ),
+              if (khutbahs.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          gradient: QalbePalette.violetBtnGradient,
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 17),
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          QalbeLocaleService.tr(
+                            'জুমুআ ও আলেমদের বয়ান: আখিরাতের ৮ স্তর',
+                            'Scholarly Khutbah Series: 8 Stages of Akhirat',
+                          ),
+                          style: qalbeBnStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w900,
+                            color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        }
+
+        final khEnd = 1 + khutbahs.length;
+        if (i < khEnd) {
+          final k = khutbahs[i - 1];
+          final expanded = _expandedKhutbahId == k.id || q.isNotEmpty;
+          return Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: qalbeCardDecoration(isDark),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  borderRadius: BorderRadius.circular(18),
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    setState(() {
+                      _expandedKhutbahId = _expandedKhutbahId == k.id ? '' : k.id;
+                    });
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            gradient: expanded ? QalbePalette.primaryBtnGradient : QalbePalette.violetBtnGradient,
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: Text(
+                            toBnDigits('${i}'),
+                            style: qalbeBnStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900),
+                          ),
+                        ),
+                        const SizedBox(width: 11),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
+                                  borderRadius: BorderRadius.circular(7),
+                                ),
+                                child: Text(
+                                  k.stageBn,
+                                  style: qalbeBnStyle(
+                                    fontSize: 10.6,
+                                    fontWeight: FontWeight.w800,
+                                    color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                k.titleBn,
+                                style: qalbeBnStyle(fontSize: 14.8, fontWeight: FontWeight.w900, height: 1.35),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                k.subtitleBn,
+                                style: qalbeBnStyle(
+                                  fontSize: 11.8,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          expanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (expanded) ...[
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(15, 13, 15, 15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+                          decoration: BoxDecoration(
+                            color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.16 : 0.06),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border(
+                              right: BorderSide(
+                                color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                width: 3.5,
+                              ),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                k.arabicKhutbah,
+                                textDirection: TextDirection.rtl,
+                                textAlign: TextAlign.right,
+                                style: qalbeArabicStyle(
+                                  fontSize: (_arabicSize - 2).clamp(17.0, 26.0),
+                                  height: 1.85,
+                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                k.arabicMeaningBn,
+                                style: qalbeBnStyle(
+                                  fontSize: 12.2,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark ? const Color(0xFFE0F2FE) : QalbePalette.deepSapphire,
+                                  height: 1.5,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          k.bayanBn,
+                          style: qalbeBnStyle(fontSize: 13.6, height: 1.68),
+                        ),
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.28)),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Icon(Icons.task_alt_rounded, color: QalbePalette.emerald, size: 18),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  'আমলি করণীয়: ${k.reflectionBn}',
+                                  style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w700, height: 1.55),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.all(11),
+                          decoration: BoxDecoration(
+                            color: QalbePalette.cyan.withValues(alpha: isDark ? 0.15 : 0.07),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            k.duaBn,
+                            style: qalbeBnStyle(
+                              fontSize: 12.3,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? QalbePalette.brightCyan : QalbePalette.sapphire,
+                              height: 1.55,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'সূত্র: ${k.refsBn}',
+                                style: qalbeBnStyle(
+                                  fontSize: 11.2,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                ),
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
+                                final copyText =
+                                    '${k.titleBn}\n${k.arabicKhutbah}\n${k.arabicMeaningBn}\n\n${k.bayanBn}\n\nআমলি করণীয়: ${k.reflectionBn}\nদোয়া: ${k.duaBn}\nসূত্র: ${k.refsBn}\n— Qalbe Salim';
+                                Clipboard.setData(ClipboardData(text: copyText));
+                                ScaffoldMessenger.of(ctx).showSnackBar(
+                                  SnackBar(
+                                    duration: const Duration(seconds: 2),
+                                    content: Text('আখিরাতের খুতবা কপি হয়েছে', style: qalbeBnStyle(color: Colors.white)),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.copy_rounded, size: 16),
+                              label: Text('কপি', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ],
+              ],
+            ),
+          );
+        }
+
+        final hasSep = khutbahs.isNotEmpty && items.isNotEmpty;
+        if (hasSep && i == khEnd) {
+          return Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 10),
+            child: Text(
+              QalbeLocaleService.tr('মউত ও কবরের সংক্ষিপ্ত স্মরণ', 'Brief Reminders on Death & Grave'),
+              style: qalbeBnStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w900,
+                color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
               ),
             ),
           );
         }
-        final g = items[i - 1];
+
+        final g = items[i - khEnd - (hasSep ? 1 : 0)];
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(16),

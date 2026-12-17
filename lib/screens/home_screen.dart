@@ -410,21 +410,24 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Row(
                     children: [
-                      Flexible(
+                      Expanded(
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(99),
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          child: Text(
-                            '${QalbeLocaleService.tr('তাহাজ্জুদ', 'Tahajjud')} ${full.tahajjudStart.formatted12hAmPm} · ${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hAmPm}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: qalbeBnStyle(
-                              color: Colors.white,
-                              fontSize: 10.8,
-                              fontWeight: FontWeight.w700,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              '${QalbeLocaleService.tr('তাহাজ্জুদ', 'Tahajjud')} ${full.tahajjudStart.formatted12hAmPm} · ${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hAmPm}',
+                              maxLines: 1,
+                              style: qalbeBnStyle(
+                                color: Colors.white,
+                                fontSize: 10.8,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),
@@ -1056,7 +1059,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.history_edu_rounded,
         color: QalbePalette.violet,
         title: QalbeLocaleService.t('stories_title'),
-        subtitle: QalbeLocaleService.tr('২৫+ নবী-রাসূল ও সাহাবা গল্প', '25+ Prophets & Sahaba Stories'),
+        subtitle: QalbeLocaleService.tr('৭০+ নবী, সাহাবা ও মুজিযার গল্প', '70+ Prophets, Sahaba & Miracle Stories'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
@@ -1181,7 +1184,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
-        mainAxisExtent: 146,
+        mainAxisExtent: 164,
       ),
       itemBuilder: (_, i) => tiles[i],
     );
