@@ -184,6 +184,19 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final content = _buildContent(context);
+    if (Scaffold.maybeOf(context) != null) return content;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Scaffold(
+      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+      appBar: AppBar(
+        title: Text(QalbeLocaleService.t('nav_prayer'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+      ),
+      body: SafeArea(top: false, child: content),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final preset = _currentPreset;
     final roundVal = _currentCount;
@@ -290,7 +303,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                           ),
                         ),
                         Text(
-                          w.formatted12hBn,
+                          w.formatted12hPeriodBn,
                           style: qalbeBnStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w900,

@@ -679,8 +679,11 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                 value: _shares.toDouble(),
                 activeColor: QalbePalette.emerald,
                 onChanged: (v) {
-                  QalbeNativeBridge.vibrate('light');
-                  setState(() => _shares = v.round());
+                  final next = v.round();
+                  if (next != _shares) {
+                    HapticFeedback.selectionClick();
+                    setState(() => _shares = next);
+                  }
                 },
               ),
               Container(

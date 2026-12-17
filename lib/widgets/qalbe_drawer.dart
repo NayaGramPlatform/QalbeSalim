@@ -503,21 +503,95 @@ class QalbeDrawer extends StatelessWidget {
                     value: soundEnabled,
                     onChanged: (_) => onToggleSound(),
                   ),
-                  SwitchListTile(
-                    dense: true,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    secondary: Icon(
-                      isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                      color: QalbePalette.royalBlue,
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0F2438) : const Color(0xFFF1F7FD),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: isDark ? QalbePalette.darkBorder : const Color(0xFFD5E6F5),
+                      ),
                     ),
-                    title: Text(
-                      isDark
-                          ? QalbeLocaleService.t('dark_mode')
-                          : QalbeLocaleService.t('light_mode'),
-                      style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                    child: Row(
+                      children: [
+                        Icon(
+                          isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                          size: 20,
+                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                QalbeLocaleService.tr('থিম মোড', 'Theme'),
+                                style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12.8),
+                              ),
+                              Text(
+                                isDark
+                                    ? QalbeLocaleService.t('dark_mode')
+                                    : QalbeLocaleService.t('light_mode'),
+                                style: qalbeBnStyle(
+                                  fontSize: 10.6,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            if (isDark) {
+                              QalbeNativeBridge.playSound('toggle');
+                              onToggleTheme();
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              gradient: !isDark ? QalbePalette.primaryBtnGradient : null,
+                              color: !isDark ? null : Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              QalbeLocaleService.tr('লাইট', 'Light'),
+                              style: qalbeBnStyle(
+                                fontSize: 11.2,
+                                fontWeight: FontWeight.w800,
+                                color: !isDark ? Colors.white : QalbePalette.darkMuted,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        GestureDetector(
+                          onTap: () {
+                            if (!isDark) {
+                              QalbeNativeBridge.playSound('toggle');
+                              onToggleTheme();
+                            }
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              gradient: isDark ? QalbePalette.violetBtnGradient : null,
+                              color: isDark ? null : Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              QalbeLocaleService.tr('ডার্ক', 'Dark'),
+                              style: qalbeBnStyle(
+                                fontSize: 11.2,
+                                fontWeight: FontWeight.w800,
+                                color: isDark ? Colors.white : QalbePalette.lightMuted,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    value: isDark,
-                    onChanged: (_) => onToggleTheme(),
                   ),
                 ],
               ),

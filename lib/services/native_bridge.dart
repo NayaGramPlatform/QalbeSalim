@@ -125,8 +125,8 @@ class QalbeNativeBridge {
   }
 
   static Future<void> vibrate(String pattern, {bool withSound = true}) async {
-    if (withSound && _soundEnabled) {
-      final soundType = pattern == 'tasbih_complete' || pattern == 'victory'
+    if (withSound && _soundEnabled && pattern != 'light' && pattern != 'heavy' && pattern != 'selection') {
+      final soundType = pattern == 'tasbih_complete' || pattern == 'victory' || pattern == 'tasbih_milestone'
           ? 'complete'
           : pattern == 'taqwa_shield'
               ? 'qibla'

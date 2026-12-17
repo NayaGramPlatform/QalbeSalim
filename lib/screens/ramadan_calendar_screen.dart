@@ -234,11 +234,11 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                         const SizedBox(height: 14),
                         Row(
                           children: [
-                            _heroTimePill('সাহরি শেষ', todaySchedule.sehriEnd.formatted12hBn, Icons.nights_stay_rounded),
+                            _heroTimePill('সাহরি শেষ', todaySchedule.sehriEnd.formatted12hPeriodBn, Icons.nights_stay_rounded),
                             const SizedBox(width: 8),
-                            _heroTimePill('সূর্যোদয়', todaySchedule.sunrise.formatted12hBn, Icons.wb_twilight_rounded),
+                            _heroTimePill('সূর্যোদয়', todaySchedule.sunrise.formatted12hPeriodBn, Icons.wb_twilight_rounded),
                             const SizedBox(width: 8),
-                            _heroTimePill('ইফতার', todaySchedule.maghrib.formatted12hBn, Icons.wb_sunny_rounded),
+                            _heroTimePill('ইফতার', todaySchedule.maghrib.formatted12hPeriodBn, Icons.wb_sunny_rounded),
                           ],
                         ),
                       ],
@@ -473,12 +473,12 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
           ),
           Expanded(
             child: Text(
-              'সাহরি: ${sched.sehriEnd.formatted12hBn}',
+              'সাহরি: ${sched.sehriEnd.formatted12hAmPm}',
               style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
             ),
           ),
           Text(
-            'ইফতার: ${sched.maghrib.formatted12hBn}',
+            'ইফতার: ${sched.maghrib.formatted12hAmPm}',
             style: qalbeBnStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w800,

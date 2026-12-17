@@ -5,14 +5,14 @@ import '../services/global_prayer_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
 import '../screens/ramadan_calendar_screen.dart';
 import '../screens/world_prayer_settings_screen.dart';
 
-/// Premium Animated Home Hero:
-/// - Phase A (3 seconds): Full, prominent Salam greeting with Arabic calligraphy
-/// - Phase B (5 seconds): Animated showcase cycling 5 Beautiful Names of Allah
-///   (rotates through all 99 Asmaul Husna automatically!)
-/// - Live Country-Aware Clock Strip: HH:MM:SS + City/Country + Full Gregorian Date/Month + Hijri Date
+/// Animated Home Hero Carousel:
+/// - Phase A (up to 12 seconds): Full, prominent Salam greeting with Arabic calligraphy
+/// - Phase B (9 seconds): Smooth horizontal sliding showcase of 3 curated Names of Allah (3s each)
+/// - Live Country-Aware Clock Strip: Real-time Period + HH:MM:SS AM/PM + City/Country + Gregorian & Hijri Dates
 class HomeSalamAsmaCarousel extends StatefulWidget {
   final String iftarTimeFormatted;
 
@@ -30,43 +30,40 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
   Timer? _clockTimer;
   Timer? _carouselTimer;
 
-  // Carousel state:
-  // _showingSalam == true for 3 seconds, then false for 5 seconds showing 5 Names of Allah (1s spotlight each)
   bool _showingSalam = true;
-  int _asmaBatchIndex = 0; // which group of 5 names from kAsmaulHusna (0..19)
-  int _asmaStepInBatch = 0; // 0..4 inside the 5-second window
+  int _asmaBatchIndex = 0; // 0..4 across 15 curated Names
+  int _asmaStepInBatch = 0; // 0..2 inside the 9s batch
   int _tickInPhase = 0;
 
   @override
   void initState() {
     super.initState();
     final now = DateTime.now();
-    _asmaBatchIndex = (now.hour * 3 + now.day) % 19;
+    _asmaBatchIndex = (now.hour * 3 + now.day) % 5;
 
-    // 1-second live clock ticker (only rebuilds the compact clock strip)
     _clockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) _clockNotifier.value = DateTime.now();
     });
 
-    // Calm readable cadence: 3s Salam -> 6s (3 curated Names of Allah, 2s each) -> repeat across 15 curated names
+    // 12s Salam -> 9s (3 curated Names of Allah, 3s each) -> smooth horizontal slide loop
     _carouselTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
       setState(() {
         _tickInPhase++;
         if (_showingSalam) {
-          if (_tickInPhase >= 3) {
+          if (_tickInPhase >= 12) {
             _showingSalam = false;
             _tickInPhase = 0;
             _asmaStepInBatch = 0;
           }
         } else {
-          if (_tickInPhase >= 6) {
+          if (_tickInPhase >= 9) {
             _showingSalam = true;
             _tickInPhase = 0;
-            _asmaBatchIndex = (_asmaBatchIndex + 1) % 5; // 5 batches x 3 names = 15 curated names
+            _asmaBatchIndex = (_asmaBatchIndex + 1) % 5;
             _asmaStepInBatch = 0;
           } else {
-            _asmaStepInBatch = (_tickInPhase ~/ 2).clamp(0, 2);
+            _asmaStepInBatch = (_tickInPhase ~/ 3).clamp(0, 2);
           }
         }
       });
@@ -81,7 +78,6 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     super.dispose();
   }
 
-  // 15 Most Beloved & Frequently Reflected Names of Allah (clear, memorable & easy to understand)
   static const List<int> _curated15Numbers = [1, 2, 3, 4, 5, 14, 17, 18, 19, 30, 46, 47, 48, 52, 68];
 
   List<AllahName> get _curated15Names {
@@ -126,10 +122,12 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     final hh = toBnDigits(h12.toString().padLeft(2, '0'));
     final mm = toBnDigits(dt.minute.toString().padLeft(2, '0'));
     final ss = toBnDigits(dt.second.toString().padLeft(2, '0'));
-    final period = dt.hour >= 12
-        ? (QalbeLocaleService.isBengali ? 'অপরাহ্ণ' : 'PM')
-        : (QalbeLocaleService.isBengali ? 'পূর্বাহ্ণ' : 'AM');
-    return '$hh:$mm:$ss $period';
+    final amPm = dt.hour >= 12 ? 'PM' : 'AM';
+    if (QalbeLocaleService.isBengali) {
+      final periodBn = qalbeTimePeriodBn(dt.hour, dt.minute);
+      return '$periodBn $hh:$mm:$ss $amPm';
+    }
+    return '$hh:$mm:$ss $amPm';
   }
 
   @override
@@ -137,12 +135,11 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final batchNames = _currentBatchNames;
     final activeAllahName = batchNames[_asmaStepInBatch.clamp(0, 2)];
-    final activeCity = GlobalPrayerService.currentCity;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Animated Salam (3s) <-> 5 Names of Allah (5s) Hero Carousel
+        // 1. Animated Horizontal Sliding Hero Carousel (12s Salam <-> 9s Asmaul Husna)
         GestureDetector(
           onTap: () {
             QalbeNativeBridge.playSound('click');
@@ -151,25 +148,35 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 _showingSalam = false;
                 _tickInPhase = 0;
                 _asmaStepInBatch = 0;
+              } else if (_asmaStepInBatch < 2) {
+                _asmaStepInBatch++;
+                _tickInPhase = _asmaStepInBatch * 3;
               } else {
-                _asmaStepInBatch = (_asmaStepInBatch + 1) % 5;
-                _tickInPhase = _asmaStepInBatch;
+                _showingSalam = true;
+                _tickInPhase = 0;
+                _asmaBatchIndex = (_asmaBatchIndex + 1) % 5;
+                _asmaStepInBatch = 0;
               }
             });
           },
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(24),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 132),
+              constraints: const BoxConstraints(minHeight: 142),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF0A4D8C), Color(0xFF0284C7), Color(0xFF0D9488)],
+                  colors: [Color(0xFF09366B), Color(0xFF0284C7), Color(0xFF059669)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(
+                  color: const Color(0xFF67E8F9).withValues(alpha: 0.44),
+                  width: 1.25,
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.34 : 0.20),
+                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.36 : 0.22),
                     blurRadius: 18,
                     offset: const Offset(0, 8),
                   ),
@@ -179,7 +186,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 children: [
                   Positioned.fill(
                     child: Opacity(
-                      opacity: 0.36,
+                      opacity: 0.28,
                       child: Image.asset(
                         'assets/images/home_asmaul_carousel_bg.jpg',
                         fit: BoxFit.cover,
@@ -192,9 +199,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            const Color(0xFF083A6E).withValues(alpha: 0.78),
-                            const Color(0xFF0369A1).withValues(alpha: 0.56),
-                            const Color(0xFF0F766E).withValues(alpha: 0.74),
+                            const Color(0xFF062C59).withValues(alpha: 0.80),
+                            const Color(0xFF0369A1).withValues(alpha: 0.62),
+                            const Color(0xFF065F46).withValues(alpha: 0.78),
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
@@ -202,17 +209,40 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                       ),
                     ),
                   ),
+                  const Positioned.fill(
+                    child: CustomPaint(
+                      painter: IslamicGeometricPainter(color: Color(0x22FFFFFF)),
+                    ),
+                  ),
+                  // Soft Cyan Atmospheric Orb Glow
+                  Positioned(
+                    left: -34,
+                    top: -34,
+                    child: Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFF67E8F9).withValues(alpha: 0.26),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                    padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 620),
-                      switchInCurve: Curves.easeInOutCubic,
-                      switchOutCurve: Curves.easeInOutCubic,
+                      duration: const Duration(milliseconds: 520),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
                       transitionBuilder: (child, anim) => FadeTransition(
                         opacity: anim,
                         child: SlideTransition(
                           position: Tween<Offset>(
-                            begin: const Offset(0, 0.08),
+                            begin: const Offset(0.35, 0.0),
                             end: Offset.zero,
                           ).animate(anim),
                           child: child,
@@ -232,107 +262,219 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             ),
           ),
         ),
-
         const SizedBox(height: 10),
-
-        // 2. Live Country Clock (HH:MM:SS) + Full Gregorian Month/Date + Hijri Date + Iftar Pill
-        ValueListenableBuilder<DateTime>(
-          valueListenable: _clockNotifier,
-          builder: (_, now, __) {
-            final localNow = GlobalPrayerService.cityNow(now);
-            final gregorianFull = _formatGregorianFull(localNow);
-            final hijriFull = computeHijriDateBn(localNow);
-            final liveTime = _formatLiveTime(localNow);
-
-            return Container(
-              padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
-              decoration: BoxDecoration(
-                color: isDark ? QalbePalette.darkCard : Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: isDark
-                      ? QalbePalette.darkBorder
-                      : QalbePalette.royalBlue.withValues(alpha: 0.16),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.06),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
+        // 2. Live Country Clock (Period + HH:MM:SS AM/PM) + City/Country + Gregorian & Hijri Dates + Iftar Pill
+        ValueListenableBuilder<int>(
+          valueListenable: GlobalPrayerService.notifier,
+          builder: (_, __, ___) => ValueListenableBuilder<DateTime>(
+            valueListenable: _clockNotifier,
+            builder: (_, now, __) {
+              final activeCity = GlobalPrayerService.currentCity;
+              final localNow = GlobalPrayerService.cityNow(now);
+              final gregorianFull = _formatGregorianFull(localNow);
+              final hijriFull = computeHijriDateBn(localNow);
+              final liveTime = _formatLiveTime(localNow);
+              return Container(
+                padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
+                decoration: BoxDecoration(
+                  color: isDark ? QalbePalette.darkCard : Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: isDark
+                        ? QalbePalette.darkBorder
+                        : QalbePalette.royalBlue.withValues(alpha: 0.16),
                   ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      // Live ticking country clock badge
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF0284C7), Color(0xFF0891B2)],
+                  boxShadow: [
+                    BoxShadow(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.06),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        // Live ticking country clock badge
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF0284C7), Color(0xFF0891B2)],
+                            ),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          borderRadius: BorderRadius.circular(12),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.schedule_rounded, color: Colors.white, size: 15),
+                              const SizedBox(width: 6),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 165),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    liveTime,
+                                    maxLines: 1,
+                                    style: qalbeBnStyle(
+                                      color: Colors.white,
+                                      fontSize: 13.0,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.3,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.schedule_rounded, color: Colors.white, size: 15),
-                            const SizedBox(width: 6),
-                            Text(
-                              liveTime,
-                              style: qalbeBnStyle(
-                                color: Colors.white,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.4,
+                        const SizedBox(width: 8),
+                        // City / Country selector chip
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              QalbeNativeBridge.playSound('click');
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
+                              );
+                            },
+                            borderRadius: BorderRadius.circular(10),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.18 : 0.07),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    Icons.public_rounded,
+                                    size: 14,
+                                    color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          '${activeCity.displayName} · ${activeCity.utcShortLabel}',
+                                          maxLines: 1,
+                                          style: qalbeBnStyle(
+                                            fontSize: 11.6,
+                                            fontWeight: FontWeight.w800,
+                                            color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      // City / Country selector chip
-                      Expanded(
-                        child: InkWell(
+                      ],
+                    ),
+                    const SizedBox(height: 9),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.calendar_today_rounded,
+                                    size: 12.5,
+                                    color: QalbePalette.emerald,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: Text(
+                                      gregorianFull,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w800,
+                                        color: isDark ? Colors.white : QalbePalette.lightInk,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 2),
+                              Row(
+                                children: [
+                                  Icon(
+                                    Icons.dark_mode_rounded,
+                                    size: 12.5,
+                                    color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Expanded(
+                                    child: Text(
+                                      hijriFull,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        InkWell(
                           onTap: () {
                             QalbeNativeBridge.playSound('click');
                             Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
+                              MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
                             );
                           },
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(12),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                             decoration: BoxDecoration(
-                              color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.18 : 0.07),
-                              borderRadius: BorderRadius.circular(10),
+                              color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: QalbePalette.violet.withValues(alpha: 0.30),
+                              ),
                             ),
                             child: Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.public_rounded,
+                                  Icons.nights_stay_rounded,
                                   size: 14,
-                                  color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                  color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
                                 ),
-                                const SizedBox(width: 5),
-                                Expanded(
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: FittedBox(
-                                      fit: BoxFit.scaleDown,
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        '${activeCity.displayName} · ${activeCity.utcShortLabel}',
-                                        maxLines: 1,
-                                        style: qalbeBnStyle(
-                                          fontSize: 11.6,
-                                          fontWeight: FontWeight.w800,
-                                          color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
-                                        ),
+                                const SizedBox(width: 4),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(maxWidth: 138),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${QalbeLocaleService.t('prayer_iftar')} ${widget.iftarTimeFormatted}',
+                                      maxLines: 1,
+                                      style: qalbeBnStyle(
+                                        fontSize: 11.2,
+                                        fontWeight: FontWeight.w800,
+                                        color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
                                       ),
                                     ),
                                   ),
@@ -341,110 +483,13 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 9),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.calendar_today_rounded,
-                                  size: 12.5,
-                                  color: isDark ? QalbePalette.emerald : QalbePalette.emerald,
-                                ),
-                                const SizedBox(width: 5),
-                                Expanded(
-                                  child: Text(
-                                    gregorianFull,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: qalbeBnStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w800,
-                                      color: isDark ? Colors.white : QalbePalette.lightInk,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 2),
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.dark_mode_rounded,
-                                  size: 12.5,
-                                  color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                                ),
-                                const SizedBox(width: 5),
-                                Expanded(
-                                  child: Text(
-                                    hijriFull,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: qalbeBnStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      InkWell(
-                        onTap: () {
-                          QalbeNativeBridge.playSound('click');
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const RamadanCalendarScreen()),
-                          );
-                        },
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                          decoration: BoxDecoration(
-                            color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: QalbePalette.violet.withValues(alpha: 0.30),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.nights_stay_rounded,
-                                size: 14,
-                                color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${QalbeLocaleService.t('prayer_iftar')} ${widget.iftarTimeFormatted}',
-                                style: qalbeBnStyle(
-                                  fontSize: 11.4,
-                                  fontWeight: FontWeight.w800,
-                                  color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          },
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ],
     );
@@ -457,29 +502,29 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 3.5),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+            border: Border.all(color: const Color(0xFFA5F3FC).withValues(alpha: 0.45)),
           ),
           child: Text(
             '✨ ${QalbeLocaleService.t('salam_badge')}',
             style: qalbeBnStyle(
               color: const Color(0xFFA5F3FC),
-              fontSize: 10.5,
+              fontSize: 10.6,
               fontWeight: FontWeight.w800,
             ),
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 7),
         const FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
             'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
             textDirection: TextDirection.rtl,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 21,
               fontWeight: FontWeight.w700,
               color: Color(0xFFFFFFFF),
               height: 1.35,
@@ -591,7 +636,6 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
           ],
         ),
         const SizedBox(height: 8),
-        // 3 Interactive Curated Name Pills (big, readable, tappable!)
         Row(
           children: List.generate(batchNames.length, (i) {
             final item = batchNames[i];
@@ -601,7 +645,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 onTap: () {
                   setState(() {
                     _asmaStepInBatch = i;
-                    _tickInPhase = i * 2;
+                    _tickInPhase = i * 3;
                   });
                 },
                 child: Container(

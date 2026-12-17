@@ -308,27 +308,57 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                           titleSpacing: 0,
                           title: Row(
                             children: [
-                              ClipOval(
-                                child: Image.asset(
-                                  'assets/images/qalbe_salim_logo.png',
-                                  width: 34,
-                                  height: 34,
-                                  fit: BoxFit.cover,
+                              Container(
+                                width: 42,
+                                height: 42,
+                                padding: const EdgeInsets.all(2.2),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: const LinearGradient(
+                                    colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF059669)],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: QalbePalette.cyan.withValues(alpha: isDark ? 0.36 : 0.24),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: ClipOval(
+                                  child: Image.asset(
+                                    'assets/images/qalbe_salim_logo.png',
+                                    width: 38,
+                                    height: 38,
+                                    fit: BoxFit.cover,
+                                    filterQuality: FilterQuality.high,
+                                  ),
                                 ),
                               ),
-                              const SizedBox(width: 9),
+                              const SizedBox(width: 10),
                               Flexible(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      QalbeLocaleService.t('app_title'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: qalbeBnStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w900,
-                                        color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                                    ShaderMask(
+                                      blendMode: BlendMode.srcIn,
+                                      shaderCallback: (bounds) => LinearGradient(
+                                        colors: isDark
+                                            ? const [Color(0xFFFFFFFF), Color(0xFF67E8F9), Color(0xFF6EE7B7)]
+                                            : const [Color(0xFF0369A1), Color(0xFF0284C7), Color(0xFF059669)],
+                                      ).createShader(bounds),
+                                      child: Text(
+                                        QalbeLocaleService.t('app_title'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: qalbeBnStyle(
+                                          fontSize: 17.5,
+                                          fontWeight: FontWeight.w900,
+                                          color: Colors.white,
+                                          letterSpacing: 0.2,
+                                        ),
                                       ),
                                     ),
                                     FittedBox(

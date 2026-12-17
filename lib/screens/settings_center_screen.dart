@@ -200,8 +200,14 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                           contentPadding: EdgeInsets.zero,
                           dense: true,
                           title: Text(
-                            isDark ? QalbeLocaleService.t('dark_mode') : QalbeLocaleService.t('light_mode'),
-                            style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w700),
+                            QalbeLocaleService.t('dark_mode'),
+                            style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w800),
+                          ),
+                          subtitle: Text(
+                            isDark
+                                ? QalbeLocaleService.tr('বর্তমানে: ডার্ক মোড চালু', 'Current: Dark Mode')
+                                : QalbeLocaleService.tr('বর্তমানে: লাইট মোড চালু', 'Current: Light Mode'),
+                            style: qalbeBnStyle(fontSize: 11.4, color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue),
                           ),
                           value: isDark,
                           activeThumbColor: QalbePalette.royalBlue,

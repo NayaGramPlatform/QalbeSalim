@@ -32,9 +32,9 @@ import java.util.Locale;
  */
 public final class QalbeReminderReceiver extends BroadcastReceiver {
     public static final String CHANNEL_ADHAN_ALERT = "qalbe_salim_adhan_voice_v2";
-    public static final String CHANNEL_ID = "qalbe_salim_namaz_channel";
-    public static final String CHANNEL_PRE_PRAYER = "qalbe_salim_pre_prayer_channel";
-    public static final String CHANNEL_DAILY_WORSHIP = "qalbe_salim_daily_worship_channel";
+    public static final String CHANNEL_ID = "qalbe_salim_namaz_v2";
+    public static final String CHANNEL_PRE_PRAYER = "qalbe_salim_pre_prayer_v2";
+    public static final String CHANNEL_DAILY_WORSHIP = "qalbe_salim_worship_v2";
     public static final String CHANNEL_SILENT = "qalbe_salim_silent_channel";
     public static final String CHANNEL_VIBRATE = "qalbe_salim_vibe_channel";
 
@@ -156,8 +156,20 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
     }
 
     public static void ensureChannels(NotificationManager nm) {
-        if (nm == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        ensureChannels(null, nm);
+    }
 
+    public static void ensureChannels(Context ctx, NotificationManager nm) {
+        if (nm == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        Uri chimeUri = null;
+        AudioAttributes chimeAttrs = null;
+        if (ctx != null) {
+            chimeUri = Uri.parse("android.resource://" + ctx.getPackageName() + "/" + R.raw.qalbe_chime);
+            chimeAttrs = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build();
+        }
         // Dedicated silent-ping high-importance Adhan banner channel so system beep never clashes with Muezzin voice
         NotificationChannel adhan = new NotificationChannel(
                 CHANNEL_ADHAN_ALERT, "Prayer Adhan Alerts", NotificationManager.IMPORTANCE_HIGH);
@@ -169,19 +181,28 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
 
         NotificationChannel prayer = new NotificationChannel(
                 CHANNEL_ID, "Prayer Times & Alerts", NotificationManager.IMPORTANCE_HIGH);
-        prayer.setDescription("Daily 5-waqt prayer times and reminders");
+        prayer.setDescription("Daily 5-waqt prayer times and gentle chime reminders");
+        if (chimeUri != null && chimeAttrs != null) {
+            prayer.setSound(chimeUri, chimeAttrs);
+        }
         prayer.enableVibration(true);
         nm.createNotificationChannel(prayer);
 
         NotificationChannel pre = new NotificationChannel(
-                CHANNEL_PRE_PRAYER, "Pre-Prayer Reminders", NotificationManager.IMPORTANCE_DEFAULT);
+                CHANNEL_PRE_PRAYER, "Pre-Prayer Reminders", NotificationManager.IMPORTANCE_HIGH);
         pre.setDescription("Early preparation reminders before prayer times");
+        if (chimeUri != null && chimeAttrs != null) {
+            pre.setSound(chimeUri, chimeAttrs);
+        }
         pre.enableVibration(true);
         nm.createNotificationChannel(pre);
 
         NotificationChannel daily = new NotificationChannel(
-                CHANNEL_DAILY_WORSHIP, "Daily Quran, Zikr & Jumu'ah", NotificationManager.IMPORTANCE_DEFAULT);
+                CHANNEL_DAILY_WORSHIP, "Daily Quran, Zikr & Jumu'ah", NotificationManager.IMPORTANCE_HIGH);
         daily.setDescription("Daily Quran, Zikr, Jumu'ah, Islamic Days & custom reminders");
+        if (chimeUri != null && chimeAttrs != null) {
+            daily.setSound(chimeUri, chimeAttrs);
+        }
         daily.enableVibration(true);
         nm.createNotificationChannel(daily);
 
@@ -281,7 +302,7 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
 
             NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return;
-            ensureChannels(nm);
+            ensureChannels(context, nm);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && !nm.areNotificationsEnabled()) {
                 return;
             }
@@ -300,7 +321,11 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
                 channelId = CHANNEL_SILENT;
             } else if ("vibration".equals(mode)) {
                 channelId = CHANNEL_VIBRATE;
-            } else if (channelId == null || channelId.isEmpty()) {
+            } else if ("qalbe_salim_pre_prayer_v1".equals(channelId)) {
+                channelId = CHANNEL_PRE_PRAYER;
+            } else if ("qalbe_salim_worship_v1".equals(channelId) || "qalbe_salim_daily_worship_channel".equals(channelId)) {
+                channelId = CHANNEL_DAILY_WORSHIP;
+            } else if (channelId == null || channelId.isEmpty() || "qalbe_salim_namaz_channel".equals(channelId)) {
                 channelId = CHANNEL_ID;
             }
 

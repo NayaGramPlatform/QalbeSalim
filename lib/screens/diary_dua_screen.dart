@@ -138,6 +138,19 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final content = _buildContent(context);
+    if (Scaffold.maybeOf(context) != null) return content;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Scaffold(
+      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+      appBar: AppBar(
+        title: Text(QalbeLocaleService.t('nav_profile'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+      ),
+      body: SafeArea(top: false, child: content),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       children: [
@@ -271,25 +284,37 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                           QalbeNativeBridge.playSound('click');
                           Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
                         },
-                        borderRadius: BorderRadius.circular(13),
+                        borderRadius: BorderRadius.circular(14),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
+                          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 11),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(13),
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF059669), Color(0xFF0891B2)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.34)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF059669).withValues(alpha: 0.28),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.bookmark_rounded, color: Color(0xFFA5F3FC), size: 16),
+                              const Icon(Icons.bookmarks_rounded, color: Colors.white, size: 16),
                               const SizedBox(width: 6),
                               Flexible(
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '${QalbeLocaleService.t('bookmarks')} (${toBnDigits(list.length)})',
+                                    '${QalbeLocaleService.tr('প্রিয় তথ্য', 'Saved Info')} (${toBnDigits(list.length)})',
                                     maxLines: 1,
-                                    style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                                    style: qalbeBnStyle(color: Colors.white, fontSize: 12.0, fontWeight: FontWeight.w800),
                                   ),
                                 ),
                               ),
@@ -306,17 +331,29 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                         QalbeNativeBridge.playSound('click');
                         showNotificationCenterSheet(context);
                       },
-                      borderRadius: BorderRadius.circular(13),
+                      borderRadius: BorderRadius.circular(14),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 11),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(13),
+                          gradient: const LinearGradient(
+                            colors: [Color(0xFF2563EB), Color(0xFF4F46E5)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.32)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFF2563EB).withValues(alpha: 0.26),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.notifications_active_rounded, color: Color(0xFF99F6E4), size: 16),
+                            const Icon(Icons.notifications_active_rounded, color: Colors.white, size: 16),
                             const SizedBox(width: 6),
                             Flexible(
                               child: FittedBox(
@@ -324,7 +361,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                                 child: Text(
                                   QalbeLocaleService.t('notifications'),
                                   maxLines: 1,
-                                  style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w800),
+                                  style: qalbeBnStyle(color: Colors.white, fontSize: 12.0, fontWeight: FontWeight.w800),
                                 ),
                               ),
                             ),

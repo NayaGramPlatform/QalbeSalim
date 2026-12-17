@@ -161,7 +161,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
                         loadedSounds.put(sampleId, true);
                     }
                 });
-                File dir = new File(activity.getCacheDir(), "qalbe_sfx_v2");
+                File dir = new File(activity.getCacheDir(), "qalbe_sfx_v3");
                 if (!dir.exists()) {
                     //noinspection ResultOfMethodCallIgnored
                     dir.mkdirs();
@@ -197,7 +197,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
             return false;
         }
         final String key = normalizeSoundKey(type == null ? "click" : type);
-        final float vol = Math.max(0.18f, Math.min(1.0f, soundVolume));
+        final float vol = Math.max(0.15f, Math.min(0.85f, soundVolume));
         try {
             SoundPool sp = soundPool;
             Integer sid = soundIds.get(key);
@@ -253,7 +253,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
                 double wave = (0.72 * Math.sin(p1) * envBody)
                         + (0.48 * Math.sin(p2) * envClick)
                         + (0.28 * Math.sin(p3) * envSnap);
-                double sample = Math.max(-1.0, Math.min(1.0, wave * attack * 0.92));
+                double sample = Math.max(-1.0, Math.min(1.0, wave * attack * 0.65));
                 pcm[i] = (short) (sample * 32767.0);
             }
         } else if ("tasbih_complete".equals(key)) {
@@ -292,7 +292,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
                 double freq = 660.0 + 280.0 * t;
                 phase += (2.0 * Math.PI * freq) / sampleRate;
                 double env = Math.min(1.0, i / 18.0) * Math.exp(-sec * 85.0);
-                double sample = Math.max(-1.0, Math.min(1.0, (Math.sin(phase) + 0.22 * Math.sin(phase * 2.0)) * env * 0.58));
+                double sample = Math.max(-1.0, Math.min(1.0, (Math.sin(phase) + 0.16 * Math.sin(phase * 2.0)) * env * 0.36));
                 pcm[i] = (short) (sample * 32767.0);
             }
         } else {
@@ -305,7 +305,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
                 phase += (2.0 * Math.PI * freq) / sampleRate;
                 double env = Math.min(1.0, i / 16.0) * Math.exp(-sec * 105.0);
                 double wave = 0.80 * Math.sin(phase) + 0.28 * Math.sin(phase * 2.3);
-                double sample = Math.max(-1.0, Math.min(1.0, wave * env * 0.60));
+                double sample = Math.max(-1.0, Math.min(1.0, wave * env * 0.36));
                 pcm[i] = (short) (sample * 32767.0);
             }
         }
@@ -702,14 +702,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
                 if (nm != null) {
-                    NotificationChannel ch = new NotificationChannel(
-                            NAMAZ_CHANNEL_ID,
-                            "Qalbe Salim Namaz & Zikr Reminders",
-                            NotificationManager.IMPORTANCE_HIGH
-                    );
-                    ch.setDescription("100% offline daily prayer, zikr and Jumuah reminders");
-                    ch.enableVibration(true);
-                    nm.createNotificationChannel(ch);
+                    QalbeReminderReceiver.ensureChannels(activity, nm);
                 }
             }
         } catch (Throwable ignored) {
@@ -845,7 +838,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
         try {
             ensureNotificationChannel();
             NotificationManager nm = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
-            QalbeReminderReceiver.ensureChannels(nm);
+            QalbeReminderReceiver.ensureChannels(activity, nm);
             requestNotificationPermissionIfNeeded();
             AlarmManager am = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return false;

@@ -198,7 +198,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: HomeSalamAsmaCarousel(
-              iftarTimeFormatted: fullSchedule.maghrib.formatted12hBn,
+              iftarTimeFormatted: fullSchedule.maghrib.formatted12hPeriodBn,
             ),
           ),
 
@@ -417,7 +417,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(99),
                         ),
                         child: Text(
-                          '${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hBn} · ${QalbeLocaleService.t('sunrise')} ${full.sunrise.formatted12hBn}',
+                          '${QalbeLocaleService.t('sehri_end')} ${full.sehriEnd.formatted12hPeriodBn} · ${QalbeLocaleService.t('sunrise')} ${full.sunrise.formatted12hPeriodBn}',
                           style: qalbeBnStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -497,17 +497,24 @@ class _HomeScreenState extends State<HomeScreen> {
                                       next.localizedName,
                                       style: qalbeBnStyle(
                                         color: Colors.white,
-                                        fontSize: 28,
+                                        fontSize: 26,
                                         fontWeight: FontWeight.w900,
                                       ),
                                     ),
-                                    const SizedBox(width: 10),
-                                    Text(
-                                      next.timeStr,
-                                      style: qalbeBnStyle(
-                                        color: const Color(0xFFA5F3FC),
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w800,
+                                    const SizedBox(width: 8),
+                                    Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(
+                                          next.timeStr,
+                                          maxLines: 1,
+                                          style: qalbeBnStyle(
+                                            color: const Color(0xFFA5F3FC),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -585,12 +592,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                     const SizedBox(height: 2),
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        w.formatted12hBn,
+                                        style: qalbeBnStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
                                     Text(
-                                      w.formatted12hBn,
+                                      QalbeLocaleService.isBengali ? '${w.periodBn} ${w.amPm}' : w.amPm,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: qalbeBnStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w800,
+                                        color: const Color(0xFFBAE6FD),
+                                        fontSize: 8.8,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   ],

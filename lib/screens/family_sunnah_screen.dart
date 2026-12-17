@@ -233,6 +233,19 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
 
   @override
   Widget build(BuildContext context) {
+    final content = _buildContent(context);
+    if (Scaffold.maybeOf(context) != null) return content;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Scaffold(
+      backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
+      appBar: AppBar(
+        title: Text(QalbeLocaleService.t('family_sunnah_title'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+      ),
+      body: SafeArea(top: false, child: content),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final query = _search.trim().toLowerCase();
     final allNames = BabyNamesLoader.allNames;

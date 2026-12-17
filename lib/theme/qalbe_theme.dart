@@ -108,6 +108,16 @@ String toBnDigits(Object value) {
   return QalbeLocaleService.formatDigits(value);
 }
 
+String qalbeTimePeriodBn(int hour, [int minute = 0]) {
+  final total = hour * 60 + minute;
+  if (total >= 240 && total < 360) return 'ভোর';     // 04:00 - 05:59
+  if (total >= 360 && total < 720) return 'সকাল';    // 06:00 - 11:59
+  if (total >= 720 && total < 930) return 'দুপুর';    // 12:00 - 15:29
+  if (total >= 930 && total < 1030) return 'বিকাল';   // 15:30 - 17:09
+  if (total >= 1030 && total < 1110) return 'সন্ধ্যা'; // 17:10 - 18:29
+  return 'রাত';                                      // 18:30 - 03:59
+}
+
 class PrayerWaqt {
   final String key;
   final String nameBn;
@@ -123,17 +133,41 @@ class PrayerWaqt {
 
   String get localizedName => QalbeLocaleService.prayerName(key);
 
+  String get amPm => hour >= 12 ? 'PM' : 'AM';
+
+  String get periodBn {
+    if (key == 'maghrib') return 'সন্ধ্যা';
+    if (key == 'isha') return 'রাত';
+    if (key == 'fajr' || key == 'sehri') return hour < 4 ? 'রাত' : 'ভোর';
+    return qalbeTimePeriodBn(hour, minute);
+  }
+
   String get formatted12hBn {
     final h12 = hour % 12 == 0 ? 12 : hour % 12;
     final mm = minute.toString().padLeft(2, '0');
     return '${toBnDigits(h12)}:${toBnDigits(mm)}';
   }
 
+  String get formatted12hAmPm {
+    final h12 = hour % 12 == 0 ? 12 : hour % 12;
+    final mm = minute.toString().padLeft(2, '0');
+    return QalbeLocaleService.isBengali
+        ? '${toBnDigits(h12)}:${toBnDigits(mm)} $amPm'
+        : '$h12:$mm $amPm';
+  }
+
+  String get formatted12hPeriodBn {
+    final h12 = hour % 12 == 0 ? 12 : hour % 12;
+    final mm = minute.toString().padLeft(2, '0');
+    return QalbeLocaleService.isBengali
+        ? '$periodBn ${toBnDigits(h12)}:${toBnDigits(mm)} $amPm'
+        : '$h12:$mm $amPm';
+  }
+
   String get formatted12hEn {
     final h12 = hour % 12 == 0 ? 12 : hour % 12;
     final mm = minute.toString().padLeft(2, '0');
-    final suffix = hour >= 12 ? 'PM' : 'AM';
-    return '$h12:$mm $suffix';
+    return '$h12:$mm $amPm';
   }
 
   String get formatted24h {
@@ -278,7 +312,7 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
       return NextPrayerInfo(
         key: item.key,
         nameBn: item.localizedName,
-        timeStr: item.formatted12hBn,
+        timeStr: item.formatted12hPeriodBn,
         remaining: target.difference(localNow),
       );
     }
@@ -295,7 +329,7 @@ NextPrayerInfo computeNextPrayer(DateTime now) {
   return NextPrayerInfo(
     key: tomorrowFajrWaqt.key,
     nameBn: tomorrowFajrWaqt.localizedName,
-    timeStr: tomorrowFajrWaqt.formatted12hBn,
+    timeStr: tomorrowFajrWaqt.formatted12hPeriodBn,
     remaining: tomorrowFajr.difference(localNow),
   );
 }
@@ -392,6 +426,8 @@ ThemeData buildQalbeLightTheme() {
     useMaterial3: true,
     brightness: Brightness.light,
     scaffoldBackgroundColor: QalbePalette.lightBg,
+    canvasColor: QalbePalette.lightBg,
+    cardColor: QalbePalette.lightCard,
     colorScheme: ColorScheme.fromSeed(
       seedColor: QalbePlatformPrefs.primaryAccent,
       primary: QalbePlatformPrefs.primaryAccent,
@@ -419,6 +455,8 @@ ThemeData buildQalbeDarkTheme() {
     useMaterial3: true,
     brightness: Brightness.dark,
     scaffoldBackgroundColor: QalbePalette.darkBg,
+    canvasColor: QalbePalette.darkBg,
+    cardColor: QalbePalette.darkCard,
     colorScheme: ColorScheme.fromSeed(
       seedColor: QalbePalette.brightCyan,
       primary: QalbePalette.brightCyan,
