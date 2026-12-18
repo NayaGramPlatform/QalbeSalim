@@ -41,6 +41,7 @@ import 'islamic_calendar_days_screen.dart';
 import 'qurbani_fitrah_screen.dart';
 import 'roza_masala_screen.dart';
 import 'all_features_hub_screen.dart';
+import 'qs_world_hub_screen.dart';
 import 'youth_guidance_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -326,6 +327,73 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: QalbePalette.royalBlue),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+
+          // 2e. Quick Access Banner: QS WORLD — Next-Gen Gaming Universe (7 Worlds & 5 Heroes)
+          InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const QSWorldHubScreen()));
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF0A2E4D), Color(0xFF1D4ED8), Color(0xFF059669)],
+                ),
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: QalbePalette.royalBlue.withValues(alpha: 0.24),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Image.asset('assets/images/characters/rayan.png', fit: BoxFit.contain),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          QalbeLocaleService.tr('QS ওয়ার্ল্ড · নেক্সট-জেন গেমিং (৭ ওয়ার্ল্ড)', 'QS WORLD · Gaming Universe (7 Worlds)'),
+                          style: qalbeBnStyle(
+                            fontSize: 13.6,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Text(
+                          QalbeLocaleService.tr('রায়ান, জায়েন, আইরা, মীরা ও সামিয়া · অ্যাডভেঞ্চার, রেসিং ও ওয়ার্ড গেম', 'Play Adventure, Racing, Puzzle, Cosmos & Word Together'),
+                          maxLines: 2,
+                          style: qalbeBnStyle(
+                            fontSize: 11.2,
+                            height: 1.25,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFFA5F3FC),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.play_circle_fill_rounded, size: 28, color: Color(0xFF6EE7B7)),
                 ],
               ),
             ),
@@ -1003,6 +1071,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.sports_esports_rounded,
+        color: QalbePalette.violet,
+        title: QalbeLocaleService.tr('QS ওয়ার্ল্ড গেমিং', 'QS WORLD Gaming'),
+        subtitle: QalbeLocaleService.tr('৭ ওয়ার্ল্ড, ৫ চরিত্র ও ওয়ার্ড গেম', '7 Worlds, 5 Heroes & Word Game'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const QSWorldHubScreen()));
         },
       ),
       QalbeFeatureTile(
