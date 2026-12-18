@@ -29,7 +29,6 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
   final ValueNotifier<DateTime> _clockNotifier = ValueNotifier<DateTime>(DateTime.now());
   Timer? _clockTimer;
   Timer? _carouselTimer;
-
   bool _showingSalam = true;
   int _asmaBatchIndex = 0; // 0..4 across 15 curated Names
   int _asmaStepInBatch = 0; // 0..2 inside the 9s batch
@@ -136,7 +135,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Animated Horizontal Sliding Hero Carousel (12s Salam <-> 9s Asmaul Husna)
+        // 1. Bright Serene Hero Carousel (12s Salam <-> 9s Asmaul Husna)
         GestureDetector(
           onTap: () {
             QalbeNativeBridge.playSound('click');
@@ -159,70 +158,54 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 142),
+              constraints: const BoxConstraints(minHeight: 146),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF09366B), Color(0xFF0284C7), Color(0xFF059669)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+                gradient: isDark
+                    ? const LinearGradient(
+                        colors: [Color(0xFF0A2442), Color(0xFF0B3E5E), Color(0xFF0A5253)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      )
+                    : const LinearGradient(
+                        colors: [Color(0xFFFFFFFF), Color(0xFFECFEFF), Color(0xFFECFDF5)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: const Color(0xFF67E8F9).withValues(alpha: 0.44),
+                  color: isDark
+                      ? const Color(0xFF22D3EE).withValues(alpha: 0.35)
+                      : const Color(0xFFBAE6FD),
                   width: 1.25,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.36 : 0.22),
+                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.28 : 0.08),
                     blurRadius: 18,
-                    offset: const Offset(0, 8),
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: Opacity(
-                      opacity: 0.28,
-                      child: Image.asset(
-                        'assets/images/home_asmaul_carousel_bg.jpg',
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                      ),
+                    child: AnimatedIslamicPatternOverlay(
+                      color: isDark ? const Color(0x1CFFFFFF) : const Color(0x140284C7),
                     ),
                   ),
-                  Positioned.fill(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            const Color(0xFF062C59).withValues(alpha: 0.80),
-                            const Color(0xFF0369A1).withValues(alpha: 0.62),
-                            const Color(0xFF065F46).withValues(alpha: 0.78),
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const Positioned.fill(
-                    child: CustomPaint(
-                      painter: IslamicGeometricPainter(color: Color(0x22FFFFFF)),
-                    ),
-                  ),
-                  // Soft Cyan Atmospheric Orb Glow
+                  // Soft Cyan / Emerald Atmospheric Orb Glow
                   Positioned(
                     left: -34,
                     top: -34,
                     child: Container(
-                      width: 120,
-                      height: 120,
+                      width: 126,
+                      height: 126,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            const Color(0xFF67E8F9).withValues(alpha: 0.26),
+                            (isDark ? const Color(0xFF67E8F9) : const Color(0xFF38BDF8))
+                                .withValues(alpha: isDark ? 0.22 : 0.14),
                             Colors.transparent,
                           ],
                         ),
@@ -239,15 +222,16 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                         opacity: anim,
                         child: SlideTransition(
                           position: Tween<Offset>(
-                            begin: const Offset(0.35, 0.0),
+                            begin: const Offset(0.32, 0.0),
                             end: Offset.zero,
                           ).animate(anim),
                           child: child,
                         ),
                       ),
                       child: _showingSalam
-                          ? _buildSalamSlide(key: const ValueKey('salam_slide'))
+                          ? _buildSalamSlide(isDark, key: const ValueKey('salam_slide'))
                           : _buildAsmaSlide(
+                              isDark,
                               key: ValueKey('asma_${_asmaBatchIndex}_$_asmaStepInBatch'),
                               activeName: activeAllahName,
                               batchNames: batchNames,
@@ -259,7 +243,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
+
         // 2. Live Country Clock (Period + HH:MM:SS AM/PM) + City/Country + Gregorian & Hijri Dates + Iftar Pill
         ValueListenableBuilder<int>(
           valueListenable: GlobalPrayerService.notifier,
@@ -271,15 +256,16 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               final gregorianFull = _formatGregorianFull(localNow);
               final hijriFull = computeHijriDateBn(localNow);
               final liveTime = _formatLiveTime(localNow);
+
               return Container(
-                padding: const EdgeInsets.fromLTRB(14, 11, 14, 11),
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                 decoration: BoxDecoration(
                   color: isDark ? QalbePalette.darkCard : Colors.white,
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(
                     color: isDark
                         ? QalbePalette.darkBorder
-                        : QalbePalette.royalBlue.withValues(alpha: 0.16),
+                        : const Color(0xFFDCE7F0),
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -298,9 +284,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF0284C7), Color(0xFF0891B2)],
-                            ),
+                            color: isDark ? const Color(0xFF0369A1) : const Color(0xFF0284C7),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -342,7 +326,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                               decoration: BoxDecoration(
-                                color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.18 : 0.07),
+                                color: isDark
+                                    ? QalbePalette.royalBlue.withValues(alpha: 0.22)
+                                    : const Color(0xFFE0F2FE),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Row(
@@ -350,7 +336,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                   Icon(
                                     Icons.public_rounded,
                                     size: 14,
-                                    color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                    color: isDark ? QalbePalette.brightCyan : const Color(0xFF0369A1),
                                   ),
                                   const SizedBox(width: 5),
                                   Expanded(
@@ -365,7 +351,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                           style: qalbeBnStyle(
                                             fontSize: 11.6,
                                             fontWeight: FontWeight.w800,
-                                            color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                                            color: isDark
+                                                ? QalbePalette.brightCyan
+                                                : const Color(0xFF0B2545),
                                           ),
                                         ),
                                       ),
@@ -378,12 +366,12 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 9),
+                    const SizedBox(height: 10),
                     Row(
                       children: [
                         const Icon(
                           Icons.calendar_today_rounded,
-                          size: 13,
+                          size: 13.5,
                           color: QalbePalette.emerald,
                         ),
                         const SizedBox(width: 6),
@@ -391,9 +379,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                           child: Text(
                             gregorianFull,
                             style: qalbeBnStyle(
-                              fontSize: 12.4,
+                              fontSize: 12.6,
                               fontWeight: FontWeight.w800,
-                              color: isDark ? Colors.white : QalbePalette.lightInk,
+                              color: isDark ? Colors.white : const Color(0xFF0B2545),
                             ),
                           ),
                         ),
@@ -408,8 +396,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                             children: [
                               Icon(
                                 Icons.dark_mode_rounded,
-                                size: 13,
-                                color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                size: 13.5,
+                                color: isDark ? QalbePalette.brightViolet : const Color(0xFF0F766E),
                               ),
                               const SizedBox(width: 6),
                               Expanded(
@@ -417,9 +405,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                   hijriFull,
                                   maxLines: 2,
                                   style: qalbeBnStyle(
-                                    fontSize: 11.6,
+                                    fontSize: 11.8,
                                     fontWeight: FontWeight.w700,
-                                    color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF334155),
                                   ),
                                 ),
                               ),
@@ -439,10 +427,14 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                             decoration: BoxDecoration(
-                              color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
+                              color: isDark
+                                  ? QalbePalette.violet.withValues(alpha: 0.24)
+                                  : const Color(0xFFECFDF5),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: QalbePalette.violet.withValues(alpha: 0.30),
+                                color: isDark
+                                    ? QalbePalette.violet.withValues(alpha: 0.35)
+                                    : const Color(0xFFA7F3D0),
                               ),
                             ),
                             child: Row(
@@ -451,7 +443,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                 Icon(
                                   Icons.nights_stay_rounded,
                                   size: 14,
-                                  color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                  color: isDark ? QalbePalette.brightViolet : const Color(0xFF047857),
                                 ),
                                 const SizedBox(width: 4),
                                 ConstrainedBox(
@@ -464,7 +456,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                                       style: qalbeBnStyle(
                                         fontSize: 11.2,
                                         fontWeight: FontWeight.w800,
-                                        color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                                        color: isDark
+                                            ? QalbePalette.brightViolet
+                                            : const Color(0xFF065F46),
                                       ),
                                     ),
                                   ),
@@ -485,39 +479,45 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     );
   }
 
-  Widget _buildSalamSlide({required Key key}) {
+  Widget _buildSalamSlide(bool isDark, {required Key key}) {
+    final badgeBg = isDark ? Colors.white.withValues(alpha: 0.16) : const Color(0xFFE0F2FE);
+    final badgeBorder = isDark ? const Color(0xFFA5F3FC).withValues(alpha: 0.45) : const Color(0xFFBAE6FD);
+    final badgeInk = isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1);
+    final mainInk = isDark ? Colors.white : const Color(0xFF0B2545);
+    final subInk = isDark ? const Color(0xFFCCFBF1) : const Color(0xFF047857);
+
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 3.5),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.16),
+            color: badgeBg,
             borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: const Color(0xFFA5F3FC).withValues(alpha: 0.45)),
+            border: Border.all(color: badgeBorder),
           ),
           child: Text(
             '✨ ${QalbeLocaleService.t('salam_badge')}',
             style: qalbeBnStyle(
-              color: const Color(0xFFA5F3FC),
-              fontSize: 10.6,
+              color: badgeInk,
+              fontSize: 10.8,
               fontWeight: FontWeight.w800,
             ),
           ),
         ),
-        const SizedBox(height: 7),
-        const FittedBox(
+        const SizedBox(height: 8),
+        FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
             'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
             textDirection: TextDirection.rtl,
             style: TextStyle(
-              fontSize: 21,
+              fontSize: 21.5,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFFFFFFF),
-              height: 1.35,
+              color: mainInk,
+              height: 1.38,
             ),
           ),
         ),
@@ -531,28 +531,35 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             style: qalbeBnStyle(
               fontSize: 17.5,
               fontWeight: FontWeight.w900,
-              color: Colors.white,
+              color: subInk,
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 9),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _dot(true, const Color(0xFFA5F3FC)),
+            _dot(true, isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0284C7)),
             const SizedBox(width: 5),
-            _dot(false, Colors.white54),
+            _dot(false, isDark ? Colors.white54 : const Color(0xFF94A3B8)),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildAsmaSlide({
+  Widget _buildAsmaSlide(
+    bool isDark, {
     required Key key,
     required AllahName activeName,
     required List<AllahName> batchNames,
   }) {
+    final badgeBg = isDark ? Colors.white.withValues(alpha: 0.16) : const Color(0xFFE0F2FE);
+    final badgeBorder = isDark ? Colors.white.withValues(alpha: 0.30) : const Color(0xFFBAE6FD);
+    final badgeInk = isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1);
+    final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
+    final secondaryInk = isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0F4C5C);
+
     return Column(
       key: key,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -562,24 +569,24 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3.5),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.18),
+                color: badgeBg,
                 borderRadius: BorderRadius.circular(99),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
+                border: Border.all(color: badgeBorder),
               ),
               child: Text(
                 '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${toBnDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${toBnDigits(15)})',
                 style: qalbeBnStyle(
-                  color: const Color(0xFFA5F3FC),
-                  fontSize: 10.5,
+                  color: badgeInk,
+                  fontSize: 10.6,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 6),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -587,11 +594,11 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               child: Text(
                 activeName.arabic,
                 textDirection: TextDirection.rtl,
-                style: const TextStyle(
-                  fontSize: 25,
+                style: TextStyle(
+                  fontSize: 25.5,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFFFFFFFF),
-                  height: 1.2,
+                  color: primaryInk,
+                  height: 1.25,
                 ),
               ),
             ),
@@ -605,9 +612,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: qalbeBnStyle(
-                      fontSize: 15.5,
+                      fontSize: 15.8,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      color: primaryInk,
                     ),
                   ),
                   Text(
@@ -615,9 +622,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: qalbeBnStyle(
-                      fontSize: 11.8,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFFE0F2FE),
+                      fontSize: 12.0,
+                      fontWeight: FontWeight.w700,
+                      color: secondaryInk,
                     ),
                   ),
                 ],
@@ -625,11 +632,21 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 9),
         Row(
           children: List.generate(batchNames.length, (i) {
             final item = batchNames[i];
             final active = i == _asmaStepInBatch;
+            final chipBg = active
+                ? (isDark ? const Color(0xFF0284C7) : const Color(0xFF0284C7))
+                : (isDark ? Colors.white.withValues(alpha: 0.12) : Colors.white);
+            final chipBorder = active
+                ? (isDark ? const Color(0xFF67E8F9) : const Color(0xFF0284C7))
+                : (isDark ? Colors.white.withValues(alpha: 0.24) : const Color(0xFFCBD5E1));
+            final chipInk = active
+                ? Colors.white
+                : (isDark ? Colors.white.withValues(alpha: 0.90) : const Color(0xFF0B2545));
+
             return Expanded(
               child: GestureDetector(
                 onTap: () {
@@ -640,16 +657,12 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 },
                 child: Container(
                   margin: EdgeInsets.only(right: i < batchNames.length - 1 ? 6 : 0),
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
                   decoration: BoxDecoration(
-                    color: active
-                        ? const Color(0xFFA5F3FC).withValues(alpha: 0.30)
-                        : Colors.white.withValues(alpha: 0.12),
+                    color: chipBg,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: active
-                          ? const Color(0xFFA5F3FC)
-                          : Colors.white.withValues(alpha: 0.22),
+                      color: chipBorder,
                       width: active ? 1.3 : 1.0,
                     ),
                   ),
@@ -660,8 +673,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                       maxLines: 1,
                       style: qalbeBnStyle(
                         fontSize: 11.2,
-                        fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                        color: active ? const Color(0xFFFFFFFF) : Colors.white.withValues(alpha: 0.85),
+                        fontWeight: active ? FontWeight.w800 : FontWeight.w700,
+                        color: chipInk,
                       ),
                     ),
                   ),

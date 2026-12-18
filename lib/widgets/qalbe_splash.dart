@@ -27,7 +27,7 @@ class _QalbeSplashScreenState extends State<QalbeSplashScreen>
       vsync: this,
       duration: const Duration(milliseconds: 700),
     );
-    _scaleAnim = Tween<double>(begin: 0.78, end: 1.0).animate(
+    _scaleAnim = Tween<double>(begin: 0.84, end: 1.0).animate(
       CurvedAnimation(parent: _ctrl, curve: Curves.easeOutBack),
     );
     _fadeAnim = CurvedAnimation(parent: _ctrl, curve: Curves.easeIn);
@@ -50,108 +50,142 @@ class _QalbeSplashScreenState extends State<QalbeSplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
+    final arabicInk = isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0284C7);
+    final pillInk = isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0F4C5C);
+    final footerInk = isDark ? Colors.white.withValues(alpha: 0.85) : const Color(0xFF155E75);
+
     return GestureDetector(
       onTap: _finish,
       child: Scaffold(
         body: Container(
-          decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+          decoration: BoxDecoration(
+            gradient: isDark
+                ? QalbePalette.heroGradient
+                : const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFFF0F9FF),
+                      Color(0xFFECFEFF),
+                      Color(0xFFECFDF5),
+                    ],
+                  ),
+          ),
           child: Stack(
             children: [
-              const Positioned.fill(
-                child: CustomPaint(
-                  painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
+              Positioned.fill(
+                child: AnimatedIslamicPatternOverlay(
+                  color: isDark ? const Color(0x18FFFFFF) : const Color(0x180284C7),
                 ),
               ),
-              Center(
-                child: FadeTransition(
-                  opacity: _fadeAnim,
-                  child: ScaleTransition(
-                    scale: _scaleAnim,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 212,
-                          height: 212,
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white.withValues(alpha: 0.14),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.42),
-                              width: 2.2,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: QalbePalette.brightCyan.withValues(alpha: 0.35),
-                                blurRadius: 34,
-                                spreadRadius: 4,
+              SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  child: Column(
+                    children: [
+                      const Spacer(),
+                      FadeTransition(
+                        opacity: _fadeAnim,
+                        child: ScaleTransition(
+                          scale: _scaleAnim,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 196,
+                                height: 196,
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: isDark
+                                      ? Colors.white.withValues(alpha: 0.14)
+                                      : Colors.white,
+                                  border: Border.all(
+                                    color: isDark
+                                        ? Colors.white.withValues(alpha: 0.42)
+                                        : const Color(0xFFBAE6FD),
+                                    width: 2.2,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: QalbePalette.skyBlue.withValues(alpha: isDark ? 0.35 : 0.18),
+                                      blurRadius: 30,
+                                      spreadRadius: 3,
+                                    ),
+                                  ],
+                                ),
+                                child: ClipOval(
+                                  child: Image.asset(
+                                    'assets/images/qalbe_salim_logo.png',
+                                    width: 184,
+                                    height: 184,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 22),
+                              Text(
+                                'قَلْبٌ سَلِيمٌ',
+                                textDirection: TextDirection.rtl,
+                                style: qalbeArabicStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w700,
+                                  color: arabicInk,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'ক্বালবে সালীম · Qalbe Salim',
+                                textAlign: TextAlign.center,
+                                style: qalbeBnStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w900,
+                                  color: primaryInk,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: isDark
+                                      ? Colors.white.withValues(alpha: 0.16)
+                                      : Colors.white.withValues(alpha: 0.92),
+                                  borderRadius: BorderRadius.circular(99),
+                                  border: Border.all(
+                                    color: isDark
+                                        ? Colors.white.withValues(alpha: 0.28)
+                                        : const Color(0xFFA7F3D0),
+                                  ),
+                                ),
+                                child: Text(
+                                  'Knowledge • Faith • Technology',
+                                  style: qalbeBnStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: pillInk,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
-                          child: ClipOval(
-                            child: Image.asset(
-                              'assets/images/qalbe_salim_logo.png',
-                              width: 200,
-                              height: 200,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
                         ),
-                        const SizedBox(height: 24),
-                        Text(
-                          'قَلْبٌ سَلِيمٌ',
-                          textDirection: TextDirection.rtl,
-                          style: qalbeArabicStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFFA5F3FC),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'ক্বালবে সালীম · Qalbe Salim',
+                      ),
+                      const Spacer(),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(
+                          '১০০% অফলাইন · প্রশান্ত হৃদয়ের সঙ্গী',
+                          textAlign: TextAlign.center,
                           style: qalbeBnStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            color: footerInk,
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(99),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.28),
-                            ),
-                          ),
-                          child: Text(
-                            'Knowledge • Faith • Technology',
-                            style: qalbeBnStyle(
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w700,
-                              color: const Color(0xFFCCFBF1),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 34,
-                child: Text(
-                  '১০০% অফলাইন · প্রশান্ত হৃদয়ের সঙ্গী',
-                  textAlign: TextAlign.center,
-                  style: qalbeBnStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white.withValues(alpha: 0.80),
+                      ),
+                    ],
                   ),
                 ),
               ),

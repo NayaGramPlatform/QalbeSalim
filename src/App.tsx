@@ -3,8 +3,9 @@ import {
   BookHeart,
   BookOpen,
   Code2,
-  HeartHandshake,
+  Globe,
   Home,
+  LibraryBig,
   Moon,
   MoonStar,
   Scroll,
@@ -33,13 +34,19 @@ import { QiblaCompassModal } from './qalbe/components/QiblaCompassModal';
 import { AppLockScreen } from './qalbe/components/AppLockScreen';
 import { FamilySunnahView } from './qalbe/components/FamilySunnahView';
 import { AkhirahView } from './qalbe/components/AkhirahView';
+import { KnowledgeHubView } from './qalbe/components/KnowledgeHubView';
+import { IslamicPatternBackdrop } from './qalbe/components/IslamicPatternBackdrop';
+import { LanguagePickerModal } from './qalbe/components/LanguagePickerModal';
 import { FlutterCodeModal } from './qalbe/components/FlutterCodeModal';
 import { OfflineIndicator, PWAInstallButton } from './qalbe/components/PWAInstallButton';
 import { isSoundEnabled, playClickSound, setSoundEnabled } from './qalbe/engine/soundEngine';
+import { getLanguageByCode, getUiText } from './qalbe/data/qalbeLanguages';
+import { KnowledgeCategory } from './qalbe/data/islamicKnowledgeLibrary';
 
-export type MainTab = 'home' | 'library' | 'family' | 'namaz' | 'diary' | 'akhirah';
+export type MainTab = 'home' | 'library' | 'knowledge' | 'family' | 'namaz' | 'diary' | 'akhirah';
 
 const THEME_STORAGE_KEY = 'qalbe_salim_theme_v1';
+const LANG_STORAGE_KEY = 'qalbe_salim_lang_v1';
 
 export default function App() {
   const [vault, setVault] = useState<QalbeVaultState>(() => loadVaultState());
@@ -48,6 +55,16 @@ export default function App() {
   const [taqwaOpen, setTaqwaOpen] = useState(false);
   const [qiblaOpen, setQiblaOpen] = useState(false);
   const [flutterModalOpen, setFlutterModalOpen] = useState(false);
+  const [langModalOpen, setLangModalOpen] = useState(false);
+  const [langCode, setLangCode] = useState<string>(() => {
+    try {
+      return localStorage.getItem(LANG_STORAGE_KEY) || 'bn';
+    } catch {
+      return 'bn';
+    }
+  });
+  const [knowledgeCategory, setKnowledgeCategory] = useState<KnowledgeCategory | 'all'>('all');
+  const [knowledgeArticleId, setKnowledgeArticleId] = useState<string | null>(null);
   const [locked, setLocked] = useState<boolean>(() => Boolean(loadVaultState().pinHash));
   const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -57,6 +74,17 @@ export default function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    const langMeta = getLanguageByCode(langCode);
+    document.documentElement.lang = langMeta.code;
+    document.documentElement.dir = langMeta.dir;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, langCode);
+    } catch {
+      // Ignore storage error
+    }
+  }, [langCode]);
 
   useEffect(() => {
     const onPopState = (ev: PopStateEvent) => {
@@ -221,12 +249,12 @@ export default function App() {
     mobileLabelBn: string;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'home', labelBn: 'হোম', mobileLabelBn: 'হোম', icon: Home },
-    { id: 'library', labelBn: 'কোরআন ও নাম', mobileLabelBn: 'কোরআন', icon: BookOpen },
-    { id: 'family', labelBn: 'পরিবার ও সুন্নাহ', mobileLabelBn: 'পরিবার', icon: HeartHandshake },
-    { id: 'namaz', labelBn: 'নামাজ ও তাসবিহ', mobileLabelBn: 'নামাজ', icon: MoonStar },
-    { id: 'diary', labelBn: 'ডায়েরি ও দোয়া', mobileLabelBn: 'ডায়েরি', icon: BookHeart },
-    { id: 'akhirah', labelBn: 'আখিরাত যাত্রা', mobileLabelBn: 'আখিরাত', icon: Scroll },
+    { id: 'home', labelBn: getUiText(langCode, 'navHome'), mobileLabelBn: getUiText(langCode, 'navHome'), icon: Home },
+    { id: 'library', labelBn: getUiText(langCode, 'navLibrary'), mobileLabelBn: getUiText(langCode, 'navLibrary'), icon: BookOpen },
+    { id: 'knowledge', labelBn: getUiText(langCode, 'navKnowledge'), mobileLabelBn: getUiText(langCode, 'navKnowledge'), icon: LibraryBig },
+    { id: 'namaz', labelBn: getUiText(langCode, 'navNamaz'), mobileLabelBn: getUiText(langCode, 'navNamaz'), icon: MoonStar },
+    { id: 'akhirah', labelBn: getUiText(langCode, 'navAkhirah'), mobileLabelBn: getUiText(langCode, 'navAkhirah'), icon: Scroll },
+    { id: 'diary', labelBn: getUiText(langCode, 'navDiary'), mobileLabelBn: getUiText(langCode, 'navDiary'), icon: BookHeart },
   ];
 
   const handleSelectTab = (tab: MainTab) => {
@@ -242,9 +270,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EEF5FD] text-[#081D38] transition-colors duration-200 dark:bg-[#040D1E] dark:text-[#F5F9FF]">
+    <div className="qs-canvas-light relative min-h-screen text-[#0B2545] transition-colors duration-200 dark:text-[#F4F9FF]">
+      <IslamicPatternBackdrop />
+
       {/* Top Bar Contract: Brand — Nav Links — Action */}
-      <header className="sticky top-0 z-30 border-b border-[#CEE1F6] bg-white/92 backdrop-blur-md dark:border-[#1B3763] dark:bg-[#07152C]/92">
+      <header className="sticky top-0 z-30 border-b border-[#C7DFF0] bg-white/90 backdrop-blur-md dark:border-[#1E3F66] dark:bg-[#07192E]/90">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <button
             type="button"
@@ -254,19 +284,14 @@ export default function App() {
             <img
               src="/pwa-512x512.png"
               alt="Qalbe Salim Logo"
-              className="h-9 w-9 rounded-full object-cover ring-1 ring-cyan-400/50"
+              className="h-9 w-9 rounded-full object-cover ring-1 ring-[#0284C7]/40"
             />
-            <span className="flex items-baseline gap-1.5">
-              <span className="font-display text-base font-extrabold tracking-tight text-[#06214E] dark:text-white">
-                ক্বালবে সালীম
-              </span>
-              <span className="font-display text-[11px] font-bold text-[#0891B2] dark:text-cyan-300">
-                v3.4.31 QS
-              </span>
+            <span className="font-display text-base font-bold tracking-tight text-[#0B2545] dark:text-white">
+              {getUiText(langCode, 'brand')}
             </span>
           </button>
 
-          <nav className="hidden items-center gap-4 md:flex" aria-label="মূল নেভিগেশন">
+          <nav className="hidden items-center gap-5 md:flex" aria-label="মূল নেভিগেশন">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -274,10 +299,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectTab(item.id)}
-                  className={`cursor-pointer whitespace-nowrap shrink-0 border-b-2 py-1 text-sm font-bold transition-colors ${
+                  className={`cursor-pointer whitespace-nowrap shrink-0 border-b-2 py-1 text-sm font-semibold transition-colors ${
                     active
-                      ? 'border-[#0891B2] text-[#1D4ED8] dark:border-cyan-400 dark:text-cyan-300'
-                      : 'border-transparent text-[#466380] hover:text-[#1D4ED8] dark:text-[#A4BFE0] dark:hover:text-white'
+                      ? 'border-[#0284C7] text-[#0369A1] dark:border-cyan-400 dark:text-cyan-300'
+                      : 'border-transparent text-[#446380] hover:text-[#0369A1] dark:text-[#A8C4E0] dark:hover:text-white'
                   }`}
                 >
                   {item.labelBn}
@@ -287,6 +312,15 @@ export default function App() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLangModalOpen(true)}
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-[#C2DCF0] bg-[#EFF8FF] px-3 text-xs font-bold text-[#0B2545] transition-colors hover:bg-[#E1F1FD] dark:border-[#1E4068] dark:bg-[#0D2340] dark:text-cyan-200 dark:hover:bg-[#143256]"
+              aria-label="ভাষা পরিবর্তন করুন"
+            >
+              <Globe className="h-4 w-4 text-[#0284C7] dark:text-cyan-300" />
+              <span>{langCode.toUpperCase()}</span>
+            </button>
             <PWAInstallButton />
             <button
               type="button"
@@ -317,9 +351,10 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6 md:pb-12">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-6 md:pb-12">
         {activeTab === 'home' && (
           <HomeView
+            langCode={langCode}
             vault={vault}
             onOpenTaqwaShield={() => {
               playClickSound('click');
@@ -333,10 +368,22 @@ export default function App() {
             onNightlyCheckIn={handleNightlyCheckIn}
             onResetStreak={handleResetStreak}
             onNavigateTab={handleSelectTab}
+            onOpenKnowledgeCategory={(cat, articleId) => {
+              setKnowledgeCategory(cat);
+              setKnowledgeArticleId(articleId || null);
+              handleSelectTab('knowledge');
+            }}
           />
         )}
 
         {activeTab === 'library' && <LibraryView />}
+
+        {activeTab === 'knowledge' && (
+          <KnowledgeHubView
+            initialCategory={knowledgeCategory}
+            initialArticleId={knowledgeArticleId}
+          />
+        )}
 
         {activeTab === 'family' && <FamilySunnahView />}
 
@@ -398,7 +445,7 @@ export default function App() {
         {/* Quiet Footer */}
         <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCE8F5] pt-5 text-xs text-[#54708C] dark:border-[#183154] dark:text-[#8FB0D2]">
           <span>
-            Qalbe Salim v3.4.31 QS (Code 32) · প্রশান্ত হৃদয়ের সঙ্গী · org.nayagram.qalbesalim · সম্পূর্ণ অফলাইন ও বিজ্ঞাপনমুক্ত
+            Qalbe Salim v3.4.32 QS (Code 33) · প্রশান্ত হৃদয়ের সঙ্গী · org.nayagram.qalbesalim · সম্পূর্ণ অফলাইন ও বিজ্ঞাপনমুক্ত
           </span>
           <button
             type="button"
@@ -456,6 +503,17 @@ export default function App() {
       <FlutterCodeModal
         open={flutterModalOpen}
         onClose={() => setFlutterModalOpen(false)}
+      />
+
+      {/* 28-Language Selector Modal */}
+      <LanguagePickerModal
+        open={langModalOpen}
+        selectedCode={langCode}
+        onSelect={(code) => {
+          playClickSound('toggle');
+          setLangCode(code);
+        }}
+        onClose={() => setLangModalOpen(false)}
       />
 
       <OfflineIndicator />

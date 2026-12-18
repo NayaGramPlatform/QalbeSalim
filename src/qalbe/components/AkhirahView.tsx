@@ -12,8 +12,9 @@ import {
   Sparkles,
   SunMedium,
 } from 'lucide-react';
-import { AKHIRAH_CHAPTERS, AkhirahChapter } from '../data/akhirahChapters';
+import { AKHIRAH_CHAPTERS } from '../data/akhirahChapters';
 import { playClickSound } from '../engine/soundEngine';
+import { markAkhirahRead } from '../storage/knowledgeProgress';
 import { toBnDigits, triggerHaptic } from '../storage/localVault';
 
 export const AkhirahView: React.FC = () => {
@@ -30,6 +31,8 @@ export const AkhirahView: React.FC = () => {
     playClickSound('click');
     setSelectedId(id);
     setReadingMode(false);
+    const ch = AKHIRAH_CHAPTERS.find((item) => item.id === id);
+    if (ch) markAkhirahRead(ch.id, ch.titleBn);
   };
 
   const toggleBookmark = (id: string) => {
@@ -47,16 +50,17 @@ export const AkhirahView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="qs-hero-gradient relative overflow-hidden rounded-3xl p-6 text-white sm:p-8">
+      {/* Bright Serene Header Banner */}
+      <div className="qs-hero-gradient relative overflow-hidden rounded-3xl p-6 sm:p-8">
         <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-3.5 py-1 text-xs font-bold text-cyan-200 backdrop-blur-sm">
-              <Scroll className="h-3.5 w-3.5" />
-              <span>কুরআন ও সুন্নাহ ভিত্তিক নির্ভরযোগ্য পরকাল জ্ঞান</span>
-            </div>
-            <h1 className="mt-3 text-2xl font-black sm:text-3xl">আখিরাত — পরকালের যাত্রা</h1>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-sky-100">
+            <p className="text-xs font-bold text-[#047857] dark:text-emerald-300">
+              কুরআন ও সুন্নাহ ভিত্তিক পরকাল জ্ঞান
+            </p>
+            <h1 className="mt-1.5 text-2xl font-bold text-[#0B2545] dark:text-white sm:text-3xl">
+              আখিরাত — পরকালের যাত্রা
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#355370] dark:text-[#C4DCF2]">
               দুনিয়ার জীবন ক্ষণস্থায়ী, আর আখিরাত চিরস্থায়ী। সৃষ্টিতত্ত্ব, বারযাখ, কিয়ামত, হিসাব-নিকাশ,
               মীযান, সিরাত, জান্নাত ও জাহান্নামের নির্ভরযোগ্য দালিলিক জ্ঞান।
             </p>
@@ -69,9 +73,9 @@ export const AkhirahView: React.FC = () => {
                 triggerHaptic(15);
                 setReadingMode((m) => !m);
               }}
-              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-bold text-[#072352] shadow-lg transition-transform active:scale-95"
+              className="qs-btn-primary min-h-[42px]"
             >
-              <BookOpen className="h-4 w-4 text-emerald-600" />
+              <BookOpen className="h-4 w-4" />
               {readingMode ? 'চ্যাপ্টার লিস্ট দেখুন' : 'রিডিং মোড'}
             </button>
           </div>

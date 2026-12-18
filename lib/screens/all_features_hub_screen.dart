@@ -19,8 +19,6 @@ import 'namaz_guide_screen.dart';
 import 'namaz_zikr_screen.dart';
 import 'noorani_qaida_screen.dart';
 import 'qibla_compass_screen.dart';
-import 'qs_world_characters_screen.dart';
-import 'qs_world_hub_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qurbani_fitrah_screen.dart';
 import 'ramadan_calendar_screen.dart';
@@ -249,26 +247,6 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
       icon: Icons.quiz_rounded,
       color: QalbePalette.violet,
       builder: () => const IslamicQuizScreen(),
-    ),
-    _HubFeature(
-      category: 'knowledge',
-      titleBn: 'QS ASTRAVA গেমিং (৭ ওয়ার্ল্ড)',
-      titleEn: 'QS ASTRAVA · Beyond The Limits',
-      subBn: 'আস্ত্রাভা লস্ট কিংডম, অ্যাডভেঞ্চার, রেসিং, পাজল ও মহাকাশ বিজ্ঞান',
-      subEn: 'Play Astrava: The Lost Kingdom, Racing, Puzzle & Cosmos',
-      icon: Icons.sports_esports_rounded,
-      color: QalbePalette.violet,
-      builder: () => const QSWorldHubScreen(),
-    ),
-    _HubFeature(
-      category: 'knowledge',
-      titleBn: 'QS ASTRAVA · ৫ মূল চরিত্র',
-      titleEn: 'QS ASTRAVA · 5 Heroes',
-      subBn: 'রায়ান, আইরা, জায়েন, মীরা ও নাবিল (বাংলাদেশী) — অফিসিয়াল প্রোফাইল',
-      subEn: 'Official profiles & abilities of Rayan, Aira, Zayn, Mira & Nabil',
-      icon: Icons.groups_rounded,
-      color: QalbePalette.royalBlue,
-      builder: () => const QSWorldCharactersScreen(),
     ),
 
     // Ramadan, Hajj & Islamic Calendar
