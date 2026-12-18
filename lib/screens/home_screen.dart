@@ -333,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
 
-          // 2e. Quick Access Banner: QS WORLD — Next-Gen Gaming Universe (7 Worlds & 5 Heroes)
+          // 2e. Quick Access Banner: QS ASTRAVA — BEYOND THE LIMITS (7 Worlds & 5 Heroes)
           InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: () {
@@ -373,15 +373,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          QalbeLocaleService.tr('QS ওয়ার্ল্ড · নেক্সট-জেন গেমিং (৭ ওয়ার্ল্ড)', 'QS WORLD · Gaming Universe (7 Worlds)'),
+                          QalbeLocaleService.tr('QS ASTRAVA · BEYOND THE LIMITS (৭ ওয়ার্ল্ড)', 'QS ASTRAVA · BEYOND THE LIMITS (7 Worlds)'),
                           style: qalbeBnStyle(
-                            fontSize: 13.6,
+                            fontSize: 13.4,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                           ),
                         ),
                         Text(
-                          QalbeLocaleService.tr('রায়ান, জায়েন, আইরা, মীরা ও সামিয়া · অ্যাডভেঞ্চার, রেসিং ও ওয়ার্ড গেম', 'Play Adventure, Racing, Puzzle, Cosmos & Word Together'),
+                          QalbeLocaleService.tr('রায়ান, আইরা, জায়েন, মীরা ও নাবিল · আস্ত্রাভা লস্ট কিংডম ও ৭ ওয়ার্ল্ড', 'Play Astrava: The Lost Kingdom, Racing, Puzzle & Cosmos'),
                           maxLines: 2,
                           style: qalbeBnStyle(
                             fontSize: 11.2,
@@ -1076,8 +1076,8 @@ class _HomeScreenState extends State<HomeScreen> {
       QalbeFeatureTile(
         icon: Icons.sports_esports_rounded,
         color: QalbePalette.violet,
-        title: QalbeLocaleService.tr('QS ওয়ার্ল্ড গেমিং', 'QS WORLD Gaming'),
-        subtitle: QalbeLocaleService.tr('৭ ওয়ার্ল্ড, ৫ চরিত্র ও ওয়ার্ড গেম', '7 Worlds, 5 Heroes & Word Game'),
+        title: QalbeLocaleService.tr('QS ASTRAVA গেমিং', 'QS ASTRAVA Gaming'),
+        subtitle: QalbeLocaleService.tr('লস্ট কিংডম, ৭ ওয়ার্ল্ড ও ৫ চরিত্র', 'Beyond The Limits · 7 Worlds & 5 Heroes'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const QSWorldHubScreen()));

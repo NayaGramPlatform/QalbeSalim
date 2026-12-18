@@ -100,6 +100,25 @@ class _QSWorldPlayScreenState extends State<QSWorldPlayScreen> {
   }
 }
 
+Widget _buildHeroAvatar(QSCharacterDef character, {double iconSize = 26}) {
+  if (character.id == 'nabil') {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0B2545), Color(0xFF0E7490), Color(0xFF059669)],
+        ),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Center(
+        child: Icon(Icons.architecture_rounded, color: Colors.white, size: iconSize),
+      ),
+    );
+  }
+  return Image.asset(character.assetPath, fit: BoxFit.contain);
+}
+
 // Helper: 3D Perspective Projection along horizon track (z: 0.0 horizon -> 1.0 camera)
 double _perspectiveX(double width, double laneNorm, double z) {
   final center = width * 0.5;
@@ -350,10 +369,10 @@ class _AdventureRunnerGameState extends State<_AdventureRunnerGame> with SingleT
   Widget build(BuildContext context) {
     final isBn = QalbeLocaleService.isBengali;
     final stageLabel = _progress < 0.33
-        ? (isBn ? 'অধ্যায় ১ · ভোরের যাত্রা' : 'Stage 1 · Dawn Trail')
+        ? (isBn ? 'অধ্যায় ১ · আস্ত্রাভা দুর্গ' : 'Stage 1 · Astrava Citadel')
         : _progress < 0.66
-            ? (isBn ? 'অধ্যায় ২ · নূর সেতু' : 'Stage 2 · Light Bridge')
-            : (isBn ? 'অধ্যায় ৩ · শান্তির তোরণ' : 'Stage 3 · Sanctuary Gate');
+            ? (isBn ? 'অধ্যায় ২ · নাবিল পাথর-সেতু' : 'Stage 2 · Stone River Bridge')
+            : (isBn ? 'অধ্যায় ৩ · আকাশ-দ্বীপ তোরণ' : 'Stage 3 · Sanctuary Sky Gate');
     final comboMult = 1 + (_combo ~/ 5).clamp(0, 3);
 
     return Column(
@@ -495,7 +514,7 @@ class _AdventureRunnerGameState extends State<_AdventureRunnerGame> with SingleT
                             ),
                           ],
                         ),
-                        child: Image.asset(widget.character.assetPath, fit: BoxFit.contain),
+                        child: _buildHeroAvatar(widget.character, iconSize: 32),
                       ),
                     ),
                     if (_gameOver || _victory)
@@ -978,7 +997,7 @@ class _RacingGrandPrixGameState extends State<_RacingGrandPrixGame> with SingleT
                           ),
                         ],
                       ),
-                      child: Image.asset(widget.character.assetPath, fit: BoxFit.contain),
+                      child: _buildHeroAvatar(widget.character, iconSize: 30),
                     ),
                   ),
                   if (_finished)
@@ -999,7 +1018,7 @@ class _RacingGrandPrixGameState extends State<_RacingGrandPrixGame> with SingleT
                               const Icon(Icons.flag_rounded, color: QalbePalette.softGold, size: 46),
                               const SizedBox(height: 10),
                               Text(
-                                isBn ? 'বোরাক সার্কিট রেস সম্পন্ন!' : 'Grand Prix Complete!',
+                                isBn ? 'আস্ত্রাভা স্কাই সার্কিট সম্পন্ন!' : 'Astrava Circuit Complete!',
                                 style: qalbeBnStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900),
                               ),
                               const SizedBox(height: 6),
@@ -1338,7 +1357,7 @@ class _NoorValleyExplorerGameState extends State<_NoorValleyExplorerGame> {
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: widget.character.accent, width: 2),
                           ),
-                          child: Image.asset(widget.character.assetPath, fit: BoxFit.contain),
+                          child: _buildHeroAvatar(widget.character, iconSize: 22),
                         ),
                       ),
                     ],
@@ -2064,8 +2083,8 @@ class _WordTogetherCoopGameState extends State<_WordTogetherCoopGame> {
               const SizedBox(height: 4),
               Text(
                 isBn
-                    ? 'রুম কোড: QS-৩১-NOOR · পালাক্রমে অক্ষর মিলিয়ে অর্থপূর্ণ শব্দ বানান'
-                    : 'Local Room: QS-31-NOOR · Take turns assembling wisdom words',
+                    ? 'রুম কোড: QS-৩২-ASTRAVA · পালাক্রমে অক্ষর মিলিয়ে অর্থপূর্ণ শব্দ বানান'
+                    : 'Local Room: QS-32-ASTRAVA · Take turns assembling wisdom words',
                 style: qalbeBnStyle(color: const Color(0xFFE0E7FF), fontSize: 12),
               ),
             ],

@@ -30,6 +30,46 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
     );
   }
 
+  Widget _heroThumb(QSCharacterDef c, {double width = 68, double height = 82}) {
+    if (c.id == 'nabil') {
+      return Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF0B2545), Color(0xFF0E7490), Color(0xFF059669)],
+          ),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: QalbePalette.brightCyan, width: 1.8),
+        ),
+        child: const Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.architecture_rounded, color: Colors.white, size: 28),
+            SizedBox(height: 3),
+            Text(
+              'NABIL',
+              style: TextStyle(color: Color(0xFFA5F3FC), fontSize: 9, fontWeight: FontWeight.w900),
+            ),
+          ],
+        ),
+      );
+    }
+    return Container(
+      width: width,
+      height: height,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: QalbePalette.brightCyan, width: 1.8),
+      ),
+      child: Image.asset(c.assetPath, fit: BoxFit.contain),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -38,13 +78,27 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
     return Scaffold(
       backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
       appBar: AppBar(
-        title: Text(
-          isBn ? 'QS ওয়ার্ল্ড · গেমিং ইউনিভার্স' : 'QS WORLD · Gaming Universe',
-          style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'QS ASTRAVA',
+              style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16),
+            ),
+            Text(
+              'BEYOND THE LIMITS',
+              style: qalbeBnStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 9.8,
+                color: QalbePalette.cyan,
+                letterSpacing: 1.2,
+              ),
+            ),
+          ],
         ),
         actions: [
           IconButton(
-            tooltip: isBn ? '৫ মূল চরিত্রের প্রোফাইল' : '5 Main Characters',
+            tooltip: isBn ? '৫ মূল চরিত্রের প্রোফাইল' : '5 Main Heroes',
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               Navigator.push(context, MaterialPageRoute(builder: (_) => const QSWorldCharactersScreen()));
@@ -65,11 +119,15 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
             physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),
             children: [
-              // 1. Flagship Hero Banner
+              // 1. Flagship QS ASTRAVA Hero Banner
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: QalbePalette.heroGradient,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF071A38), Color(0xFF1D4ED8), Color(0xFF0F766E)],
+                  ),
                   borderRadius: BorderRadius.circular(22),
                   boxShadow: [
                     BoxShadow(
@@ -84,17 +142,7 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
                   children: [
                     Row(
                       children: [
-                        Container(
-                          width: 68,
-                          height: 82,
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: QalbePalette.brightCyan, width: 2),
-                          ),
-                          child: Image.asset(activeChar.assetPath, fit: BoxFit.contain),
-                        ),
+                        _heroThumb(activeChar),
                         const SizedBox(width: 14),
                         Expanded(
                           child: Column(
@@ -115,15 +163,15 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                isBn ? 'QS WORLD — নেক্সট-জেন গেমিং' : 'QS WORLD — Next-Gen Universe',
-                                style: qalbeBnStyle(color: Colors.white, fontSize: 16.5, fontWeight: FontWeight.w900),
+                                'QS ASTRAVA — BEYOND THE LIMITS',
+                                style: qalbeBnStyle(color: Colors.white, fontSize: 15.2, fontWeight: FontWeight.w900),
                               ),
                               const SizedBox(height: 3),
                               Text(
                                 isBn
                                     ? 'সক্রিয় চরিত্র: ${activeChar.nameBn}'
                                     : 'Active Hero: ${activeChar.nameEn}',
-                                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 12, fontWeight: FontWeight.w700),
+                                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.8, fontWeight: FontWeight.w700),
                               ),
                             ],
                           ),
@@ -154,7 +202,7 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
                             onPressed: () => _launchWorld('adventure'),
                             icon: const Icon(Icons.play_arrow_rounded),
                             label: Text(
-                              isBn ? 'অ্যাডভেঞ্চার শুরু করুন' : 'Play Adventure',
+                              isBn ? 'আস্ত্রাভা যাত্রা শুরু' : 'Play Lost Kingdom',
                               style: qalbeBnStyle(fontWeight: FontWeight.w900),
                             ),
                           ),
@@ -226,7 +274,18 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
                         child: Column(
                           children: [
                             Expanded(
-                              child: Image.asset(c.assetPath, fit: BoxFit.contain),
+                              child: c.id == 'nabil'
+                                  ? Container(
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        gradient: const LinearGradient(
+                                          colors: [Color(0xFF0B2545), Color(0xFF0E7490)],
+                                        ),
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                      child: const Icon(Icons.architecture_rounded, color: Colors.white, size: 32),
+                                    )
+                                  : Image.asset(c.assetPath, fit: BoxFit.contain),
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -262,6 +321,32 @@ class _QSWorldHubScreenState extends State<QSWorldHubScreen> {
               if (_tab == 0) _buildWorldsList(isDark, isBn),
               if (_tab == 1) _buildQuestsList(isDark, isBn, save),
               if (_tab == 2) _buildUpgradesList(isDark, isBn, save),
+
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: qalbeCardDecoration(isDark, accentBorder: QalbePalette.cyan.withValues(alpha: 0.25)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isBn ? 'QS ASTRAVA সম্পর্কে' : 'About QS ASTRAVA',
+                      style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: QalbePalette.cyan),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      isBn
+                          ? 'QS ASTRAVA (BEYOND THE LIMITS) — ক্বালবে সালীমের ভেতরেই সম্পূর্ণ বিজ্ঞাপনমুক্ত, পারিবারিক ও মূল্যবোধ-সম্মত অ্যাডভেঞ্চার গেমিং মহাবিশ্ব।'
+                          : 'QS ASTRAVA (BEYOND THE LIMITS) — An ad-free, family-friendly adventure gaming universe integrated inside Qalbe Salim.',
+                      style: qalbeBnStyle(
+                        fontSize: 11.6,
+                        height: 1.4,
+                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           );
         },
