@@ -118,13 +118,15 @@ class Quran114Service {
           ? kSurahNamesBn[surahNum - 1]
           : 'সূরা $en';
 
+      final rtNorm = rt.toLowerCase();
+      final makki = rtNorm == 'm' || rtNorm.startsWith('mec') || rtNorm.startsWith('mak');
       list.add(QuranSurahEntry(
         number: surahNum,
         nameAr: ar,
         nameBn: bnName,
         nameEn: en,
         meaningEn: tr,
-        isMakki: rt == 'M',
+        isMakki: makki,
         ayahs: ayahs,
       ));
     }

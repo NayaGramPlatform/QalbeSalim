@@ -312,9 +312,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         'বিস্তারিত তাফসির, কোরআন ও বিজ্ঞান-প্রযুক্তির যুক্তি পড়ুন',
                         'Explore Detailed Tafsir, Quran, Science & Tech Essays',
                       ),
-                      style: qalbeBnStyle(color: Colors.white, fontSize: 12.2, fontWeight: FontWeight.w800),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      style: qalbeBnStyle(
+                        color: Colors.white,
+                        fontSize: 12.2,
+                        height: 1.35,
+                        fontWeight: FontWeight.w800,
+                      ),
+                      maxLines: 2,
                     ),
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 14),
@@ -378,31 +382,40 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                       children: [
                                         Text(
                                           isBn ? s.nameBn : s.nameEn,
-                                          style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
+                                          style: qalbeBnStyle(
+                                            fontSize: 14,
+                                            height: 1.25,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                          maxLines: 2,
                                         ),
-                                        const SizedBox(height: 2),
+                                        const SizedBox(height: 3),
                                         Text(
                                           '${s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani')} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
                                           style: qalbeBnStyle(
-                                            fontSize: 11.5,
+                                            fontSize: 11.2,
                                             color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  Text(
-                                    s.nameAr,
-                                    textDirection: TextDirection.rtl,
-                                    style: qalbeArabicStyle(
-                                      fontSize: 20,
-                                      height: 1.2,
-                                      color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                                  const SizedBox(width: 8),
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(maxWidth: 116),
+                                    child: Text(
+                                      s.nameAr,
+                                      textDirection: TextDirection.rtl,
+                                      textAlign: TextAlign.end,
+                                      maxLines: 2,
+                                      style: qalbeArabicStyle(
+                                        fontSize: 18,
+                                        height: 1.25,
+                                        color: isDark ? const Color(0xFFBAE6FD) : QalbePalette.deepSapphire,
+                                      ),
                                     ),
                                   ),
-                                  const SizedBox(width: 6),
+                                  const SizedBox(width: 4),
                                   IconButton(
                                     visualDensity: VisualDensity.compact,
                                     tooltip: QalbeLocaleService.tr('তিলাওয়াত শুনুন', 'Listen Audio'),
@@ -474,28 +487,39 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                   children: [
                                     Text(
                                       isBn ? s.nameBn : s.nameEn,
-                                      style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w800),
+                                      style: qalbeBnStyle(
+                                        fontSize: 14,
+                                        height: 1.25,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                      maxLines: 2,
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: 3),
                                     Text(
                                       '${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${isBn ? s.fazilatBn : s.nameEn}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 2,
                                       style: qalbeBnStyle(
-                                        fontSize: 11.5,
+                                        fontSize: 11.2,
+                                        height: 1.3,
                                         color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              Text(
-                                s.nameAr,
-                                textDirection: TextDirection.rtl,
-                                style: qalbeArabicStyle(
-                                  fontSize: 20,
-                                  height: 1.2,
-                                  color: isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald,
+                              const SizedBox(width: 8),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 116),
+                                child: Text(
+                                  s.nameAr,
+                                  textDirection: TextDirection.rtl,
+                                  textAlign: TextAlign.end,
+                                  maxLines: 2,
+                                  style: qalbeArabicStyle(
+                                    fontSize: 18,
+                                    height: 1.25,
+                                    color: isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald,
+                                  ),
                                 ),
                               ),
                             ],
@@ -544,10 +568,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
             Flexible(
               child: Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+                textAlign: TextAlign.center,
                 style: qalbeBnStyle(
-                  fontSize: 12.2,
+                  fontSize: 11.8,
+                  height: 1.2,
                   fontWeight: FontWeight.w800,
                   color: active ? Colors.white : null,
                 ),
@@ -617,9 +642,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                         Text(
                           QalbeLocaleService.t('shirk_bidah_tile_sub'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: qalbeBnStyle(fontSize: 11, color: Colors.white.withValues(alpha: 0.88)),
+                          maxLines: 2,
+                          style: qalbeBnStyle(fontSize: 11, height: 1.3, color: Colors.white.withValues(alpha: 0.88)),
                         ),
                       ],
                     ),
@@ -872,7 +896,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
-        childAspectRatio: 1.05,
+        childAspectRatio: 0.96,
       ),
       itemBuilder: (_, i) {
         final n = items[i];
@@ -910,18 +934,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(height: 4),
               Text(
                 n.displayName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: qalbeBnStyle(fontSize: 13.2, height: 1.2, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 2),
               Text(
                 n.displayMeaning,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                maxLines: 3,
                 textAlign: TextAlign.center,
                 style: qalbeBnStyle(
                   fontSize: 11,
+                  height: 1.25,
                   color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 ),
               ),

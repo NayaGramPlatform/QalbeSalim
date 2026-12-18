@@ -19,6 +19,7 @@ import 'namaz_guide_screen.dart';
 import 'namaz_zikr_screen.dart';
 import 'noorani_qaida_screen.dart';
 import 'qibla_compass_screen.dart';
+import 'qs_world_characters_screen.dart';
 import 'quran_audio_player_screen.dart';
 import 'qurbani_fitrah_screen.dart';
 import 'ramadan_calendar_screen.dart';
@@ -247,6 +248,16 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
       icon: Icons.quiz_rounded,
       color: QalbePalette.violet,
       builder: () => const IslamicQuizScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'QS ওয়ার্ল্ড · ৫ মূল চরিত্র',
+      titleEn: 'QS World · 5 Characters',
+      subBn: 'রায়ান, জায়েন, আইরা, মীরা ও সামিয়ার অফিসিয়াল প্রোফাইল',
+      subEn: 'Official 3D portraits & abilities of Rayan, Zayn, Aira, Mira & Samia',
+      icon: Icons.sports_esports_rounded,
+      color: QalbePalette.royalBlue,
+      builder: () => const QSWorldCharactersScreen(),
     ),
 
     // Ramadan, Hajj & Islamic Calendar
@@ -483,7 +494,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
               crossAxisCount: 2,
               mainAxisSpacing: 11,
               crossAxisSpacing: 11,
-              mainAxisExtent: 152,
+              mainAxisExtent: 170,
             ),
             itemBuilder: (_, idx) {
               final f = list[idx];
@@ -512,17 +523,18 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                       Text(
                         isBn ? f.titleBn : f.titleEn,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: qalbeBnStyle(fontSize: 12.8, height: 1.25, fontWeight: FontWeight.w900),
+                        style: qalbeBnStyle(fontSize: 12.6, height: 1.25, fontWeight: FontWeight.w900),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        isBn ? f.subBn : f.subEn,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: qalbeBnStyle(
-                          fontSize: 10.6,
-                          color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                      const SizedBox(height: 3),
+                      Expanded(
+                        child: Text(
+                          isBn ? f.subBn : f.subEn,
+                          maxLines: 3,
+                          style: qalbeBnStyle(
+                            fontSize: 10.6,
+                            height: 1.28,
+                            color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                          ),
                         ),
                       ),
                     ],
