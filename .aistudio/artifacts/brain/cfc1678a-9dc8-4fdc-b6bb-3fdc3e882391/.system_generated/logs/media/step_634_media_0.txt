@@ -1,0 +1,1548 @@
+﻿2026-12-02T01:02:28.6145349Z Current runner version: '2.338.2'
+2026-12-02T01:02:28.6162673Z ##[group]Runner Image Provisioner
+2026-12-02T01:02:28.6163398Z Hosted Compute Agent
+2026-12-02T01:02:28.6163802Z Version: 20261111.635
+2026-12-02T01:02:28.6164303Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T01:02:28.6164791Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T01:02:28.6165345Z Worker ID: {c71034d2-0e55-4f35-bdf8-39f4984dd36d}
+2026-12-02T01:02:28.6165820Z Region: centralus
+2026-12-02T01:02:28.6166250Z Cloud: Azure
+2026-12-02T01:02:28.6166641Z ##[endgroup]
+2026-12-02T01:02:28.6167455Z ##[group]Operating System
+2026-12-02T01:02:28.6167950Z Ubuntu
+2026-12-02T01:02:28.6168327Z 26.04.1
+2026-12-02T01:02:28.6169005Z LTS
+2026-12-02T01:02:28.6169389Z ##[endgroup]
+2026-12-02T01:02:28.6169820Z ##[group]Runner Image
+2026-12-02T01:02:28.6170320Z Image: ubuntu-26.04
+2026-12-02T01:02:28.6170693Z Version: 20261122.9.1
+2026-12-02T01:02:28.6171549Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T01:02:28.6172552Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T01:02:28.6173141Z ##[endgroup]
+2026-12-02T01:02:28.6173908Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T01:02:28.6175176Z Contents: write
+2026-12-02T01:02:28.6175666Z Metadata: read
+2026-12-02T01:02:28.6176036Z ##[endgroup]
+2026-12-02T01:02:28.6177415Z Secret source: Actions
+2026-12-02T01:02:28.6178058Z Cache mode: write
+2026-12-02T01:02:28.6178675Z Prepare workflow directory
+2026-12-02T01:02:28.6567443Z Prepare all required actions
+2026-12-02T01:02:28.6625863Z Getting action download info
+2026-12-02T01:02:29.0504124Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T01:02:29.1353502Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-02T01:02:29.8014208Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-02T01:02:29.9002423Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T01:02:30.0318103Z Download action repository 'softprops/action-gh-release@v2' (SHA:3bb12739c298aeb8a4eeaf626c5b8d85266b0e65)
+2026-12-02T01:02:30.4495510Z Complete job name: Build Signed AAB and APK
+2026-12-02T01:02:30.5201989Z ##[group]Run sudo rm -rf /usr/share/dotnet || true
+2026-12-02T01:02:30.5203013Z [36;1msudo rm -rf /usr/share/dotnet || true[0m
+2026-12-02T01:02:30.5203768Z [36;1mdf -h[0m
+2026-12-02T01:02:30.5237206Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:02:30.5237970Z env:
+2026-12-02T01:02:30.5238970Z   TELEGRAM_API_ID: ***
+2026-12-02T01:02:30.5239721Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:02:30.5240349Z ##[endgroup]
+2026-12-02T01:02:40.4131305Z Filesystem       Size  Used Avail Use% Mounted on
+2026-12-02T01:02:40.4131716Z /dev/root        145G   52G   93G  36% /
+2026-12-02T01:02:40.4131925Z tmpfs            7.9G     0  7.9G   0% /dev/shm
+2026-12-02T01:02:40.4132148Z tmpfs            3.2G  1.1M  3.2G   1% /run
+2026-12-02T01:02:40.4132403Z none             1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+2026-12-02T01:02:40.4132696Z none             1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+2026-12-02T01:02:40.4133001Z /dev/nvme0n1p13  989M   84M  838M  10% /boot
+2026-12-02T01:02:40.4133207Z /dev/nvme0n1p15  105M  6.3M   99M   7% /boot/efi
+2026-12-02T01:02:40.4133442Z none             1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+2026-12-02T01:02:40.4133690Z tmpfs            1.6G  8.0K  1.6G   1% /run/user/1001
+2026-12-02T01:02:40.4133927Z none             1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+2026-12-02T01:02:40.4134202Z none             1.0M     0  1.0M   0% /run/credentials/serial-getty@ttyS0.service
+2026-12-02T01:02:40.4257900Z ##[group]Run actions/checkout@v4
+2026-12-02T01:02:40.4258110Z with:
+2026-12-02T01:02:40.4258248Z   submodules: recursive
+2026-12-02T01:02:40.4258878Z   fetch-depth: 1
+2026-12-02T01:02:40.4259065Z   repository: NayaGramPlatform/NayaGramAndroid
+2026-12-02T01:02:40.4260650Z   token: ***
+2026-12-02T01:02:40.4260786Z   ssh-strict: true
+2026-12-02T01:02:40.4260935Z   ssh-user: git
+2026-12-02T01:02:40.4261080Z   persist-credentials: true
+2026-12-02T01:02:40.4261239Z   clean: true
+2026-12-02T01:02:40.4261406Z   sparse-checkout-cone-mode: true
+2026-12-02T01:02:40.4261572Z   fetch-tags: false
+2026-12-02T01:02:40.4261716Z   show-progress: true
+2026-12-02T01:02:40.4261860Z   lfs: false
+2026-12-02T01:02:40.4262001Z   set-safe-directory: true
+2026-12-02T01:02:40.4262169Z   allow-unsafe-pr-checkout: false
+2026-12-02T01:02:40.4262339Z env:
+2026-12-02T01:02:40.4262499Z   TELEGRAM_API_ID: ***
+2026-12-02T01:02:40.4262710Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:02:40.4262859Z ##[endgroup]
+2026-12-02T01:02:40.6577650Z Syncing repository: NayaGramPlatform/NayaGramAndroid
+2026-12-02T01:02:40.6579116Z ##[group]Getting Git version info
+2026-12-02T01:02:40.6579529Z Working directory is '/home/runner/work/NayaGramAndroid/NayaGramAndroid'
+2026-12-02T01:02:40.6580116Z [command]/usr/bin/git version
+2026-12-02T01:02:40.6588678Z git version 2.56.1
+2026-12-02T01:02:40.6600871Z ##[endgroup]
+2026-12-02T01:02:40.6610669Z Temporarily overriding HOME='/home/runner/work/_temp/3934b25b-a82a-4095-bf31-594d9e299b89' before making global git config changes
+2026-12-02T01:02:40.6611408Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T01:02:40.6614350Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NayaGramAndroid/NayaGramAndroid
+2026-12-02T01:02:40.6698385Z Deleting the contents of '/home/runner/work/NayaGramAndroid/NayaGramAndroid'
+2026-12-02T01:02:40.6701518Z ##[group]Initializing the repository
+2026-12-02T01:02:40.6703698Z [command]/usr/bin/git init /home/runner/work/NayaGramAndroid/NayaGramAndroid
+2026-12-02T01:02:40.6796915Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T01:02:40.6797671Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T01:02:40.6798766Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T01:02:40.6799234Z hint: call:
+2026-12-02T01:02:40.6799426Z hint:
+2026-12-02T01:02:40.6799679Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T01:02:40.6799870Z hint:
+2026-12-02T01:02:40.6800063Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T01:02:40.6800370Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T01:02:40.6800596Z hint:
+2026-12-02T01:02:40.6800732Z hint: 	git branch -m <name>
+2026-12-02T01:02:40.6800880Z hint:
+2026-12-02T01:02:40.6801075Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T01:02:40.6809103Z Initialized empty Git repository in /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/
+2026-12-02T01:02:40.6817372Z [command]/usr/bin/git remote add origin https://github.com/NayaGramPlatform/NayaGramAndroid
+2026-12-02T01:02:40.6868901Z ##[endgroup]
+2026-12-02T01:02:40.6869172Z ##[group]Disabling automatic garbage collection
+2026-12-02T01:02:40.6872133Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T01:02:40.6902379Z ##[endgroup]
+2026-12-02T01:02:40.6902626Z ##[group]Setting up auth
+2026-12-02T01:02:40.6907871Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T01:02:40.6941360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T01:02:40.7359995Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T01:02:40.7390106Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T01:02:40.7618152Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:02:40.7647283Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T01:02:40.7869111Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T01:02:40.7903833Z ##[endgroup]
+2026-12-02T01:02:40.7904174Z ##[group]Fetching the repository
+2026-12-02T01:02:40.7911420Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f40913eabb32b037434f39a7db70aec45bd4235f:refs/remotes/origin/master
+2026-12-02T01:03:01.4582055Z From https://github.com/NayaGramPlatform/NayaGramAndroid
+2026-12-02T01:03:01.4583077Z  * [new ref]         f40913eabb32b037434f39a7db70aec45bd4235f -> origin/master
+2026-12-02T01:03:01.4592408Z ##[endgroup]
+2026-12-02T01:03:01.4592664Z ##[group]Determining the checkout info
+2026-12-02T01:03:01.4592941Z ##[endgroup]
+2026-12-02T01:03:01.4594263Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T01:03:01.4834529Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T01:03:01.4866872Z ##[group]Checking out the ref
+2026-12-02T01:03:01.4870052Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-12-02T01:03:02.5053290Z Updating files:  32% (4690/14569)
+2026-12-02T01:03:02.5137528Z Updating files:  33% (4808/14569)
+2026-12-02T01:03:02.5219505Z Updating files:  34% (4954/14569)
+2026-12-02T01:03:02.5283009Z Updating files:  35% (5100/14569)
+2026-12-02T01:03:02.5569457Z Updating files:  36% (5245/14569)
+2026-12-02T01:03:02.5680422Z Updating files:  37% (5391/14569)
+2026-12-02T01:03:02.5789843Z Updating files:  38% (5537/14569)
+2026-12-02T01:03:02.5996678Z Updating files:  39% (5682/14569)
+2026-12-02T01:03:02.6077898Z Updating files:  40% (5828/14569)
+2026-12-02T01:03:02.6310714Z Updating files:  41% (5974/14569)
+2026-12-02T01:03:02.6454115Z Updating files:  42% (6119/14569)
+2026-12-02T01:03:02.6700470Z Updating files:  43% (6265/14569)
+2026-12-02T01:03:02.6834557Z Updating files:  44% (6411/14569)
+2026-12-02T01:03:02.6961221Z Updating files:  45% (6557/14569)
+2026-12-02T01:03:02.7076965Z Updating files:  46% (6702/14569)
+2026-12-02T01:03:02.7206177Z Updating files:  47% (6848/14569)
+2026-12-02T01:03:02.7291820Z Updating files:  48% (6994/14569)
+2026-12-02T01:03:02.7543731Z Updating files:  49% (7139/14569)
+2026-12-02T01:03:02.7755965Z Updating files:  50% (7285/14569)
+2026-12-02T01:03:02.7914439Z Updating files:  51% (7431/14569)
+2026-12-02T01:03:02.8033161Z Updating files:  52% (7576/14569)
+2026-12-02T01:03:02.8098587Z Updating files:  53% (7722/14569)
+2026-12-02T01:03:02.8136259Z Updating files:  54% (7868/14569)
+2026-12-02T01:03:02.8176524Z Updating files:  55% (8013/14569)
+2026-12-02T01:03:02.8216011Z Updating files:  56% (8159/14569)
+2026-12-02T01:03:02.8257229Z Updating files:  57% (8305/14569)
+2026-12-02T01:03:02.8295315Z Updating files:  58% (8451/14569)
+2026-12-02T01:03:02.8338934Z Updating files:  59% (8596/14569)
+2026-12-02T01:03:02.8376508Z Updating files:  60% (8742/14569)
+2026-12-02T01:03:02.8414562Z Updating files:  61% (8888/14569)
+2026-12-02T01:03:02.8453960Z Updating files:  62% (9033/14569)
+2026-12-02T01:03:02.8492867Z Updating files:  63% (9179/14569)
+2026-12-02T01:03:02.8532618Z Updating files:  64% (9325/14569)
+2026-12-02T01:03:02.8570826Z Updating files:  65% (9470/14569)
+2026-12-02T01:03:02.8613934Z Updating files:  66% (9616/14569)
+2026-12-02T01:03:02.8667746Z Updating files:  67% (9762/14569)
+2026-12-02T01:03:02.8706264Z Updating files:  68% (9907/14569)
+2026-12-02T01:03:02.8746520Z Updating files:  69% (10053/14569)
+2026-12-02T01:03:02.8786720Z Updating files:  70% (10199/14569)
+2026-12-02T01:03:02.8838697Z Updating files:  71% (10344/14569)
+2026-12-02T01:03:02.8886431Z Updating files:  72% (10490/14569)
+2026-12-02T01:03:02.8933077Z Updating files:  73% (10636/14569)
+2026-12-02T01:03:02.8972822Z Updating files:  74% (10782/14569)
+2026-12-02T01:03:02.9012771Z Updating files:  75% (10927/14569)
+2026-12-02T01:03:02.9052609Z Updating files:  76% (11073/14569)
+2026-12-02T01:03:02.9091834Z Updating files:  77% (11219/14569)
+2026-12-02T01:03:02.9131513Z Updating files:  78% (11364/14569)
+2026-12-02T01:03:02.9168695Z Updating files:  79% (11510/14569)
+2026-12-02T01:03:02.9212264Z Updating files:  80% (11656/14569)
+2026-12-02T01:03:02.9263794Z Updating files:  81% (11801/14569)
+2026-12-02T01:03:02.9310034Z Updating files:  82% (11947/14569)
+2026-12-02T01:03:02.9365989Z Updating files:  83% (12093/14569)
+2026-12-02T01:03:02.9421670Z Updating files:  84% (12238/14569)
+2026-12-02T01:03:02.9472359Z Updating files:  85% (12384/14569)
+2026-12-02T01:03:02.9563503Z Updating files:  86% (12530/14569)
+2026-12-02T01:03:02.9744738Z Updating files:  87% (12676/14569)
+2026-12-02T01:03:02.9873847Z Updating files:  88% (12821/14569)
+2026-12-02T01:03:03.0052208Z Updating files:  89% (12967/14569)
+2026-12-02T01:03:03.0178062Z Updating files:  90% (13113/14569)
+2026-12-02T01:03:03.0238008Z Updating files:  91% (13258/14569)
+2026-12-02T01:03:03.0286930Z Updating files:  92% (13404/14569)
+2026-12-02T01:03:03.0329358Z Updating files:  93% (13550/14569)
+2026-12-02T01:03:03.0375066Z Updating files:  94% (13695/14569)
+2026-12-02T01:03:03.0416078Z Updating files:  95% (13841/14569)
+2026-12-02T01:03:03.0819877Z Updating files:  96% (13987/14569)
+2026-12-02T01:03:03.1013290Z Updating files:  97% (14132/14569)
+2026-12-02T01:03:03.1067833Z Updating files:  98% (14278/14569)
+2026-12-02T01:03:03.1143261Z Updating files:  99% (14424/14569)
+2026-12-02T01:03:03.1143514Z Updating files: 100% (14569/14569)
+2026-12-02T01:03:03.1143767Z Updating files: 100% (14569/14569), done.
+2026-12-02T01:03:03.1230062Z Reset branch 'master'
+2026-12-02T01:03:03.1235375Z branch 'master' set up to track 'origin/master'.
+2026-12-02T01:03:03.1321923Z ##[endgroup]
+2026-12-02T01:03:03.1322304Z ##[group]Setting up auth for fetching submodules
+2026-12-02T01:03:03.1327549Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T01:03:03.1366831Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-02T01:03:03.1395191Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-02T01:03:03.1423157Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-287420619@github.com:
+2026-12-02T01:03:03.1448321Z ##[endgroup]
+2026-12-02T01:03:03.1448749Z ##[group]Fetching submodules
+2026-12-02T01:03:03.1450961Z [command]/usr/bin/git submodule sync --recursive
+2026-12-02T01:03:03.1702500Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-02T01:03:03.1949705Z Submodule 'TMessagesProj/jni/td' (https://github.com/tdlib/td.git) registered for path 'TMessagesProj/jni/td'
+2026-12-02T01:03:03.1952933Z Submodule 'TMessagesProj/jni/tgcalls' (https://github.com/TelegramMessenger/tgcalls.git) registered for path 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:03:03.1957641Z Submodule 'TMessagesProj/jni/third_party/absl' (https://github.com/abseil/abseil-cpp.git) registered for path 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:03:03.1962900Z Submodule 'TMessagesProj/jni/third_party/boost-regex' (https://github.com/boostorg/regex.git) registered for path 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:03:03.1967816Z Submodule 'TMessagesProj/jni/third_party/boringssl' (https://github.com/google/boringssl.git) registered for path 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:03:03.1972622Z Submodule 'TMessagesProj/jni/third_party/dav1d' (https://github.com/videolan/dav1d.git) registered for path 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:03:03.1977836Z Submodule 'TMessagesProj/jni/third_party/ffmpeg' (https://github.com/FFmpeg/FFmpeg.git) registered for path 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:03:03.1982650Z Submodule 'TMessagesProj/jni/third_party/libprisma' (https://github.com/TelegramMessenger/libprisma.git) registered for path 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:03:03.1987795Z Submodule 'TMessagesProj/jni/third_party/libsrtp' (https://chromium.googlesource.com/chromium/deps/libsrtp) registered for path 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:03:03.1994042Z Submodule 'TMessagesProj/jni/third_party/libvpx' (https://github.com/webmproject/libvpx.git) registered for path 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:03:03.1999879Z Submodule 'TMessagesProj/jni/third_party/libyuv' (https://chromium.googlesource.com/libyuv/libyuv) registered for path 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:03:03.2005337Z Submodule 'TMessagesProj/jni/third_party/openh264' (https://github.com/cisco/openh264.git) registered for path 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:03:03.2010997Z Submodule 'TMessagesProj/jni/third_party/sframe' (https://github.com/cisco/sframe) registered for path 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:03:03.2017209Z Submodule 'TMessagesProj/jni/third_party/sqlite' (https://github.com/sqlite/sqlite.git) registered for path 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:03:03.2023163Z Submodule 'TMessagesProj/jni/third_party/xiph/ogg' (https://github.com/xiph/ogg.git) registered for path 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:03:03.2029139Z Submodule 'TMessagesProj/jni/third_party/xiph/opus' (https://github.com/xiph/opus.git) registered for path 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:03:03.2035097Z Submodule 'TMessagesProj/jni/third_party/xiph/opusfile' (https://github.com/xiph/opusfile.git) registered for path 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:03:03.2041097Z Submodule 'TMessagesProj/jni/tinyasr' (https://github.com/dkaraush/tinyasr.git) registered for path 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:03:03.2047752Z Submodule 'TMessagesProj/jni/tinylid' (https://github.com/dkaraush/tinylid.git) registered for path 'TMessagesProj/jni/tinylid'
+2026-12-02T01:03:03.2053736Z Submodule 'TMessagesProj/jni/tlottie' (https://github.com/dkaraush/tlottie.git) registered for path 'TMessagesProj/jni/tlottie'
+2026-12-02T01:03:03.2059668Z Submodule 'TMessagesProj/jni/twidget/nova' (https://github.com/TelegramMessenger/nova-safe.git) registered for path 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:03:03.2065426Z Submodule 'TMessagesProj/jni/twidget/twidget' (https://github.com/TelegramMessenger/twidget.git) registered for path 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:03:03.2071838Z Submodule 'TMessagesProj/jni/twidget/widget-sandbox' (https://github.com/TelegramMessenger/widget-sandbox.git) registered for path 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:03:03.2077812Z Submodule 'TMessagesProj/jni/voip/webrtc' (https://github.com/ali-fareed/webrtc.git) registered for path 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:03:03.2083947Z Submodule 'TMessagesProj/jni/wallet-engine' (https://github.com/dkaraush/wallet-engine.git) registered for path 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:03:03.2090183Z Submodule 'TMessagesProj/lib/jlatexmath' (https://github.com/dkaraush/jlatexmath-android.git) registered for path 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:03:03.2097804Z Submodule 'TMessagesProj_Modules/media' (https://github.com/Arseny271/media.git) registered for path 'TMessagesProj_Modules/media'
+2026-12-02T01:03:03.2128704Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/td'...
+2026-12-02T01:03:05.1559164Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/tgcalls'...
+2026-12-02T01:03:05.9738671Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/absl'...
+2026-12-02T01:03:06.5035443Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/boost-regex'...
+2026-12-02T01:03:06.9521146Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/boringssl'...
+2026-12-02T01:03:08.9740448Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/dav1d'...
+2026-12-02T01:03:10.1800289Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/ffmpeg'...
+2026-12-02T01:03:15.7350249Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/libprisma'...
+2026-12-02T01:03:16.1486375Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/libsrtp'...
+2026-12-02T01:03:16.5357735Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/libvpx'...
+2026-12-02T01:03:17.2585392Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/libyuv'...
+2026-12-02T01:03:17.8054279Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/openh264'...
+2026-12-02T01:03:19.5459741Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/sframe'...
+2026-12-02T01:03:20.0097628Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/sqlite'...
+2026-12-02T01:03:25.9925900Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/xiph/ogg'...
+2026-12-02T01:03:26.3811340Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/xiph/opus'...
+2026-12-02T01:03:27.0696474Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/third_party/xiph/opusfile'...
+2026-12-02T01:03:27.5502645Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/tinyasr'...
+2026-12-02T01:03:51.1100348Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/tinylid'...
+2026-12-02T01:03:51.6954549Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/tlottie'...
+2026-12-02T01:03:52.3167093Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/twidget/nova'...
+2026-12-02T01:03:53.2568898Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/twidget/twidget'...
+2026-12-02T01:03:53.9457066Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/twidget/widget-sandbox'...
+2026-12-02T01:03:55.1715073Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/voip/webrtc'...
+2026-12-02T01:03:58.2426552Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/wallet-engine'...
+2026-12-02T01:03:58.9563491Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj_Modules/jlatexmath'...
+2026-12-02T01:03:59.5648945Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj_Modules/media'...
+2026-12-02T01:04:08.2646341Z From https://github.com/tdlib/td
+2026-12-02T01:04:08.2646785Z  * branch            022d60202e446ad1287b9fb68e687c8a0760788b -> FETCH_HEAD
+2026-12-02T01:04:08.4039955Z Submodule path 'TMessagesProj/jni/td': checked out '022d60202e446ad1287b9fb68e687c8a0760788b'
+2026-12-02T01:04:09.1891098Z From https://github.com/TelegramMessenger/tgcalls
+2026-12-02T01:04:09.1891429Z  * branch            acbf59f0b6108af3afff0d64c7125ac25a27884a -> FETCH_HEAD
+2026-12-02T01:04:09.2479125Z Submodule path 'TMessagesProj/jni/tgcalls': checked out 'acbf59f0b6108af3afff0d64c7125ac25a27884a'
+2026-12-02T01:04:10.2782569Z From https://github.com/abseil/abseil-cpp
+2026-12-02T01:04:10.2782906Z  * branch            d9b93ccc244c39cb02fc9a3413dbeeed0ac95e70 -> FETCH_HEAD
+2026-12-02T01:04:10.3603319Z Submodule path 'TMessagesProj/jni/third_party/absl': checked out 'd9b93ccc244c39cb02fc9a3413dbeeed0ac95e70'
+2026-12-02T01:04:11.3127206Z From https://github.com/boostorg/regex
+2026-12-02T01:04:11.3127857Z  * branch            4cbcd3078e6ae10d05124379623a1bf03fcb9350 -> FETCH_HEAD
+2026-12-02T01:04:11.3449903Z Submodule path 'TMessagesProj/jni/third_party/boost-regex': checked out '4cbcd3078e6ae10d05124379623a1bf03fcb9350'
+2026-12-02T01:04:15.6149992Z From https://github.com/google/boringssl
+2026-12-02T01:04:15.6150436Z  * branch            2b44a3701a4788e1ef866ddc7f143060a3d196c9 -> FETCH_HEAD
+2026-12-02T01:04:16.2556953Z Submodule path 'TMessagesProj/jni/third_party/boringssl': checked out '2b44a3701a4788e1ef866ddc7f143060a3d196c9'
+2026-12-02T01:04:17.0324030Z From https://github.com/videolan/dav1d
+2026-12-02T01:04:17.0324482Z  * branch            6c7bee685677fd997a431302be4fea8ea4017606 -> FETCH_HEAD
+2026-12-02T01:04:17.0755690Z Submodule path 'TMessagesProj/jni/third_party/dav1d': checked out '6c7bee685677fd997a431302be4fea8ea4017606'
+2026-12-02T01:04:19.9597053Z From https://github.com/FFmpeg/FFmpeg
+2026-12-02T01:04:19.9597537Z  * branch              8dca1586f468bfcbb78ae3ed618af1361d9f140a -> FETCH_HEAD
+2026-12-02T01:04:20.5281351Z Submodule path 'TMessagesProj/jni/third_party/ffmpeg': checked out '8dca1586f468bfcbb78ae3ed618af1361d9f140a'
+2026-12-02T01:04:20.5434004Z Submodule path 'TMessagesProj/jni/third_party/libprisma': checked out '94640c63c20eacdf70e37e23198d9ab53c802ebd'
+2026-12-02T01:04:20.5561732Z Submodule path 'TMessagesProj/jni/third_party/libsrtp': checked out 'cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e'
+2026-12-02T01:04:21.5219001Z From https://github.com/webmproject/libvpx
+2026-12-02T01:04:21.5219351Z  * branch            6df3ec34557879fff673706f4a1d9fbd0f3a6f0e -> FETCH_HEAD
+2026-12-02T01:04:21.6219979Z Submodule path 'TMessagesProj/jni/third_party/libvpx': checked out '6df3ec34557879fff673706f4a1d9fbd0f3a6f0e'
+2026-12-02T01:04:22.6856557Z From https://chromium.googlesource.com/libyuv/libyuv
+2026-12-02T01:04:22.6857056Z  * branch            1e2e3a35993609da1d89ac170b907719d555f4b3 -> FETCH_HEAD
+2026-12-02T01:04:22.7116785Z Submodule path 'TMessagesProj/jni/third_party/libyuv': checked out '1e2e3a35993609da1d89ac170b907719d555f4b3'
+2026-12-02T01:04:23.3808556Z From https://github.com/cisco/openh264
+2026-12-02T01:04:23.3809051Z  * branch            1bca62311e447fd9c39fc93de2c4b96cd5ce971c -> FETCH_HEAD
+2026-12-02T01:04:23.5575208Z Submodule path 'TMessagesProj/jni/third_party/openh264': checked out '1bca62311e447fd9c39fc93de2c4b96cd5ce971c'
+2026-12-02T01:04:23.5690655Z Submodule path 'TMessagesProj/jni/third_party/sframe': checked out '6a37f061f4eda0c6594c91ecf99b5ff498c8c124'
+2026-12-02T01:04:25.3249526Z From https://github.com/sqlite/sqlite
+2026-12-02T01:04:25.3250043Z  * branch            57520227c95396ce39ba6ecaac8d475b78dd3964 -> FETCH_HEAD
+2026-12-02T01:04:25.6421234Z Submodule path 'TMessagesProj/jni/third_party/sqlite': checked out '57520227c95396ce39ba6ecaac8d475b78dd3964'
+2026-12-02T01:04:26.3865304Z From https://github.com/xiph/ogg
+2026-12-02T01:04:26.3865619Z  * branch            be05b13e98b048f0b5a0f5fa8ce514d56db5f822 -> FETCH_HEAD
+2026-12-02T01:04:26.3968224Z Submodule path 'TMessagesProj/jni/third_party/xiph/ogg': checked out 'be05b13e98b048f0b5a0f5fa8ce514d56db5f822'
+2026-12-02T01:04:27.2468551Z From https://github.com/xiph/opus
+2026-12-02T01:04:27.2469063Z  * branch            22244de5a79bd1d6d623c32e72bf1954b56235be -> FETCH_HEAD
+2026-12-02T01:04:27.3232483Z Submodule path 'TMessagesProj/jni/third_party/xiph/opus': checked out '22244de5a79bd1d6d623c32e72bf1954b56235be'
+2026-12-02T01:04:28.0968002Z From https://github.com/xiph/opusfile
+2026-12-02T01:04:28.0968599Z  * branch            a55c164e9891a9326188b7d4d216ec9a88373739 -> FETCH_HEAD
+2026-12-02T01:04:28.1051456Z Submodule path 'TMessagesProj/jni/third_party/xiph/opusfile': checked out 'a55c164e9891a9326188b7d4d216ec9a88373739'
+2026-12-02T01:04:30.8845134Z From https://github.com/dkaraush/tinyasr
+2026-12-02T01:04:30.8845590Z  * branch            5ac356bb1e46c1898ae0941f84337c777f76a1a9 -> FETCH_HEAD
+2026-12-02T01:04:31.1418345Z Submodule path 'TMessagesProj/jni/tinyasr': checked out '5ac356bb1e46c1898ae0941f84337c777f76a1a9'
+2026-12-02T01:04:31.1555547Z Submodule path 'TMessagesProj/jni/tinylid': checked out 'dc720ee2289ff0cbf5959a888294be1b928ac072'
+2026-12-02T01:04:32.1056495Z From https://github.com/dkaraush/tlottie
+2026-12-02T01:04:32.1056908Z  * branch            31f1b542f88e7b4be9a01e749920d857535fc715 -> FETCH_HEAD
+2026-12-02T01:04:32.1277010Z Submodule path 'TMessagesProj/jni/tlottie': checked out '31f1b542f88e7b4be9a01e749920d857535fc715'
+2026-12-02T01:04:33.2188039Z From https://github.com/TelegramMessenger/nova-safe
+2026-12-02T01:04:33.2188673Z  * branch            a0d05eaabffd719627c9e7304604d60af04acb32 -> FETCH_HEAD
+2026-12-02T01:04:33.2974348Z Submodule path 'TMessagesProj/jni/twidget/nova': checked out 'a0d05eaabffd719627c9e7304604d60af04acb32'
+2026-12-02T01:04:33.2995484Z Submodule 'tests/test262' (https://github.com/tc39/test262.git) registered for path 'TMessagesProj/jni/twidget/nova/tests/test262'
+2026-12-02T01:04:33.2998010Z Skipping submodule 'TMessagesProj/jni/twidget/nova/tests/test262'
+2026-12-02T01:04:34.0422077Z From https://github.com/TelegramMessenger/twidget
+2026-12-02T01:04:34.0422552Z  * branch            21f54c13d1764ffacfdb7c528603c73d16cf43af -> FETCH_HEAD
+2026-12-02T01:04:34.1351228Z Submodule path 'TMessagesProj/jni/twidget/twidget': checked out '21f54c13d1764ffacfdb7c528603c73d16cf43af'
+2026-12-02T01:04:35.0572263Z From https://github.com/TelegramMessenger/widget-sandbox
+2026-12-02T01:04:35.0572655Z  * branch            8cc07581e844581059269dac79a04144f729117c -> FETCH_HEAD
+2026-12-02T01:04:35.1903703Z Submodule path 'TMessagesProj/jni/twidget/widget-sandbox': checked out '8cc07581e844581059269dac79a04144f729117c'
+2026-12-02T01:04:35.2005840Z Submodule 'packages/ios/Sources/CQuickJS/quickjs' (https://github.com/TelegramMessenger/quickjs.git) registered for path 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:35.2029448Z Cloning into '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'...
+2026-12-02T01:04:36.5061219Z From https://github.com/TelegramMessenger/quickjs
+2026-12-02T01:04:36.5061803Z  * branch            fbc91d85432b967d5ad112308e6c752f7b5a9417 -> FETCH_HEAD
+2026-12-02T01:04:36.5314256Z Submodule path 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs': checked out 'fbc91d85432b967d5ad112308e6c752f7b5a9417'
+2026-12-02T01:04:36.5331671Z Submodule 'test262' (https://github.com/tc39/test262) registered for path 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262'
+2026-12-02T01:04:36.5334206Z Skipping submodule 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262'
+2026-12-02T01:04:39.6151592Z From https://github.com/ali-fareed/webrtc
+2026-12-02T01:04:39.6151909Z  * branch              f52456fd658c01de0551d23a44ebfffe0f35c128 -> FETCH_HEAD
+2026-12-02T01:04:40.1897952Z Submodule path 'TMessagesProj/jni/voip/webrtc': checked out 'f52456fd658c01de0551d23a44ebfffe0f35c128'
+2026-12-02T01:04:41.0502481Z Submodule path 'TMessagesProj/jni/wallet-engine': checked out '5c65e47cb8d68727c20d89382d0bc51292486b9a'
+2026-12-02T01:04:41.0871072Z Submodule path 'TMessagesProj_Modules/jlatexmath': checked out '7f5bf74af829081093b01155dbdd85acd2ee7c90'
+2026-12-02T01:04:41.8758541Z From https://github.com/Arseny271/media
+2026-12-02T01:04:41.8758930Z  * branch            393837e1b6f2591d0fa943c176fefeb5952955ad -> FETCH_HEAD
+2026-12-02T01:04:43.0524859Z Submodule path 'TMessagesProj_Modules/media': checked out '393837e1b6f2591d0fa943c176fefeb5952955ad'
+2026-12-02T01:04:43.0572297Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-02T01:04:43.0813650Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:04:43.0897654Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:04:43.1084501Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:04:43.1162615Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:04:43.1282725Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:04:43.1327465Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:04:43.1363408Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:04:43.1410171Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:04:43.1461879Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:04:43.1502534Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:04:43.1582465Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:04:43.1680668Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:04:43.1761313Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:04:43.1802303Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:04:43.1862288Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:04:43.1904442Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:04:43.1963313Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:04:43.1999297Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:04:43.2060172Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:04:43.2095133Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:04:43.2159581Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:04:43.2198845Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:04:43.2263261Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:04:43.2383374Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:43.2463016Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:04:43.2617479Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:04:43.2662058Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:04:43.2697730Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:04:43.2796231Z ##[endgroup]
+2026-12-02T01:04:43.2796937Z ##[group]Persisting credentials for submodules
+2026-12-02T01:04:43.2798040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-02T01:04:43.3038561Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:04:43.3079818Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:04:43.3119175Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:04:43.3159731Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:04:43.3198093Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:04:43.3245392Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:04:43.3284448Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:04:43.3330072Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:04:43.3369900Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:04:43.3408329Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:04:43.3448656Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:04:43.3488135Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:04:43.3528972Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:04:43.3568007Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:04:43.3609301Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:04:43.3648786Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:04:43.3688765Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:04:43.3727337Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:04:43.3770697Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:04:43.3808688Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:04:43.3848850Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:04:43.3888972Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:04:43.3928965Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:04:43.3969499Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:43.4011207Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:04:43.4057499Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:04:43.4098156Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:04:43.4138217Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:04:43.4200807Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-02T01:04:43.4438066Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:04:43.4573764Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/td/config	remote.origin.url
+2026-12-02T01:04:43.4593904Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:04:43.4776015Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tgcalls/config	remote.origin.url
+2026-12-02T01:04:43.4795106Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:04:43.4872725Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/absl/config	remote.origin.url
+2026-12-02T01:04:43.4892553Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:04:43.4970490Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boost-regex/config	remote.origin.url
+2026-12-02T01:04:43.4988792Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:04:43.5078294Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boringssl/config	remote.origin.url
+2026-12-02T01:04:43.5104064Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:04:43.5248950Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/dav1d/config	remote.origin.url
+2026-12-02T01:04:43.5267841Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:04:43.5371383Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/ffmpeg/config	remote.origin.url
+2026-12-02T01:04:43.5397711Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:04:43.5572471Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libprisma/config	remote.origin.url
+2026-12-02T01:04:43.5591226Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:04:43.5673675Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libsrtp/config	remote.origin.url
+2026-12-02T01:04:43.5692302Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:04:43.5878914Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libvpx/config	remote.origin.url
+2026-12-02T01:04:43.5898150Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:04:43.5932956Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libyuv/config	remote.origin.url
+2026-12-02T01:04:43.5951411Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:04:43.5985052Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/openh264/config	remote.origin.url
+2026-12-02T01:04:43.6004224Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:04:43.6038991Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sframe/config	remote.origin.url
+2026-12-02T01:04:43.6056752Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:04:43.6091603Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sqlite/config	remote.origin.url
+2026-12-02T01:04:43.6111612Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:04:43.6146423Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/ogg/config	remote.origin.url
+2026-12-02T01:04:43.6164896Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:04:43.6201079Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opus/config	remote.origin.url
+2026-12-02T01:04:43.6219764Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:04:43.6254427Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opusfile/config	remote.origin.url
+2026-12-02T01:04:43.6272387Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:04:43.6306543Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinyasr/config	remote.origin.url
+2026-12-02T01:04:43.6324783Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:04:43.6359296Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinylid/config	remote.origin.url
+2026-12-02T01:04:43.6376706Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:04:43.6410636Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tlottie/config	remote.origin.url
+2026-12-02T01:04:43.6429022Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:04:43.6463343Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/nova/config	remote.origin.url
+2026-12-02T01:04:43.6482934Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:04:43.6516910Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/twidget/config	remote.origin.url
+2026-12-02T01:04:43.6536260Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:04:43.6570410Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/config	remote.origin.url
+2026-12-02T01:04:43.6589008Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:43.6621957Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/modules/packages/ios/Sources/CQuickJS/quickjs/config	remote.origin.url
+2026-12-02T01:04:43.6641720Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:04:43.6676361Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/voip/webrtc/config	remote.origin.url
+2026-12-02T01:04:43.6701431Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:04:43.6735186Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/wallet-engine/config	remote.origin.url
+2026-12-02T01:04:43.6753923Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:04:43.6787302Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/lib/jlatexmath/config	remote.origin.url
+2026-12-02T01:04:43.6805901Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:04:43.6876015Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj_Modules/media/config	remote.origin.url
+2026-12-02T01:04:43.7024785Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-02T01:04:43.7262798Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:04:43.7300152Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:04:43.7336848Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:04:43.7373736Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:04:43.7410459Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:04:43.7452710Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:04:43.7488267Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:04:43.7531163Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:04:43.7565255Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:04:43.7600922Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:04:43.7636710Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:04:43.7671811Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:04:43.7710113Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:04:43.7744831Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:04:43.7781811Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:04:43.7816622Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:04:43.7853365Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:04:43.7888600Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:04:43.7923496Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:04:43.7958627Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:04:43.7994146Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:04:43.8030668Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:04:43.8067187Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:04:43.8103083Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:43.8140107Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:04:43.8182776Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:04:43.8218253Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:04:43.8254443Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:04:43.8312608Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-287420619@github.com:'
+2026-12-02T01:04:43.8546920Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:04:43.8584544Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:04:43.8621013Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:04:43.8657823Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:04:43.8694074Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:04:43.8737005Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:04:43.8772875Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:04:43.8815642Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:04:43.8850524Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:04:43.8885480Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:04:43.8922021Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:04:43.8957128Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:04:43.8993436Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:04:43.9056314Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:04:43.9093933Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:04:43.9129353Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:04:43.9165829Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:04:43.9201776Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:04:43.9236351Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:04:43.9270831Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:04:43.9305721Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:04:43.9342389Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:04:43.9378797Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:04:43.9414302Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:04:43.9451563Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:04:43.9494182Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:04:43.9530025Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:04:43.9565710Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:04:43.9620512Z ##[endgroup]
+2026-12-02T01:04:43.9663362Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T01:04:43.9685035Z f40913eabb32b037434f39a7db70aec45bd4235f
+2026-12-02T01:04:43.9879828Z ##[group]Run actions/setup-java@v5
+2026-12-02T01:04:43.9880017Z with:
+2026-12-02T01:04:43.9880156Z   distribution: temurin
+2026-12-02T01:04:43.9880295Z   java-version: 17
+2026-12-02T01:04:43.9880426Z   cache: gradle
+2026-12-02T01:04:43.9880558Z   java-package: jdk
+2026-12-02T01:04:43.9880695Z   check-latest: false
+2026-12-02T01:04:43.9880831Z   set-default: true
+2026-12-02T01:04:43.9880970Z   verify-signature: false
+2026-12-02T01:04:43.9881114Z   server-id: github
+2026-12-02T01:04:43.9881262Z   server-username: GITHUB_ACTOR
+2026-12-02T01:04:43.9881423Z   server-password: GITHUB_TOKEN
+2026-12-02T01:04:43.9881737Z   overwrite-settings: true
+2026-12-02T01:04:43.9881885Z   job-status: success
+2026-12-02T01:04:43.9883340Z   token: ***
+2026-12-02T01:04:43.9883486Z   show-download-progress: false
+2026-12-02T01:04:43.9883640Z env:
+2026-12-02T01:04:43.9883781Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:43.9883951Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:43.9884101Z ##[endgroup]
+2026-12-02T01:04:44.0986369Z ##[group]Installed distributions
+2026-12-02T01:04:44.1025699Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-02T01:04:44.1025973Z Setting Java 17.0.21+2 as the default
+2026-12-02T01:04:44.1032608Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-02T01:04:44.1080177Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-02T01:04:44.1080714Z 
+2026-12-02T01:04:44.1080899Z Java configuration:
+2026-12-02T01:04:44.1081147Z   Distribution: temurin
+2026-12-02T01:04:44.1081398Z   Version: 17.0.21+2
+2026-12-02T01:04:44.1081709Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:44.1082004Z 
+2026-12-02T01:04:44.1082299Z ##[endgroup]
+2026-12-02T01:04:44.1112684Z Creating settings.xml with server-id: github
+2026-12-02T01:04:44.1113027Z Writing to /home/runner/.m2/settings.xml
+2026-12-02T01:04:44.1113668Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-02T01:04:47.2894715Z gradle cache is not found
+2026-12-02T01:04:49.9050461Z ##[group]Run actions/setup-python@v5
+2026-12-02T01:04:49.9050744Z with:
+2026-12-02T01:04:49.9050948Z   python-version: 3.10
+2026-12-02T01:04:49.9051172Z   check-latest: false
+2026-12-02T01:04:49.9053548Z   token: ***
+2026-12-02T01:04:49.9053757Z   update-environment: true
+2026-12-02T01:04:49.9054062Z   allow-prereleases: false
+2026-12-02T01:04:49.9054294Z   freethreaded: false
+2026-12-02T01:04:49.9054514Z env:
+2026-12-02T01:04:49.9054720Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:49.9054989Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:49.9055317Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:49.9055817Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:49.9056195Z   MAVEN_ARGS: -ntp
+2026-12-02T01:04:49.9056401Z ##[endgroup]
+2026-12-02T01:04:50.0037789Z ##[group]Installed versions
+2026-12-02T01:04:50.0114326Z Version 3.10 was not found in the local cache
+2026-12-02T01:04:50.0201105Z (node:3862) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T01:04:50.0201602Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T01:04:50.8189137Z Version 3.10 is available for downloading
+2026-12-02T01:04:50.8189555Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-12-02T01:04:51.3496490Z Extract downloaded archive
+2026-12-02T01:04:51.3607330Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2bb36e7b-0bcc-4495-94fb-742511061b97 -f /home/runner/work/_temp/3aad7cab-afeb-460a-bb8a-69c765baff52
+2026-12-02T01:04:52.0944072Z Execute installation script
+2026-12-02T01:04:52.1076565Z Check if Python hostedtoolcache folder exist...
+2026-12-02T01:04:52.1077048Z Create Python 3.10.22 folder
+2026-12-02T01:04:52.1105433Z Copy Python binaries to hostedtoolcache folder
+2026-12-02T01:04:52.4656165Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-02T01:04:52.4752062Z Upgrading pip...
+2026-12-02T01:04:55.1452117Z Collecting pip
+2026-12-02T01:04:55.2158603Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-02T01:04:55.2873922Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 28.0 MB/s eta 0:00:00
+2026-12-02T01:04:55.2874230Z 
+2026-12-02T01:04:55.3208191Z Installing collected packages: pip
+2026-12-02T01:04:55.3208712Z Attempting uninstall: pip
+2026-12-02T01:04:55.3211409Z Found existing installation: pip 23.0.1
+2026-12-02T01:04:55.4314599Z Uninstalling pip-23.0.1:
+2026-12-02T01:04:55.4360575Z Successfully uninstalled pip-23.0.1
+2026-12-02T01:04:56.0143355Z Successfully installed pip-26.3
+2026-12-02T01:04:56.0714181Z Create complete file
+2026-12-02T01:04:56.0766566Z Successfully set up CPython (3.10.22)
+2026-12-02T01:04:56.0767046Z ##[endgroup]
+2026-12-02T01:04:56.0927525Z ##[group]Run chmod +x gradlew
+2026-12-02T01:04:56.0927727Z [36;1mchmod +x gradlew[0m
+2026-12-02T01:04:56.0956038Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:04:56.0956192Z env:
+2026-12-02T01:04:56.0956417Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:56.0956593Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:56.0956807Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.0957094Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.0957324Z   MAVEN_ARGS: -ntp
+2026-12-02T01:04:56.0957495Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.0957774Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:04:56.0958025Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.0958259Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.0958727Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.0959087Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:04:56.0959354Z ##[endgroup]
+2026-12-02T01:04:56.1051570Z ##[group]Run python3 Tools/test_ng_hub.py
+2026-12-02T01:04:56.1051779Z [36;1mpython3 Tools/test_ng_hub.py[0m
+2026-12-02T01:04:56.1076017Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:04:56.1076163Z env:
+2026-12-02T01:04:56.1076359Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:56.1076527Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:56.1076727Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1077008Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1077245Z   MAVEN_ARGS: -ntp
+2026-12-02T01:04:56.1077414Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1077667Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:04:56.1077913Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1078141Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1078495Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1078724Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:04:56.1078920Z ##[endgroup]
+2026-12-02T01:04:56.1261878Z PASS: four sections including Telegram Communities
+2026-12-02T01:04:56.1262296Z PASS: loads archived/all-folder dialogs even when main folder is non-empty
+2026-12-02T01:04:56.1262557Z PASS: avoids duplicate dialogs while merging folders
+2026-12-02T01:04:56.1262768Z PASS: community dialog explicitly classified
+2026-12-02T01:04:56.1262962Z PASS: community tab distinct from linked chats
+2026-12-02T01:04:56.1263181Z PASS: bot accounts filtered from real dialogs
+2026-12-02T01:04:56.1263372Z PASS: My Bot uses explicit local bot selection
+2026-12-02T01:04:56.1263566Z PASS: real last-message preview
+2026-12-02T01:04:56.1263728Z PASS: real avatars
+2026-12-02T01:04:56.1263877Z PASS: search includes preview
+2026-12-02T01:04:56.1264033Z PASS: list and card layouts
+2026-12-02T01:04:56.1264187Z PASS: existing create flows
+2026-12-02T01:04:56.1264356Z PASS: open chats using actual peer ids
+2026-12-02T01:04:56.1264530Z PASS: swipe navigation can be disabled
+2026-12-02T01:04:56.1264706Z PASS: owned spaces are creator-verified
+2026-12-02T01:04:56.1264912Z PASS: strict separation between joined and created spaces
+2026-12-02T01:04:56.1265111Z PASS: audience labels are unambiguous
+2026-12-02T01:04:56.1265280Z PASS: official botfather
+2026-12-02T01:04:56.1265432Z PASS: bot selection persisted locally
+2026-12-02T01:04:56.1265594Z PASS: feature date
+2026-12-02T01:04:56.1265973Z PASS: green gradient plus button
+2026-12-02T01:04:56.1266139Z PASS: plus button animation
+2026-12-02T01:04:56.1266290Z PASS: personal buttons
+2026-12-02T01:04:56.1355464Z ##[group]Run python3 Tools/test_nayagram_guard.py
+2026-12-02T01:04:56.1355715Z [36;1mpython3 Tools/test_nayagram_guard.py[0m
+2026-12-02T01:04:56.1384081Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:04:56.1384229Z env:
+2026-12-02T01:04:56.1384453Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:56.1384626Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:56.1384835Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1385115Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1385337Z   MAVEN_ARGS: -ntp
+2026-12-02T01:04:56.1385503Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1385756Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:04:56.1385999Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1386242Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1386502Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1386733Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:04:56.1386932Z ##[endgroup]
+2026-12-02T01:04:56.1706947Z PASS: 6 RFC 6238 SHA-1 TOTP vectors
+2026-12-02T01:04:56.1707418Z PASS: NGSafety storage, UI, settings, login-gate and dependency guardrails
+2026-12-02T01:04:56.1707891Z PASS: NG Passkey is hidden and cannot prompt on the phone login screen
+2026-12-02T01:04:56.1708572Z PASS: Official @NayaGramPro channel auto-pins on login and is permanently locked against unpinning
+2026-12-02T01:04:56.1709057Z PASS: Send As respects Telegram's premium_required entitlement
+2026-12-02T01:04:56.1709475Z PASS: Group/channel Send As hint follows active theme with readable text and accent
+2026-12-02T01:04:56.1773780Z ##[group]Run ./gradlew --no-daemon -p Tools/totp-rfc-test rfc6238Test
+2026-12-02T01:04:56.1774111Z [36;1m./gradlew --no-daemon -p Tools/totp-rfc-test rfc6238Test[0m
+2026-12-02T01:04:56.1802882Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:04:56.1803034Z env:
+2026-12-02T01:04:56.1803242Z   TELEGRAM_API_ID: ***
+2026-12-02T01:04:56.1803413Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:04:56.1803621Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1803905Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:04:56.1804129Z   MAVEN_ARGS: -ntp
+2026-12-02T01:04:56.1804305Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1804553Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:04:56.1804805Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1805033Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1805297Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:04:56.1805533Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:04:56.1805732Z ##[endgroup]
+2026-12-02T01:04:56.4134736Z Fetching distribution.
+2026-12-02T01:04:56.4149615Z Downloading https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+2026-12-02T01:04:57.6935819Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%
+2026-12-02T01:04:58.6429732Z 
+2026-12-02T01:04:58.6451739Z Welcome to Gradle 9.9.2!
+2026-12-02T01:04:58.6452094Z 
+2026-12-02T01:04:58.6452787Z Here are the highlights of this release:
+2026-12-02T01:04:58.6453155Z  - Performance improvements for Kotlin DSL compilation
+2026-12-02T01:04:58.6453546Z  - Test filtering for non-method JUnit Platform tests
+2026-12-02T01:04:58.6453879Z  - Wrapper settings preserved on upgrade
+2026-12-02T01:04:58.6454223Z  - Predefined groups in the Problems API
+2026-12-02T01:04:58.6454421Z 
+2026-12-02T01:04:58.6454612Z For more details see https://docs.gradle.org/9.9.2/release-notes.html
+2026-12-02T01:04:58.6455359Z 
+2026-12-02T01:04:58.6456165Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-02T01:04:59.3432637Z Daemon will be stopped at the end of the build 
+2026-12-02T01:05:03.9435584Z > Task :compileJava
+2026-12-02T01:05:03.9459521Z > Task :processResources NO-SOURCE
+2026-12-02T01:05:03.9489408Z > Task :classes
+2026-12-02T01:05:04.2447880Z 
+2026-12-02T01:05:04.2452971Z > Task :rfc6238Test
+2026-12-02T01:05:04.2454159Z PASS: 160-bit secret size, 6 RFC 6238 TOTP vectors and verifier ±1-step window
+2026-12-02T01:05:04.2454627Z 
+2026-12-02T01:05:04.2454844Z BUILD SUCCESSFUL in 7s
+2026-12-02T01:05:04.2455199Z 2 actionable tasks: 2 executed
+2026-12-02T01:05:04.2455915Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+2026-12-02T01:05:04.3663417Z ##[group]Run git submodule sync --recursive
+2026-12-02T01:05:04.3663676Z [36;1mgit submodule sync --recursive[0m
+2026-12-02T01:05:04.3663869Z [36;1mgit submodule update --init --recursive[0m
+2026-12-02T01:05:04.3664075Z [36;1mgit submodule status --recursive[0m
+2026-12-02T01:05:04.3664272Z [36;1mtest -f TMessagesProj/jni/CMakeLists.txt[0m
+2026-12-02T01:05:04.3664520Z [36;1mtest -f TMessagesProj/jni/tgnet/ConnectionsManager.cpp[0m
+2026-12-02T01:05:04.3664763Z [36;1mtest -f TMessagesProj/jni/TgNetWrapper.cpp[0m
+2026-12-02T01:05:04.3694358Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:05:04.3694524Z env:
+2026-12-02T01:05:04.3694742Z   TELEGRAM_API_ID: ***
+2026-12-02T01:05:04.3694929Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:05:04.3695145Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.3695453Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.3695709Z   MAVEN_ARGS: -ntp
+2026-12-02T01:05:04.3695937Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.3696200Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:05:04.3696467Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.3696704Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.3696947Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.3697188Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:05:04.3697398Z ##[endgroup]
+2026-12-02T01:05:04.3996256Z Synchronizing submodule url for 'TMessagesProj/jni/td'
+2026-12-02T01:05:04.4020575Z Synchronizing submodule url for 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:05:04.4044797Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:05:04.4068874Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:05:04.4092479Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:05:04.4123008Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:05:04.4145924Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:05:04.4176735Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:05:04.4201497Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:05:04.4224301Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:05:04.4248122Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:05:04.4271648Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:05:04.4294930Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:05:04.4317524Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:05:04.4342085Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:05:04.4364764Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:05:04.4387802Z Synchronizing submodule url for 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:05:04.4410292Z Synchronizing submodule url for 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:05:04.4432232Z Synchronizing submodule url for 'TMessagesProj/jni/tinylid'
+2026-12-02T01:05:04.4454471Z Synchronizing submodule url for 'TMessagesProj/jni/tlottie'
+2026-12-02T01:05:04.4476415Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:05:04.4492918Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/nova/tests/test262'
+2026-12-02T01:05:04.4503977Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:05:04.4528643Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:05:04.4551952Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:05:04.4567055Z Synchronizing submodule url for 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262'
+2026-12-02T01:05:04.4580555Z Synchronizing submodule url for 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:05:04.4610072Z Synchronizing submodule url for 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:05:04.4632750Z Synchronizing submodule url for 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:05:04.4655871Z Synchronizing submodule url for 'TMessagesProj_Modules/media'
+2026-12-02T01:05:04.5435524Z Skipping submodule 'TMessagesProj/jni/twidget/nova/tests/test262'
+2026-12-02T01:05:04.5506722Z Skipping submodule 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262'
+2026-12-02T01:05:04.5951811Z  022d60202e446ad1287b9fb68e687c8a0760788b TMessagesProj/jni/td (022d602)
+2026-12-02T01:05:04.6034695Z  acbf59f0b6108af3afff0d64c7125ac25a27884a TMessagesProj/jni/tgcalls (acbf59f)
+2026-12-02T01:05:04.6118246Z  d9b93ccc244c39cb02fc9a3413dbeeed0ac95e70 TMessagesProj/jni/third_party/absl (d9b93cc)
+2026-12-02T01:05:04.6209050Z  4cbcd3078e6ae10d05124379623a1bf03fcb9350 TMessagesProj/jni/third_party/boost-regex (4cbcd30)
+2026-12-02T01:05:04.6293411Z  2b44a3701a4788e1ef866ddc7f143060a3d196c9 TMessagesProj/jni/third_party/boringssl (2b44a37)
+2026-12-02T01:05:04.6385054Z  6c7bee685677fd997a431302be4fea8ea4017606 TMessagesProj/jni/third_party/dav1d (6c7bee6)
+2026-12-02T01:05:04.6469237Z  8dca1586f468bfcbb78ae3ed618af1361d9f140a TMessagesProj/jni/third_party/ffmpeg (8dca1586)
+2026-12-02T01:05:04.6561304Z  94640c63c20eacdf70e37e23198d9ab53c802ebd TMessagesProj/jni/third_party/libprisma (heads/master)
+2026-12-02T01:05:04.6643287Z  cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e TMessagesProj/jni/third_party/libsrtp (heads/main)
+2026-12-02T01:05:04.6728361Z  6df3ec34557879fff673706f4a1d9fbd0f3a6f0e TMessagesProj/jni/third_party/libvpx (6df3ec3)
+2026-12-02T01:05:04.6814254Z  1e2e3a35993609da1d89ac170b907719d555f4b3 TMessagesProj/jni/third_party/libyuv (1e2e3a3)
+2026-12-02T01:05:04.6899235Z  1bca62311e447fd9c39fc93de2c4b96cd5ce971c TMessagesProj/jni/third_party/openh264 (1bca623)
+2026-12-02T01:05:04.6982918Z  6a37f061f4eda0c6594c91ecf99b5ff498c8c124 TMessagesProj/jni/third_party/sframe (heads/main)
+2026-12-02T01:05:04.7066823Z  57520227c95396ce39ba6ecaac8d475b78dd3964 TMessagesProj/jni/third_party/sqlite (5752022)
+2026-12-02T01:05:04.7156760Z  be05b13e98b048f0b5a0f5fa8ce514d56db5f822 TMessagesProj/jni/third_party/xiph/ogg (be05b13)
+2026-12-02T01:05:04.7242883Z  22244de5a79bd1d6d623c32e72bf1954b56235be TMessagesProj/jni/third_party/xiph/opus (22244de)
+2026-12-02T01:05:04.7328207Z  a55c164e9891a9326188b7d4d216ec9a88373739 TMessagesProj/jni/third_party/xiph/opusfile (a55c164)
+2026-12-02T01:05:04.7413366Z  5ac356bb1e46c1898ae0941f84337c777f76a1a9 TMessagesProj/jni/tinyasr (5ac356b)
+2026-12-02T01:05:04.7496637Z  dc720ee2289ff0cbf5959a888294be1b928ac072 TMessagesProj/jni/tinylid (heads/main)
+2026-12-02T01:05:04.7584364Z  31f1b542f88e7b4be9a01e749920d857535fc715 TMessagesProj/jni/tlottie (31f1b54)
+2026-12-02T01:05:04.7667406Z  a0d05eaabffd719627c9e7304604d60af04acb32 TMessagesProj/jni/twidget/nova (a0d05ea)
+2026-12-02T01:05:04.7681009Z -d53ebc8b1931d9f1541e43d59650776e4b766248 TMessagesProj/jni/twidget/nova/tests/test262
+2026-12-02T01:05:04.7755849Z  21f54c13d1764ffacfdb7c528603c73d16cf43af TMessagesProj/jni/twidget/twidget (21f54c1)
+2026-12-02T01:05:04.7853495Z  8cc07581e844581059269dac79a04144f729117c TMessagesProj/jni/twidget/widget-sandbox (8cc0758)
+2026-12-02T01:05:04.7935542Z  fbc91d85432b967d5ad112308e6c752f7b5a9417 TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs (fbc91d8)
+2026-12-02T01:05:04.7952253Z -5ef1e5723be95296f36afb0386676fed0205869c TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs/test262
+2026-12-02T01:05:04.8027938Z  f52456fd658c01de0551d23a44ebfffe0f35c128 TMessagesProj/jni/voip/webrtc (f52456f)
+2026-12-02T01:05:04.8119364Z  5c65e47cb8d68727c20d89382d0bc51292486b9a TMessagesProj/jni/wallet-engine (heads/master)
+2026-12-02T01:05:04.8201726Z  7f5bf74af829081093b01155dbdd85acd2ee7c90 TMessagesProj_Modules/jlatexmath (heads/android)
+2026-12-02T01:05:04.8285516Z  393837e1b6f2591d0fa943c176fefeb5952955ad TMessagesProj_Modules/media (393837e)
+2026-12-02T01:05:04.8347112Z ##[group]Run echo "Telegram API ID and Hash configured successfully."
+2026-12-02T01:05:04.8347436Z [36;1mecho "Telegram API ID and Hash configured successfully."[0m
+2026-12-02T01:05:04.8377572Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:05:04.8377740Z env:
+2026-12-02T01:05:04.8378001Z   TELEGRAM_API_ID: ***
+2026-12-02T01:05:04.8378188Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:05:04.8378564Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.8378907Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.8379147Z   MAVEN_ARGS: -ntp
+2026-12-02T01:05:04.8379329Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8379622Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:05:04.8379882Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8380126Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8380413Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8380655Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:05:04.8380870Z ##[endgroup]
+2026-12-02T01:05:04.8428116Z Telegram API ID and Hash configured successfully.
+2026-12-02T01:05:04.8455703Z ##[group]Run set -e
+2026-12-02T01:05:04.8455915Z [36;1mset -e[0m
+2026-12-02T01:05:04.8456070Z [36;1mmkdir -p TMessagesProj/config[0m
+2026-12-02T01:05:04.8456418Z [36;1mSTORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Naya\$Gram@2026&***}" | tr -d "\r\n")[0m
+2026-12-02T01:05:04.8456742Z [36;1mKEY_PASS=$(echo "${RELEASE_KEY_PASSWORD:-$STORE_PASS}" | tr -d "\r\n")[0m
+2026-12-02T01:05:04.8457073Z [36;1mKEY_ALIAS=$(echo "${RELEASE_KEY_ALIAS:-***}" | tr -d "\r\n")[0m
+2026-12-02T01:05:04.8457334Z [36;1mB64_DATA="${RELEASE_KEYSTORE_BASE64:-$RELEASE_KEY_STORE}"[0m
+2026-12-02T01:05:04.8457557Z [36;1mif [ -n "$B64_DATA" ]; then[0m
+2026-12-02T01:05:04.8457769Z [36;1m  echo "Decoding release keystore from Base64 secret..."[0m
+2026-12-02T01:05:04.8458063Z [36;1m  echo "$B64_DATA" | tr -d "\r\n " | base64 -d > TMessagesProj/config/nayagrampro.jks[0m
+2026-12-02T01:05:04.8458732Z [36;1m  if ! keytool -list -keystore TMessagesProj/config/nayagrampro.jks -storepass "$STORE_PASS" -keypass "$KEY_PASS" >/dev/null 2>&1; then[0m
+2026-12-02T01:05:04.8459261Z [36;1m    echo "Warning: Unable to recover key with provided secrets. Auto-generating fresh 38-year release keystore (13,880 days)..."[0m
+2026-12-02T01:05:04.8459635Z [36;1m    rm -f TMessagesProj/config/nayagrampro.jks[0m
+2026-12-02T01:05:04.8459843Z [36;1m    keytool -genkeypair -v \[0m
+2026-12-02T01:05:04.8460052Z [36;1m      -keystore TMessagesProj/config/nayagrampro.jks \[0m
+2026-12-02T01:05:04.8460429Z [36;1m      -alias "$KEY_ALIAS" \[0m
+2026-12-02T01:05:04.8460622Z [36;1m      -keyalg RSA -keysize 4096 -validity 13880 \[0m
+2026-12-02T01:05:04.8460854Z [36;1m      -storepass "$STORE_PASS" -keypass "$KEY_PASS" \[0m
+2026-12-02T01:05:04.8461141Z [36;1m      -dname "CN=NayaGram, OU=NayaGram Mobile, O=NayaGram, L=Rangpur, ST=Rangpur, C=BD"[0m
+2026-12-02T01:05:04.8461402Z [36;1m  fi[0m
+2026-12-02T01:05:04.8461532Z [36;1melse[0m
+2026-12-02T01:05:04.8461845Z [36;1m  echo "Keystore Base64 secret not provided. Auto-generating 38-year release keystore (13,880 days) with alias '$KEY_ALIAS'..."[0m
+2026-12-02T01:05:04.8462215Z [36;1m  keytool -genkeypair -v \[0m
+2026-12-02T01:05:04.8462427Z [36;1m    -keystore TMessagesProj/config/nayagrampro.jks \[0m
+2026-12-02T01:05:04.8462639Z [36;1m    -alias "$KEY_ALIAS" \[0m
+2026-12-02T01:05:04.8462833Z [36;1m    -keyalg RSA -keysize 4096 -validity 13880 \[0m
+2026-12-02T01:05:04.8463061Z [36;1m    -storepass "$STORE_PASS" -keypass "$KEY_PASS" \[0m
+2026-12-02T01:05:04.8463351Z [36;1m    -dname "CN=NayaGram, OU=NayaGram Mobile, O=NayaGram, L=Rangpur, ST=Rangpur, C=BD"[0m
+2026-12-02T01:05:04.8463602Z [36;1mfi[0m
+2026-12-02T01:05:04.8463767Z [36;1mtest -s TMessagesProj/config/nayagrampro.jks[0m
+2026-12-02T01:05:04.8463986Z [36;1mls -la TMessagesProj/config/nayagrampro.jks[0m
+2026-12-02T01:05:04.8492199Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:05:04.8492364Z env:
+2026-12-02T01:05:04.8492524Z   TELEGRAM_API_ID: ***
+2026-12-02T01:05:04.8492728Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:05:04.8492948Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.8493249Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:04.8493492Z   MAVEN_ARGS: -ntp
+2026-12-02T01:05:04.8493670Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8493934Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:05:04.8494197Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8494444Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8494681Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:04.8494925Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:05:04.8509206Z   RELEASE_KEYSTORE_BASE64: ***
+2026-12-02T01:05:04.8509376Z   RELEASE_KEY_STORE: 
+2026-12-02T01:05:04.8509549Z   RELEASE_STORE_PASSWORD: ***
+2026-12-02T01:05:04.8509714Z   RELEASE_KEY_PASSWORD: 
+2026-12-02T01:05:04.8510041Z   RELEASE_KEY_ALIAS: ***
+2026-12-02T01:05:04.8510193Z ##[endgroup]
+2026-12-02T01:05:04.8673631Z Decoding release keystore from Base64 secret...
+2026-12-02T01:05:05.0313466Z -rw-r--r-- 1 runner runner 3937 Dec  2 01:05 TMessagesProj/config/nayagrampro.jks
+2026-12-02T01:05:05.0387498Z ##[group]Run APP_VERSION_CODE=$(grep -E '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2- | tr -d '\r')
+2026-12-02T01:05:05.0388254Z [36;1mAPP_VERSION_CODE=$(grep -E '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2- | tr -d '\r')[0m
+2026-12-02T01:05:05.0389127Z [36;1mAPP_VERSION_NAME=$(grep -E '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2- | tr -d '\r')[0m
+2026-12-02T01:05:05.0389615Z [36;1mAPP_VERSION_TAG="v${APP_VERSION_NAME// /-}"[0m
+2026-12-02T01:05:05.0390006Z [36;1mecho "APP_VERSION_CODE=$APP_VERSION_CODE" >> "$GITHUB_ENV"[0m
+2026-12-02T01:05:05.0390421Z [36;1mecho "APP_VERSION_NAME=$APP_VERSION_NAME" >> "$GITHUB_ENV"[0m
+2026-12-02T01:05:05.0390833Z [36;1mecho "APP_VERSION_TAG=$APP_VERSION_TAG" >> "$GITHUB_ENV"[0m
+2026-12-02T01:05:05.0391206Z [36;1mecho "=================================================="[0m
+2026-12-02T01:05:05.0391621Z [36;1mecho " NayaGram v${APP_VERSION_NAME} - Build ${APP_VERSION_CODE} "[0m
+2026-12-02T01:05:05.0392117Z [36;1mecho " Target SDK: 36 | Min SDK: 24 (Google Play Compliant)"[0m
+2026-12-02T01:05:05.0392500Z [36;1mecho "=================================================="[0m
+2026-12-02T01:05:05.0432669Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:05:05.0432941Z env:
+2026-12-02T01:05:05.0433304Z   TELEGRAM_API_ID: ***
+2026-12-02T01:05:05.0433606Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:05:05.0433953Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:05.0434439Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:05.0434830Z   MAVEN_ARGS: -ntp
+2026-12-02T01:05:05.0435116Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0435546Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:05:05.0435962Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0436355Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0436757Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0437145Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:05:05.0437477Z ##[endgroup]
+2026-12-02T01:05:05.0581974Z ==================================================
+2026-12-02T01:05:05.0582425Z  NayaGram v4.26.91 NG - Build 4113 
+2026-12-02T01:05:05.0582756Z  Target SDK: 36 | Min SDK: 24 (Google Play Compliant)
+2026-12-02T01:05:05.0583166Z ==================================================
+2026-12-02T01:05:05.0606538Z ##[group]Run chmod +x gradlew
+2026-12-02T01:05:05.0606749Z [36;1mchmod +x gradlew[0m
+2026-12-02T01:05:05.0606916Z [36;1m./gradlew --stop || true[0m
+2026-12-02T01:05:05.0607123Z [36;1m./gradlew clean --no-build-cache --stacktrace[0m
+2026-12-02T01:05:05.0635789Z shell: /usr/bin/bash -e {0}
+2026-12-02T01:05:05.0635946Z env:
+2026-12-02T01:05:05.0636145Z   TELEGRAM_API_ID: ***
+2026-12-02T01:05:05.0636327Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:05:05.0636543Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:05.0636842Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:05:05.0637094Z   MAVEN_ARGS: -ntp
+2026-12-02T01:05:05.0637277Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0637538Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:05:05.0637800Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0638074Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0638343Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:05:05.0638711Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:05:05.0638923Z   APP_VERSION_CODE: 4113
+2026-12-02T01:05:05.0639084Z   APP_VERSION_NAME: 4.26.91 NG
+2026-12-02T01:05:05.0639246Z   APP_VERSION_TAG: v4.26.91-NG
+2026-12-02T01:05:05.0639399Z ##[endgroup]
+2026-12-02T01:05:05.5149036Z No Gradle daemons are running.
+2026-12-02T01:05:05.9743630Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-02T01:05:29.0789917Z > Task :build-logic-settings:checkKotlinCompilerVersion
+2026-12-02T01:05:29.0799570Z > Task :build-logic-settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T01:05:29.9728824Z > Task :build-logic-settings:generateExternalPluginSpecBuilders
+2026-12-02T01:05:29.9731446Z > Task :build-logic-settings:extractPrecompiledScriptPluginPlugins
+2026-12-02T01:05:36.9741134Z > Task :build-logic-settings:generateScriptPluginAdapters
+2026-12-02T01:05:36.9759730Z > Task :build-logic-settings:pluginDescriptors
+2026-12-02T01:05:37.0730668Z > Task :build-logic-settings:processResources
+2026-12-02T01:05:41.3729057Z > Task :build-logic-settings:compilePluginsBlocks
+2026-12-02T01:05:42.1726361Z > Task :build-logic-settings:generatePrecompiledScriptPluginAccessors
+2026-12-02T01:05:44.4728301Z > Task :build-logic-settings:compileKotlin
+2026-12-02T01:05:44.4759627Z > Task :build-logic-settings:compileJava NO-SOURCE
+2026-12-02T01:05:44.4798226Z > Task :build-logic-settings:classes
+2026-12-02T01:05:44.4839267Z > Task :build-logic-settings:jar
+2026-12-02T01:05:55.9734002Z > Task :buildSrc:checkKotlinCompilerVersion
+2026-12-02T01:05:55.9737570Z > Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T01:05:59.9727048Z > Task :buildSrc:pluginDescriptors
+2026-12-02T01:05:59.9739828Z > Task :buildSrc:processResources
+2026-12-02T01:06:06.6728880Z 
+2026-12-02T01:06:06.6729815Z > Task :buildSrc:compileKotlin
+2026-12-02T01:06:06.6730855Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:8:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6759644Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6761402Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6800399Z 
+2026-12-02T01:06:06.6829314Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6862834Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:11:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6864809Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6891774Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6922880Z 
+2026-12-02T01:06:06.6949582Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6950821Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:24:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6952209Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6953009Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6953431Z 
+2026-12-02T01:06:06.6953750Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6954825Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:27:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6956224Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6957028Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6957441Z 
+2026-12-02T01:06:06.6957749Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6958983Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:30:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6960342Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6961150Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6961571Z 
+2026-12-02T01:06:06.6961869Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6962955Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:33:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6964593Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6965392Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6965807Z 
+2026-12-02T01:06:06.6966116Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6967218Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:36:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6968668Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6969487Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6969907Z 
+2026-12-02T01:06:06.6970207Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6971439Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:42:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6972751Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6973571Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6973981Z 
+2026-12-02T01:06:06.6974268Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6975391Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:45:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6976735Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6977515Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6977925Z 
+2026-12-02T01:06:06.6978216Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6979385Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:48:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6980662Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6981415Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6981834Z 
+2026-12-02T01:06:06.6982126Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6983198Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:51:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6984476Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6985238Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6985629Z 
+2026-12-02T01:06:06.6985972Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6987062Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:54:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6988713Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6989517Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6989925Z 
+2026-12-02T01:06:06.6990197Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6991271Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:60:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6992582Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6993371Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6993786Z 
+2026-12-02T01:06:06.6994077Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6995314Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/schema/TlSchemaJson.kt:63:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+2026-12-02T01:06:06.6996583Z - To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+2026-12-02T01:06:06.6997354Z - To keep applying to the value parameter only, use the '@param:' annotation target.
+2026-12-02T01:06:06.6997756Z 
+2026-12-02T01:06:06.6998040Z See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+2026-12-02T01:06:06.6999090Z w: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/buildSrc/src/main/kotlin/org/telegram/tlrpc/telegram/TelegramCodeParser.kt:48:63 'fun asInt(): Int' is deprecated. Deprecated in Java.
+2026-12-02T01:06:06.6999845Z 
+2026-12-02T01:06:06.7000084Z > Task :buildSrc:compileJava NO-SOURCE
+2026-12-02T01:06:06.7769699Z > Task :buildSrc:compileGroovy NO-SOURCE
+2026-12-02T01:06:06.7776648Z > Task :buildSrc:classes
+2026-12-02T01:06:06.7777074Z > Task :buildSrc:jar
+2026-12-02T01:06:20.8769152Z 
+2026-12-02T01:06:20.8769787Z FAILURE: Build failed with an exception.
+2026-12-02T01:06:20.8770047Z 
+2026-12-02T01:06:20.8770141Z * Where:
+2026-12-02T01:06:20.8770551Z Build file '/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/build.gradle' line: 3
+2026-12-02T01:06:20.8770983Z 
+2026-12-02T01:06:20.8771081Z * What went wrong:
+2026-12-02T01:06:20.8771366Z A problem occurred evaluating project ':TMessagesProj'.
+2026-12-02T01:06:20.8771758Z > Failed to apply plugin 'com.android.internal.library'.
+2026-12-02T01:06:20.8772217Z    > The option 'android.defaults.buildfeatures.buildconfig' is deprecated.
+2026-12-02T01:06:20.8772623Z      The current default is 'false'.
+2026-12-02T01:06:20.8772966Z      It was removed in version 9.0 of the Android Gradle plugin.
+2026-12-02T01:06:20.8773216Z 
+2026-12-02T01:06:20.8773300Z * Try:
+2026-12-02T01:06:20.8773568Z > Run with --info or --debug option to get more log output.
+2026-12-02T01:06:20.8774016Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-02T01:06:20.8774428Z > Get more help at https://help.gradle.org.
+2026-12-02T01:06:20.8774624Z 
+2026-12-02T01:06:20.8774722Z * Exception is:
+2026-12-02T01:06:20.8775120Z org.gradle.api.GradleScriptException: A problem occurred evaluating project ':TMessagesProj'.
+2026-12-02T01:06:20.8775895Z 	at org.gradle.groovy.scripts.internal.DefaultScriptRunnerFactory$ScriptRunnerImpl.run(DefaultScriptRunnerFactory.java:93)
+2026-12-02T01:06:20.8776768Z 	at org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.lambda$apply$1(DefaultScriptPluginFactory.java:141)
+2026-12-02T01:06:20.8777558Z 	at org.gradle.configuration.ProjectScriptTarget.addConfiguration(ProjectScriptTarget.java:79)
+2026-12-02T01:06:20.8778733Z 	at org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:144)
+2026-12-02T01:06:20.8779480Z 	at org.gradle.configuration.BuildOperationScriptPlugin$1.run(BuildOperationScriptPlugin.java:71)
+2026-12-02T01:06:20.8779907Z 
+2026-12-02T01:06:20.8780288Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-02T01:06:20.8781068Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-02T01:06:20.8781859Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.8782640Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8783435Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.8784229Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8784783Z > Configure project :TMessagesProj
+2026-12-02T01:06:20.8839321Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-02T01:06:20.8840313Z WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+2026-12-02T01:06:20.8869371Z 	at org.gradle.configuration.BuildOperationScriptPlugin.lambda$apply$0(BuildOperationScriptPlugin.java:68)
+2026-12-02T01:06:20.8869973Z The current default is 'false'.
+2026-12-02T01:06:20.8879527Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext$DefaultApplication.reapplyAction(DefaultUserCodeApplicationContext.java:237)
+2026-12-02T01:06:20.8880653Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext.apply(DefaultUserCodeApplicationContext.java:119)
+2026-12-02T01:06:20.8881620Z 	at org.gradle.configuration.BuildOperationScriptPlugin.apply(BuildOperationScriptPlugin.java:68)
+2026-12-02T01:06:20.8882532Z 	at org.gradle.api.internal.project.DefaultProjectState.lambda$applyToMutableState$0(DefaultProjectState.java:221)
+2026-12-02T01:06:20.8883456Z 	at org.gradle.api.internal.project.DefaultProjectState.lambda$fromMutableState$0(DefaultProjectState.java:228)
+2026-12-02T01:06:20.8884376Z 	at org.gradle.api.internal.project.DefaultProjectState.runWithModelLock(DefaultProjectState.java:246)
+2026-12-02T01:06:20.8885267Z 	at org.gradle.api.internal.project.DefaultProjectState.fromMutableState(DefaultProjectState.java:228)
+2026-12-02T01:06:20.8886139Z 	at org.gradle.api.internal.project.DefaultProjectState.applyToMutableState(DefaultProjectState.java:220)
+2026-12-02T01:06:20.8887014Z 	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:46)
+2026-12-02T01:06:20.8887830Z 	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:27)
+2026-12-02T01:06:20.8888947Z 	at org.gradle.configuration.project.ConfigureActionsProjectEvaluator.evaluate(ConfigureActionsProjectEvaluator.java:35)
+2026-12-02T01:06:20.8890033Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.lambda$run$0(LifecycleProjectEvaluator.java:109)
+2026-12-02T01:06:20.8891044Z 	at org.gradle.api.internal.project.DefaultProjectState.lambda$applyToMutableState$0(DefaultProjectState.java:221)
+2026-12-02T01:06:20.8891986Z 	at org.gradle.api.internal.project.DefaultProjectState.lambda$fromMutableState$0(DefaultProjectState.java:228)
+2026-12-02T01:06:20.8892891Z 	at org.gradle.api.internal.project.DefaultProjectState.runWithModelLock(DefaultProjectState.java:246)
+2026-12-02T01:06:20.8893793Z 	at org.gradle.api.internal.project.DefaultProjectState.fromMutableState(DefaultProjectState.java:228)
+2026-12-02T01:06:20.8894696Z 	at org.gradle.api.internal.project.DefaultProjectState.applyToMutableState(DefaultProjectState.java:220)
+2026-12-02T01:06:20.8895719Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.run(LifecycleProjectEvaluator.java:100)
+2026-12-02T01:06:20.8896952Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-02T01:06:20.8897882Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-02T01:06:20.8898962Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.8899868Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8900789Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.8901731Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8902653Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-02T01:06:20.8903561Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator.evaluate(LifecycleProjectEvaluator.java:72)
+2026-12-02T01:06:20.8904405Z 	at org.gradle.api.internal.project.DefaultProject.evaluateUnchecked(DefaultProject.java:789)
+2026-12-02T01:06:20.8905493Z 	at org.gradle.api.internal.project.ProjectLifecycleController.lambda$ensureSelfConfigured$1(ProjectLifecycleController.java:96)
+2026-12-02T01:06:20.8906482Z 	at org.gradle.api.internal.project.DefaultProjectState.lambda$withProjectLock$0(DefaultProjectState.java:233)
+2026-12-02T01:06:20.8907430Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:291)
+2026-12-02T01:06:20.8908106Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-02T01:06:20.8908819Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-02T01:06:20.8909258Z 
+2026-12-02T01:06:20.8909728Z [Incubating] Problems report is available at: file:///home/runner/work/NayaGramAndroid/NayaGramAndroid/build/reports/problems/problems-report.html
+2026-12-02T01:06:20.8910253Z 
+2026-12-02T01:06:20.8910517Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-02T01:06:20.8910856Z 
+2026-12-02T01:06:20.8911245Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-02T01:06:20.8911720Z 
+2026-12-02T01:06:20.8912191Z For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-02T01:06:20.8912852Z 15 actionable tasks: 15 executed
+2026-12-02T01:06:20.8913753Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-02T01:06:20.8914618Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:289)
+2026-12-02T01:06:20.8915457Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:285)
+2026-12-02T01:06:20.8916288Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withReplacedLocks$0(DefaultWorkerLeaseService.java:441)
+2026-12-02T01:06:20.8917097Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:363)
+2026-12-02T01:06:20.8917916Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withReplacedLocks(DefaultWorkerLeaseService.java:440)
+2026-12-02T01:06:20.8918987Z 	at org.gradle.api.internal.project.DefaultProjectState.runWithModelLock(DefaultProjectState.java:248)
+2026-12-02T01:06:20.8919766Z 	at org.gradle.api.internal.project.DefaultProjectState.withProjectLock(DefaultProjectState.java:232)
+2026-12-02T01:06:20.8920673Z 	at org.gradle.api.internal.project.ProjectLifecycleController.lambda$ensureSelfConfigured$0(ProjectLifecycleController.java:96)
+2026-12-02T01:06:20.8921811Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$0(StateTransitionController.java:313)
+2026-12-02T01:06:20.8922639Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+2026-12-02T01:06:20.8923416Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:312)
+2026-12-02T01:06:20.8924335Z 	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransitionIfNotCurrentlyTransitioning$0(StateTransitionController.java:257)
+2026-12-02T01:06:20.8925172Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:35)
+2026-12-02T01:06:20.8926089Z 	at org.gradle.internal.model.StateTransitionController.maybeTransitionIfNotCurrentlyTransitioning(StateTransitionController.java:253)
+2026-12-02T01:06:20.8927101Z 	at org.gradle.api.internal.project.ProjectLifecycleController.ensureSelfConfigured(ProjectLifecycleController.java:96)
+2026-12-02T01:06:20.8927971Z 	at org.gradle.api.internal.project.DefaultProjectState.ensureConfigured(DefaultProjectState.java:189)
+2026-12-02T01:06:20.8928859Z 	at org.gradle.execution.TaskPathProjectEvaluator.configureHierarchy(TaskPathProjectEvaluator.java:77)
+2026-12-02T01:06:20.8929761Z 	at org.gradle.configuration.DefaultProjectsPreparer.prepareProjects(DefaultProjectsPreparer.java:52)
+2026-12-02T01:06:20.8930627Z 	at org.gradle.configuration.BuildTreePreparingProjectsPreparer.prepareProjects(BuildTreePreparingProjectsPreparer.java:65)
+2026-12-02T01:06:20.8931602Z 	at org.gradle.configuration.BuildOperationFiringProjectsPreparer$ConfigureBuild.run(BuildOperationFiringProjectsPreparer.java:52)
+2026-12-02T01:06:20.8932494Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-02T01:06:20.8933896Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-02T01:06:20.8934704Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.8935499Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8936311Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.8937105Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8937885Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-02T01:06:20.8938895Z 	at org.gradle.configuration.BuildOperationFiringProjectsPreparer.prepareProjects(BuildOperationFiringProjectsPreparer.java:40)
+2026-12-02T01:06:20.8939837Z 	at org.gradle.initialization.VintageBuildModelController.lambda$prepareProjects$0(VintageBuildModelController.java:83)
+2026-12-02T01:06:20.8940699Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$0(StateTransitionController.java:313)
+2026-12-02T01:06:20.8941506Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+2026-12-02T01:06:20.8942280Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:312)
+2026-12-02T01:06:20.8943125Z 	at org.gradle.internal.model.StateTransitionController.lambda$transitionIfNotPreviously$0(StateTransitionController.java:271)
+2026-12-02T01:06:20.8943907Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:35)
+2026-12-02T01:06:20.8944672Z 	at org.gradle.internal.model.StateTransitionController.transitionIfNotPreviously(StateTransitionController.java:267)
+2026-12-02T01:06:20.8945533Z 	at org.gradle.initialization.VintageBuildModelController.prepareProjects(VintageBuildModelController.java:83)
+2026-12-02T01:06:20.8946407Z 	at org.gradle.initialization.VintageBuildModelController.prepareToScheduleTasks(VintageBuildModelController.java:70)
+2026-12-02T01:06:20.8947560Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$prepareToScheduleTasks$0(DefaultBuildLifecycleController.java:184)
+2026-12-02T01:06:20.8948609Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$0(StateTransitionController.java:313)
+2026-12-02T01:06:20.8949345Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+2026-12-02T01:06:20.8950069Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:312)
+2026-12-02T01:06:20.8950860Z 	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransition$0(StateTransitionController.java:248)
+2026-12-02T01:06:20.8951597Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:35)
+2026-12-02T01:06:20.8952307Z 	at org.gradle.internal.model.StateTransitionController.maybeTransition(StateTransitionController.java:244)
+2026-12-02T01:06:20.8953205Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.prepareToScheduleTasks(DefaultBuildLifecycleController.java:182)
+2026-12-02T01:06:20.8954189Z 	at org.gradle.internal.buildtree.DefaultBuildTreeWorkPreparer.scheduleRequestedTasks(DefaultBuildTreeWorkPreparer.java:35)
+2026-12-02T01:06:20.8955385Z 	at org.gradle.internal.cc.impl.barrier.BarrierAwareBuildTreeWorkPreparer.scheduleRequestedTasks$lambda$0(BarrierAwareBuildTreeWorkPreparer.kt:34)
+2026-12-02T01:06:20.8956560Z 	at org.gradle.internal.cc.impl.barrier.VintageConfigurationTimeActionRunner.runConfigurationTimeAction(VintageConfigurationTimeActionRunner.kt:48)
+2026-12-02T01:06:20.8957704Z 	at org.gradle.internal.cc.impl.barrier.BarrierAwareBuildTreeWorkPreparer.scheduleRequestedTasks(BarrierAwareBuildTreeWorkPreparer.kt:33)
+2026-12-02T01:06:20.8959921Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1$finalizedGraph$1.call(VintageBuildTreeWorkController.kt:37)
+2026-12-02T01:06:20.8961045Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1$finalizedGraph$1.call(VintageBuildTreeWorkController.kt:37)
+2026-12-02T01:06:20.8961802Z 	at org.gradle.internal.Try.ofFailable(Try.java:46)
+2026-12-02T01:06:20.8962491Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:37)
+2026-12-02T01:06:20.8963518Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:36)
+2026-12-02T01:06:20.8964501Z 	at org.gradle.composite.internal.DefaultIncludedBuildTaskGraph.withNewWorkGraph(DefaultIncludedBuildTaskGraph.java:115)
+2026-12-02T01:06:20.8965483Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController.scheduleAndRunRequestedTasks(VintageBuildTreeWorkController.kt:36)
+2026-12-02T01:06:20.8966534Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$scheduleAndRunTasks$0(DefaultBuildTreeLifecycleController.java:79)
+2026-12-02T01:06:20.8967571Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$runBuild$0(DefaultBuildTreeLifecycleController.java:159)
+2026-12-02T01:06:20.8968593Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$2(StateTransitionController.java:227)
+2026-12-02T01:06:20.8969389Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:324)
+2026-12-02T01:06:20.8970173Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$1(StateTransitionController.java:227)
+2026-12-02T01:06:20.8970911Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+2026-12-02T01:06:20.8971591Z 	at org.gradle.internal.model.StateTransitionController.transition(StateTransitionController.java:227)
+2026-12-02T01:06:20.8972441Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.runBuild(DefaultBuildTreeLifecycleController.java:156)
+2026-12-02T01:06:20.8973437Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:79)
+2026-12-02T01:06:20.8974650Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:74)
+2026-12-02T01:06:20.8975568Z 	at org.gradle.tooling.internal.provider.ExecuteBuildActionRunner.run(ExecuteBuildActionRunner.java:31)
+2026-12-02T01:06:20.8976297Z 	at org.gradle.launcher.exec.ChainingBuildActionRunner.run(ChainingBuildActionRunner.java:35)
+2026-12-02T01:06:20.8977075Z 	at org.gradle.internal.buildtree.ProblemReportingBuildActionRunner.run(ProblemReportingBuildActionRunner.java:55)
+2026-12-02T01:06:20.8977971Z 	at org.gradle.launcher.exec.BuildOutcomeReportingBuildActionRunner.run(BuildOutcomeReportingBuildActionRunner.java:83)
+2026-12-02T01:06:20.8979002Z 	at org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner.run(FileSystemWatchingBuildActionRunner.java:118)
+2026-12-02T01:06:20.8979999Z 	at org.gradle.launcher.exec.BuildCompletionNotifyingBuildActionRunner.run(BuildCompletionNotifyingBuildActionRunner.java:64)
+2026-12-02T01:06:20.8980990Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.lambda$execute$0(RootBuildLifecycleBuildActionExecutor.java:100)
+2026-12-02T01:06:20.8982764Z 	at org.gradle.composite.internal.DefaultRootBuildState.run(DefaultRootBuildState.java:114)
+2026-12-02T01:06:20.8983590Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:100)
+2026-12-02T01:06:20.8984535Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runBuildTreeLifecycle(DefaultBuildTreeActionExecutor.java:147)
+2026-12-02T01:06:20.8985430Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.access$100(DefaultBuildTreeActionExecutor.java:55)
+2026-12-02T01:06:20.8986237Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor$2.call(DefaultBuildTreeActionExecutor.java:109)
+2026-12-02T01:06:20.8987007Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor$2.call(DefaultBuildTreeActionExecutor.java:103)
+2026-12-02T01:06:20.8987906Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-02T01:06:20.8989081Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-02T01:06:20.8989989Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.8990783Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8991579Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.8992378Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.8993220Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-02T01:06:20.8994081Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runAsBuildOperation(DefaultBuildTreeActionExecutor.java:103)
+2026-12-02T01:06:20.8995032Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.lambda$runBuildTreeAction$0(DefaultBuildTreeActionExecutor.java:97)
+2026-12-02T01:06:20.8995929Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:291)
+2026-12-02T01:06:20.8996678Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+2026-12-02T01:06:20.8997415Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:289)
+2026-12-02T01:06:20.8998224Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:285)
+2026-12-02T01:06:20.8999206Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:277)
+2026-12-02T01:06:20.9000115Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+2026-12-02T01:06:20.9000958Z 	at org.gradle.launcher.exec.DefaultBuildTreeActionExecutor.runBuildTreeAction(DefaultBuildTreeActionExecutor.java:97)
+2026-12-02T01:06:20.9001911Z 	at org.gradle.tooling.internal.provider.continuous.ContinuousBuildActionExecutor.execute(ContinuousBuildActionExecutor.java:111)
+2026-12-02T01:06:20.9002867Z 	at org.gradle.tooling.internal.provider.SubscribableBuildActionExecutor.execute(SubscribableBuildActionExecutor.java:72)
+2026-12-02T01:06:20.9003724Z 	at org.gradle.internal.session.DefaultBuildSessionContext.execute(DefaultBuildSessionContext.java:46)
+2026-12-02T01:06:20.9004694Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:106)
+2026-12-02T01:06:20.9005887Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:94)
+2026-12-02T01:06:20.9006773Z 	at org.gradle.internal.session.BuildSessionState.run(BuildSessionState.java:73)
+2026-12-02T01:06:20.9007757Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:67)
+2026-12-02T01:06:20.9009026Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:45)
+2026-12-02T01:06:20.9010129Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:57)
+2026-12-02T01:06:20.9011190Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:32)
+2026-12-02T01:06:20.9012278Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:51)
+2026-12-02T01:06:20.9013446Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:39)
+2026-12-02T01:06:20.9014461Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:47)
+2026-12-02T01:06:20.9015354Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:31)
+2026-12-02T01:06:20.9016103Z 	at org.gradle.launcher.daemon.server.exec.ExecuteBuild.doBuild(ExecuteBuild.java:70)
+2026-12-02T01:06:20.9016742Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-02T01:06:20.9017479Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9018256Z 	at org.gradle.launcher.daemon.server.exec.WatchForDisconnection.execute(WatchForDisconnection.java:39)
+2026-12-02T01:06:20.9019150Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9019953Z 	at org.gradle.launcher.daemon.server.exec.ResetDeprecationLogger.execute(ResetDeprecationLogger.java:29)
+2026-12-02T01:06:20.9020741Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9021586Z 	at org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon.execute(RequestStopIfSingleUsedDaemon.java:35)
+2026-12-02T01:06:20.9022447Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9023242Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.lambda$execute$0(ForwardClientInput.java:40)
+2026-12-02T01:06:20.9024024Z 	at org.gradle.internal.daemon.clientinput.ClientInputForwarder.forwardInput(ClientInputForwarder.java:80)
+2026-12-02T01:06:20.9024782Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.execute(ForwardClientInput.java:37)
+2026-12-02T01:06:20.9026077Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9026813Z 	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:64)
+2026-12-02T01:06:20.9027560Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9028562Z 	at org.gradle.launcher.daemon.server.exec.ApplyClientEnvironmentVariables.doBuild(ApplyClientEnvironmentVariables.java:82)
+2026-12-02T01:06:20.9029374Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-02T01:06:20.9030127Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9030829Z 	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
+2026-12-02T01:06:20.9031480Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-02T01:06:20.9032232Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9033073Z 	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:74)
+2026-12-02T01:06:20.9033974Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-02T01:06:20.9034692Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-02T01:06:20.9035510Z 	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
+2026-12-02T01:06:20.9036350Z 	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
+2026-12-02T01:06:20.9037140Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+2026-12-02T01:06:20.9037863Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-02T01:06:20.9038837Z Caused by: org.gradle.api.internal.plugins.PluginApplicationException: Failed to apply plugin 'com.android.internal.library'.
+2026-12-02T01:06:20.9039686Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.doApply(DefaultPluginManager.java:185)
+2026-12-02T01:06:20.9040371Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.apply(DefaultPluginManager.java:155)
+2026-12-02T01:06:20.9041172Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.applyType(DefaultObjectConfigurationAction.java:166)
+2026-12-02T01:06:20.9042070Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.access$200(DefaultObjectConfigurationAction.java:43)
+2026-12-02T01:06:20.9042939Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction$3.run(DefaultObjectConfigurationAction.java:98)
+2026-12-02T01:06:20.9043803Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.execute(DefaultObjectConfigurationAction.java:189)
+2026-12-02T01:06:20.9044578Z 	at org.gradle.api.internal.project.AbstractPluginAware.apply(AbstractPluginAware.java:49)
+2026-12-02T01:06:20.9045190Z 	at org.gradle.api.internal.project.DefaultProject.apply(DefaultProject.java:1500)
+2026-12-02T01:06:20.9045745Z 	at com.android.build.gradle.LibraryPlugin.apply(LibraryPlugin.kt:26)
+2026-12-02T01:06:20.9046238Z 	at com.android.build.gradle.LibraryPlugin.apply(LibraryPlugin.kt:22)
+2026-12-02T01:06:20.9046907Z 	at org.gradle.api.internal.plugins.ImperativeOnlyPluginTarget.applyImperative(ImperativeOnlyPluginTarget.java:53)
+2026-12-02T01:06:20.9047731Z 	at org.gradle.api.internal.plugins.RuleBasedPluginTarget.applyImperative(RuleBasedPluginTarget.java:52)
+2026-12-02T01:06:20.9048568Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.addPlugin(DefaultPluginManager.java:212)
+2026-12-02T01:06:20.9049260Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.access$300(DefaultPluginManager.java:56)
+2026-12-02T01:06:20.9050147Z 	at org.gradle.api.internal.plugins.DefaultPluginManager$AddPluginBuildOperation.run(DefaultPluginManager.java:309)
+2026-12-02T01:06:20.9050957Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-02T01:06:20.9051748Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-02T01:06:20.9052550Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.9053332Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.9054136Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.9054954Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.9055748Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-02T01:06:20.9056532Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.lambda$doApply$0(DefaultPluginManager.java:178)
+2026-12-02T01:06:20.9057608Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext$DefaultApplication.reapplyAction(DefaultUserCodeApplicationContext.java:237)
+2026-12-02T01:06:20.9058685Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext.apply(DefaultUserCodeApplicationContext.java:119)
+2026-12-02T01:06:20.9059456Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.doApply(DefaultPluginManager.java:177)
+2026-12-02T01:06:20.9060156Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.apply(DefaultPluginManager.java:155)
+2026-12-02T01:06:20.9060960Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.applyType(DefaultObjectConfigurationAction.java:166)
+2026-12-02T01:06:20.9061894Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.access$200(DefaultObjectConfigurationAction.java:43)
+2026-12-02T01:06:20.9062796Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction$3.run(DefaultObjectConfigurationAction.java:98)
+2026-12-02T01:06:20.9063683Z 	at org.gradle.api.internal.plugins.DefaultObjectConfigurationAction.execute(DefaultObjectConfigurationAction.java:189)
+2026-12-02T01:06:20.9064472Z 	at org.gradle.api.internal.project.AbstractPluginAware.apply(AbstractPluginAware.java:49)
+2026-12-02T01:06:20.9065087Z 	at org.gradle.api.internal.project.DefaultProject.apply(DefaultProject.java:1500)
+2026-12-02T01:06:20.9065669Z 	at org.gradle.api.internal.project.ProjectScript.apply(ProjectScript.java:37)
+2026-12-02T01:06:20.9066360Z 	at build_86r9en6p2qmvfcydtswxsyn5v.run(/home/runner/work/NayaGramAndroid/NayaGramAndroid/TMessagesProj/build.gradle:3)
+2026-12-02T01:06:20.9067221Z 	at org.gradle.groovy.scripts.internal.DefaultScriptRunnerFactory$ScriptRunnerImpl.run(DefaultScriptRunnerFactory.java:91)
+2026-12-02T01:06:20.9067811Z 	... 180 more
+2026-12-02T01:06:20.9068345Z Caused by: com.android.builder.errors.EvalIssueException: The option 'android.defaults.buildfeatures.buildconfig' is deprecated.
+2026-12-02T01:06:20.9069038Z The current default is 'false'.
+2026-12-02T01:06:20.9069388Z It was removed in version 9.0 of the Android Gradle plugin.
+2026-12-02T01:06:20.9069848Z 	at com.android.builder.errors.IssueReporter.reportError(IssueReporter.kt:179)
+2026-12-02T01:06:20.9070435Z 	at com.android.builder.errors.IssueReporter.reportError$default(IssueReporter.kt:177)
+2026-12-02T01:06:20.9071234Z 	at com.android.build.gradle.internal.errors.DeprecationReporterImpl.reportOptionIssuesIfAny(DeprecationReporterImpl.kt:243)
+2026-12-02T01:06:20.9072079Z 	at com.android.build.gradle.internal.plugins.BasePlugin$configureProject$3.accept(BasePlugin.kt:340)
+2026-12-02T01:06:20.9072785Z 	at com.android.build.gradle.internal.plugins.BasePlugin$configureProject$3.accept(BasePlugin.kt:340)
+2026-12-02T01:06:20.9073644Z 	at com.google.common.collect.RegularImmutableMap.forEach(RegularImmutableMap.java:300)
+2026-12-02T01:06:20.9074299Z 	at com.android.build.gradle.internal.plugins.BasePlugin.configureProject(BasePlugin.kt:340)
+2026-12-02T01:06:20.9075122Z 	at com.android.build.gradle.internal.plugins.AndroidPluginBaseServices$applyBaseServices$2.call(AndroidPluginBaseServices.kt:184)
+2026-12-02T01:06:20.9076112Z 	at com.android.build.gradle.internal.profile.NoOpAnalyticsConfiguratorService.recordBlock(NoOpAnalyticsConfiguratorService.kt:52)
+2026-12-02T01:06:20.9077092Z 	at com.android.build.gradle.internal.plugins.AndroidPluginBaseServices.applyBaseServices(AndroidPluginBaseServices.kt:184)
+2026-12-02T01:06:20.9077917Z 	at com.android.build.gradle.internal.plugins.BasePlugin$apply$1.run(BasePlugin.kt:297)
+2026-12-02T01:06:20.9078704Z 	at com.android.build.gradle.internal.crash.CrashReporting.runAction(crash_reporting.kt:27)
+2026-12-02T01:06:20.9079313Z 	at com.android.build.gradle.internal.plugins.BasePlugin.apply(BasePlugin.kt:296)
+2026-12-02T01:06:20.9079906Z 	at com.android.build.gradle.internal.plugins.BasePlugin.apply(BasePlugin.kt:133)
+2026-12-02T01:06:20.9080631Z 	at org.gradle.api.internal.plugins.ImperativeOnlyPluginTarget.applyImperative(ImperativeOnlyPluginTarget.java:53)
+2026-12-02T01:06:20.9081600Z 	at org.gradle.api.internal.plugins.RuleBasedPluginTarget.applyImperative(RuleBasedPluginTarget.java:52)
+2026-12-02T01:06:20.9082337Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.addPlugin(DefaultPluginManager.java:212)
+2026-12-02T01:06:20.9083054Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.access$300(DefaultPluginManager.java:56)
+2026-12-02T01:06:20.9083813Z 	at org.gradle.api.internal.plugins.DefaultPluginManager$AddPluginBuildOperation.run(DefaultPluginManager.java:309)
+2026-12-02T01:06:20.9084638Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-02T01:06:20.9085439Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-02T01:06:20.9086236Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-02T01:06:20.9087031Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.9087838Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-02T01:06:20.9088757Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-02T01:06:20.9089520Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-02T01:06:20.9090267Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.lambda$doApply$0(DefaultPluginManager.java:178)
+2026-12-02T01:06:20.9103043Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext$DefaultApplication.reapplyAction(DefaultUserCodeApplicationContext.java:237)
+2026-12-02T01:06:20.9104022Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext.apply(DefaultUserCodeApplicationContext.java:119)
+2026-12-02T01:06:20.9104818Z 	at org.gradle.api.internal.plugins.DefaultPluginManager.doApply(DefaultPluginManager.java:177)
+2026-12-02T01:06:20.9105315Z 	... 215 more
+2026-12-02T01:06:20.9105450Z 
+2026-12-02T01:06:20.9105457Z 
+2026-12-02T01:06:20.9105565Z BUILD FAILED in 1m 15s
+2026-12-02T01:06:21.3377888Z ##[error]Process completed with exit code 1.
+2026-12-02T01:06:21.3446685Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T01:06:21.3446862Z with:
+2026-12-02T01:06:21.3447002Z   name: NayaGram-Release-AAB
+2026-12-02T01:06:21.3447176Z   path: build_output/NayaGram-Release.aab
+2026-12-02T01:06:21.3447351Z   if-no-files-found: warn
+2026-12-02T01:06:21.3447506Z   compression-level: 6
+2026-12-02T01:06:21.3447649Z   overwrite: false
+2026-12-02T01:06:21.3447799Z   include-hidden-files: false
+2026-12-02T01:06:21.3447962Z env:
+2026-12-02T01:06:21.3448269Z   TELEGRAM_API_ID: ***
+2026-12-02T01:06:21.3448587Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:06:21.3448810Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:06:21.3449114Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:06:21.3449343Z   MAVEN_ARGS: -ntp
+2026-12-02T01:06:21.3449520Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.3449809Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:06:21.3450057Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.3450292Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.3450519Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.3450754Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:06:21.3450950Z   APP_VERSION_CODE: 4113
+2026-12-02T01:06:21.3451101Z   APP_VERSION_NAME: 4.26.91 NG
+2026-12-02T01:06:21.3451264Z   APP_VERSION_TAG: v4.26.91-NG
+2026-12-02T01:06:21.3451422Z ##[endgroup]
+2026-12-02T01:06:21.4567680Z (node:4695) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T01:06:21.4568360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T01:06:21.4590686Z ##[warning]No files were found with the provided path: build_output/NayaGram-Release.aab. No artifacts will be uploaded.
+2026-12-02T01:06:21.5295147Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T01:06:21.5295344Z with:
+2026-12-02T01:06:21.5295493Z   name: NayaGram-Release-APK
+2026-12-02T01:06:21.5295672Z   path: build_output/NayaGram-Release.apk
+2026-12-02T01:06:21.5295859Z   if-no-files-found: warn
+2026-12-02T01:06:21.5296021Z   compression-level: 6
+2026-12-02T01:06:21.5296167Z   overwrite: false
+2026-12-02T01:06:21.5296321Z   include-hidden-files: false
+2026-12-02T01:06:21.5296479Z env:
+2026-12-02T01:06:21.5296657Z   TELEGRAM_API_ID: ***
+2026-12-02T01:06:21.5296854Z   TELEGRAM_API_HASH: ***
+2026-12-02T01:06:21.5297071Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:06:21.5297373Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T01:06:21.5297613Z   MAVEN_ARGS: -ntp
+2026-12-02T01:06:21.5297802Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.5298117Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-02T01:06:21.5298379Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.5298819Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.5299060Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-02T01:06:21.5299306Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-02T01:06:21.5299516Z   APP_VERSION_CODE: 4113
+2026-12-02T01:06:21.5299678Z   APP_VERSION_NAME: 4.26.91 NG
+2026-12-02T01:06:21.5299840Z   APP_VERSION_TAG: v4.26.91-NG
+2026-12-02T01:06:21.5300008Z ##[endgroup]
+2026-12-02T01:06:21.6423830Z (node:4707) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T01:06:21.6424751Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T01:06:21.6436082Z ##[warning]No files were found with the provided path: build_output/NayaGram-Release.apk. No artifacts will be uploaded.
+2026-12-02T01:06:21.6687718Z Post job cleanup.
+2026-12-02T01:06:21.7682356Z Post job cleanup.
+2026-12-02T01:06:21.8283775Z [command]/usr/bin/git version
+2026-12-02T01:06:21.8317012Z git version 2.56.1
+2026-12-02T01:06:21.8343363Z Temporarily overriding HOME='/home/runner/work/_temp/87f81840-c302-4cc9-b1a6-bf5231b0eacf' before making global git config changes
+2026-12-02T01:06:21.8343807Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T01:06:21.8347151Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NayaGramAndroid/NayaGramAndroid
+2026-12-02T01:06:21.8381168Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T01:06:21.8410149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T01:06:21.8669802Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:06:21.8714721Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:06:21.8769067Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:06:21.8827822Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:06:21.8880782Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:06:21.8945048Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:06:21.9003253Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:06:21.9068510Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:06:21.9109902Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:06:21.9155961Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:06:21.9200650Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:06:21.9244987Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:06:21.9285654Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:06:21.9324873Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:06:21.9366345Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:06:21.9406024Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:06:21.9445779Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:06:21.9485566Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:06:21.9525279Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:06:21.9564399Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:06:21.9603355Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:06:21.9644115Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:06:21.9684558Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:06:21.9723405Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:06:21.9764404Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:06:21.9811577Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:06:21.9851803Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:06:21.9892138Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:06:21.9958102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T01:06:21.9980438Z http.https://github.com/.extraheader
+2026-12-02T01:06:21.9988133Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T01:06:22.0017911Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T01:06:22.0261050Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:06:22.0283205Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0317901Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:06:22.0340398Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0373126Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:06:22.0395261Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0429078Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:06:22.0451142Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0482970Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:06:22.0505145Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0545509Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:06:22.0567473Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0600623Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:06:22.0622517Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0663047Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:06:22.0684916Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0717260Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:06:22.0739688Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0772124Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:06:22.0793708Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0827004Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:06:22.0850550Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0883147Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:06:22.0905738Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.0939631Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:06:22.0961379Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1025808Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:06:22.1047249Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1080977Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:06:22.1102781Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1135061Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:06:22.1156891Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1189634Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:06:22.1211458Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1243884Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:06:22.1265885Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1297484Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:06:22.1319238Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1350890Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:06:22.1372887Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1405605Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:06:22.1427135Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1460689Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:06:22.1482382Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1516122Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:06:22.1538171Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1570799Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:06:22.1592953Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1628178Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:06:22.1650328Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1690616Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:06:22.1712291Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1745052Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:06:22.1766631Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1798637Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:06:22.1820123Z http.https://github.com/.extraheader
+2026-12-02T01:06:22.1878068Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.1908991Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T01:06:22.2148879Z Entering 'TMessagesProj/jni/td'
+2026-12-02T01:06:22.2165986Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/td/config	remote.origin.url
+2026-12-02T01:06:22.2185218Z Entering 'TMessagesProj/jni/tgcalls'
+2026-12-02T01:06:22.2202968Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tgcalls/config	remote.origin.url
+2026-12-02T01:06:22.2221155Z Entering 'TMessagesProj/jni/third_party/absl'
+2026-12-02T01:06:22.2238702Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/absl/config	remote.origin.url
+2026-12-02T01:06:22.2257478Z Entering 'TMessagesProj/jni/third_party/boost-regex'
+2026-12-02T01:06:22.2275777Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boost-regex/config	remote.origin.url
+2026-12-02T01:06:22.2294263Z Entering 'TMessagesProj/jni/third_party/boringssl'
+2026-12-02T01:06:22.2311468Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boringssl/config	remote.origin.url
+2026-12-02T01:06:22.2337185Z Entering 'TMessagesProj/jni/third_party/dav1d'
+2026-12-02T01:06:22.2354459Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/dav1d/config	remote.origin.url
+2026-12-02T01:06:22.2372445Z Entering 'TMessagesProj/jni/third_party/ffmpeg'
+2026-12-02T01:06:22.2390405Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/ffmpeg/config	remote.origin.url
+2026-12-02T01:06:22.2415576Z Entering 'TMessagesProj/jni/third_party/libprisma'
+2026-12-02T01:06:22.2432993Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libprisma/config	remote.origin.url
+2026-12-02T01:06:22.2450399Z Entering 'TMessagesProj/jni/third_party/libsrtp'
+2026-12-02T01:06:22.2467988Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libsrtp/config	remote.origin.url
+2026-12-02T01:06:22.2485729Z Entering 'TMessagesProj/jni/third_party/libvpx'
+2026-12-02T01:06:22.2503893Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libvpx/config	remote.origin.url
+2026-12-02T01:06:22.2522709Z Entering 'TMessagesProj/jni/third_party/libyuv'
+2026-12-02T01:06:22.2540281Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libyuv/config	remote.origin.url
+2026-12-02T01:06:22.2558330Z Entering 'TMessagesProj/jni/third_party/openh264'
+2026-12-02T01:06:22.2575794Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/openh264/config	remote.origin.url
+2026-12-02T01:06:22.2594384Z Entering 'TMessagesProj/jni/third_party/sframe'
+2026-12-02T01:06:22.2611464Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sframe/config	remote.origin.url
+2026-12-02T01:06:22.2629072Z Entering 'TMessagesProj/jni/third_party/sqlite'
+2026-12-02T01:06:22.2646044Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sqlite/config	remote.origin.url
+2026-12-02T01:06:22.2665657Z Entering 'TMessagesProj/jni/third_party/xiph/ogg'
+2026-12-02T01:06:22.2682953Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/ogg/config	remote.origin.url
+2026-12-02T01:06:22.2701589Z Entering 'TMessagesProj/jni/third_party/xiph/opus'
+2026-12-02T01:06:22.2718945Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opus/config	remote.origin.url
+2026-12-02T01:06:22.2737213Z Entering 'TMessagesProj/jni/third_party/xiph/opusfile'
+2026-12-02T01:06:22.2754732Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opusfile/config	remote.origin.url
+2026-12-02T01:06:22.2772863Z Entering 'TMessagesProj/jni/tinyasr'
+2026-12-02T01:06:22.2790448Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinyasr/config	remote.origin.url
+2026-12-02T01:06:22.2808170Z Entering 'TMessagesProj/jni/tinylid'
+2026-12-02T01:06:22.2825491Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinylid/config	remote.origin.url
+2026-12-02T01:06:22.2844751Z Entering 'TMessagesProj/jni/tlottie'
+2026-12-02T01:06:22.2862113Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tlottie/config	remote.origin.url
+2026-12-02T01:06:22.2879872Z Entering 'TMessagesProj/jni/twidget/nova'
+2026-12-02T01:06:22.2897156Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/nova/config	remote.origin.url
+2026-12-02T01:06:22.2916026Z Entering 'TMessagesProj/jni/twidget/twidget'
+2026-12-02T01:06:22.2933560Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/twidget/config	remote.origin.url
+2026-12-02T01:06:22.2953248Z Entering 'TMessagesProj/jni/twidget/widget-sandbox'
+2026-12-02T01:06:22.2971058Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/config	remote.origin.url
+2026-12-02T01:06:22.2988733Z Entering 'TMessagesProj/jni/twidget/widget-sandbox/packages/ios/Sources/CQuickJS/quickjs'
+2026-12-02T01:06:22.3005546Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/modules/packages/ios/Sources/CQuickJS/quickjs/config	remote.origin.url
+2026-12-02T01:06:22.3024973Z Entering 'TMessagesProj/jni/voip/webrtc'
+2026-12-02T01:06:22.3042121Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/voip/webrtc/config	remote.origin.url
+2026-12-02T01:06:22.3066680Z Entering 'TMessagesProj/jni/wallet-engine'
+2026-12-02T01:06:22.3083929Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/wallet-engine/config	remote.origin.url
+2026-12-02T01:06:22.3102431Z Entering 'TMessagesProj_Modules/jlatexmath'
+2026-12-02T01:06:22.3119825Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/lib/jlatexmath/config	remote.origin.url
+2026-12-02T01:06:22.3143955Z Entering 'TMessagesProj_Modules/media'
+2026-12-02T01:06:22.3157354Z file:/home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj_Modules/media/config	remote.origin.url
+2026-12-02T01:06:22.3202061Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/td/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3232372Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tgcalls/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3260518Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/absl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3285786Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boost-regex/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3311646Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/boringssl/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3369888Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/dav1d/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3396147Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/ffmpeg/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3419768Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libprisma/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3445433Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libsrtp/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3470821Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libvpx/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3494897Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/libyuv/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3519833Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/openh264/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3543475Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sframe/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3569805Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/sqlite/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3596502Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/ogg/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3622883Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opus/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3648761Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/third_party/xiph/opusfile/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3674778Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinyasr/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3700167Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tinylid/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3724929Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/tlottie/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3753114Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/nova/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3785077Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/twidget/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3811068Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3840848Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/twidget/widget-sandbox/modules/packages/ios/Sources/CQuickJS/quickjs/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3864647Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/voip/webrtc/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3890987Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/jni/wallet-engine/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3915870Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj/lib/jlatexmath/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.3947839Z [command]/usr/bin/git config --file /home/runner/work/NayaGramAndroid/NayaGramAndroid/.git/modules/TMessagesProj_Modules/media/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T01:06:22.4121263Z Cleaning up orphan processes
+2026-12-02T01:06:22.4351045Z Terminate orphan process: pid (4445) (java)
+2026-12-02T01:06:22.4386317Z Terminate orphan process: pid (4565) (java)
+2026-12-02T01:06:22.4428892Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

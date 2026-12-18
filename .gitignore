@@ -1,11 +1,6 @@
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-build/
-.idea/
-*.iml
-android/.gradle/
-android/local.properties
+node_modules/
+dist/
+.env
+.env.local
+*.log
+public/assets/aistudio/
