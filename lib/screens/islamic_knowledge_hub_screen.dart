@@ -9,6 +9,7 @@ import '../services/native_bridge.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import '../widgets/qalbe_components.dart';
 import 'akhirah_encyclopedia_screen.dart';
 
 enum _BookPaperMode { light, sepia, dark }
