@@ -31,45 +31,45 @@ class QalbePalette {
   static const darkInk = Color(0xFFF1F7FC);
   static const darkMuted = Color(0xFF94B2C9);
 
-  // Bright vibrant Sky -> Cyan -> Emerald flagship hero gradient (never dark/muddy, never pale/washed-out)
+  // Signature vibrant Royal Blue -> Ocean Blue -> Sky-Cyan gradient (matching reference card)
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+    colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
   );
 
-  // Crisp luminous Ocean Blue -> Cyan gradient
+  // Crisp luminous Sapphire -> Sky-Cyan gradient
   static const sapphireGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0EA5E9), Color(0xFF0891B2)],
+    colors: [Color(0xFF0B57D0), Color(0xFF0099DB)],
   );
 
-  // Primary Button: Bright Royal Blue -> Cyan gradient
+  // Primary Button: Royal Blue -> Bright Sky-Cyan gradient
   static const primaryBtnGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0284C7), Color(0xFF06B6D4)],
+    colors: [Color(0xFF0B5ED7), Color(0xFF00A3E0)],
   );
 
   // Royal Violet -> Sky Blue accent gradient
   static const violetBtnGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF7C3AED), Color(0xFF0EA5E9)],
+    colors: [Color(0xFF6D28D9), Color(0xFF0284C7)],
   );
 
-  // Fresh Emerald -> Cyan tranquil gradient
+  // Ocean Blue -> Emerald tranquil accent gradient
   static const emeraldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF10B981), Color(0xFF06B6D4)],
+    colors: [Color(0xFF0284C7), Color(0xFF059669)],
   );
 
   static const shieldBgGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF051322), Color(0xFF0B2B46), Color(0xFF1E1B4B)],
+    colors: [Color(0xFF0A2A66), Color(0xFF0D47A1), Color(0xFF0284C7)],
   );
 }
 

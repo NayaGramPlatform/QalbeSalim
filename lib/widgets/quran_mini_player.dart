@@ -59,7 +59,7 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                   ),
                   boxShadow: const [
                     BoxShadow(
-                      color: Color(0x1C0284C7),
+                      color: Color(0x280D47A1),
                       blurRadius: 14,
                       offset: Offset(0, 5),
                     ),

@@ -162,23 +162,23 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               decoration: BoxDecoration(
                 gradient: isDark
                     ? const LinearGradient(
-                        colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)],
+                        colors: [Color(0xFF0A2A66), Color(0xFF0D47A1), Color(0xFF0284C7)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       )
                     : const LinearGradient(
-                        colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+                        colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: isDark ? 0.22 : 0.35),
+                  color: Colors.white.withValues(alpha: isDark ? 0.28 : 0.42),
                   width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.28 : 0.24),
+                    color: const Color(0xFF0D47A1).withValues(alpha: isDark ? 0.30 : 0.26),
                     blurRadius: 18,
                     offset: const Offset(0, 7),
                   ),
@@ -186,9 +186,9 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               ),
               child: Stack(
                 children: [
-                  Positioned.fill(
+                  const Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: const Color(0x1FFFFFFF),
+                      color: Color(0x28FFFFFF),
                     ),
                   ),
                   // Soft Luminous Sky/Emerald Orb Glow

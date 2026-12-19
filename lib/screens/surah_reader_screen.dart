@@ -127,13 +127,20 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: 0,
         title: Text(
-          QalbeLocaleService.t('quran_114_title'),
-          style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 15.5),
+          QalbeLocaleService.tr('পবিত্র কোরআন', 'Holy Quran'),
+          maxLines: 1,
+          softWrap: false,
+          overflow: TextOverflow.ellipsis,
+          style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
         ),
         actions: [
           IconButton(
             tooltip: QalbeLocaleService.t('open_full_player'),
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               Navigator.push(
@@ -141,32 +148,31 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                 MaterialPageRoute(builder: (_) => const QuranAudioPlayerScreen()),
               );
             },
-            icon: const Icon(Icons.play_circle_fill_rounded, color: QalbePalette.royalBlue),
+            icon: const Icon(Icons.play_circle_fill_rounded, color: QalbePalette.royalBlue, size: 22),
           ),
           IconButton(
             tooltip: QalbeLocaleService.t('select_reciter'),
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               showReciterPickerSheet(context);
             },
-            icon: const Icon(Icons.headphones_rounded, color: QalbePalette.emerald),
-          ),
-          IconButton(
-            tooltip: QalbeLocaleService.t('reading_mode_tajweed'),
-            onPressed: () {
-              QalbeNativeBridge.playSound('click');
-              showTajweedLegendSheet(context);
-            },
-            icon: const Icon(Icons.palette_outlined, color: QalbePalette.violet),
+            icon: const Icon(Icons.headphones_rounded, color: QalbePalette.emerald, size: 21),
           ),
           IconButton(
             tooltip: QalbeLocaleService.t('settings_title'),
+            visualDensity: VisualDensity.compact,
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               showReadingControlsSheet(context);
             },
-            icon: const Icon(Icons.text_fields_rounded, color: QalbePalette.royalBlue),
+            icon: const Icon(Icons.text_fields_rounded, color: QalbePalette.royalBlue, size: 21),
           ),
+          const SizedBox(width: 6),
         ],
       ),
       body: Column(
@@ -185,62 +191,80 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                       children: [
                         const Positioned.fill(
                           child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x16FFFFFF)),
+                            painter: IslamicGeometricPainter(color: Color(0x28FFFFFF)),
                           ),
                         ),
-                        Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
-                              ),
-                              child: const Icon(Icons.menu_book_rounded, color: Color(0xFFA5F3FC), size: 23),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    QalbeLocaleService.t('quran_114_sub'),
-                                    style: qalbeBnStyle(
-                                      color: const Color(0xFFCCFBF1),
-                                      fontSize: 10.2,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 42,
+                                  height: 42,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.20),
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(color: Colors.white.withValues(alpha: 0.34)),
                                   ),
-                                  Text(
-                                    '${QalbeReadingPrefs.lastSurahNameBn} · আয়াত ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: qalbeBnStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 14.5,
-                                    ),
+                                  child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 22),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        QalbeLocaleService.t('quran_114_sub'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: qalbeBnStyle(
+                                          color: const Color(0xFFE0F2FE),
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 1),
+                                      Text(
+                                        '${QalbeReadingPrefs.lastSurahNameBn} · আয়াত ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)}',
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: qalbeBnStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 15,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            ElevatedButton(
-                              onPressed: () {
-                                QalbeNativeBridge.playSound('click');
-                                _openSurahByNumber(
-                                  QalbeReadingPrefs.lastSurahNumber,
-                                  initialAyah: QalbeReadingPrefs.lastAyahNumber,
-                                );
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: QalbePalette.deepSapphire,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  QalbeNativeBridge.playSound('click');
+                                  _openSurahByNumber(
+                                    QalbeReadingPrefs.lastSurahNumber,
+                                    initialAyah: QalbeReadingPrefs.lastAyahNumber,
+                                  );
+                                },
+                                icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                                label: Text(
+                                  QalbeLocaleService.t('continue_reading'),
+                                  style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 12.2),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: const Color(0xFF0D47A1),
+                                  elevation: 0,
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                  minimumSize: const Size(0, 36),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+                                ),
                               ),
-                              child: Text(QalbeLocaleService.t('continue_reading'), style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 12)),
                             ),
                           ],
                         ),
@@ -408,42 +432,69 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: isDark ? QalbePalette.darkBorder : const Color(0xFFDCE7F0)),
       ),
-      child: ListTile(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        leading: Container(
-          width: 40,
-          height: 40,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: badgeColor.withValues(alpha: isDark ? 0.22 : 0.11),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
-          ),
-          child: Text(
-            toBnDigits(number),
-            style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 13.5, color: badgeColor),
-          ),
-        ),
-        title: Text(
-          nameBn,
-          style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 14.5),
-        ),
-        subtitle: Text(
-          subtitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: qalbeBnStyle(
-            fontSize: 11.2,
-            color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-          ),
-        ),
-        trailing: Text(
-          nameAr,
-          style: qalbeArabicStyle(
-            fontSize: 17,
-            height: 1.3,
-            color: isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: badgeColor.withValues(alpha: isDark ? 0.22 : 0.11),
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
+                ),
+                child: Text(
+                  toBnDigits(number),
+                  style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 13, color: badgeColor),
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      nameBn,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 14.5),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: qalbeBnStyle(
+                        fontSize: 11.2,
+                        height: 1.25,
+                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 106),
+                child: Text(
+                  nameAr,
+                  textAlign: TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: qalbeArabicStyle(
+                    fontSize: 16,
+                    height: 1.3,
+                    color: isDark ? QalbePalette.brightCyan : const Color(0xFF0D47A1),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

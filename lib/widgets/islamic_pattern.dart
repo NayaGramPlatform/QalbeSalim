@@ -1,45 +1,52 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
+/// Harmonious Islamic geometric watermark painter.
+/// Renders balanced 8-point Rub el Hizb stars and soft concentric rings with
+/// ZERO harsh vertical seams slicing across cards or hero banners.
 class IslamicGeometricPainter extends CustomPainter {
   final Color color;
   final double rotationRadians;
 
   const IslamicGeometricPainter({
-    this.color = const Color(0x18FFFFFF),
+    this.color = const Color(0x22FFFFFF),
     this.rotationRadians = 0.0,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
+    final mainPaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.25;
 
-    final center = Offset(size.width * 0.86, size.height * 0.26);
+    final softPaint = Paint()
+      ..color = color.withValues(alpha: (color.a * 0.65).clamp(0.0, 1.0))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0;
 
+    // Right focal star rosette
+    final rightCenter = Offset(size.width * 0.88, size.height * 0.34);
+    final rightRadius = (math.min(size.width, size.height) * 0.42).clamp(36.0, 92.0);
     canvas.save();
-    canvas.translate(center.dx, center.dy);
+    canvas.translate(rightCenter.dx, rightCenter.dy);
     canvas.rotate(rotationRadians);
-    canvas.translate(-center.dx, -center.dy);
-    _drawEightPointStar(canvas, center, 86, paint);
-    _drawEightPointStar(canvas, center, 54, paint);
-    canvas.drawCircle(center, 106, paint);
+    canvas.translate(-rightCenter.dx, -rightCenter.dy);
+    _drawEightPointStar(canvas, rightCenter, rightRadius, mainPaint);
+    _drawEightPointStar(canvas, rightCenter, rightRadius * 0.62, softPaint);
+    canvas.drawCircle(rightCenter, rightRadius * 1.18, softPaint);
     canvas.restore();
 
-    final archPaint = Paint()
-      ..color = color.withValues(alpha: color.a * 0.72)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-
-    final path = Path()
-      ..moveTo(size.width * 0.62, size.height)
-      ..lineTo(size.width * 0.62, size.height * 0.45)
-      ..quadraticBezierTo(size.width * 0.62, size.height * 0.14, size.width * 0.86, size.height * 0.04)
-      ..quadraticBezierTo(size.width * 1.1, size.height * 0.14, size.width * 1.1, size.height * 0.45)
-      ..lineTo(size.width * 1.1, size.height);
-    canvas.drawPath(path, archPaint);
+    // Subtle opposite-corner echo rosette for harmonious balance
+    final leftCenter = Offset(size.width * 0.08, size.height * 0.86);
+    final leftRadius = rightRadius * 0.68;
+    canvas.save();
+    canvas.translate(leftCenter.dx, leftCenter.dy);
+    canvas.rotate(-rotationRadians * 0.7);
+    canvas.translate(-leftCenter.dx, -leftCenter.dy);
+    _drawEightPointStar(canvas, leftCenter, leftRadius, softPaint);
+    canvas.drawCircle(leftCenter, leftRadius * 1.2, softPaint);
+    canvas.restore();
   }
 
   void _drawEightPointStar(Canvas canvas, Offset center, double radius, Paint paint) {
@@ -76,7 +83,7 @@ class AnimatedIslamicPatternOverlay extends StatefulWidget {
 
   const AnimatedIslamicPatternOverlay({
     super.key,
-    this.color = const Color(0x160284C7),
+    this.color = const Color(0x22FFFFFF),
     this.duration = const Duration(seconds: 48),
   });
 

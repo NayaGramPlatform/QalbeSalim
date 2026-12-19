@@ -71,7 +71,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
     final isBn = QalbeLocaleService.isBengali;
     final primaryInk = Colors.white;
     final secondaryInk = const Color(0xFFECFEFF);
-    final tertiaryInk = const Color(0xFFD1FAE5);
+    final tertiaryInk = const Color(0xFFE0F2FE);
     final surfaceBorder = Colors.white.withValues(alpha: isDark ? 0.22 : 0.35);
 
     return ValueListenableBuilder<int>(
@@ -112,17 +112,17 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                     ? const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)],
+                        colors: [Color(0xFF0A2A66), Color(0xFF0D47A1), Color(0xFF0284C7)],
                       )
                     : const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+                        colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
                       ),
                 border: Border.all(color: surfaceBorder, width: 1.2),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.26 : 0.22),
+                    color: const Color(0xFF0D47A1).withValues(alpha: isDark ? 0.30 : 0.26),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -132,7 +132,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                 children: [
                   Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: const Color(0x1EFFFFFF),
+                      color: const Color(0x28FFFFFF),
                     ),
                   ),
                   Column(
@@ -291,7 +291,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
               child: Text(
                 val,
                 style: qalbeBnStyle(
-                  color: isDark ? Colors.white : const Color(0xFF0369A1),
+                  color: isDark ? Colors.white : const Color(0xFF0D47A1),
                   fontSize: widget.compact ? 17.5 : 20,
                   fontWeight: FontWeight.w900,
                 ),
@@ -303,7 +303,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: qalbeBnStyle(
-                color: isDark ? const Color(0xFFECFEFF) : const Color(0xFF0F766E),
+                color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0284C7),
                 fontSize: 10.5,
                 fontWeight: FontWeight.w800,
               ),
