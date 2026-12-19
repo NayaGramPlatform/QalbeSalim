@@ -18,6 +18,8 @@ import 'janazah_guide_screen.dart';
 import 'surah_reader_screen.dart';
 import 'shirk_bidah_screen.dart';
 import 'islamic_stories_screen.dart';
+import 'akhirah_journey_screen.dart';
+import 'islamic_knowledge_hub_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -1158,6 +1160,100 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           ctx,
                           MaterialPageRoute(builder: (_) => const JanazahGuideScreen()),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    gradient: isDark
+                        ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D4449)])
+                        : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: isDark ? const Color(0xFF1F5478) : const Color(0xFF99E2D0),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        QalbeLocaleService.tr(
+                          'পরকালের ৭ অধ্যায় ও ইসলামিক জ্ঞান-লাইব্রেরি',
+                          '7-Chapter Akhirah Journey & Knowledge Library',
+                        ),
+                        style: qalbeBnStyle(
+                          fontSize: 14.2,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? Colors.white : const Color(0xFF0B2545),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        QalbeLocaleService.tr(
+                          'কুরআন, সহিহ হাদিস ও আকীদাহর দালিলিক পাঠ — প্রগতি সংরক্ষণসহ',
+                          'Verified Qur’an & Sahih Hadith curriculum with reading progress tracking',
+                        ),
+                        style: qalbeBnStyle(
+                          fontSize: 11.8,
+                          color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0F4C5C),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 11),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
+                                Navigator.push(ctx, MaterialPageRoute(builder: (_) => const AkhirahJourneyScreen()));
+                              },
+                              icon: const Icon(Icons.auto_stories_rounded, size: 16),
+                              label: Text(
+                                QalbeLocaleService.tr('৭ অধ্যায়ের আখিরাত পাঠ', 'Akhirah Journey'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF0284C7),
+                                foregroundColor: Colors.white,
+                                elevation: 0,
+                                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                QalbeNativeBridge.playSound('click');
+                                Navigator.push(ctx, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
+                              },
+                              icon: const Icon(Icons.library_books_rounded, size: 16),
+                              label: Text(
+                                QalbeLocaleService.tr('জ্ঞান-লাইব্রেরি', 'Knowledge Hub'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1),
+                                side: BorderSide(
+                                  color: isDark ? const Color(0xFF28718C) : const Color(0xFF7DD3FC),
+                                ),
+                                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),

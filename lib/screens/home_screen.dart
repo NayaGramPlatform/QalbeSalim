@@ -42,6 +42,8 @@ import 'qurbani_fitrah_screen.dart';
 import 'roza_masala_screen.dart';
 import 'all_features_hub_screen.dart';
 import 'youth_guidance_screen.dart';
+import 'akhirah_journey_screen.dart';
+import 'islamic_knowledge_hub_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -332,81 +334,160 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
 
-          // 2e. Quick Access Banner: Akhirah & Authentic Islamic Stories (100% pure Islamic knowledge)
-          InkWell(
-            borderRadius: BorderRadius.circular(20),
-            onTap: () {
-              QalbeNativeBridge.playSound('click');
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
-              decoration: BoxDecoration(
-                gradient: isDark
-                    ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D4449)])
-                    : const LinearGradient(colors: [Color(0xFFECFEFF), Color(0xFFECFDF5)]),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF1F5478)
-                      : const Color(0xFF99E2D0),
+          // 2e. Quick Access Banner: 7-Chapter Akhirah Journey & 8-Part Islamic Knowledge Library
+          Container(
+            padding: const EdgeInsets.all(15),
+            decoration: BoxDecoration(
+              gradient: isDark
+                  ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D4449)])
+                  : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(
+                color: isDark ? const Color(0xFF1F5478) : const Color(0xFF99E2D0),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF0891B2).withValues(alpha: isDark ? 0.14 : 0.08),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF0891B2).withValues(alpha: isDark ? 0.12 : 0.08),
-                    blurRadius: 14,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF0284C7), Color(0xFF059669)],
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF0284C7), Color(0xFF059669)],
+                        ),
+                        borderRadius: BorderRadius.circular(13),
                       ),
-                      borderRadius: BorderRadius.circular(13),
+                      child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 22),
                     ),
-                    child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 22),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          QalbeLocaleService.tr('নবী-রাসূল, সাহাবি ও আখিরাত জ্ঞান', 'Prophets, Sahaba & Akhirah Knowledge'),
-                          style: qalbeBnStyle(
-                            fontSize: 13.6,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : const Color(0xFF0B2545),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            QalbeLocaleService.tr('আখিরাতের যাত্রা ও ইসলামিক জ্ঞান-লাইব্রেরি', 'Akhirah Journey & Islamic Knowledge Hub'),
+                            style: qalbeBnStyle(
+                              fontSize: 13.8,
+                              fontWeight: FontWeight.w900,
+                              color: isDark ? Colors.white : const Color(0xFF0B2545),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            QalbeLocaleService.tr(
+                              '৭ অধ্যায়ের পূর্ণ পরকাল গাইড · নবী, সাহাবি, ইতিহাস ও তাযকিয়াহ',
+                              '7-chapter Akhirah guide · Prophets, Sahaba, History & Tazkiyah',
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: qalbeBnStyle(
+                              fontSize: 11.4,
+                              height: 1.32,
+                              fontWeight: FontWeight.w600,
+                              color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0F4C5C),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(13),
+                        onTap: () {
+                          QalbeNativeBridge.playSound('click');
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const AkhirahJourneyScreen()));
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF0284C7), Color(0xFF0369A1)],
+                            ),
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 16),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  QalbeLocaleService.tr('আখিরাতের যাত্রা (৭)', 'Akhirah Guide (7)'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: qalbeBnStyle(
+                                    color: Colors.white,
+                                    fontSize: 11.8,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          QalbeLocaleService.tr('কুরআন ও সহিহ হাদিস রেফারেন্সসহ বিস্তারিত ইতিহাস ও শিক্ষা', 'Detailed history & lessons with Qur’an and Hadith references'),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: qalbeBnStyle(
-                            fontSize: 11.4,
-                            height: 1.3,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0F4C5C),
+                      ),
+                    ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(13),
+                        onTap: () {
+                          QalbeNativeBridge.playSound('click');
+                          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: isDark ? const Color(0xFF103A4F) : Colors.white,
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(
+                              color: isDark ? const Color(0xFF28718C) : const Color(0xFF7DD3FC),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.library_books_rounded,
+                                color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1),
+                                size: 16,
+                              ),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  QalbeLocaleService.tr('জ্ঞান-লাইব্রেরি', 'Knowledge Hub'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: qalbeBnStyle(
+                                    color: isDark ? const Color(0xFFECFEFF) : const Color(0xFF0B2545),
+                                    fontSize: 11.8,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 16,
-                    color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF047857),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
           ),
 
@@ -1134,6 +1215,26 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.auto_stories_rounded,
+        color: QalbePalette.emerald,
+        title: QalbeLocaleService.tr('পরকালের যাত্রা (৭ অধ্যায়)', 'Akhirah Journey (7)'),
+        subtitle: QalbeLocaleService.tr('মৃত্যু, বরযখ, কিয়ামত, হিসাব, জান্নাত ও তওবা', 'Death, Barzakh, Qiyamah, Jannah & Taubah'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AkhirahJourneyScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.library_books_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.tr('ইসলামিক জ্ঞান-লাইব্রেরি', 'Islamic Knowledge Hub'),
+        subtitle: QalbeLocaleService.tr('নবী, সাহাবি, ইতিহাস, তাযকিয়াহ ও প্রশ্নোত্তর', 'Prophets, Sahaba, History, Tazkiyah & Q&A'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
         },
       ),
       QalbeFeatureTile(

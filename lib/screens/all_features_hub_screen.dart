@@ -30,6 +30,8 @@ import 'surah_reader_screen.dart';
 import 'world_prayer_settings_screen.dart';
 import 'youth_guidance_screen.dart';
 import 'zakat_calculator_screen.dart';
+import 'akhirah_journey_screen.dart';
+import 'islamic_knowledge_hub_screen.dart';
 
 class _HubFeature {
   final String category; // 'amal' | 'knowledge' | 'ramadan_hajj' | 'calc'
@@ -197,6 +199,26 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
       icon: Icons.auto_stories_rounded,
       color: QalbePalette.cyan,
       builder: () => const NooraniQaidaScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'পরকালের যাত্রা (৭ অধ্যায়)',
+      titleEn: 'Akhirah Journey (7 Chapters)',
+      subBn: 'সৃষ্টি, বরযখ, কিয়ামত, হিসাব, জান্নাত ও জাহান্নাম থেকে পানাহ',
+      subEn: 'Creation, Barzakh, Qiyamah, Hisab, Jannah & Refuge',
+      icon: Icons.auto_stories_rounded,
+      color: QalbePalette.royalBlue,
+      builder: () => const AkhirahJourneyScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'ইসলামিক জ্ঞান-লাইব্রেরি (৮-অংশ)',
+      titleEn: 'Islamic Knowledge Library (8-Part)',
+      subBn: 'নবীগণ, সাহাবি, স্বর্ণযুগ, তাযকিয়াহ ও সমকালীন প্রশ্নোত্তর',
+      subEn: 'Prophets, Sahaba, Islamic history, Tazkiyah & Q&A',
+      icon: Icons.library_books_rounded,
+      color: QalbePalette.emerald,
+      builder: () => const IslamicKnowledgeHubScreen(),
     ),
     _HubFeature(
       category: 'knowledge',
@@ -393,11 +415,19 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
             borderRadius: BorderRadius.circular(20),
             child: Container(
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
+              decoration: BoxDecoration(
+                gradient: isDark
+                    ? const LinearGradient(colors: [Color(0xFF0A2442), Color(0xFF0C4A5E)])
+                    : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
+                border: Border.all(color: isDark ? const Color(0xFF1F5478) : const Color(0xFFBFDBFE)),
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Stack(
                 children: [
-                  const Positioned.fill(
-                    child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
+                  Positioned.fill(
+                    child: AnimatedIslamicPatternOverlay(
+                      color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                    ),
                   ),
                   Row(
                     children: [
@@ -408,23 +438,38 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                               decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
+                                color: isDark
+                                    ? Colors.white.withValues(alpha: 0.16)
+                                    : const Color(0xFFFFFFFF).withValues(alpha: 0.90),
                                 borderRadius: BorderRadius.circular(99),
+                                border: Border.all(color: isDark ? Colors.transparent : const Color(0xFFBAE6FD)),
                               ),
                               child: Text(
                                 QalbeLocaleService.tr('সকল ইসলামিক সেবা একসাথে', 'Complete Offline Islamic Suite'),
-                                style: qalbeBnStyle(color: const Color(0xFFA5F3FC), fontSize: 10.8, fontWeight: FontWeight.w800),
+                                style: qalbeBnStyle(
+                                  color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1),
+                                  fontSize: 10.8,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               '${toBnDigits(_features.length)}টি ${QalbeLocaleService.tr('ফিচার', 'Features')}',
-                              style: qalbeBnStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900),
+                              style: qalbeBnStyle(
+                                color: isDark ? Colors.white : const Color(0xFF0B2545),
+                                fontSize: 22,
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
                             const SizedBox(height: 2),
                             Text(
                               QalbeLocaleService.tr('যা আপনার প্রয়োজন — সব এক জায়গায় সাজানো', 'Everything for your daily worship in one clean hub'),
-                              style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 12),
+                              style: qalbeBnStyle(
+                                color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF155E75),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ],
                         ),
@@ -433,10 +478,10 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
+                          gradient: const LinearGradient(colors: [Color(0xFF0284C7), Color(0xFF059669)]),
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: const Icon(Icons.grid_view_rounded, color: Color(0xFFA5F3FC), size: 26),
+                        child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 25),
                       ),
                     ],
                   ),

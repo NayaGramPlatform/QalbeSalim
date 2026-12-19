@@ -1,5 +1,5 @@
 /**
- * Qalbe Salim v3.4.32 QS — Pure JavaScript Offline Core Engine
+ * Qalbe Salim v3.4.33 QS — Pure JavaScript Offline Core Engine
  * Package: org.nayagram.qalbesalim (100% Offline, Zero Servers, Zero Tracking)
  *
  * Includes:
@@ -12,8 +12,8 @@ export const QALBE_META = Object.freeze({
   appName: 'Qalbe Salim',
   appNameBn: 'ক্বালবে সালীম',
   taglineBn: 'প্রশান্ত হৃদয়ের সঙ্গী',
-  version: 'v3.4.32 QS',
-  fullVersionLabel: 'Qalbe Salim v3.4.32 QS',
+  version: 'v3.4.33 QS',
+  fullVersionLabel: 'Qalbe Salim v3.4.33 QS',
   packageId: 'org.nayagram.qalbesalim',
   license: 'GNU GPL-3.0',
 });

@@ -25,6 +25,8 @@ import '../screens/qurbani_fitrah_screen.dart';
 import '../screens/roza_masala_screen.dart';
 import '../screens/all_features_hub_screen.dart';
 import '../screens/youth_guidance_screen.dart';
+import '../screens/akhirah_journey_screen.dart';
+import '../screens/islamic_knowledge_hub_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -420,6 +422,30 @@ class QalbeDrawer extends StatelessWidget {
                       QalbeNativeBridge.playSound('click');
                       Navigator.pop(context);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const HajjUmrahGuideScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.auto_stories_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.tr('পরকালের যাত্রা (৭ অধ্যায়)', 'Akhirah Journey (7)'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const AkhirahJourneyScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.library_books_rounded,
+                    color: QalbePalette.emerald,
+                    title: QalbeLocaleService.tr('ইসলামিক জ্ঞান-লাইব্রেরি', 'Islamic Knowledge Hub'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
                     },
                   ),
                   _item(
