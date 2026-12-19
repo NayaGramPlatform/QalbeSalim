@@ -22,19 +22,28 @@ import 'akhirah_journey_screen.dart';
 import 'islamic_knowledge_hub_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key});
+  final int initialTab;
+  final bool quranOnly;
+
+  const LibraryScreen({
+    super.key,
+    this.initialTab = 0,
+    this.quranOnly = false,
+  });
 
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  int _tab = 0; // 0=114 & 18 Surahs, 1=Articles & Science/Tech, 2=Hadith, 3=99 Names, 4=Akhirah
+  late int _tab; // 0=114 & 18 Surahs, 1=Articles & Science/Tech, 2=Hadith, 3=99 Names, 4=Akhirah
   int _quranSubMode = 0; // 0=All 114 Surahs (first!), 1=18 Salah Surahs
   int _articleSubMode = 0; // 0=Science, Logic & Tech (12), 1=Curated Tafsir Ayats (41)
   String _hadithCategory = 'all';
   String _search = '';
-  String _expandedKhutbahId = 'akh_01_death';
+  final Set<String> _expandedKhutbahIds = {'akh_01_death'};
+  final Map<String, GlobalKey> _khutbahKeys = {};
+  final ScrollController _graveScrollCtrl = ScrollController();
   double _arabicSize = 23;
   List<QuranSurahEntry> _all114 = const [];
   bool _loading114 = true;
@@ -43,6 +52,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   void initState() {
     super.initState();
+    _tab = widget.quranOnly ? 0 : widget.initialTab.clamp(0, 4);
     _load114();
     HadithLibraryLoader.ensureLoaded();
   }
@@ -64,7 +74,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _graveScrollCtrl.dispose();
     super.dispose();
+  }
+
+  String _standaloneTitle() {
+    if (widget.quranOnly || _tab == 0) return QalbeLocaleService.t('nav_quran');
+    if (_tab == 1) return QalbeLocaleService.tr('কোরআন, বিজ্ঞান ও তাফসির', 'Quran, Science & Tafsir');
+    if (_tab == 2) return QalbeLocaleService.tr('সহীহ হাদিস সংকলন', 'Sahih Hadith Library');
+    if (_tab == 3) return QalbeLocaleService.tr('আল্লাহর ৯৯ নাম', '99 Names of Allah');
+    return QalbeLocaleService.tr('আখিরাত ও জানাজা খুতবা', 'Akhirah & Janazah');
   }
 
   @override
@@ -75,7 +94,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return Scaffold(
       backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
       appBar: AppBar(
-        title: Text(QalbeLocaleService.t('nav_quran'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+        title: Text(
+          _standaloneTitle(),
+          style: qalbeBnStyle(fontWeight: FontWeight.w800),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
       body: SafeArea(top: false, child: content),
     );
@@ -99,7 +123,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   style: qalbeBnStyle(fontSize: 13.5),
                   decoration: InputDecoration(
                     isDense: true,
-                    hintText: QalbeLocaleService.tr('সূরা, আয়াত, হাদিস, ৯৯ নাম বা বিজ্ঞান খুঁজুন...', 'Search Surah, Ayat, Hadith, 99 Names or Science...'),
+                    hintText: widget.quranOnly
+                        ? QalbeLocaleService.tr('সূরার নাম, অর্থ বা নম্বর খুঁজুন...', 'Search Surah name, meaning or number...')
+                        : QalbeLocaleService.tr('সূরা, আয়াত, হাদিস, ৯৯ নাম বা বিজ্ঞান খুঁজুন...', 'Search Surah, Ayat, Hadith, 99 Names or Science...'),
                     hintStyle: qalbeBnStyle(
                       fontSize: 12.5,
                       color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -168,58 +194,59 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ),
         ),
 
-        // Horizontal Category Tabs (114 Surahs FIRST, then Articles & Science/Logic, Hadith, 99 Names, Hereafter)
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-          child: Row(
-            children: [
-              _tabBtn(isDark, 0, QalbeLocaleService.tr('১১৪ সূরা', '114 Surahs'), Icons.menu_book_rounded),
-              _tabBtn(isDark, 1, QalbeLocaleService.tr('আর্টিকেল ও বিজ্ঞান', 'Articles & Science'), Icons.science_rounded),
-              ValueListenableBuilder<List<SahihHadith>>(
-                valueListenable: HadithLibraryLoader.hadithsNotifier,
-                builder: (_, hadiths, __) => _tabBtn(
-                  isDark,
-                  2,
-                  '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(hadiths.length)})',
-                  Icons.auto_stories_rounded,
-                ),
-              ),
-              _tabBtn(isDark, 3, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
-              _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও জানাজা', 'Hereafter & Janazah'), Icons.hourglass_bottom_rounded),
-              const SizedBox(width: 8),
-              GestureDetector(
-                onTap: () {
-                  QalbeNativeBridge.playSound('click');
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-                  decoration: BoxDecoration(
-                    color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.35)),
+        // Hide crowded multi-category tabs when opened as pure Holy Quran tab
+        if (!widget.quranOnly)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Row(
+              children: [
+                _tabBtn(isDark, 0, QalbeLocaleService.tr('১১৪ সূরা', '114 Surahs'), Icons.menu_book_rounded),
+                _tabBtn(isDark, 1, QalbeLocaleService.tr('আর্টিকেল ও বিজ্ঞান', 'Articles & Science'), Icons.science_rounded),
+                ValueListenableBuilder<List<SahihHadith>>(
+                  valueListenable: HadithLibraryLoader.hadithsNotifier,
+                  builder: (_, hadiths, __) => _tabBtn(
+                    isDark,
+                    2,
+                    '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(hadiths.length)})',
+                    Icons.auto_stories_rounded,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.history_edu_rounded, size: 16, color: QalbePalette.violet),
-                      const SizedBox(width: 6),
-                      Text(
-                        QalbeLocaleService.tr('ইসলামিক গল্প (৭০+)', 'Islamic Stories (70+)'),
-                        style: qalbeBnStyle(
-                          fontSize: 12.2,
-                          fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : QalbePalette.violet,
+                ),
+                _tabBtn(isDark, 3, QalbeLocaleService.tr('৯৯ নাম', '99 Names'), Icons.auto_awesome_rounded),
+                _tabBtn(isDark, 4, QalbeLocaleService.tr('আখিরাত ও জানাজা', 'Hereafter & Janazah'), Icons.hourglass_bottom_rounded),
+                const SizedBox(width: 8),
+                GestureDetector(
+                  onTap: () {
+                    QalbeNativeBridge.playSound('click');
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicStoriesScreen()));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.violet.withValues(alpha: isDark ? 0.22 : 0.10),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: QalbePalette.violet.withValues(alpha: 0.35)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.history_edu_rounded, size: 16, color: QalbePalette.violet),
+                        const SizedBox(width: 6),
+                        Text(
+                          QalbeLocaleService.tr('ইসলামিক গল্প (৭০+)', 'Islamic Stories (70+)'),
+                          style: qalbeBnStyle(
+                            fontSize: 12.2,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? Colors.white : QalbePalette.violet,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
         Expanded(
           child: ValueListenableBuilder<List<QalbeBookmark>>(
             valueListenable: QalbeBookmarkService.notifier,
@@ -283,59 +310,60 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () {
-              QalbeNativeBridge.playSound('click');
-              setState(() => _tab = 1);
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              decoration: BoxDecoration(
-                gradient: QalbePalette.violetBtnGradient,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: QalbePalette.violet.withValues(alpha: 0.22),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.science_rounded, color: Color(0xFFA5F3FC), size: 20),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      QalbeLocaleService.tr(
-                        'বিস্তারিত তাফসির, কোরআন ও বিজ্ঞান-প্রযুক্তির যুক্তি পড়ুন',
-                        'Explore Detailed Tafsir, Quran, Science & Tech Essays',
-                      ),
-                      style: qalbeBnStyle(
-                        color: Colors.white,
-                        fontSize: 12.2,
-                        height: 1.35,
-                        fontWeight: FontWeight.w800,
-                      ),
-                      maxLines: 2,
+        if (!widget.quranOnly)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                QalbeNativeBridge.playSound('click');
+                setState(() => _tab = 1);
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                decoration: BoxDecoration(
+                  gradient: QalbePalette.violetBtnGradient,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: [
+                    BoxShadow(
+                      color: QalbePalette.violet.withValues(alpha: 0.22),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
-                  ),
-                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 14),
-                ],
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.science_rounded, color: Color(0xFFA5F3FC), size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        QalbeLocaleService.tr(
+                          'বিস্তারিত তাফসির, কোরআন ও বিজ্ঞান-প্রযুক্তির যুক্তি পড়ুন',
+                          'Explore Detailed Tafsir, Quran, Science & Tech Essays',
+                        ),
+                        style: qalbeBnStyle(
+                          color: Colors.white,
+                          fontSize: 12.2,
+                          height: 1.35,
+                          fontWeight: FontWeight.w800,
+                        ),
+                        maxLines: 2,
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 14),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         Expanded(
           child: _quranSubMode == 0
               ? (_loading114
                   ? const Center(child: CircularProgressIndicator())
                   : ListView.builder(
                       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 36),
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 48),
                       itemCount: filtered114.length,
                       itemBuilder: (ctx, i) {
                         final s = filtered114[i];
@@ -444,7 +472,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     ))
               : ListView.builder(
                   physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 36),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 48),
                   itemCount: filtered18.length,
                   itemBuilder: (ctx, i) {
                     final s = filtered18[i];
@@ -1090,8 +1118,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
             .toList();
     final totalCount = 1 + khutbahs.length + (khutbahs.isNotEmpty && items.isNotEmpty ? 1 : 0) + items.length;
     return ListView.builder(
+      controller: _graveScrollCtrl,
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 48),
       itemCount: totalCount,
       itemBuilder: (ctx, i) {
         if (i == 0) {
@@ -1106,15 +1135,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF0A2A43), Color(0xFF0F4C5C), Color(0xFF0B5D51)],
+                      colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
                     ),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border(
-                      top: BorderSide(color: Colors.white.withValues(alpha: 0.24)),
-                      bottom: BorderSide(color: Colors.black.withValues(alpha: 0.30), width: 3),
-                    ),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                     boxShadow: const [
-                      BoxShadow(color: Color(0x280A2A43), blurRadius: 14, offset: Offset(0, 6)),
+                      BoxShadow(color: Color(0x2E0284C7), blurRadius: 16, offset: Offset(0, 7)),
                     ],
                   ),
                   child: Column(
@@ -1168,15 +1194,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
                 child: Container(
-                  padding: const EdgeInsets.all(15),
+                  padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    gradient: isDark
-                        ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D4449)])
-                        : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: isDark ? const Color(0xFF1F5478) : const Color(0xFF99E2D0),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF0EA5E9), Color(0xFF0891B2), Color(0xFF059669)],
                     ),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.26)),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x280891B2), blurRadius: 14, offset: Offset(0, 6)),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1187,9 +1216,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           '7-Chapter Akhirah Journey & Knowledge Library',
                         ),
                         style: qalbeBnStyle(
-                          fontSize: 14.2,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w900,
-                          color: isDark ? Colors.white : const Color(0xFF0B2545),
+                          color: Colors.white,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -1199,12 +1228,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           'Verified Qur’an & Sahih Hadith curriculum with reading progress tracking',
                         ),
                         style: qalbeBnStyle(
-                          fontSize: 11.8,
-                          color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0F4C5C),
+                          fontSize: 11.9,
+                          color: const Color(0xFFE0F2FE),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 11),
+                      const SizedBox(height: 12),
                       Row(
                         children: [
                           Expanded(
@@ -1215,14 +1244,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                               },
                               icon: const Icon(Icons.auto_stories_rounded, size: 16),
                               label: Text(
-                                QalbeLocaleService.tr('৭ অধ্যায়ের আখিরাত পাঠ', 'Akhirah Journey'),
+                                QalbeLocaleService.tr('৭ অধ্যায়ের পাঠ', 'Akhirah Journey'),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF0284C7),
-                                foregroundColor: Colors.white,
+                                backgroundColor: Colors.white,
+                                foregroundColor: const Color(0xFF0369A1),
                                 elevation: 0,
                                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -1244,10 +1273,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w800),
                               ),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1),
-                                side: BorderSide(
-                                  color: isDark ? const Color(0xFF28718C) : const Color(0xFF7DD3FC),
-                                ),
+                                foregroundColor: Colors.white,
+                                backgroundColor: Colors.white.withValues(alpha: 0.16),
+                                side: BorderSide(color: Colors.white.withValues(alpha: 0.55)),
                                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                               ),
@@ -1297,23 +1325,44 @@ class _LibraryScreenState extends State<LibraryScreen> {
         final khEnd = 1 + khutbahs.length;
         if (i < khEnd) {
           final k = khutbahs[i - 1];
-          final expanded = _expandedKhutbahId == k.id || q.isNotEmpty;
-          return Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            decoration: qalbeCardDecoration(isDark),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                InkWell(
-                  borderRadius: BorderRadius.circular(18),
-                  onTap: () {
-                    QalbeNativeBridge.playSound('click');
-                    setState(() {
-                      _expandedKhutbahId = _expandedKhutbahId == k.id ? '' : k.id;
-                    });
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.all(15),
+          final expanded = _expandedKhutbahIds.contains(k.id) || q.isNotEmpty;
+          final cardKey = _khutbahKeys.putIfAbsent(k.id, () => GlobalKey());
+          return KeyedSubtree(
+            key: cardKey,
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: qalbeCardDecoration(isDark),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      final opening = !_expandedKhutbahIds.contains(k.id);
+                      setState(() {
+                        if (opening) {
+                          _expandedKhutbahIds.add(k.id);
+                        } else {
+                          _expandedKhutbahIds.remove(k.id);
+                        }
+                      });
+                      if (opening) {
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          final ctx2 = cardKey.currentContext;
+                          if (ctx2 != null && ctx2.mounted) {
+                            Scrollable.ensureVisible(
+                              ctx2,
+                              duration: const Duration(milliseconds: 260),
+                              curve: Curves.easeOutCubic,
+                              alignment: 0.04,
+                            );
+                          }
+                        });
+                      }
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(15),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1500,6 +1549,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                 ],
               ],
+            ),
             ),
           );
         }

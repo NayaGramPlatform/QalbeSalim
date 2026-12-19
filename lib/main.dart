@@ -432,7 +432,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                               index: _tab,
                               children: [
                                 HomeScreen(onJumpTab: _selectTab),
-                                LibraryScreen(),
+                                const LibraryScreen(quranOnly: true),
                                 NamazZikrScreen(),
                                 FamilySunnahScreen(),
                                 DiaryDuaScreen(onLockUpdated: _initPrefs),

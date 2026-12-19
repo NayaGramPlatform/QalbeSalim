@@ -27,6 +27,7 @@ import '../screens/all_features_hub_screen.dart';
 import '../screens/youth_guidance_screen.dart';
 import '../screens/akhirah_journey_screen.dart';
 import '../screens/islamic_knowledge_hub_screen.dart';
+import '../screens/library_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
@@ -446,6 +447,42 @@ class QalbeDrawer extends StatelessWidget {
                       QalbeNativeBridge.playSound('click');
                       Navigator.pop(context);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.menu_book_rounded,
+                    color: QalbePalette.cyan,
+                    title: QalbeLocaleService.tr('সহীহ হাদিস সংকলন', 'Sahih Hadith Library'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 2)));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.auto_awesome_rounded,
+                    color: QalbePalette.violet,
+                    title: QalbeLocaleService.tr('আল্লাহর ৯৯ নাম', '99 Names of Allah'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 3)));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.hourglass_bottom_rounded,
+                    color: QalbePalette.royalBlue,
+                    title: QalbeLocaleService.tr('আখিরাত ও জানাজা খুতবা', 'Akhirah & Janazah Khutbahs'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 4)));
                     },
                   ),
                   _item(

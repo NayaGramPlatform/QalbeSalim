@@ -162,27 +162,25 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               decoration: BoxDecoration(
                 gradient: isDark
                     ? const LinearGradient(
-                        colors: [Color(0xFF0A2442), Color(0xFF0B3E5E), Color(0xFF0A5253)],
+                        colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       )
                     : const LinearGradient(
-                        colors: [Color(0xFFFFFFFF), Color(0xFFECFEFF), Color(0xFFECFDF5)],
+                        colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF22D3EE).withValues(alpha: 0.35)
-                      : const Color(0xFFBAE6FD),
-                  width: 1.25,
+                  color: Colors.white.withValues(alpha: isDark ? 0.22 : 0.35),
+                  width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.28 : 0.08),
+                    color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.28 : 0.24),
                     blurRadius: 18,
-                    offset: const Offset(0, 6),
+                    offset: const Offset(0, 7),
                   ),
                 ],
               ),
@@ -190,10 +188,10 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 children: [
                   Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: isDark ? const Color(0x1CFFFFFF) : const Color(0x140284C7),
+                      color: const Color(0x1FFFFFFF),
                     ),
                   ),
-                  // Soft Cyan / Emerald Atmospheric Orb Glow
+                  // Soft Luminous Sky/Emerald Orb Glow
                   Positioned(
                     left: -34,
                     top: -34,
@@ -204,8 +202,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                         shape: BoxShape.circle,
                         gradient: RadialGradient(
                           colors: [
-                            (isDark ? const Color(0xFF67E8F9) : const Color(0xFF38BDF8))
-                                .withValues(alpha: isDark ? 0.22 : 0.14),
+                            Colors.white.withValues(alpha: isDark ? 0.14 : 0.22),
                             Colors.transparent,
                           ],
                         ),
@@ -480,71 +477,74 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
   }
 
   Widget _buildSalamSlide(bool isDark, {required Key key}) {
-    final badgeBg = isDark ? Colors.white.withValues(alpha: 0.16) : const Color(0xFFE0F2FE);
-    final badgeBorder = isDark ? const Color(0xFFA5F3FC).withValues(alpha: 0.45) : const Color(0xFFBAE6FD);
-    final badgeInk = isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1);
-    final mainInk = isDark ? Colors.white : const Color(0xFF0B2545);
-    final subInk = isDark ? const Color(0xFFCCFBF1) : const Color(0xFF047857);
+    final badgeBg = Colors.white.withValues(alpha: 0.20);
+    final badgeBorder = Colors.white.withValues(alpha: 0.38);
 
-    return Column(
+    return Padding(
       key: key,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
-          decoration: BoxDecoration(
-            color: badgeBg,
-            borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: badgeBorder),
-          ),
-          child: Text(
-            '✨ ${QalbeLocaleService.t('salam_badge')}',
-            style: qalbeBnStyle(
-              color: badgeInk,
-              fontSize: 10.8,
-              fontWeight: FontWeight.w800,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
+            decoration: BoxDecoration(
+              color: badgeBg,
+              borderRadius: BorderRadius.circular(99),
+              border: Border.all(color: badgeBorder),
+            ),
+            child: Text(
+              '✨ ${QalbeLocaleService.t('salam_badge')}',
+              style: qalbeBnStyle(
+                color: Colors.white,
+                fontSize: 10.8,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 8),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
-            textDirection: TextDirection.rtl,
-            style: TextStyle(
-              fontSize: 21.5,
-              fontWeight: FontWeight.w700,
-              color: mainInk,
-              height: 1.38,
+          const SizedBox(height: 8),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 4),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ',
+                textDirection: TextDirection.rtl,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21.5,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  height: 1.42,
+                ),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 5),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
+          const SizedBox(height: 5),
+          Text(
             QalbeLocaleService.t('greeting'),
             textAlign: TextAlign.center,
-            maxLines: 1,
+            maxLines: 2,
+            softWrap: true,
             style: qalbeBnStyle(
-              fontSize: 17.5,
+              fontSize: 15.6,
+              height: 1.34,
               fontWeight: FontWeight.w900,
-              color: subInk,
+              color: const Color(0xFFF0FDFA),
             ),
           ),
-        ),
-        const SizedBox(height: 9),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _dot(true, isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0284C7)),
-            const SizedBox(width: 5),
-            _dot(false, isDark ? Colors.white54 : const Color(0xFF94A3B8)),
-          ],
-        ),
-      ],
+          const SizedBox(height: 9),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _dot(true, Colors.white),
+              const SizedBox(width: 5),
+              _dot(false, Colors.white.withValues(alpha: 0.45)),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -554,11 +554,8 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     required AllahName activeName,
     required List<AllahName> batchNames,
   }) {
-    final badgeBg = isDark ? Colors.white.withValues(alpha: 0.16) : const Color(0xFFE0F2FE);
-    final badgeBorder = isDark ? Colors.white.withValues(alpha: 0.30) : const Color(0xFFBAE6FD);
-    final badgeInk = isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1);
-    final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
-    final secondaryInk = isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0F4C5C);
+    final badgeBg = Colors.white.withValues(alpha: 0.20);
+    final badgeBorder = Colors.white.withValues(alpha: 0.36);
 
     return Column(
       key: key,
@@ -578,7 +575,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               child: Text(
                 '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${toBnDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${toBnDigits(15)})',
                 style: qalbeBnStyle(
-                  color: badgeInk,
+                  color: Colors.white,
                   fontSize: 10.6,
                   fontWeight: FontWeight.w800,
                 ),
@@ -594,10 +591,10 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
               child: Text(
                 activeName.arabic,
                 textDirection: TextDirection.rtl,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 25.5,
                   fontWeight: FontWeight.w800,
-                  color: primaryInk,
+                  color: Colors.white,
                   height: 1.25,
                 ),
               ),
@@ -612,19 +609,19 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: qalbeBnStyle(
-                      fontSize: 15.8,
+                      fontSize: 16.0,
                       fontWeight: FontWeight.w900,
-                      color: primaryInk,
+                      color: Colors.white,
                     ),
                   ),
                   Text(
                     activeName.displayMeaning,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: qalbeBnStyle(
                       fontSize: 12.0,
                       fontWeight: FontWeight.w700,
-                      color: secondaryInk,
+                      color: const Color(0xFFECFEFF),
                     ),
                   ),
                 ],
@@ -638,14 +635,14 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
             final item = batchNames[i];
             final active = i == _asmaStepInBatch;
             final chipBg = active
-                ? (isDark ? const Color(0xFF0284C7) : const Color(0xFF0284C7))
-                : (isDark ? Colors.white.withValues(alpha: 0.12) : Colors.white);
-            final chipBorder = active
-                ? (isDark ? const Color(0xFF67E8F9) : const Color(0xFF0284C7))
-                : (isDark ? Colors.white.withValues(alpha: 0.24) : const Color(0xFFCBD5E1));
-            final chipInk = active
                 ? Colors.white
-                : (isDark ? Colors.white.withValues(alpha: 0.90) : const Color(0xFF0B2545));
+                : Colors.white.withValues(alpha: 0.18);
+            final chipBorder = active
+                ? Colors.white
+                : Colors.white.withValues(alpha: 0.34);
+            final chipInk = active
+                ? const Color(0xFF0369A1)
+                : Colors.white;
 
             return Expanded(
               child: GestureDetector(
@@ -673,7 +670,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                       maxLines: 1,
                       style: qalbeBnStyle(
                         fontSize: 11.2,
-                        fontWeight: active ? FontWeight.w800 : FontWeight.w700,
+                        fontWeight: active ? FontWeight.w900 : FontWeight.w700,
                         color: chipInk,
                       ),
                     ),

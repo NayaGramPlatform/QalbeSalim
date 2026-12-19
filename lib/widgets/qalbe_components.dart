@@ -514,54 +514,53 @@ class _QalbeFeatureTileState extends State<QalbeFeatureTile> {
           padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
           decoration: BoxDecoration(
             color: isDark ? const Color(0xFF0E2030) : Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(18),
             border: Border(
-              top: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
-              left: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
-              right: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFE4EDF4)),
+              top: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFD6E6F2)),
+              left: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFD6E6F2)),
+              right: BorderSide(color: isDark ? QalbePalette.darkBorder : const Color(0xFFD6E6F2)),
               bottom: BorderSide(
-                color: c.withValues(alpha: isDark ? 0.54 : 0.38),
-                width: _pressed ? 1.0 : 2.6,
+                color: c.withValues(alpha: isDark ? 0.60 : 0.45),
+                width: _pressed ? 1.0 : 2.8,
               ),
             ),
             boxShadow: isDark || _pressed
                 ? const []
-                : const [
+                : [
                     BoxShadow(
-                      color: Color(0x0A0A2E4D),
-                      blurRadius: 8,
-                      offset: Offset(0, 3),
+                      color: c.withValues(alpha: 0.10),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
                   ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Container(
-                    width: 36,
-                    height: 36,
+                    width: 38,
+                    height: 38,
                     decoration: BoxDecoration(
                       color: c,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(11),
                       border: Border(
-                        top: BorderSide(color: Colors.white.withValues(alpha: 0.30)),
-                        bottom: BorderSide(color: Colors.black.withValues(alpha: 0.22), width: 2.0),
+                        top: BorderSide(color: Colors.white.withValues(alpha: 0.34)),
+                        bottom: BorderSide(color: Colors.black.withValues(alpha: 0.20), width: 2.0),
                       ),
                     ),
-                    child: Icon(widget.icon, color: Colors.white, size: 19),
+                    child: Icon(widget.icon, color: Colors.white, size: 20),
                   ),
                   const Spacer(),
                   Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 12,
-                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF9FB4C5),
+                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF7FA0B8),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Text(
                 widget.title,
                 maxLines: 2,
@@ -570,21 +569,23 @@ class _QalbeFeatureTileState extends State<QalbeFeatureTile> {
                 style: qalbeBnStyle(
                   fontSize: 13.0,
                   fontWeight: FontWeight.w800,
-                  height: 1.30,
+                  height: 1.32,
                   color: isDark ? QalbePalette.darkInk : QalbePalette.lightInk,
                 ),
               ),
-              const SizedBox(height: 3),
-              Text(
-                widget.subtitle,
-                maxLines: 2,
-                softWrap: true,
-                overflow: TextOverflow.ellipsis,
-                style: qalbeBnStyle(
-                  fontSize: 10.6,
-                  fontWeight: FontWeight.w500,
-                  height: 1.30,
-                  color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+              const SizedBox(height: 4),
+              Expanded(
+                child: Text(
+                  widget.subtitle,
+                  maxLines: 3,
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: qalbeBnStyle(
+                    fontSize: 10.8,
+                    fontWeight: FontWeight.w600,
+                    height: 1.32,
+                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF476278),
+                  ),
                 ),
               ),
             ],

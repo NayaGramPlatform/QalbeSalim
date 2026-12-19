@@ -44,6 +44,7 @@ import 'all_features_hub_screen.dart';
 import 'youth_guidance_screen.dart';
 import 'akhirah_journey_screen.dart';
 import 'islamic_knowledge_hub_screen.dart';
+import 'library_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -307,21 +308,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          QalbeLocaleService.tr('সব ফিচার ও ইসলামিক সেবা (২৯+)', 'All Features & Tools Hub (29+)'),
+                          QalbeLocaleService.tr('সব ফিচার ও ইসলামিক সেবা (৩৩+)', 'All Features & Tools Hub (33+)'),
+                          maxLines: 2,
                           style: qalbeBnStyle(
-                            fontSize: 13.6,
+                            fontSize: 13.8,
                             fontWeight: FontWeight.w900,
                             color: isDark ? Colors.white : QalbePalette.deepSapphire,
                           ),
                         ),
                         Text(
-                          QalbeLocaleService.tr('রোজার মাসআলা, কুরবানি, ৩-ক্যালেন্ডার, ইসলামিক দিন ও গল্প', 'Fasting, Qurbani, 3-Calendar, Islamic Days & Stories'),
-                          maxLines: 1,
+                          QalbeLocaleService.tr('রোজা, কুরবানি, ৩-ক্যালেন্ডার, হাদিস ও ইসলামিক দিনসমূহ', 'Fasting, Qurbani, 3-Calendar, Hadith & Islamic Days'),
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: qalbeBnStyle(
-                            fontSize: 11.2,
+                            fontSize: 11.4,
+                            height: 1.3,
                             fontWeight: FontWeight.w700,
-                            color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+                            color: isDark ? QalbePalette.brightCyan : const Color(0xFF0369A1),
                           ),
                         ),
                       ],
@@ -339,17 +342,17 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
               gradient: isDark
-                  ? const LinearGradient(colors: [Color(0xFF0C2A47), Color(0xFF0D4449)])
-                  : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
+                  ? const LinearGradient(colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)])
+                  : const LinearGradient(colors: [Color(0xFF0284C7), Color(0xFF0891B2), Color(0xFF059669)]),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: isDark ? const Color(0xFF1F5478) : const Color(0xFF99E2D0),
+                color: Colors.white.withValues(alpha: 0.28),
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF0891B2).withValues(alpha: isDark ? 0.14 : 0.08),
-                  blurRadius: 14,
-                  offset: const Offset(0, 5),
+                  color: const Color(0xFF0284C7).withValues(alpha: 0.22),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
                 ),
               ],
             ),
@@ -362,10 +365,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF0284C7), Color(0xFF059669)],
-                        ),
+                        color: Colors.white.withValues(alpha: 0.22),
                         borderRadius: BorderRadius.circular(13),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
                       ),
                       child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 22),
                     ),
@@ -376,10 +378,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Text(
                             QalbeLocaleService.tr('আখিরাতের যাত্রা ও ইসলামিক জ্ঞান-লাইব্রেরি', 'Akhirah Journey & Islamic Knowledge Hub'),
+                            maxLines: 2,
                             style: qalbeBnStyle(
-                              fontSize: 13.8,
+                              fontSize: 14.0,
                               fontWeight: FontWeight.w900,
-                              color: isDark ? Colors.white : const Color(0xFF0B2545),
+                              color: Colors.white,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -394,7 +397,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontSize: 11.4,
                               height: 1.32,
                               fontWeight: FontWeight.w600,
-                              color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0F4C5C),
+                              color: const Color(0xFFECFEFF),
                             ),
                           ),
                         ],
@@ -415,15 +418,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF0284C7), Color(0xFF0369A1)],
-                            ),
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(13),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 16),
+                              const Icon(Icons.auto_stories_rounded, color: Color(0xFF0369A1), size: 16),
                               const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
@@ -431,9 +432,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
-                                    color: Colors.white,
+                                    color: const Color(0xFF0369A1),
                                     fontSize: 11.8,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w900,
                                   ),
                                 ),
                               ),
@@ -453,18 +454,18 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                           decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF103A4F) : Colors.white,
+                            color: Colors.white.withValues(alpha: 0.20),
                             borderRadius: BorderRadius.circular(13),
                             border: Border.all(
-                              color: isDark ? const Color(0xFF28718C) : const Color(0xFF7DD3FC),
+                              color: Colors.white.withValues(alpha: 0.45),
                             ),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
+                              const Icon(
                                 Icons.library_books_rounded,
-                                color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1),
+                                color: Colors.white,
                                 size: 16,
                               ),
                               const SizedBox(width: 6),
@@ -474,7 +475,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
-                                    color: isDark ? const Color(0xFFECFEFF) : const Color(0xFF0B2545),
+                                    color: Colors.white,
                                     fontSize: 11.8,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -553,16 +554,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildPrayerHeroCard(BuildContext context, SunDaySchedule full) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
-    final secondaryInk = isDark ? const Color(0xFFCCFBF1) : const Color(0xFF155E75);
-    final accentInk = isDark ? const Color(0xFF67E8F9) : const Color(0xFF0284C7);
-    final surfaceBorder = isDark ? const Color(0xFF1E4976) : const Color(0xFFBFDBFE);
-    final softChipBg = isDark
-        ? Colors.white.withValues(alpha: 0.12)
-        : const Color(0xFFFFFFFF).withValues(alpha: 0.88);
+    const primaryInk = Colors.white;
+    const secondaryInk = Color(0xFFECFEFF);
+    const accentInk = Color(0xFFE0F2FE);
+    final surfaceBorder = Colors.white.withValues(alpha: isDark ? 0.24 : 0.36);
+    final softChipBg = Colors.white.withValues(alpha: 0.20);
     final countdownBg = isDark
-        ? const Color(0xFF062038).withValues(alpha: 0.78)
-        : const Color(0xFFFFFFFF);
+        ? const Color(0xFF0A3256).withValues(alpha: 0.80)
+        : Colors.white;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
@@ -570,12 +569,12 @@ class _HomeScreenState extends State<HomeScreen> {
         decoration: BoxDecoration(
           gradient: isDark
               ? const LinearGradient(
-                  colors: [Color(0xFF0A2442), Color(0xFF0B3E5E), Color(0xFF0A5253)],
+                  colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )
               : const LinearGradient(
-                  colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)],
+                  colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -583,17 +582,17 @@ class _HomeScreenState extends State<HomeScreen> {
           border: Border.all(color: surfaceBorder, width: 1.2),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.18 : 0.08),
+              color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.28 : 0.24),
               blurRadius: 18,
-              offset: const Offset(0, 6),
+              offset: const Offset(0, 7),
             ),
           ],
         ),
         child: Stack(
           children: [
-            Positioned.fill(
+            const Positioned.fill(
               child: AnimatedIslamicPatternOverlay(
-                color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                color: Color(0x1EFFFFFF),
               ),
             ),
             Padding(
@@ -636,7 +635,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                           decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF0E7490) : const Color(0xFF0284C7),
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -645,15 +644,15 @@ class _HomeScreenState extends State<HomeScreen> {
                               const Icon(
                                 Icons.notifications_active_rounded,
                                 size: 14,
-                                color: Colors.white,
+                                color: Color(0xFF0284C7),
                               ),
                               const SizedBox(width: 5),
                               Text(
                                 QalbeLocaleService.tr('অ্যালার্ট', 'Alerts'),
                                 style: qalbeBnStyle(
-                                  color: Colors.white,
+                                  color: const Color(0xFF0284C7),
                                   fontSize: 11.2,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w900,
                                 ),
                               ),
                             ],
@@ -759,11 +758,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       return Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : Colors.white.withValues(alpha: 0.92),
+                          color: Colors.white.withValues(alpha: isDark ? 0.14 : 0.94),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: surfaceBorder),
+                          border: Border.all(color: Colors.white.withValues(alpha: isDark ? 0.20 : 0.85)),
                         ),
                         child: Row(
                           children: full.fiveWaqts.map((w) {
@@ -788,7 +785,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: qalbeBnStyle(
-                                        color: isNext ? Colors.white : primaryInk,
+                                        color: isNext
+                                            ? Colors.white
+                                            : (isDark ? Colors.white : const Color(0xFF0B2545)),
                                         fontSize: 11.2,
                                         fontWeight: FontWeight.w800,
                                       ),
@@ -801,7 +800,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         style: qalbeBnStyle(
                                           color: isNext
                                               ? Colors.white
-                                              : (isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0F4C5C)),
+                                              : (isDark ? const Color(0xFFECFEFF) : const Color(0xFF0369A1)),
                                           fontSize: 12.6,
                                           fontWeight: FontWeight.w900,
                                         ),
@@ -815,7 +814,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       style: qalbeBnStyle(
                                         color: isNext
                                             ? const Color(0xFFE0F2FE)
-                                            : (isDark ? const Color(0xFF93C5FD) : const Color(0xFF475569)),
+                                            : (isDark ? const Color(0xFFA5F3FC) : const Color(0xFF475569)),
                                         fontSize: 9.2,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -840,9 +839,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildDedicatedAdhanCard(BuildContext context, bool isDark) {
     final activeVoice = AzanManagerService.titleForId(AzanManagerService.defaultAzanId);
-    final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
-    final secondaryInk = isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1);
-    final subtleInk = isDark ? const Color(0xFFCBD5E1) : const Color(0xFF0F4C5C);
+    const primaryInk = Colors.white;
+    const secondaryInk = Color(0xFFECFEFF);
+    const subtleInk = Color(0xFFD1FAE5);
 
     return InkWell(
       borderRadius: BorderRadius.circular(20),
@@ -858,23 +857,23 @@ class _HomeScreenState extends State<HomeScreen> {
         decoration: BoxDecoration(
           gradient: isDark
               ? const LinearGradient(
-                  colors: [Color(0xFF0C2E4E), Color(0xFF0A4A63), Color(0xFF154E5A)],
+                  colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 )
               : const LinearGradient(
-                  colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)],
+                  colors: [Color(0xFF0EA5E9), Color(0xFF06B6D4), Color(0xFF10B981)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isDark ? const Color(0xFF1E4976) : const Color(0xFFBAE6FD),
+            color: Colors.white.withValues(alpha: 0.30),
           ),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.18 : 0.08),
-              blurRadius: 14,
+              color: const Color(0xFF0284C7).withValues(alpha: 0.22),
+              blurRadius: 16,
               offset: const Offset(0, 6),
             ),
           ],
@@ -885,10 +884,9 @@ class _HomeScreenState extends State<HomeScreen> {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF0284C7), Color(0xFF059669)],
-                ),
+                color: Colors.white.withValues(alpha: 0.22),
                 borderRadius: BorderRadius.circular(15),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.34)),
               ),
               child: const Icon(Icons.volume_up_rounded, color: Colors.white, size: 25),
             ),
@@ -901,10 +899,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     QalbeLocaleService.t('adhan_home_banner_title'),
                     style: qalbeBnStyle(
                       color: primaryInk,
-                      fontSize: 15,
+                      fontSize: 14.5,
                       fontWeight: FontWeight.w900,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
@@ -912,10 +910,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     activeVoice,
                     style: qalbeBnStyle(
                       color: secondaryInk,
-                      fontSize: 12,
+                      fontSize: 11.8,
                       fontWeight: FontWeight.w700,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 2),
@@ -926,7 +924,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
@@ -939,13 +937,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: isDark ? Colors.white : const Color(0xFF0284C7),
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(11),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.arrow_forward_rounded,
                     size: 18,
-                    color: isDark ? QalbePalette.deepSapphire : Colors.white,
+                    color: Color(0xFF0284C7),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -1358,55 +1356,63 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       QalbeFeatureTile(
+        icon: Icons.menu_book_rounded,
+        color: QalbePalette.cyan,
+        title: QalbeLocaleService.tr('সহীহ হাদিস সংকলন', 'Sahih Hadith Library'),
+        subtitle: QalbeLocaleService.tr('বুখারী, মুসলিমসহ ৩৭৯+ নির্বাচিত হাদিস', '379+ authenticated Hadiths'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 2)));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.auto_awesome_rounded,
+        color: QalbePalette.violet,
+        title: QalbeLocaleService.tr('আল্লাহর ৯৯ নাম', '99 Names of Allah'),
+        subtitle: QalbeLocaleService.tr('আরবি, উচ্চারণ, অর্থ ও ফজিলত', 'Asmaul Husna with meanings'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 3)));
+        },
+      ),
+      QalbeFeatureTile(
         icon: Icons.science_rounded,
         color: QalbePalette.cyan,
         title: QalbeLocaleService.t('science_title'),
         subtitle: QalbeLocaleService.t('science_sub'),
-        onTap: () => widget.onJumpTab(1),
-      ),
-      QalbeFeatureTile(
-        icon: Icons.bookmark_rounded,
-        color: const Color(0xFFE11D48),
-        title: QalbeLocaleService.t('bookmarks'),
-        subtitle: QalbeLocaleService.t('bookmarks_sub'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 1)));
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.school_rounded,
-        color: QalbePalette.emerald,
-        title: QalbeLocaleService.t('family_sunnah_title'),
-        subtitle: QalbeLocaleService.t('family_sunnah_sub'),
-        onTap: () => widget.onJumpTab(3),
+        icon: Icons.hourglass_bottom_rounded,
+        color: QalbePalette.royalBlue,
+        title: QalbeLocaleService.tr('আখিরাত ও জানাজা খুতবা', 'Akhirah & Janazah'),
+        subtitle: QalbeLocaleService.tr('মৃত্যু, কবর, হাশর ও জানাজার গাইড', '8 Akhirah khutbahs & Janazah'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const LibraryScreen(initialTab: 4)));
+        },
       ),
       QalbeFeatureTile(
         icon: Icons.psychology_alt_rounded,
         color: QalbePalette.emerald,
-        title: QalbeLocaleService.tr('যৌবন ও প্রশ্নোত্তর', 'Youth Q&A'),
-        subtitle: QalbeLocaleService.tr('চরিত্র, ফিকহ, আলোচনা ও দোয়া', 'Chastity, Fiqh, Talks & Duas'),
+        title: QalbeLocaleService.tr('যৌবন, চরিত্র ও প্রশ্নোত্তর', 'Youth Guidance & Q&A'),
+        subtitle: QalbeLocaleService.tr('দৈনন্দিন ফিকহ ও নৈতিক সমাধান', 'Daily Fiqh & moral guidance'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const YouthGuidanceScreen()));
         },
       ),
       QalbeFeatureTile(
-        icon: Icons.shield_rounded,
-        color: QalbePalette.violet,
-        title: QalbeLocaleService.t('taqwa_shield_title'),
-        subtitle: QalbeLocaleService.t('taqwa_shield_sub'),
+        icon: Icons.bookmark_rounded,
+        color: const Color(0xFFE11D48),
+        title: QalbeLocaleService.t('bookmarks'),
+        subtitle: QalbeLocaleService.tr('সংরক্ষিত আয়াত, হাদিস ও প্রবন্ধ', 'Saved Ayats, Hadiths & notes'),
         onTap: () {
           QalbeNativeBridge.playSound('click');
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => TaqwaShieldScreen(
-                totalVictories: _victories,
-                onVictory: _recordVictory,
-              ),
-            ),
-          );
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
         },
       ),
       QalbeFeatureTile(
@@ -1426,7 +1432,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisCount: 2,
         mainAxisSpacing: 14,
         crossAxisSpacing: 14,
-        mainAxisExtent: 164,
+        mainAxisExtent: 184,
       ),
       itemBuilder: (_, i) => tiles[i],
     );

@@ -227,7 +227,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                 icon: Icons.mosque_rounded,
                 color: QalbePalette.royalBlue,
                 title: '${QalbeLocaleService.t('prayer_times')} (${activeCity.displayName})',
-                trailingLabel: QalbeLocaleService.t('ramadan_mode'),
+                trailingLabel: QalbeLocaleService.tr('রমজান সূচি', 'Ramadan'),
                 onTrailingTap: () {
                   Navigator.push(
                     context,
@@ -290,12 +290,13 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                   AzanManagerService.titleForId(
                                     AzanManagerService.perPrayerAzan[w.key] ?? AzanManagerService.defaultAzanId,
                                   ),
-                                  maxLines: 1,
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
-                                    fontSize: 10.5,
+                                    fontSize: 10.6,
+                                    height: 1.25,
                                     color: w.key == nextKey
-                                        ? Colors.white.withValues(alpha: 0.85)
+                                        ? Colors.white.withValues(alpha: 0.92)
                                         : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
                                   ),
                                 ),

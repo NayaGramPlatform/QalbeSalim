@@ -32,6 +32,7 @@ import 'youth_guidance_screen.dart';
 import 'zakat_calculator_screen.dart';
 import 'akhirah_journey_screen.dart';
 import 'islamic_knowledge_hub_screen.dart';
+import 'library_screen.dart';
 
 class _HubFeature {
   final String category; // 'amal' | 'knowledge' | 'ramadan_hajj' | 'calc'
@@ -199,6 +200,46 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
       icon: Icons.auto_stories_rounded,
       color: QalbePalette.cyan,
       builder: () => const NooraniQaidaScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'সহীহ হাদিস সংকলন (৩৭৯+)',
+      titleEn: 'Sahih Hadith Library',
+      subBn: 'বুখারী, মুসলিম, তিরমিযীসহ নির্বাচিত হাদিস',
+      subEn: 'Authenticated Hadiths with sources',
+      icon: Icons.menu_book_rounded,
+      color: QalbePalette.cyan,
+      builder: () => const LibraryScreen(initialTab: 2),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'আল্লাহর ৯৯ নাম (আসমাউল হুসনা)',
+      titleEn: '99 Names of Allah',
+      subBn: 'আরবি, উচ্চারণ, অর্থ ও আমলি ফজিলত',
+      subEn: 'Asmaul Husna meanings & virtues',
+      icon: Icons.auto_awesome_rounded,
+      color: QalbePalette.violet,
+      builder: () => const LibraryScreen(initialTab: 3),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'কোরআন, বিজ্ঞান ও তাফসির প্রবন্ধ',
+      titleEn: 'Quran, Science & Tafsir Essays',
+      subBn: 'যুক্তি, সৃষ্টিতত্ত্ব ও আধুনিক বিজ্ঞানভিত্তিক প্রবন্ধ',
+      subEn: 'Scientific signs & tafsir reflections',
+      icon: Icons.science_rounded,
+      color: QalbePalette.royalBlue,
+      builder: () => const LibraryScreen(initialTab: 1),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'আখিরাত ও জানাজা খুতবা সিরিজ',
+      titleEn: 'Akhirah & Janazah Khutbahs',
+      subBn: 'মৃত্যু, কবর, হাশর ও জানাজার ৮ স্তরের আলোচনা',
+      subEn: '8 scholarly khutbahs & Janazah guide',
+      icon: Icons.hourglass_bottom_rounded,
+      color: QalbePalette.emerald,
+      builder: () => const LibraryScreen(initialTab: 4),
     ),
     _HubFeature(
       category: 'knowledge',
@@ -417,16 +458,23 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: isDark
-                    ? const LinearGradient(colors: [Color(0xFF0A2442), Color(0xFF0C4A5E)])
-                    : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)]),
-                border: Border.all(color: isDark ? const Color(0xFF1F5478) : const Color(0xFFBFDBFE)),
+                    ? const LinearGradient(colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)])
+                    : const LinearGradient(colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)]),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
                 borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFF0284C7).withValues(alpha: 0.22),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: Stack(
                 children: [
-                  Positioned.fill(
+                  const Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                      color: Color(0x1EFFFFFF),
                     ),
                   ),
                   Row(
@@ -438,16 +486,14 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                               decoration: BoxDecoration(
-                                color: isDark
-                                    ? Colors.white.withValues(alpha: 0.16)
-                                    : const Color(0xFFFFFFFF).withValues(alpha: 0.90),
+                                color: Colors.white.withValues(alpha: 0.22),
                                 borderRadius: BorderRadius.circular(99),
-                                border: Border.all(color: isDark ? Colors.transparent : const Color(0xFFBAE6FD)),
+                                border: Border.all(color: Colors.white.withValues(alpha: 0.38)),
                               ),
                               child: Text(
                                 QalbeLocaleService.tr('সকল ইসলামিক সেবা একসাথে', 'Complete Offline Islamic Suite'),
                                 style: qalbeBnStyle(
-                                  color: isDark ? const Color(0xFFA5F3FC) : const Color(0xFF0369A1),
+                                  color: Colors.white,
                                   fontSize: 10.8,
                                   fontWeight: FontWeight.w800,
                                 ),
@@ -457,7 +503,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                             Text(
                               '${toBnDigits(_features.length)}টি ${QalbeLocaleService.tr('ফিচার', 'Features')}',
                               style: qalbeBnStyle(
-                                color: isDark ? Colors.white : const Color(0xFF0B2545),
+                                color: Colors.white,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -466,7 +512,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                             Text(
                               QalbeLocaleService.tr('যা আপনার প্রয়োজন — সব এক জায়গায় সাজানো', 'Everything for your daily worship in one clean hub'),
                               style: qalbeBnStyle(
-                                color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF155E75),
+                                color: const Color(0xFFECFEFF),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -478,8 +524,9 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                         width: 48,
                         height: 48,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(colors: [Color(0xFF0284C7), Color(0xFF059669)]),
+                          color: Colors.white.withValues(alpha: 0.22),
                           borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.34)),
                         ),
                         child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 25),
                       ),

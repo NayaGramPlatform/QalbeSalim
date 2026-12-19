@@ -31,39 +31,39 @@ class QalbePalette {
   static const darkInk = Color(0xFFF1F7FC);
   static const darkMuted = Color(0xFF94B2C9);
 
-  // Blue -> Cyan -> Emerald flagship hero gradient
+  // Bright vibrant Sky -> Cyan -> Emerald flagship hero gradient (never dark/muddy, never pale/washed-out)
   static const heroGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0A3B66), Color(0xFF087498), Color(0xFF068A73)],
+    colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
   );
 
-  // Cyan -> Blue sapphire card gradient
+  // Crisp luminous Ocean Blue -> Cyan gradient
   static const sapphireGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0284C7), Color(0xFF0891B2)],
+    colors: [Color(0xFF0EA5E9), Color(0xFF0891B2)],
   );
 
-  // Primary Button: Blue -> Cyan gradient
+  // Primary Button: Bright Royal Blue -> Cyan gradient
   static const primaryBtnGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [Color(0xFF0284C7), Color(0xFF06B6D4)],
   );
 
-  // Purple -> Blue royal accent gradient
+  // Royal Violet -> Sky Blue accent gradient
   static const violetBtnGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF6D28D9), Color(0xFF0284C7)],
+    colors: [Color(0xFF7C3AED), Color(0xFF0EA5E9)],
   );
 
-  // Emerald -> Cyan tranquil gradient
+  // Fresh Emerald -> Cyan tranquil gradient
   static const emeraldGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF059669), Color(0xFF0891B2)],
+    colors: [Color(0xFF10B981), Color(0xFF06B6D4)],
   );
 
   static const shieldBgGradient = LinearGradient(
@@ -410,13 +410,13 @@ class QalbePlatformPrefs {
         return const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF065F46), Color(0xFF059669), Color(0xFF0891B2)],
+          colors: [Color(0xFF059669), Color(0xFF10B981), Color(0xFF06B6D4)],
         );
       case 'violet':
         return const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF1E3A8A), Color(0xFF0284C7), Color(0xFF6D28D9)],
+          colors: [Color(0xFF2563EB), Color(0xFF0EA5E9), Color(0xFF7C3AED)],
         );
       default:
         return QalbePalette.heroGradient;

@@ -8,6 +8,7 @@ import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/qalbe_components.dart';
+import 'islamic_knowledge_hub_screen.dart';
 
 class IslamicStoriesScreen extends StatefulWidget {
   const IslamicStoriesScreen({super.key});
@@ -133,45 +134,98 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
           children: [
             if (!QalbeReadingPrefs.readingMode)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(20),
                   child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: const BoxDecoration(gradient: QalbePalette.violetBtnGradient),
+                    padding: const EdgeInsets.all(15),
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF0284C7), Color(0xFF2563EB), Color(0xFF7C3AED)],
+                      ),
+                    ),
                     child: Stack(
                       children: [
                         const Positioned.fill(
                           child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x16FFFFFF)),
+                            painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
                           ),
                         ),
-                        Row(
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 23),
+                            Row(
+                              children: [
+                                Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(13),
+                                  ),
+                                  child: const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 23),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '${toBnDigits(kIslamicStories.length)}টি বিস্তারিত নবী-সাহাবা জীবনী ও ইতিহাস',
+                                        style: qalbeBnStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 14.4,
+                                          height: 1.28,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        'কুরআন, সহীহ হাদীস, সীরাতে ইবনে হিশাম ও আল-বিদায়া ওয়ান-নিহায়া সূত্রে',
+                                        style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.3),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${toBnDigits(kIslamicStories.length)}টি ঈমান জাগানিয়া সত্য ঘটনা ও মুজিযা',
-                                    style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14.3),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    'কোরআন, সহীহ হাদীস, সীরাত ও বিস্ময়কর ঐতিহাসিক উপাখ্যান',
-                                    style: qalbeBnStyle(color: const Color(0xFFE0E7FF), fontSize: 11.4),
-                                  ),
-                                ],
+                            const SizedBox(height: 11),
+                            InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: () {
+                                QalbeNativeBridge.playSound('click');
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()),
+                                );
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.18),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: Colors.white.withValues(alpha: 0.38)),
+                                ),
+                                child: Row(
+                                  children: [
+                                    const Icon(Icons.library_books_rounded, color: Colors.white, size: 17),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        '৮-অংশের গবেষণামূলক সীরাত ও জ্ঞান-লাইব্রেরি খুলুন',
+                                        style: qalbeBnStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ),
+                                    const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white, size: 13),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
@@ -219,16 +273,16 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
               ),
             ),
             SizedBox(
-              height: 40,
+              height: 42,
               child: ListView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.fromLTRB(16, 2, 24, 2),
                 children: [
                   _chip(isDark, 'all', 'সবগুলো', kIslamicStories.length),
                   _chip(isDark, 'prophet', 'নবী-রাসূল', prophetCnt),
-                  _chip(isDark, 'miracle', 'ইতিহাস ও অলৌকিক', miracleCnt),
                   _chip(isDark, 'sahaba', 'সাহাবা ও সালাফ', sahabaCnt),
                   _chip(isDark, 'women', 'আদর্শ নারী', womenCnt),
+                  _chip(isDark, 'miracle', 'ইতিহাস ও অলৌকিক', miracleCnt),
                 ],
               ),
             ),
@@ -399,13 +453,31 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                                 ),
                               ),
                               const SizedBox(height: 12),
-                              Text(
-                                item.bodyBn,
-                                style: qalbeBnStyle(
-                                  fontSize: QalbeReadingPrefs.bodySize,
-                                  height: QalbeReadingPrefs.lineSpacing,
-                                ),
-                              ),
+                              ...item.bodyBn
+                                  .split('\n\n')
+                                  .map((p) => p.trim())
+                                  .where((p) => p.isNotEmpty)
+                                  .map(
+                                    (p) {
+                                      final isHeading = p.endsWith(':') && p.length < 70;
+                                      return Padding(
+                                        padding: EdgeInsets.only(bottom: isHeading ? 5 : 10),
+                                        child: Text(
+                                          p,
+                                          style: qalbeBnStyle(
+                                            fontSize: isHeading
+                                                ? (QalbeReadingPrefs.bodySize + 0.5)
+                                                : QalbeReadingPrefs.bodySize,
+                                            fontWeight: isHeading ? FontWeight.w900 : FontWeight.w500,
+                                            color: isHeading
+                                                ? (isDark ? QalbePalette.brightCyan : QalbePalette.deepSapphire)
+                                                : null,
+                                            height: isHeading ? 1.35 : QalbeReadingPrefs.lineSpacing,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
                               const SizedBox(height: 12),
                               Container(
                                 padding: const EdgeInsets.all(12),
