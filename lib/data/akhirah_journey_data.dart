@@ -1,3 +1,5 @@
+import 'source_registry.dart';
+
 class AkhirahSectionItem {
   final String headingBn;
   final String headingEn;
@@ -30,6 +32,8 @@ class AkhirahChapterEntry {
   final String duaMeaningBn;
   final String referenceBook;
   final String scholarlyNoteBn;
+  final ContentVerificationStatus verificationStatus;
+  final TranslationStatus translationStatus;
 
   const AkhirahChapterEntry({
     required this.id,
@@ -51,6 +55,8 @@ class AkhirahChapterEntry {
     required this.duaMeaningBn,
     required this.referenceBook,
     required this.scholarlyNoteBn,
+    this.verificationStatus = ContentVerificationStatus.researcherReviewed,
+    this.translationStatus = TranslationStatus.nativeSource,
   });
 }
 

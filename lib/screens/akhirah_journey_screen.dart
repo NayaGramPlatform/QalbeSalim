@@ -2,12 +2,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/akhirah_journey_data.dart';
+import '../data/source_registry.dart';
 import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
 import '../widgets/islamic_pattern.dart';
+import 'akhirah_encyclopedia_screen.dart';
 
 class AkhirahJourneyScreen extends StatefulWidget {
   const AkhirahJourneyScreen({super.key});
@@ -62,7 +64,6 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
     final primaryInk = isDark ? Colors.white : const Color(0xFF0B2545);
     final secondaryInk = isDark ? const Color(0xFFCCFBF1) : const Color(0xFF0F4C5C);
     final accentInk = isDark ? const Color(0xFF67E8F9) : const Color(0xFF0284C7);
-    final borderCol = isDark ? const Color(0xFF1E4976) : const Color(0xFFBAE6FD);
 
     return ValueListenableBuilder<String>(
       valueListenable: QalbeLocaleService.langNotifier,
@@ -78,28 +79,22 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
           physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 36),
           children: [
-            // Hero Progress Banner (Bright Serene Light Theme)
+            // Vibrant Sky-Blue -> Cyan -> Emerald Progress Banner
             ClipRRect(
               borderRadius: BorderRadius.circular(24),
               child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: isDark
-                      ? const LinearGradient(
-                          colors: [Color(0xFF0A2442), Color(0xFF0B3E5E), Color(0xFF0A5253)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : const LinearGradient(
-                          colors: [Color(0xFFF0F9FF), Color(0xFFECFEFF), Color(0xFFECFDF5)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: borderCol, width: 1.2),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
                   boxShadow: [
                     BoxShadow(
-                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.22 : 0.08),
+                      color: const Color(0xFF0284C7).withValues(alpha: 0.24),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -107,9 +102,9 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                 ),
                 child: Stack(
                   children: [
-                    Positioned.fill(
+                    const Positioned.fill(
                       child: AnimatedIslamicPatternOverlay(
-                        color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                        color: Color(0x18FFFFFF),
                       ),
                     ),
                     Column(
@@ -118,16 +113,16 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: isDark ? Colors.white.withValues(alpha: 0.14) : Colors.white,
+                            color: Colors.white.withValues(alpha: 0.20),
                             borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: borderCol),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
                           ),
                           child: Text(
                             QalbeLocaleService.tr('কুরআন ও সহিহ হাদিস ভিত্তিক ৭ অধ্যায়', '7 Authentic Chapters · Quran & Sahih Hadith'),
                             style: qalbeBnStyle(
                               fontSize: 10.8,
                               fontWeight: FontWeight.w800,
-                              color: accentInk,
+                              color: Colors.white,
                             ),
                           ),
                         ),
@@ -137,7 +132,7 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                           style: qalbeBnStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w900,
-                            color: primaryInk,
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -148,7 +143,7 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                           ),
                           style: qalbeBnStyle(
                             fontSize: 12.2,
-                            color: secondaryInk,
+                            color: const Color(0xFFE0F2FE),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -158,14 +153,14 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                           children: [
                             Text(
                               QalbeLocaleService.tr('অধ্যায় পাঠ অগ্রগতি', 'Reading Progress'),
-                              style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: primaryInk),
+                              style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
                             ),
                             Text(
                               '${toBnDigits(done)}/${toBnDigits(total)} ${QalbeLocaleService.tr('সম্পন্ন', 'Completed')}',
                               style: qalbeBnStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w900,
-                                color: isDark ? const Color(0xFF6EE7B7) : const Color(0xFF047857),
+                                color: Colors.white,
                               ),
                             ),
                           ],
@@ -176,11 +171,97 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                           child: LinearProgressIndicator(
                             value: pct,
                             minHeight: 7,
-                            backgroundColor: isDark ? Colors.white.withValues(alpha: 0.14) : Colors.white,
-                            valueColor: const AlwaysStoppedAnimation<Color>(QalbePalette.emerald),
+                            backgroundColor: Colors.white.withValues(alpha: 0.25),
+                            valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         ),
                       ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // New 5-Chapter Book-Grade Encyclopedia CTA
+            InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () {
+                QalbeNativeBridge.playSound('click');
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AkhirahEncyclopediaScreen(),
+                  ),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(15),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF0EA5E9), Color(0xFF059669)],
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                  ),
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF059669).withValues(alpha: 0.22),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.auto_stories_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            QalbeLocaleService.tr(
+                              'নতুন · ৫টি পূর্ণাঙ্গ গবেষণাভিত্তিক অধ্যায়',
+                              'NEW · 5 Full-Length Encyclopedia Chapters',
+                            ),
+                            style: qalbeBnStyle(
+                              fontSize: 10.6,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFFCCFBF1),
+                            ),
+                          ),
+                          Text(
+                            QalbeLocaleService.tr(
+                              'আখিরাত ও মুজিযা এনসাইক্লোপিডিয়া (৬,৩০০+ শব্দ)',
+                              'Akhirah & Miracles Encyclopedia (6,300+ words)',
+                            ),
+                            style: qalbeBnStyle(
+                              fontSize: 13.6,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 15,
+                      color: Colors.white,
                     ),
                   ],
                 ),
@@ -441,17 +522,58 @@ class _AkhirahChapterReaderScreenState extends State<_AkhirahChapterReaderScreen
               physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
               children: [
+                // Honest Editorial Gate Notice (PDF Phase 8)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: ch.verificationStatus == ContentVerificationStatus.scholarApproved
+                        ? QalbePalette.emerald.withValues(alpha: 0.14)
+                        : const Color(0xFFFFFBEB).withValues(alpha: isDark ? 0.14 : 1.0),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: ch.verificationStatus == ContentVerificationStatus.scholarApproved
+                          ? QalbePalette.emerald.withValues(alpha: 0.40)
+                          : const Color(0xFFF59E0B).withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        ch.verificationStatus == ContentVerificationStatus.scholarApproved
+                            ? Icons.verified_rounded
+                            : Icons.fact_check_outlined,
+                        size: 16,
+                        color: ch.verificationStatus == ContentVerificationStatus.scholarApproved
+                            ? QalbePalette.emerald
+                            : const Color(0xFFD97706),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${verificationLabelBn(ch.verificationStatus)} · ${translationStatusLabelBn(ch.translationStatus)}',
+                          style: qalbeBnStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                            color: ch.verificationStatus == ContentVerificationStatus.scholarApproved
+                                ? QalbePalette.emerald
+                                : (isDark ? const Color(0xFFFCD34D) : const Color(0xFF92400E)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 // Intro card
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    gradient: isDark
-                        ? const LinearGradient(colors: [Color(0xFF0A2442), Color(0xFF0B3E5E)])
-                        : const LinearGradient(colors: [Color(0xFFF0F9FF), Color(0xFFECFDF5)]),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: isDark ? const Color(0xFF1E4976) : const Color(0xFFBAE6FD),
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF0284C7), Color(0xFF0891B2), Color(0xFF059669)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -461,7 +583,7 @@ class _AkhirahChapterReaderScreenState extends State<_AkhirahChapterReaderScreen
                         style: qalbeBnStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w800,
-                          color: isDark ? const Color(0xFF67E8F9) : const Color(0xFF0369A1),
+                          color: const Color(0xFFA5F3FC),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -470,7 +592,7 @@ class _AkhirahChapterReaderScreenState extends State<_AkhirahChapterReaderScreen
                         style: qalbeBnStyle(
                           fontSize: QalbeReadingPrefs.bodySize,
                           height: QalbeReadingPrefs.lineSpacing,
-                          color: primaryInk,
+                          color: Colors.white,
                         ),
                       ),
                     ],

@@ -1,3 +1,5 @@
+import 'source_registry.dart';
+
 class KnowledgeChapterSection {
   final String titleBn;
   final String bodyBn;
@@ -12,12 +14,18 @@ class KnowledgeReferenceItem {
   final String type; // quran | hadith | tafsir | history
   final String citation;
   final String book;
+  final String? sourceId;
+  final bool needsReview;
 
   const KnowledgeReferenceItem({
     required this.type,
     required this.citation,
     required this.book,
+    this.sourceId,
+    this.needsReview = false,
   });
+
+  VerifiedSourceEntry? get resolvedSource => resolveQalbeSource(sourceId, book);
 }
 
 class IslamicKnowledgeArticle {
@@ -46,6 +54,12 @@ class IslamicKnowledgeArticle {
   final String reflectionQuestionBn;
   final List<KnowledgeReferenceItem> references;
   final String? differenceNoteBn;
+  final String? eraBn;
+  final String? locationBn;
+  final String? seriesId;
+  final int? seriesOrder;
+  final ContentVerificationStatus verificationStatus;
+  final TranslationStatus translationStatus;
 
   const IslamicKnowledgeArticle({
     required this.id,
@@ -73,6 +87,12 @@ class IslamicKnowledgeArticle {
     required this.reflectionQuestionBn,
     required this.references,
     this.differenceNoteBn,
+    this.eraBn,
+    this.locationBn,
+    this.seriesId,
+    this.seriesOrder,
+    this.verificationStatus = ContentVerificationStatus.researcherReviewed,
+    this.translationStatus = TranslationStatus.nativeSource,
   });
 }
 
@@ -100,6 +120,10 @@ const List<KnowledgeCategoryMeta> kKnowledgeCategories = [
 const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
   IslamicKnowledgeArticle(
     id: 'prophet_ibrahim_tawakkul',
+    eraBn: 'প্রাচীন যুগ (আনু. ২০০০ খ্রি.পূ.)',
+    locationBn: 'উর (মেসোপটেমিয়া / ইরাক)',
+    seriesId: 'prophets_series',
+    seriesOrder: 1,
     category: 'prophets',
     categoryLabelBn: 'নবী-রাসূলদের ইতিহাস',
     categoryLabelEn: 'Prophets History',
@@ -145,13 +169,17 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'আমার জীবনে এমন কোন একটি সত্য বা ভালো অভ্যাস আছে, যা মানুষের সমালোচনার ভয়ে আমি শুরু করতে পারছি না?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আল-আনআম ৬:৭৪-৮৩; সূরা আল-আম্বিয়া ২১:৫১-৭০', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৪৫৬৩ (কিতাবুত তাফসির)', book: 'সহিহ বুখারি — ইমাম আল-বুখারি (রহ.)'),
-      KnowledgeReferenceItem(type: 'tafsir', citation: 'তাফসির সূরা আম্বিয়া ও আল-বিদায়া ওয়ান-নিহায়া', book: 'ইমাম ইবনে কাসির (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আল-আনআম ৬:৭৪-৮৩; সূরা আল-আম্বিয়া ২১:৫১-৭০', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৪৫৬৩ (কিতাবুত তাফসির)', book: 'সহিহ বুখারি — ইমাম আল-বুখারি (রহ.)', sourceId: 'src_bukhari'),
+      KnowledgeReferenceItem(type: 'tafsir', citation: 'তাফসির সূরা আম্বিয়া ও আল-বিদায়া ওয়ান-নিহায়া', book: 'ইমাম ইবনে কাসির (রহ.)', sourceId: 'src_ibn_kathir_tafsir'),
     ],
   ),
   IslamicKnowledgeArticle(
     id: 'prophet_yusuf_character',
+    eraBn: 'প্রাচীন যুগ',
+    locationBn: 'কেনান ও প্রাচীন মিসর',
+    seriesId: 'prophets_series',
+    seriesOrder: 2,
     category: 'prophets',
     categoryLabelBn: 'নবী-রাসূলদের ইতিহাস',
     categoryLabelEn: 'Prophets History',
@@ -197,9 +225,9 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'কেউ আমাকে কষ্ট দিলে আমি কি ক্ষোভ পুষে রাখি, নাকি আল্লাহর সন্তুষ্টির জন্য ক্ষমা করতে চেষ্টা করি?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা ইউসুফ ১২:১-১১১ (আয়াত ২৩, ৩৩, ৯০, ৯২)', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৩৯০', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)'),
-      KnowledgeReferenceItem(type: 'tafsir', citation: 'তাফসিরু সূরাতি ইউসুফ', book: 'ইমাম ইবনে কাসির (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা ইউসুফ ১২:১-১১১ (আয়াত ২৩, ৩৩, ৯০, ৯২)', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৩৯০', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)', sourceId: 'src_bukhari'),
+      KnowledgeReferenceItem(type: 'tafsir', citation: 'তাফসিরু সূরাতি ইউসুফ', book: 'ইমাম ইবনে কাসির (রহ.)', sourceId: 'src_ibn_kathir_tafsir'),
     ],
   ),
   IslamicKnowledgeArticle(
@@ -244,12 +272,16 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'সঙ্কটের মুহূর্তে আমি কি হতাশায় ভেঙে পড়ি, নাকি আল্লাহর সাহায্যে ভরসা রেখে করণীয় খুঁজি?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা ত্বহা ২০:৪৩-৪৪; সূরা আশ-শু‘আরা ২৬:৬১-৬৮', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৩৯৭ (আশুরা ও মূসা আ.)', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা ত্বহা ২০:৪৩-৪৪; সূরা আশ-শু‘আরা ২৬:৬১-৬৮', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৩৯৭ (আশুরা ও মূসা আ.)', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)', sourceId: 'src_bukhari'),
     ],
   ),
   IslamicKnowledgeArticle(
     id: 'sahabi_umar_justice',
+    eraBn: 'খিলাফতে রাশিদা (৬৩৪–৬৪৪ খ্রি.)',
+    locationBn: 'মদীনা ও বায়তুল মাকদিস',
+    seriesId: 'khulafa_series',
+    seriesOrder: 2,
     category: 'sahaba',
     categoryLabelBn: 'সাহাবিদের জীবন ও আদর্শ',
     categoryLabelEn: 'Sahaba Character',
@@ -290,13 +322,17 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'আমার দায়িত্বে থাকা মানুষের প্রতি আমি কি সম্পূর্ণ ন্যায়পরায়ণ আচরণ করছি?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আন-নিসা ৪:১৩৫; সূরা আল-মায়েদা ৫:৮', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৬৮৯', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)'),
-      KnowledgeReferenceItem(type: 'history', citation: 'তারীখ ও আল-বিদায়া ওয়ান-নিহায়া', book: 'ইমাম তাবারি ও ইবনে কাসির (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আন-নিসা ৪:১৩৫; সূরা আল-মায়েদা ৫:৮', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ৩৬৮৯', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)', sourceId: 'src_bukhari'),
+      KnowledgeReferenceItem(type: 'history', citation: 'তারীখ ও আল-বিদায়া ওয়ান-নিহায়া', book: 'ইমাম তাবারি ও ইবনে কাসির (রহ.)', sourceId: 'src_tabari'),
     ],
   ),
   IslamicKnowledgeArticle(
     id: 'history_bayt_al_hikmah',
+    eraBn: 'আব্বাসীয় যুগ (৮ম–৯ম শতাব্দী)',
+    locationBn: 'বাগদাদ, ইরাক',
+    seriesId: 'civilization_series',
+    seriesOrder: 1,
     category: 'history',
     categoryLabelBn: 'ইসলামিক ইতিহাস ও সভ্যতা',
     categoryLabelEn: 'Islamic History',
@@ -337,13 +373,17 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'আমি প্রতিদিন নতুন কী উপকারী জ্ঞান অর্জন করছি যা সমাজের কাজে আসবে?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আল-আলাক ৯৬:১-৫; সূরা ত্বহা ২০:১১৪', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ২৬৯৯', book: 'সহিহ মুসলিম — ইমাম মুসলিম (রহ.)'),
-      KnowledgeReferenceItem(type: 'history', citation: 'মুকাদ্দিমা (জ্ঞান ও সভ্যতা অধ্যায়)', book: 'ইবনে খালদুন (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আল-আলাক ৯৬:১-৫; সূরা ত্বহা ২০:১১৪', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ২৬৯৯', book: 'সহিহ মুসলিম — ইমাম মুসলিম (রহ.)', sourceId: 'src_muslim'),
+      KnowledgeReferenceItem(type: 'history', citation: 'মুকাদ্দিমা (জ্ঞান ও সভ্যতা অধ্যায়)', book: 'ইবনে খালদুন (রহ.)', sourceId: 'src_ibn_khaldun'),
     ],
   ),
   IslamicKnowledgeArticle(
     id: 'tazkiyah_ikhlas_heart',
+    eraBn: 'চিরন্তন আত্মশুদ্ধি পাঠ',
+    locationBn: 'মক্কা ও মদীনার নবুওয়াতী শিক্ষা',
+    seriesId: 'tazkiyah_series',
+    seriesOrder: 1,
     category: 'tazkiyah',
     categoryLabelBn: 'আত্মশুদ্ধি ও চরিত্র গঠন',
     categoryLabelEn: 'Self-Purification (Tazkiyah)',
@@ -384,13 +424,17 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'আমি কি আজ এমন কোনো গোপন নেক আমল করতে পারি যা শুধু আল্লাহ জানবেন?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আশ-শুআরা ২৬:৮৮-৮৯; সূরা আল-বাইয়্যিনাহ ৯৮:৫', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ১ (বাদউল ওয়াহি)', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)'),
-      KnowledgeReferenceItem(type: 'tafsir', citation: 'বাবুল ইখলাস ওয়ান-নিয়্যাহ', book: 'রিয়াদুস সালেহীন — ইমাম নববী (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আশ-শুআরা ২৬:৮৮-৮৯; সূরা আল-বাইয়্যিনাহ ৯৮:৫', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ১ (বাদউল ওয়াহি)', book: 'সহিহ বুখারি — ইমাম বুখারি (রহ.)', sourceId: 'src_bukhari'),
+      KnowledgeReferenceItem(type: 'tafsir', citation: 'বাবুল ইখলাস ওয়ান-নিয়্যাহ', book: 'রিয়াদুস সালেহীন — ইমাম নববী (রহ.)', sourceId: 'src_riyad'),
     ],
   ),
   IslamicKnowledgeArticle(
     id: 'qa_taubah_and_mistake',
+    eraBn: 'ব্যবহারিক ফিকহ ও আত্মজিজ্ঞাসা',
+    locationBn: 'কুরআন ও সহীহ হাদিসের আলোকে',
+    seriesId: 'qa_series',
+    seriesOrder: 1,
     category: 'qa',
     categoryLabelBn: 'ইসলামিক প্রশ্নোত্তর',
     categoryLabelEn: 'Islamic Q&A',
@@ -431,9 +475,9 @@ const List<IslamicKnowledgeArticle> kIslamicKnowledgeArticles = [
     reflectionQuestionBn:
       'কোন ক্ষতিকর অভ্যাস বা পরিবেশ ছাড়লে আমার তাওবা আরও মজবুত হবে?',
     references: [
-      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আয-যুমার ৩৯:৫৩; সূরা আত-তাহরীম ৬৬:৮', book: 'আল-কুরআনুল কারীম'),
-      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ২৭৫৮ (কিতাবুত তাওবা)', book: 'সহিহ মুসলিম — ইমাম মুসলিম (রহ.)'),
-      KnowledgeReferenceItem(type: 'tafsir', citation: 'বাবুত তাওবা', book: 'রিয়াদুস সালেহীন — ইমাম নববী (রহ.)'),
+      KnowledgeReferenceItem(type: 'quran', citation: 'সূরা আয-যুমার ৩৯:৫৩; সূরা আত-তাহরীম ৬৬:৮', book: 'আল-কুরআনুল কারীম', sourceId: 'src_quran'),
+      KnowledgeReferenceItem(type: 'hadith', citation: 'হাদিস ২৭৫৮ (কিতাবুত তাওবা)', book: 'সহিহ মুসলিম — ইমাম মুসলিম (রহ.)', sourceId: 'src_muslim'),
+      KnowledgeReferenceItem(type: 'tafsir', citation: 'বাবুত তাওবা', book: 'রিয়াদুস সালেহীন — ইমাম নববী (রহ.)', sourceId: 'src_riyad'),
     ],
     differenceNoteBn:
       'জটিল ফিকহি বা পারিবারিক বিষয়ে অবস্থার ভিন্নতা অনুযায়ী বিধান ভিন্ন হতে পারে; তাই চূড়ান্ত সমাধানের জন্য স্থানীয় বিশ্বস্ত ও যোগ্য আলেমের পরামর্শ নিন।',

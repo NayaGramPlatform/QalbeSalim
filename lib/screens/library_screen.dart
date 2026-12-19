@@ -19,6 +19,7 @@ import 'surah_reader_screen.dart';
 import 'shirk_bidah_screen.dart';
 import 'islamic_stories_screen.dart';
 import 'akhirah_journey_screen.dart';
+import 'akhirah_encyclopedia_screen.dart';
 import 'islamic_knowledge_hub_screen.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -1282,6 +1283,33 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            QalbeNativeBridge.playSound('click');
+                            Navigator.push(ctx, MaterialPageRoute(builder: (_) => const AkhirahEncyclopediaScreen()));
+                          },
+                          icon: const Icon(Icons.menu_book_rounded, size: 16),
+                          label: Text(
+                            QalbeLocaleService.tr(
+                              'নতুন · ৫টি পূর্ণাঙ্গ গবেষণাভিত্তিক অধ্যায় (৬,৩০০+ শব্দ)',
+                              'NEW · 5 Full Encyclopedia Chapters (6,300+ words)',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF047857),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                        ),
                       ),
                     ],
                   ),
