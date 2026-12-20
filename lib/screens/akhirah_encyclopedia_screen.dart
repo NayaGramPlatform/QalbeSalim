@@ -225,7 +225,7 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                   children: [
                     const Positioned.fill(
                       child: AnimatedIslamicPatternOverlay(
-                        color: Color(0x18FFFFFF),
+                        color: Color(0x36FFFFFF),
                       ),
                     ),
                     Column(

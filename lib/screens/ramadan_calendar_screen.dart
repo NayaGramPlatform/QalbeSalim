@@ -140,7 +140,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                 children: [
                   const Positioned.fill(
                     child: CustomPaint(
-                      painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
+                      painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
                     ),
                   ),
                   Padding(
@@ -251,6 +251,8 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
 
           const SizedBox(height: 14),
           const LiveRamadanCountdownBanner(compact: true, allowNavigate: false),
+          const SizedBox(height: 14),
+          _buildRamadanThreeAshras(isDark, today),
           const SizedBox(height: 14),
 
           // Segment Switcher
@@ -483,6 +485,240 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               fontSize: 12.5,
               fontWeight: FontWeight.w800,
               color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRamadanThreeAshras(bool isDark, DateTime today) {
+    final regionalOffset = GlobalPrayerService.isSouthAsiaCity ? -1 : 0;
+    final hToday = computeHijriParts(today, dayOffset: regionalOffset);
+    final inRamadan = hToday.month == 9;
+    final activeAshra = inRamadan
+        ? (hToday.day <= 10 ? 0 : (hToday.day <= 20 ? 1 : 2))
+        : -1;
+
+    final ashras = [
+      (
+        title: '১ম দশক · রহমত (রহমতের ১০ দিন)',
+        days: '১–১০ রমজান',
+        arabic: 'رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ',
+        pronunciation: 'রব্বিগফির ওয়ারহাম ওয়া আনতা খাইরুর রাহিমীন',
+        meaning: 'হে আমার প্রতিপালক! ক্ষমা করুন ও দয়া করুন; আপনিই সর্বশ্রেষ্ঠ দয়ালু।',
+        tip: 'বেশি বেশি তিলাওয়াত, দয়া, দান-সদকা ও পিতা-মাতার সেবা।',
+        colors: const [Color(0xFF0D47A1), Color(0xFF0284C7)],
+        icon: Icons.water_drop_rounded,
+      ),
+      (
+        title: '২য় দশক · মাগফিরাত (ক্ষমার ১০ দিন)',
+        days: '১১–২০ রমজান',
+        arabic: 'أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ وَأَتُوبُ إِلَيْهِ',
+        pronunciation: 'আস্তাগফিরুল্লাহা রাব্বী মিন কুল্লি যাম্বিঁও ওয়া আতূবু ইলাইহ',
+        meaning: 'আমি আমার সকল গুনাহের জন্য প্রতিপালক আল্লাহর কাছে ক্ষমা চাই ও তাঁর দিকে তাওবা করছি।',
+        tip: 'খাঁটি তাওবা, ইস্তিগফার, মানুষের হক আদায় ও ক্ষমাশীলতা।',
+        colors: const [Color(0xFF0284C7), Color(0xFF00838F)],
+        icon: Icons.volunteer_activism_rounded,
+      ),
+      (
+        title: '৩য় দশক · নাজাত (মুক্তির ১০ দিন ও কদর)',
+        days: '২১–৩০ রমজান',
+        arabic: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
+        pronunciation: 'আল্লাহুম্মা ইন্নাকা ‘আফুউউন তুহিব্বুল ‘আফওয়া ফা‘ফু ‘আন্নী',
+        meaning: 'হে আল্লাহ! আপনি পরম ক্ষমাশীল, ক্ষমা পছন্দ করেন; অতএব আমাকে ক্ষমা করে দিন। (তিরমিযী ৩৫১৩, সহীহ)',
+        tip: 'শেষ দশকের বিজোড় রাতে লাইলাতুল কদর অনুসন্ধান, ইতিকাফ ও তাহাজ্জুদ।',
+        colors: const [Color(0xFF0A2A66), Color(0xFF0D47A1)],
+        icon: Icons.nights_stay_rounded,
+      ),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: qalbeCardDecoration(isDark),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const QalbeSectionHeader(
+            icon: Icons.auto_awesome_rounded,
+            color: QalbePalette.royalBlue,
+            title: 'রমজানের ৩টি ভাগ (রহমত, মাগফিরাত ও নাজাত)',
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'ফরজ রোজার এই তিন দশকের প্রতিটিতেই আল্লাহর অশেষ রহমত, ক্ষমা ও নাজাত বিরাজমান। প্রচলিত আধ্যাত্মিক বিন্যাস অনুযায়ী বিশেষ আমল ও দোয়া:',
+            style: qalbeBnStyle(
+              fontSize: 11.8,
+              color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (int i = 0; i < ashras.length; i++) ...[
+            Builder(builder: (_) {
+              final a = ashras[i];
+              final isCurrent = activeAshra == i;
+              return Container(
+                margin: EdgeInsets.only(bottom: i < 2 ? 11 : 0),
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: a.colors,
+                  ),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: isCurrent
+                        ? const Color(0xFFA5F3FC)
+                        : Colors.white.withValues(alpha: 0.28),
+                    width: isCurrent ? 2.0 : 1.0,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: a.colors.first.withValues(alpha: 0.24),
+                      blurRadius: 12,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Stack(
+                  children: [
+                    const Positioned.fill(
+                      child: CustomPaint(
+                        painter: IslamicGeometricPainter(color: Color(0x32FFFFFF)),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.20),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Icon(a.icon, color: Colors.white, size: 19),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      a.title,
+                                      style: qalbeBnStyle(
+                                        color: Colors.white,
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                    Text(
+                                      a.days,
+                                      style: qalbeBnStyle(
+                                        color: const Color(0xFFE0F2FE),
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (isCurrent)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(99),
+                                  ),
+                                  child: Text(
+                                    'চলমান',
+                                    style: qalbeBnStyle(
+                                      color: const Color(0xFF0D47A1),
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
+                            ),
+                            child: Text(
+                              a.arabic,
+                              textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
+                              style: qalbeArabicStyle(
+                                color: Colors.white,
+                                fontSize: 19,
+                                height: 1.45,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 7),
+                          Text(
+                            'উচ্চারণ: ${a.pronunciation}',
+                            style: qalbeBnStyle(
+                              color: const Color(0xFFE0F2FE),
+                              fontSize: 11.4,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'অর্থ: ${a.meaning}',
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 11.8,
+                              height: 1.38,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'বিশেষ আমল: ${a.tip}',
+                            style: qalbeBnStyle(
+                              color: const Color(0xFFBAE6FD),
+                              fontSize: 11.1,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF102438) : const Color(0xFFF0F9FF),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: isDark ? const Color(0xFF1E3A5F) : const Color(0xFFBAE6FD),
+              ),
+            ),
+            child: Text(
+              'দলিলগত নোট: রমজানকে রহমত, মাগফিরাত ও নাজাতের ৩ দশকে ভাগ করার বর্ণনাটি (ইবনে খুযাইমা/শুআবুল ঈমান) সনদগতভাবে দুর্বল বলে বহু মুহাদ্দিস মত দিয়েছেন; তবে এর অর্থ কুরআন-সুন্নাহ সমর্থিত এবং রমজানের প্রতিটি দিন-রাতই রহমত, ক্ষমা ও মুক্তির। শেষ দশকের লাইলাতুল কদরের দোয়াটি (তিরমিযী ৩৫১৩) সহীহ সনদে প্রমাণিত।',
+              style: qalbeBnStyle(
+                fontSize: 10.6,
+                height: 1.4,
+                color: isDark ? const Color(0xFFBAE6FD) : const Color(0xFF0C4A6E),
+              ),
             ),
           ),
         ],

@@ -64,7 +64,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            gradient: active ? QalbePalette.violetBtnGradient : null,
+            gradient: active ? QalbePalette.primaryBtnGradient : null,
             color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
@@ -111,9 +111,13 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
       valueListenable: QalbeReadingPrefs.notifier,
       builder: (_, __, ___) => Scaffold(
         appBar: AppBar(
+          titleSpacing: 0,
           title: Text(
-            QalbeLocaleService.t('stories_title'),
-            style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16.5),
+            QalbeLocaleService.tr('নবী ও সাহাবীদের জীবনী', 'Prophets & Sahaba'),
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
+            style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16),
           ),
           actions: [
             IconButton(
@@ -127,7 +131,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
           ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(3.5),
-            child: QalbeReadingProgressBar(progress: _progress, color: QalbePalette.violet),
+            child: QalbeReadingProgressBar(progress: _progress, color: QalbePalette.royalBlue),
           ),
         ),
         body: Column(
@@ -143,14 +147,14 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0284C7), Color(0xFF2563EB), Color(0xFF7C3AED)],
+                        colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
                       ),
                     ),
                     child: Stack(
                       children: [
                         const Positioned.fill(
                           child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
+                            painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
                           ),
                         ),
                         Column(

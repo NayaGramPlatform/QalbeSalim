@@ -188,7 +188,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 children: [
                   const Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: Color(0x28FFFFFF),
+                      color: Color(0x36FFFFFF),
                     ),
                   ),
                   // Soft Luminous Sky/Emerald Orb Glow

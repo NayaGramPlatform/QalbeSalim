@@ -629,7 +629,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                             children: [
                               const Positioned.fill(
                                 child: CustomPaint(
-                                  painter: IslamicGeometricPainter(color: Color(0x1EFFFFFF)),
+                                  painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
                                 ),
                               ),
                               Padding(
@@ -768,35 +768,15 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                           ),
                                                         ],
                                                       ),
-                                                      child: Stack(
-                                                        fit: StackFit.expand,
-                                                        children: [
-                                                          Image.asset(
-                                                            'assets/images/spiritual_audio_sanctuary.jpg',
+                                                      child: Container(
+                                                        color: Colors.white,
+                                                        padding: const EdgeInsets.all(4),
+                                                        child: ClipOval(
+                                                          child: Image.asset(
+                                                            'assets/images/qalbe_salim_logo.png',
                                                             fit: BoxFit.cover,
                                                           ),
-                                                          Container(
-                                                            color: const Color(0x9906243D),
-                                                          ),
-                                                          Center(
-                                                            child: Padding(
-                                                              padding: const EdgeInsets.all(10),
-                                                              child: FittedBox(
-                                                                fit: BoxFit.scaleDown,
-                                                                child: Text(
-                                                                  surah.nameAr,
-                                                                  textDirection: TextDirection.rtl,
-                                                                  style: qalbeArabicStyle(
-                                                                    color: const Color(0xFFA5F3FC),
-                                                                    fontSize: 32,
-                                                                    fontWeight: FontWeight.w700,
-                                                                    height: 1.3,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
@@ -838,7 +818,26 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                         );
                                       },
                                     ),
-                                    const SizedBox(height: 14),
+                                    const SizedBox(height: 12),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(99),
+                                        border: Border.all(color: Colors.white.withValues(alpha: 0.34)),
+                                      ),
+                                      child: Text(
+                                        surah.nameAr,
+                                        textDirection: TextDirection.rtl,
+                                        style: qalbeArabicStyle(
+                                          color: Colors.white,
+                                          fontSize: 21,
+                                          fontWeight: FontWeight.w700,
+                                          height: 1.25,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
                                     Text(
                                       '${QalbeLocaleService.formatDigits(surah.number)}. ${_surahTitle(surah)}',
                                       textAlign: TextAlign.center,

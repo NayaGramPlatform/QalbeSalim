@@ -132,7 +132,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                 children: [
                   Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: const Color(0x28FFFFFF),
+                      color: const Color(0x34FFFFFF),
                     ),
                   ),
                   Column(

@@ -5,6 +5,7 @@ import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/quran_audio_service.dart';
 import '../theme/qalbe_theme.dart';
+import 'islamic_pattern.dart';
 
 /// Blue + White + Cyan Soft-Gradient In-App Audio Notification Bar
 /// Appears smoothly whenever Quran recitation is playing or paused.
@@ -65,8 +66,19 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: CustomPaint(
+                          painter: IslamicGeometricPainter(
+                            color: isDark ? const Color(0x1EFFFFFF) : const Color(0x160284C7),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
                       children: [
@@ -157,6 +169,8 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                         valueColor: const AlwaysStoppedAnimation(QalbePalette.cyan),
                       ),
                     ),
+                  ],
+                ),
                   ],
                 ),
               ),

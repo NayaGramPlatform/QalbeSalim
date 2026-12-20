@@ -31,6 +31,7 @@ import '../screens/library_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import 'islamic_pattern.dart';
 import 'notification_center_sheet.dart';
 
 class QalbeDrawer extends StatelessWidget {
@@ -60,23 +61,52 @@ class QalbeDrawer extends StatelessWidget {
         backgroundColor: isDark ? QalbePalette.darkBg : QalbePalette.lightBg,
         child: Column(
           children: [
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 18, 18, 16),
-              decoration: const BoxDecoration(gradient: QalbePalette.heroGradient),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      ClipOval(
-                        child: Image.asset(
-                          'assets/images/qalbe_salim_logo.png',
-                          width: 48,
-                          height: 48,
-                          fit: BoxFit.cover,
-                        ),
+            ClipRect(
+              child: Container(
+                width: double.infinity,
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    const Positioned.fill(
+                      child: CustomPaint(
+                        painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
                       ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 18, 18, 16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(2.2),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white.withValues(alpha: 0.90),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.18),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: ClipOval(
+                                  child: Image.asset(
+                                    'assets/images/qalbe_salim_logo.png',
+                                    width: 48,
+                                    height: 48,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -121,14 +151,28 @@ class QalbeDrawer extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  // Clean drawer header without repeated language buttons
-                ],
+                          const SizedBox(height: 6),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: CustomPaint(
+                        painter: IslamicGeometricPainter(
+                          color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                        ),
+                      ),
+                    ),
+                  ),
+                  ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 children: [
                   _item(
                     context,
@@ -669,6 +713,8 @@ class QalbeDrawer extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 ),
+              ),
+                ],
               ),
             ),
           ],

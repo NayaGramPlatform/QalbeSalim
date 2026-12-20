@@ -191,7 +191,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                       children: [
                         const Positioned.fill(
                           child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x28FFFFFF)),
+                            painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
                           ),
                         ),
                         Column(

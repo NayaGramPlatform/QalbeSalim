@@ -428,7 +428,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             const Positioned.fill(
               child: AnimatedIslamicPatternOverlay(
-                color: Color(0x28FFFFFF),
+                color: Color(0x36FFFFFF),
               ),
             ),
             Padding(

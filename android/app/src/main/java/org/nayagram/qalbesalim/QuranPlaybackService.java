@@ -9,6 +9,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Bitmap;
+import android.graphics.Path;
+import android.graphics.Matrix;
+import android.graphics.BitmapShader;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -100,58 +104,108 @@ public final class QuranPlaybackService extends Service {
      * Android 13-16 & Xiaomi MIUI/HyperOS extract notification card tint from METADATA_KEY_ALBUM_ART,
      * turning the media notification from black into Qalbe Salim's signature blue-cyan palette.
      */
+    private void drawStarRosette(Canvas canvas, float cx, float cy, float radius, Paint outerP, Paint innerP) {
+        for (int sq = 0; sq < 2; sq++) {
+            Path p = new Path();
+            double base = sq * (Math.PI / 4.0);
+            for (int i = 0; i < 4; i++) {
+                double a = base + i * (Math.PI / 2.0);
+                float x = (float) (cx + radius * Math.cos(a));
+                float y = (float) (cy + radius * Math.sin(a));
+                if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
+            }
+            p.close();
+            canvas.drawPath(p, outerP);
+        }
+        for (int sq = 0; sq < 2; sq++) {
+            Path p = new Path();
+            double base = Math.PI / 8.0 + sq * (Math.PI / 4.0);
+            float r = radius * 0.72f;
+            for (int i = 0; i < 4; i++) {
+                double a = base + i * (Math.PI / 2.0);
+                float x = (float) (cx + r * Math.cos(a));
+                float y = (float) (cy + r * Math.sin(a));
+                if (i == 0) p.moveTo(x, y); else p.lineTo(x, y);
+            }
+            p.close();
+            canvas.drawPath(p, innerP);
+        }
+        canvas.drawCircle(cx, cy, radius * 1.15f, innerP);
+        canvas.drawCircle(cx, cy, radius * 1.02f, outerP);
+    }
+
     private Bitmap buildBrandArtworkBitmap() {
         try {
             final int size = 384;
             Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bmp);
 
+            // Vibrant Qalbe Salim Royal Blue -> Ocean Blue -> Sky-Cyan gradient
             Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             bgPaint.setShader(new LinearGradient(
                     0f, 0f, size, size,
-                    new int[]{0xFF0A2540, 0xFF0F3460, 0xFF064E3B},
-                    new float[]{0f, 0.55f, 1f},
+                    new int[]{0xFF0D47A1, 0xFF0284C7, 0xFF00A3E0},
+                    new float[]{0f, 0.52f, 1f},
                     Shader.TileMode.CLAMP
             ));
             canvas.drawRect(0, 0, size, size, bgPaint);
 
-            // Soft geometric Islamic concentric rings
-            Paint ringPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            ringPaint.setStyle(Paint.Style.STROKE);
-            ringPaint.setStrokeWidth(4f);
-            ringPaint.setColor(0x38FFFFFF);
-            canvas.drawCircle(size * 0.5f, size * 0.44f, 128f, ringPaint);
-            canvas.drawCircle(size * 0.5f, size * 0.44f, 92f, ringPaint);
+            // Crisp ornate Islamic geometric star rosettes
+            Paint geoOuter = new Paint(Paint.ANTI_ALIAS_FLAG);
+            geoOuter.setStyle(Paint.Style.STROKE);
+            geoOuter.setStrokeWidth(3.0f);
+            geoOuter.setColor(0x52FFFFFF);
 
-            // Soft inner medallion glow
-            Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            glowPaint.setColor(0x28FFFFFF);
-            canvas.drawCircle(size * 0.5f, size * 0.44f, 74f, glowPaint);
+            Paint geoInner = new Paint(Paint.ANTI_ALIAS_FLAG);
+            geoInner.setStyle(Paint.Style.STROKE);
+            geoInner.setStrokeWidth(2.0f);
+            geoInner.setColor(0x36FFFFFF);
 
-            // Crescent moon emblem
-            Paint moonPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            moonPaint.setColor(0xFFFFFFFF);
-            canvas.drawCircle(size * 0.48f, size * 0.42f, 44f, moonPaint);
-            Paint cutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            cutPaint.setColor(0xFF0F3460);
-            canvas.drawCircle(size * 0.54f, size * 0.39f, 36f, cutPaint);
+            drawStarRosette(canvas, size * 0.5f, size * 0.5f, 148f, geoOuter, geoInner);
+            drawStarRosette(canvas, size * 0.14f, size * 0.14f, 64f, geoInner, geoInner);
+            drawStarRosette(canvas, size * 0.86f, size * 0.86f, 64f, geoInner, geoInner);
 
-            // Accent star dot
-            Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            starPaint.setColor(0xFF38BDF8);
-            canvas.drawCircle(size * 0.62f, size * 0.34f, 9f, starPaint);
+            // Luminous white outer medallion frame
+            float cx = size * 0.5f;
+            float cy = size * 0.5f;
+            Paint haloPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            haloPaint.setColor(0x36FFFFFF);
+            canvas.drawCircle(cx, cy, 114f, haloPaint);
 
-            // Clean brand pill at bottom
-            Paint pillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            pillPaint.setColor(0x33FFFFFF);
-            canvas.drawRoundRect(new RectF(52f, 276f, size - 52f, 338f), 26f, 26f, pillPaint);
+            Paint whiteRim = new Paint(Paint.ANTI_ALIAS_FLAG);
+            whiteRim.setColor(0xFFFFFFFF);
+            canvas.drawCircle(cx, cy, 102f, whiteRim);
 
-            Paint txtPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            txtPaint.setColor(0xFFFFFFFF);
-            txtPaint.setTextAlign(Paint.Align.CENTER);
-            txtPaint.setTextSize(30f);
-            txtPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
-            canvas.drawText("Qalbe Salim", size * 0.5f, 317f, txtPaint);
+            // Composite the real Qalbe Salim launcher logo cleanly inside the medallion
+            Bitmap logo = null;
+            try {
+                logo = BitmapFactory.decodeResource(getResources(), R.drawable.launch_logo);
+            } catch (Throwable ignored) {
+            }
+            if (logo != null && logo.getWidth() > 0 && logo.getHeight() > 0) {
+                float r = 94f;
+                float d = r * 2f;
+                float scale = Math.max(d / logo.getWidth(), d / logo.getHeight());
+                Matrix mat = new Matrix();
+                mat.setScale(scale, scale);
+                mat.postTranslate(cx - (logo.getWidth() * scale) / 2f, cy - (logo.getHeight() * scale) / 2f);
+                BitmapShader shader = new BitmapShader(logo, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+                shader.setLocalMatrix(mat);
+                Paint logoPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                logoPaint.setShader(shader);
+                canvas.drawCircle(cx, cy, r, logoPaint);
+            } else {
+                // Clean crescent fallback if resource ever unavailable
+                Paint core = new Paint(Paint.ANTI_ALIAS_FLAG);
+                core.setColor(0xFF0284C7);
+                canvas.drawCircle(cx, cy, 94f, core);
+                Paint moon = new Paint(Paint.ANTI_ALIAS_FLAG);
+                moon.setColor(0xFFFFFFFF);
+                canvas.drawCircle(cx - 4f, cy, 46f, moon);
+                Paint cut = new Paint(Paint.ANTI_ALIAS_FLAG);
+                cut.setColor(0xFF0284C7);
+                canvas.drawCircle(cx + 18f, cy - 10f, 38f, cut);
+            }
 
             return bmp;
         } catch (Throwable ignored) {
@@ -257,7 +311,7 @@ public final class QuranPlaybackService extends Service {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_qalbe_salim)
-                .setColor(0xFF0F3460)
+                .setColor(0xFF0284C7)
                 .setColorized(true)
                 .setContentTitle(title)
                 .setContentText(subtitle)

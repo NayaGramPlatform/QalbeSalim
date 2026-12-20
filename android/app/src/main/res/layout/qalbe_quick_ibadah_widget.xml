@@ -3,7 +3,7 @@
     android:id="@+id/widget_quick_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_light_bg"
+    android:background="@drawable/widget_light_geo"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:paddingLeft="10dp"
@@ -17,7 +17,7 @@
         android:layout_height="match_parent"
         android:layout_weight="1.15"
         android:layout_margin="3dp"
-        android:background="@drawable/widget_compact_bg"
+        android:background="@drawable/widget_compact_geo"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="5dp">

@@ -1,51 +1,121 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// Harmonious Islamic geometric watermark painter.
-/// Renders balanced 8-point Rub el Hizb stars and soft concentric rings with
-/// ZERO harsh vertical seams slicing across cards or hero banners.
+/// Ornate, balanced Islamic geometric star-rosette lattice painter.
+/// Draws double-layered 8-point stars (Rub el Hizb), delicate inner petals,
+/// cardinal diamond accents, and harmonious concentric halo rings with
+/// ZERO harsh vertical seams slicing across cards or banners.
 class IslamicGeometricPainter extends CustomPainter {
   final Color color;
   final double rotationRadians;
 
   const IslamicGeometricPainter({
-    this.color = const Color(0x22FFFFFF),
+    this.color = const Color(0x30FFFFFF),
     this.rotationRadians = 0.0,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
+    final baseAlpha = color.a;
     final mainPaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.25;
-
-    final softPaint = Paint()
-      ..color = color.withValues(alpha: (color.a * 0.65).clamp(0.0, 1.0))
+      ..strokeWidth = 1.45;
+    final midPaint = Paint()
+      ..color = color.withValues(alpha: (baseAlpha * 0.78).clamp(0.0, 1.0))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0;
+      ..strokeWidth = 1.1;
+    final softPaint = Paint()
+      ..color = color.withValues(alpha: (baseAlpha * 0.48).clamp(0.0, 1.0))
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.9;
+    final fillDotPaint = Paint()
+      ..color = color.withValues(alpha: (baseAlpha * 0.52).clamp(0.0, 1.0))
+      ..style = PaintingStyle.fill;
 
-    // Right focal star rosette
-    final rightCenter = Offset(size.width * 0.88, size.height * 0.34);
-    final rightRadius = (math.min(size.width, size.height) * 0.42).clamp(36.0, 92.0);
+    // 1. Primary right focal rosette
+    final rightCenter = Offset(size.width * 0.87, size.height * 0.36);
+    final rightRadius = (math.min(size.width, size.height) * 0.46).clamp(38.0, 108.0);
+    _drawOrnateRosette(
+      canvas,
+      rightCenter,
+      rightRadius,
+      rotationRadians,
+      mainPaint,
+      midPaint,
+      softPaint,
+      fillDotPaint,
+    );
+
+    // 2. Harmonious opposite-corner echo rosette
+    final leftCenter = Offset(size.width * 0.09, size.height * 0.84);
+    final leftRadius = rightRadius * 0.72;
+    _drawOrnateRosette(
+      canvas,
+      leftCenter,
+      leftRadius,
+      -rotationRadians * 0.65,
+      midPaint,
+      softPaint,
+      softPaint,
+      fillDotPaint,
+    );
+
+    // 3. Delicate top-left small accent star on wider/taller cards
+    if (size.width > 200 && size.height > 110) {
+      final accentCenter = Offset(size.width * 0.14, size.height * 0.14);
+      final accentR = rightRadius * 0.34;
+      canvas.save();
+      canvas.translate(accentCenter.dx, accentCenter.dy);
+      canvas.rotate(rotationRadians * 0.5 + math.pi / 8);
+      canvas.translate(-accentCenter.dx, -accentCenter.dy);
+      _drawEightPointStar(canvas, accentCenter, accentR, softPaint);
+      canvas.drawCircle(accentCenter, accentR * 0.35, softPaint);
+      canvas.restore();
+    }
+  }
+
+  void _drawOrnateRosette(
+    Canvas canvas,
+    Offset center,
+    double radius,
+    double rotation,
+    Paint outerPaint,
+    Paint innerPaint,
+    Paint haloPaint,
+    Paint dotPaint,
+  ) {
     canvas.save();
-    canvas.translate(rightCenter.dx, rightCenter.dy);
-    canvas.rotate(rotationRadians);
-    canvas.translate(-rightCenter.dx, -rightCenter.dy);
-    _drawEightPointStar(canvas, rightCenter, rightRadius, mainPaint);
-    _drawEightPointStar(canvas, rightCenter, rightRadius * 0.62, softPaint);
-    canvas.drawCircle(rightCenter, rightRadius * 1.18, softPaint);
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(rotation);
+    canvas.translate(-center.dx, -center.dy);
+
+    // Outer double 8-point star
+    _drawEightPointStar(canvas, center, radius, outerPaint);
+    // Offset inner 8-point star (16-point shimmer effect)
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(math.pi / 8);
+    canvas.translate(-center.dx, -center.dy);
+    _drawEightPointStar(canvas, center, radius * 0.72, innerPaint);
     canvas.restore();
 
-    // Subtle opposite-corner echo rosette for harmonious balance
-    final leftCenter = Offset(size.width * 0.08, size.height * 0.86);
-    final leftRadius = rightRadius * 0.68;
-    canvas.save();
-    canvas.translate(leftCenter.dx, leftCenter.dy);
-    canvas.rotate(-rotationRadians * 0.7);
-    canvas.translate(-leftCenter.dx, -leftCenter.dy);
-    _drawEightPointStar(canvas, leftCenter, leftRadius, softPaint);
-    canvas.drawCircle(leftCenter, leftRadius * 1.2, softPaint);
+    // Inner core star + delicate flower dots
+    _drawEightPointStar(canvas, center, radius * 0.42, innerPaint);
+    canvas.drawCircle(center, radius * 1.18, haloPaint);
+    canvas.drawCircle(center, radius * 1.02, innerPaint);
+    canvas.drawCircle(center, radius * 0.20, outerPaint);
+
+    // 8 cardinal/diagonal jewel dots between star points
+    for (int i = 0; i < 8; i++) {
+      final ang = i * (math.pi / 4) + math.pi / 8;
+      final pt = Offset(
+        center.dx + radius * 1.10 * math.cos(ang),
+        center.dy + radius * 1.10 * math.sin(ang),
+      );
+      canvas.drawCircle(pt, 2.0, dotPaint);
+    }
+
     canvas.restore();
   }
 
@@ -83,8 +153,8 @@ class AnimatedIslamicPatternOverlay extends StatefulWidget {
 
   const AnimatedIslamicPatternOverlay({
     super.key,
-    this.color = const Color(0x22FFFFFF),
-    this.duration = const Duration(seconds: 48),
+    this.color = const Color(0x30FFFFFF),
+    this.duration = const Duration(seconds: 52),
   });
 
   @override
