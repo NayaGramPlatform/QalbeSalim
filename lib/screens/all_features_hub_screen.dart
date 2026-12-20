@@ -458,8 +458,8 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: isDark
-                    ? const LinearGradient(colors: [Color(0xFF0A3256), Color(0xFF086E8C), Color(0xFF087F6B)])
-                    : const LinearGradient(colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)]),
+                    ? const LinearGradient(colors: [Color(0xFF0A2A66), Color(0xFF0D47A1), Color(0xFF0284C7)])
+                    : const LinearGradient(colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)]),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [

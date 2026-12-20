@@ -168,7 +168,7 @@ class _IslamicKnowledgeHubScreenState extends State<IslamicKnowledgeHubScreen> {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+                    colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),

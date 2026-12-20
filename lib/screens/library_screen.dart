@@ -1136,7 +1136,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF0284C7), Color(0xFF06B6D4), Color(0xFF10B981)],
+                      colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
                     ),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: Colors.white.withValues(alpha: 0.28)),

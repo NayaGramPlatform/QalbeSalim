@@ -396,7 +396,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final surfaceBorder = Colors.white.withValues(alpha: isDark ? 0.24 : 0.36);
     final softChipBg = Colors.white.withValues(alpha: 0.20);
     final countdownBg = isDark
-        ? const Color(0xFF0A3256).withValues(alpha: 0.80)
+        ? const Color(0xFF0A2A66).withValues(alpha: 0.82)
         : Colors.white;
 
     return ClipRRect(

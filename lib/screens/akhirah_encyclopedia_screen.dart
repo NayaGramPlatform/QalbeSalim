@@ -202,9 +202,9 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [
+                      Color(0xFF0D47A1),
                       Color(0xFF0284C7),
-                      Color(0xFF06B6D4),
-                      Color(0xFF10B981),
+                      Color(0xFF00A3E0),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -497,7 +497,7 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                   const SizedBox(width: 9),
                   Expanded(
                     child: Text(
-                      'সম্পাদকীয় স্বচ্ছতা: এই ৫টি পূর্ণাঙ্গ অধ্যায় সোর্স রেজিস্ট্রির সঙ্গে যুক্ত করে সংকলিত হয়েছে; মানবীয় আলেমের চূড়ান্ত রিভিউ সম্পন্ন না হওয়া পর্যন্ত ‘আলেম কর্তৃক যাচাইকৃত’ ব্যাজ দেখানো হয় না।',
+                      'সম্পাদকীয় স্বচ্ছতা: এই ৮টি পূর্ণাঙ্গ অধ্যায় সোর্স রেজিস্ট্রির সঙ্গে যুক্ত করে সংকলিত হয়েছে; মানবীয় আলেমের চূড়ান্ত রিভিউ সম্পন্ন না হওয়া পর্যন্ত ‘আলেম কর্তৃক যাচাইকৃত’ ব্যাজ দেখানো হয় না।',
                       style: qalbeBnStyle(
                         fontSize: 11.4,
                         fontWeight: FontWeight.w700,
