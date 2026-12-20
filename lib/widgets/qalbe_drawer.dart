@@ -701,6 +701,8 @@ class QalbeDrawer extends StatelessWidget {
                     ),
                   ),
                 ],
+                  ),
+                ],
               ),
             ),
             Padding(
@@ -713,8 +715,6 @@ class QalbeDrawer extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
                 ),
-              ),
-                ],
               ),
             ),
           ],
