@@ -62,7 +62,7 @@
         android:gravity="center"
         android:text="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
         android:textColor="#0A2E4D"
-        android:textSize="16sp"
+        android:textSize="17sp"
         android:textStyle="bold"
         android:maxLines="2"
         android:ellipsize="end" />
@@ -74,8 +74,9 @@
         android:layout_marginTop="5dp"
         android:gravity="center"
         android:text="Verily, in the remembrance of Allah do hearts find rest."
-        android:textColor="#334155"
-        android:textSize="11.2sp"
+        android:textColor="#0F172A"
+        android:textStyle="bold"
+        android:textSize="11.8sp"
         android:maxLines="2"
         android:ellipsize="end" />
 </LinearLayout>

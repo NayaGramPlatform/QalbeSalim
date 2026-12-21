@@ -751,30 +751,31 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                                   Transform.scale(
                                                     scale: pulse,
                                                     child: Container(
-                                                      width: 124,
-                                                      height: 124,
+                                                      width: 146,
+                                                      height: 146,
                                                       clipBehavior: Clip.antiAlias,
                                                       decoration: BoxDecoration(
                                                         shape: BoxShape.circle,
+                                                        color: Colors.white,
                                                         border: Border.all(
-                                                          color: const Color(0xFFA5F3FC).withValues(alpha: 0.85),
-                                                          width: 2.5,
+                                                          color: Colors.white,
+                                                          width: 3.0,
                                                         ),
                                                         boxShadow: [
                                                           BoxShadow(
-                                                            color: Colors.black.withValues(alpha: 0.32),
-                                                            blurRadius: 22,
+                                                            color: Colors.black.withValues(alpha: 0.30),
+                                                            blurRadius: 24,
                                                             offset: const Offset(0, 8),
                                                           ),
                                                         ],
                                                       ),
-                                                      child: Container(
-                                                        color: Colors.white,
-                                                        padding: const EdgeInsets.all(4),
-                                                        child: ClipOval(
+                                                      child: ClipOval(
+                                                        child: Transform.scale(
+                                                          scale: 1.24,
                                                           child: Image.asset(
                                                             'assets/images/qalbe_salim_logo.png',
                                                             fit: BoxFit.cover,
+                                                            filterQuality: FilterQuality.high,
                                                           ),
                                                         ),
                                                       ),

@@ -111,7 +111,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
         return Scaffold(
       appBar: AppBar(
         title: Text(
-          '${QalbeLocaleService.t('ramadan_mode')} · ${GlobalPrayerService.currentCity.displayName}',
+          QalbeLocaleService.tr('রমজান ও হিজরি', 'Ramadan & Hijri'),
           style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15.5),
         ),
         actions: [
@@ -139,8 +139,9 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               child: Stack(
                 children: [
                   const Positioned.fill(
-                    child: CustomPaint(
-                      painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
+                    child: AnimatedIslamicPatternOverlay(
+                      color: Color(0x3AFFFFFF),
+                      duration: Duration(seconds: 26),
                     ),
                   ),
                   Padding(

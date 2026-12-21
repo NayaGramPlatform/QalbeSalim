@@ -22,9 +22,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Next Prayer"
-            android:textColor="#CCFBF1"
-            android:textSize="9.5sp"
+            android:textColor="#FFFFFF"
+            android:textSize="10.4sp"
             android:textStyle="bold"
+            android:shadowColor="#99001A33"
+            android:shadowDx="0"
+            android:shadowDy="1.2"
+            android:shadowRadius="2.5"
             android:maxLines="1"
             android:ellipsize="end" />
 
@@ -34,8 +38,12 @@
             android:layout_height="wrap_content"
             android:text="Fajr"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:textSize="17sp"
             android:textStyle="bold"
+            android:shadowColor="#99001A33"
+            android:shadowDx="0"
+            android:shadowDy="1.2"
+            android:shadowRadius="2.5"
             android:maxLines="1"
             android:ellipsize="end" />
 
@@ -44,8 +52,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Qalbe Salim"
-            android:textColor="#E0F2FE"
-            android:textSize="9.5sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:shadowColor="#99001A33"
+            android:shadowDx="0"
+            android:shadowDy="1.2"
+            android:shadowRadius="2.5"
+            android:textSize="10.4sp"
             android:maxLines="1"
             android:ellipsize="end" />
     </LinearLayout>
@@ -71,6 +84,10 @@
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:textStyle="bold"
+            android:shadowColor="#99001A33"
+            android:shadowDx="0"
+            android:shadowDy="1.2"
+            android:shadowRadius="2.5"
             android:maxLines="1" />
 
         <TextClock
@@ -79,8 +96,8 @@
             android:layout_height="wrap_content"
             android:format12Hour="EEE, d MMM"
             android:format24Hour="EEE, d MMM"
-            android:textColor="#CCFBF1"
-            android:textSize="8.8sp"
+            android:textColor="#FFFFFF"
+            android:textSize="9.6sp"
             android:maxLines="1" />
     </LinearLayout>
 
@@ -99,9 +116,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="05:10"
-            android:textColor="#A5F3FC"
+            android:textColor="#E0F2FE"
             android:textSize="15.5sp"
             android:textStyle="bold"
+            android:shadowColor="#99001A33"
+            android:shadowDx="0"
+            android:shadowDy="1.2"
+            android:shadowRadius="2.5"
             android:maxLines="1" />
     </LinearLayout>
 </LinearLayout>

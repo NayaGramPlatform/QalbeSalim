@@ -154,7 +154,7 @@ class AnimatedIslamicPatternOverlay extends StatefulWidget {
   const AnimatedIslamicPatternOverlay({
     super.key,
     this.color = const Color(0x30FFFFFF),
-    this.duration = const Duration(seconds: 52),
+    this.duration = const Duration(seconds: 26),
   });
 
   @override

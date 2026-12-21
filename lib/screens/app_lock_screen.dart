@@ -106,12 +106,12 @@ class _AppLockScreenState extends State<AppLockScreen> {
           decoration: BoxDecoration(
             color: accent
                 ? const Color(0xFF06B6D4).withValues(alpha: 0.22)
-                : Colors.white.withValues(alpha: 0.12),
+                : Colors.white.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
               color: accent
                   ? const Color(0xFF67E8F9).withValues(alpha: 0.50)
-                  : Colors.white.withValues(alpha: 0.20),
+                  : Colors.white.withValues(alpha: 0.36),
               width: 1.1,
             ),
           ),
@@ -128,7 +128,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF061E3E), Color(0xFF084B7A), Color(0xFF065F46)],
+            colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -136,8 +136,9 @@ class _AppLockScreenState extends State<AppLockScreen> {
         child: Stack(
           children: [
             const Positioned.fill(
-              child: CustomPaint(
-                painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
+              child: AnimatedIslamicPatternOverlay(
+                color: Color(0x3CFFFFFF),
+                duration: Duration(seconds: 24),
               ),
             ),
             SafeArea(

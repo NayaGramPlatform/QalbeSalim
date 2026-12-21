@@ -337,7 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.grid_view_rounded,
             color: QalbePalette.royalBlue,
             title: QalbeLocaleService.t('features_title'),
-            trailingLabel: QalbeLocaleService.t('ramadan_mode'),
+            trailingLabel: QalbeLocaleService.tr('হিজরি ও রমজান', 'Hijri & Ramadan'),
             onTrailingTap: () {
               QalbeNativeBridge.playSound('click');
               Navigator.push(
@@ -1860,8 +1860,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Stack(
           children: [
             const Positioned.fill(
-              child: CustomPaint(
-                painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
+              child: AnimatedIslamicPatternOverlay(
+                color: Color(0x3AFFFFFF),
+                duration: Duration(seconds: 26),
               ),
             ),
             Padding(

@@ -29,6 +29,7 @@ import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
+import android.media.MediaPlayer;
 import android.media.SoundPool;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -59,6 +60,7 @@ public final class QalbeNativeEngine implements SensorEventListener {
     private final Activity activity;
     private final SensorManager sensorManager;
     private final ExecutorService soundExecutor = Executors.newSingleThreadExecutor();
+    private MediaPlayer notifPreviewPlayer;
 
     private Sensor rotationSensor;
     private Sensor geomagneticRotationSensor;
@@ -204,9 +206,56 @@ public final class QalbeNativeEngine implements SensorEventListener {
         return "click";
     }
 
+    private synchronized boolean playNotificationChimePreview(String key) {
+        try {
+            if (notifPreviewPlayer != null) {
+                try {
+                    if (notifPreviewPlayer.isPlaying()) notifPreviewPlayer.stop();
+                    notifPreviewPlayer.release();
+                } catch (Throwable ignored) {}
+                notifPreviewPlayer = null;
+            }
+            int resId = R.raw.qalbe_notif_prayer;
+            if ("notif_pre_prayer".equals(key)) resId = R.raw.qalbe_notif_pre_prayer;
+            else if ("notif_worship".equals(key)) resId = R.raw.qalbe_notif_worship;
+            MediaPlayer mp = MediaPlayer.create(activity.getApplicationContext(), resId);
+            if (mp == null) return false;
+            try {
+                mp.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build());
+            } catch (Throwable ignored) {}
+            mp.setVolume(0.95f, 0.95f);
+            mp.setOnCompletionListener(player -> {
+                try { player.release(); } catch (Throwable ignored) {}
+                synchronized (QalbeNativeEngine.this) {
+                    if (notifPreviewPlayer == player) notifPreviewPlayer = null;
+                }
+            });
+            mp.setOnErrorListener((player, what, extra) -> {
+                try { player.release(); } catch (Throwable ignored) {}
+                synchronized (QalbeNativeEngine.this) {
+                    if (notifPreviewPlayer == player) notifPreviewPlayer = null;
+                }
+                return true;
+            });
+            notifPreviewPlayer = mp;
+            mp.start();
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     public boolean playSound(String type) {
         final String key = normalizeSoundKey(type == null ? "click" : type);
         final boolean isNotifPreview = key.startsWith("notif_");
+        if (isNotifPreview) {
+            if (playNotificationChimePreview(key)) {
+                return true;
+            }
+        }
         if (!soundEnabled && !isNotifPreview) {
             return false;
         }
@@ -805,11 +854,13 @@ public final class QalbeNativeEngine implements SensorEventListener {
             int resolvedColor = 0xFF059669;
             if (QalbeReminderReceiver.CHANNEL_PRE_PRAYER.equals(channelId)
                     || "qalbe_salim_pre_prayer_v2".equals(channelId)
+                    || "qalbe_salim_pre_prayer_v3".equals(channelId)
                     || "pre_prayer".equals(channelId)) {
                 resolvedCh = QalbeReminderReceiver.CHANNEL_PRE_PRAYER;
                 resolvedColor = 0xFF0891B2;
             } else if (QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP.equals(channelId)
                     || "qalbe_salim_worship_v2".equals(channelId)
+                    || "qalbe_salim_worship_v3".equals(channelId)
                     || "worship".equals(channelId)) {
                 resolvedCh = QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP;
                 resolvedColor = 0xFF7C3AED;

@@ -298,6 +298,20 @@ class QuranAudioService {
     repeatModeNotifier.value = mode;
   }
 
+  static String displaySurahName(int surah) {
+    if (_activeSurahForTitle == surah && _activeSurahTitle != null && _activeSurahTitle!.isNotEmpty) {
+      return _activeSurahTitle!;
+    }
+    if (QalbeLocaleService.isBengali && surah >= 1 && surah <= Quran114Service.kSurahNamesBn.length) {
+      return Quran114Service.kSurahNamesBn[surah - 1];
+    }
+    final cached = Quran114Service.cachedSurahs;
+    if (surah >= 1 && surah <= cached.length) {
+      return cached[surah - 1].nameEn;
+    }
+    return '${QalbeLocaleService.t('surah_label')} ${QalbeLocaleService.formatDigits(surah)}';
+  }
+
   static Future<bool> playAyah({
     required int surah,
     required int ayah,
