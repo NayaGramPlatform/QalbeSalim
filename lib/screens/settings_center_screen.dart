@@ -289,7 +289,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                                   padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
                                   decoration: BoxDecoration(
                                     gradient: !isDark ? QalbePalette.primaryBtnGradient : null,
-                                    color: !isDark ? null : QalbePalette.darkSurface,
+                                    color: !isDark ? null : QalbePalette.darkCard,
                                     borderRadius: BorderRadius.circular(14),
                                     border: Border.all(
                                       color: !isDark
