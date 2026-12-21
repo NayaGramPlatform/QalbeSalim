@@ -1046,7 +1046,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                       borderRadius: BorderRadius.circular(9),
                                     ),
                                     child: Text(
-                                      '${QalbeLocaleService.t('audio_now_reciting')} · ${QalbeLocaleService.t('ayah_label')} ${toBnDigits(ayah.number)}',
+                                      '${QalbeLocaleService.t('audio_now_reciting')} · ${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(ayah.number)}',
                                       style: qalbeBnStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w800,
@@ -1208,7 +1208,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                                           ),
                                         ),
                                         child: Text(
-                                          toBnDigits(aNum),
+                                          QalbeLocaleService.formatDigits(aNum),
                                           style: qalbeBnStyle(
                                             fontSize: 11.8,
                                             fontWeight: FontWeight.w800,

@@ -25,7 +25,7 @@ Future<void> showPrayerCustomizeSheet(BuildContext context, PrayerWaqt waqt) asy
     final h12 = h % 12 == 0 ? 12 : h % 12;
     final mm = m.toString().padLeft(2, '0');
     final suf = h >= 12 ? 'PM' : 'AM';
-    return '${toBnDigits(h12)}:${toBnDigits(mm)} $suf';
+    return '${QalbeLocaleService.formatDigits(h12)}:${QalbeLocaleService.formatDigits(mm)} $suf';
   }
 
   await showModalBottomSheet<void>(
@@ -128,7 +128,7 @@ Future<void> showPrayerCustomizeSheet(BuildContext context, PrayerWaqt waqt) asy
                                 Text(
                                   offset == 0
                                       ? QalbeLocaleService.tr('স্বয়ংক্রিয় জ্যোতির্বিজ্ঞান সময়', 'Automatic astronomical time')
-                                      : '${offset > 0 ? '+' : ''}${toBnDigits(offset)} ${QalbeLocaleService.tr('মিনিট সমন্বয়', 'min adjustment')}',
+                                      : '${offset > 0 ? '+' : ''}${QalbeLocaleService.formatDigits(offset)} ${QalbeLocaleService.tr('মিনিট সমন্বয়', 'min adjustment')}',
                                   style: qalbeBnStyle(fontSize: 11, color: QalbePalette.emerald, fontWeight: FontWeight.w700),
                                 ),
                               ],
@@ -176,7 +176,7 @@ Future<void> showPrayerCustomizeSheet(BuildContext context, PrayerWaqt waqt) asy
                                 label: Text(
                                   delta == 0
                                       ? QalbeLocaleService.tr('রিসেট', 'Reset')
-                                      : '${delta > 0 ? '+' : ''}${toBnDigits(delta)}m',
+                                      : '${delta > 0 ? '+' : ''}${QalbeLocaleService.formatDigits(delta)}m',
                                   style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w800,

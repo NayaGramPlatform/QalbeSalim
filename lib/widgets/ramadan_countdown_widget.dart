@@ -62,7 +62,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
     ];
     final m = isBn ? monBn[dt.month - 1] : monEn[dt.month - 1];
-    return '${toBnDigits(dt.day)} $m ${toBnDigits(dt.year)}';
+    return '${QalbeLocaleService.formatDigits(dt.day)} $m ${QalbeLocaleService.formatDigits(dt.year)}';
   }
 
   @override
@@ -158,7 +158,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                                 Text(
                                   inRamadan
                                       ? QalbeLocaleService.tr(
-                                          'মাহে রমজান চলছে · ${toBnDigits(todayH.day)} রমজান',
+                                          'মাহে রমজান চলছে · ${QalbeLocaleService.formatDigits(todayH.day)} রমজান',
                                           'Ramadan Mubarak · Day ${todayH.day}',
                                         )
                                       : QalbeLocaleService.tr(
@@ -179,7 +179,7 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                                           'Est. Eid (${_formatDateLabel(targetDate, isBn)}) · Subject to moon sighting',
                                         )
                                       : QalbeLocaleService.tr(
-                                          '${GlobalPrayerService.currentCity.displayName}: সম্ভাব্য ${_formatDateLabel(targetDate, isBn)} (১ রমজান ${toBnDigits(targetH.year)})',
+                                          '${GlobalPrayerService.currentCity.displayName}: সম্ভাব্য ${_formatDateLabel(targetDate, isBn)} (১ রমজান ${QalbeLocaleService.formatDigits(targetH.year)})',
                                           '${GlobalPrayerService.currentCity.displayName}: Est. ${_formatDateLabel(targetDate, isBn)} (1 Ramadan ${targetH.year})',
                                         ),
                                   style: qalbeBnStyle(
@@ -240,13 +240,13 @@ class _LiveRamadanCountdownBannerState extends State<LiveRamadanCountdownBanner>
                       const SizedBox(height: 12),
                       Row(
                         children: [
-                          _unitBox(isDark, toBnDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
+                          _unitBox(isDark, QalbeLocaleService.formatDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
                           const SizedBox(width: 7),
-                          _unitBox(isDark, toBnDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hours')),
+                          _unitBox(isDark, QalbeLocaleService.formatDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hours')),
                           const SizedBox(width: 7),
-                          _unitBox(isDark, toBnDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Mins')),
+                          _unitBox(isDark, QalbeLocaleService.formatDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Mins')),
                           const SizedBox(width: 7),
-                          _unitBox(isDark, toBnDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Secs')),
+                          _unitBox(isDark, QalbeLocaleService.formatDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Secs')),
                         ],
                       ),
                     ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
@@ -225,9 +226,9 @@ void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle
               const SizedBox(height: 14),
               Row(
                 children: [
-                  Text('আরবি ফন্ট সাইজ', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  Text(QalbeLocaleService.tr('আরবি ফন্ট সাইজ', 'Arabic Font Size'), style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   const Spacer(),
-                  Text('${toBnDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
+                  Text('${QalbeLocaleService.formatDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
                 ],
               ),
               Slider(
@@ -239,9 +240,9 @@ void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle
               ),
               Row(
                 children: [
-                  Text('বাংলা ও ইংরেজি ফন্ট সাইজ', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  Text(QalbeLocaleService.tr('অনুবাদ ফন্ট সাইজ', 'Translation Font Size'), style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   const Spacer(),
-                  Text('${toBnDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+                  Text('${QalbeLocaleService.formatDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
                 ],
               ),
               Slider(
@@ -253,7 +254,7 @@ void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle
               ),
               Row(
                 children: [
-                  Text('লাইন স্পেসিং (Line Spacing)', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                  Text(QalbeLocaleService.tr('লাইন স্পেসিং', 'Line Spacing'), style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   const Spacer(),
                   Text(QalbeReadingPrefs.lineSpacing.toStringAsFixed(2), style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: QalbePalette.violet)),
                 ],
@@ -269,8 +270,8 @@ void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle
                 SwitchListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  title: Text('তাজবীদ কালার হাইলাইট', style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
-                  subtitle: Text('গুন্নাহ, কলকলাহ ও মাদ্দ রঙিন করে দেখাবে', style: qalbeBnStyle(fontSize: 11.5)),
+                  title: Text(QalbeLocaleService.tr('তাজবীদ কালার হাইলাইট', 'Tajweed Color Highlight'), style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                  subtitle: Text(QalbeLocaleService.tr('গুন্নাহ, কলকলাহ ও মাদ্দ রঙিন করে দেখাবে', 'Highlights Ghunnah, Qalqalah & Madd rules'), style: qalbeBnStyle(fontSize: 11.5)),
                   value: QalbeReadingPrefs.tajweedEnabled,
                   onChanged: (v) {
                     QalbeNativeBridge.playSound('toggle');
@@ -280,8 +281,8 @@ void showQalbeReadingSettingsSheet(BuildContext context, {bool showTajweedToggle
               SwitchListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
-                title: Text('ফোকাসড রিডিং মোড', style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
-                subtitle: Text('অপ্রয়োজনীয় ব্যানার লুকিয়ে নিরিবিলি পড়ার পরিবেশ', style: qalbeBnStyle(fontSize: 11.5)),
+                title: Text(QalbeLocaleService.tr('ফোকাসড রিডিং মোড', 'Focused Reading Mode'), style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w800)),
+                subtitle: Text(QalbeLocaleService.tr('অপ্রয়োজনীয় ব্যানার লুকিয়ে নিরিবিলি পড়ার পরিবেশ', 'Hides extra banners for distraction-free reading'), style: qalbeBnStyle(fontSize: 11.5)),
                 value: QalbeReadingPrefs.readingMode,
                 onChanged: (v) {
                   QalbeNativeBridge.playSound('toggle');

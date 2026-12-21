@@ -628,11 +628,11 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                           ),
                           child: Row(
                             children: [
-                              _statCol(QalbeLocaleService.tr('আজকের মোট', 'Today Total'), '${toBnDigits(_todayGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
+                              _statCol(QalbeLocaleService.tr('আজকের মোট', 'Today Total'), '${QalbeLocaleService.formatDigits(_todayGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
                               _vDivider(),
-                              _statCol(QalbeLocaleService.tr('সর্বমোট জিকির', 'Lifetime Dhikr'), '${toBnDigits(_lifetimeGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
+                              _statCol(QalbeLocaleService.tr('সর্বমোট জিকির', 'Lifetime Dhikr'), '${QalbeLocaleService.formatDigits(_lifetimeGrandTotal)} ${QalbeLocaleService.tr('বার', 'x')}'),
                               _vDivider(),
-                              _statCol(QalbeLocaleService.tr('সম্পন্ন রাউন্ড', 'Rounds Done'), '${toBnDigits(completedRounds)} ${QalbeLocaleService.tr('বার', 'x')}'),
+                              _statCol(QalbeLocaleService.tr('সম্পন্ন রাউন্ড', 'Rounds Done'), '${QalbeLocaleService.formatDigits(completedRounds)} ${QalbeLocaleService.tr('বার', 'x')}'),
                             ],
                           ),
                         ),
@@ -717,7 +717,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  QalbeLocaleService.isBengali ? 'আজ: ${toBnDigits(todayN)} · মোট: ${toBnDigits(lifeN)}' : 'Today: $todayN · Total: $lifeN',
+                                  QalbeLocaleService.isBengali ? 'আজ: ${QalbeLocaleService.formatDigits(todayN)} · মোট: ${QalbeLocaleService.formatDigits(lifeN)}' : 'Today: $todayN · Total: $lifeN',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: qalbeBnStyle(
@@ -778,7 +778,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                               borderRadius: BorderRadius.circular(99),
                             ),
                             child: Text(
-                              QalbeLocaleService.isBengali ? 'লক্ষ্য: ${toBnDigits(cyclePos)} / ${toBnDigits(preset.target)} বার · এই জিকির আজ: ${toBnDigits(_todayTotals[preset.id] ?? 0)} বার' : 'Target: $cyclePos / ${preset.target} · Today: ${_todayTotals[preset.id] ?? 0}',
+                              QalbeLocaleService.isBengali ? 'লক্ষ্য: ${QalbeLocaleService.formatDigits(cyclePos)} / ${QalbeLocaleService.formatDigits(preset.target)} বার · এই জিকির আজ: ${QalbeLocaleService.formatDigits(_todayTotals[preset.id] ?? 0)} বার' : 'Target: $cyclePos / ${preset.target} · Today: ${_todayTotals[preset.id] ?? 0}',
                               style: qalbeBnStyle(
                                 fontSize: 11.2,
                                 fontWeight: FontWeight.w800,
@@ -857,7 +857,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      toBnDigits(roundVal),
+                                      QalbeLocaleService.formatDigits(roundVal),
                                       style: qalbeBnStyle(
                                         color: Colors.white,
                                         fontSize: 44,
@@ -962,7 +962,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
           children: [
             Expanded(
               child: Text(
-                '${QalbeLocaleService.t('fajr_maghrib_title')} (${toBnDigits(visibleZikrs.length)})',
+                '${QalbeLocaleService.t('fajr_maghrib_title')} (${QalbeLocaleService.formatDigits(visibleZikrs.length)})',
                 style: qalbeBnStyle(fontSize: 15.5, fontWeight: FontWeight.w900),
               ),
             ),
@@ -1004,7 +1004,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                         borderRadius: BorderRadius.circular(99),
                       ),
                       child: Text(
-                        '${toBnDigits(_zikrCounts[z.id] ?? 0)} / ${toBnDigits(z.targetCount)}',
+                        '${QalbeLocaleService.formatDigits(_zikrCounts[z.id] ?? 0)} / ${QalbeLocaleService.formatDigits(z.targetCount)}',
                         style: qalbeBnStyle(
                           color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
                           fontWeight: FontWeight.w900,
@@ -1040,7 +1040,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   label: (_zikrCounts[z.id] ?? 0) >= z.targetCount
                       ? QalbeLocaleService.tr('সম্পন্ন হয়েছে — আলহামদুলিল্লাহ', 'Completed — Alhamdulillah')
                       : QalbeLocaleService.isBengali
-                          ? 'পড়েছি (+১) · বাকি ${toBnDigits(z.targetCount - (_zikrCounts[z.id] ?? 0))}'
+                          ? 'পড়েছি (+১) · বাকি ${QalbeLocaleService.formatDigits(z.targetCount - (_zikrCounts[z.id] ?? 0))}'
                           : 'Recited (+1) · Left ${z.targetCount - (_zikrCounts[z.id] ?? 0)}',
                   icon: (_zikrCounts[z.id] ?? 0) >= z.targetCount
                       ? Icons.check_circle_rounded

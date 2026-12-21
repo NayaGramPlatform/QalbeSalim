@@ -6,6 +6,7 @@ import '../services/baby_names_loader.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'ramadan_calendar_screen.dart';
@@ -423,8 +424,9 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             ],
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(18),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Container(
           decoration: BoxDecoration(
             gradient: QalbePalette.heroGradient,
             borderRadius: BorderRadius.circular(24),
@@ -436,7 +438,16 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
               ),
             ],
           ),
-          child: Row(
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: CustomPaint(
+                  painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(18),
+                child: Row(
             children: [
               Container(
                 padding: const EdgeInsets.all(9),
@@ -472,6 +483,10 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
               ),
             ],
           ),
+                ),
+              ],
+            ),
+          ),
         ),
         const SizedBox(height: 14),
         Row(
@@ -493,9 +508,13 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
             decoration: BoxDecoration(
-              color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.08),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.3)),
+              gradient: LinearGradient(
+                colors: isDark
+                    ? [const Color(0xFF064E3B).withValues(alpha: 0.55), const Color(0xFF0C4A6E).withValues(alpha: 0.45)]
+                    : [const Color(0xFFECFDF5), const Color(0xFFF0F9FF)],
+              ),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.38)),
             ),
             child: Row(
               children: [
@@ -522,7 +541,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             style: qalbeBnStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white : QalbePalette.deepSapphire,
+              color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
             ),
           ),
           const SizedBox(height: 10),
@@ -571,7 +590,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '${QalbeLocaleService.t('baby_names_valid_tab')} (${toBnDigits(allNames.length)})',
+                          '${QalbeLocaleService.t('baby_names_valid_tab')} (${QalbeLocaleService.formatDigits(allNames.length)})',
                           maxLines: 1,
                           style: qalbeBnStyle(
                             fontSize: 12,
@@ -608,7 +627,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '♥ ${QalbeLocaleService.t('baby_fav_tab')} (${toBnDigits(favSet.length)})',
+                          '♥ ${QalbeLocaleService.t('baby_fav_tab')} (${QalbeLocaleService.formatDigits(favSet.length)})',
                           maxLines: 1,
                           style: qalbeBnStyle(
                             fontSize: 12,
@@ -642,7 +661,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          '${QalbeLocaleService.t('baby_names_forbidden_tab')} (${toBnDigits(kForbiddenNamingRules.length)})',
+                          '${QalbeLocaleService.t('baby_names_forbidden_tab')} (${QalbeLocaleService.formatDigits(kForbiddenNamingRules.length)})',
                           maxLines: 1,
                           style: qalbeBnStyle(
                             fontSize: 12,
@@ -729,11 +748,11 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
             const SizedBox(height: 10),
             Row(
               children: [
-                _genderChip('all', '${QalbeLocaleService.tr('সব', 'All')} (${toBnDigits(basePool.length)})', isDark),
+                _genderChip('all', '${QalbeLocaleService.tr('সব', 'All')} (${QalbeLocaleService.formatDigits(basePool.length)})', isDark),
                 const SizedBox(width: 8),
-                _genderChip('boy', '${QalbeLocaleService.tr('ছেলে', 'Boys')} (${toBnDigits(totalBoyCount)})', isDark),
+                _genderChip('boy', '${QalbeLocaleService.tr('ছেলে', 'Boys')} (${QalbeLocaleService.formatDigits(totalBoyCount)})', isDark),
                 const SizedBox(width: 8),
-                _genderChip('girl', '${QalbeLocaleService.tr('মেয়ে', 'Girls')} (${toBnDigits(totalGirlCount)})', isDark),
+                _genderChip('girl', '${QalbeLocaleService.tr('মেয়ে', 'Girls')} (${QalbeLocaleService.formatDigits(totalGirlCount)})', isDark),
               ],
             ),
             const SizedBox(height: 10),
@@ -807,7 +826,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
                     ),
                     icon: const Icon(Icons.expand_more_rounded, color: QalbePalette.royalBlue),
                     label: Text(
-                      '${QalbeLocaleService.t('baby_show_more')} (${toBnDigits(filteredNames.length - visibleNames.length)})',
+                      '${QalbeLocaleService.t('baby_show_more')} (${QalbeLocaleService.formatDigits(filteredNames.length - visibleNames.length)})',
                       style: qalbeBnStyle(fontWeight: FontWeight.w800, color: QalbePalette.royalBlue),
                     ),
                   ),
@@ -1073,27 +1092,37 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
 
   Widget _buildFeaturedNameCard(IslamicBabyName n, bool isFav, bool isDark) {
     final isBoy = n.gender == 'boy';
-    return Container(
-      padding: const EdgeInsets.all(16),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: isBoy
-              ? const [Color(0xFF0F3D8C), Color(0xFF0284C7), Color(0xFF0EA5E9)]
+              ? const [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)]
               : const [Color(0xFF065F46), Color(0xFF059669), Color(0xFF0D9488)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
         boxShadow: [
           BoxShadow(
-            color: (isBoy ? QalbePalette.royalBlue : QalbePalette.emerald).withValues(alpha: 0.28),
+            color: (isBoy ? QalbePalette.royalBlue : QalbePalette.emerald).withValues(alpha: 0.30),
             blurRadius: 16,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      child: Column(
+      child: Stack(
+        children: [
+          const Positioned.fill(
+            child: CustomPaint(
+              painter: IslamicGeometricPainter(color: Color(0x32FFFFFF)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -1254,7 +1283,11 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
               ),
             ],
           ),
+              ],
+            ),
+          ),
         ],
+      ),
       ),
     );
   }

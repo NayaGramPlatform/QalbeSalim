@@ -209,7 +209,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   builder: (_, hadiths, __) => _tabBtn(
                     isDark,
                     2,
-                    '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${toBnDigits(hadiths.length)})',
+                    '${QalbeLocaleService.tr('সহীহ হাদিস', 'Sahih Hadith')} (${QalbeLocaleService.formatDigits(hadiths.length)})',
                     Icons.auto_stories_rounded,
                   ),
                 ),
@@ -398,7 +398,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                       borderRadius: BorderRadius.circular(13),
                                     ),
                                     child: Text(
-                                      toBnDigits(s.number),
+                                      QalbeLocaleService.formatDigits(s.number),
                                       style: qalbeBnStyle(
                                         color: Colors.white,
                                         fontSize: 13,
@@ -422,7 +422,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                         ),
                                         const SizedBox(height: 3),
                                         Text(
-                                          '${s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani')} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
+                                          '${s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani')} · ${QalbeLocaleService.formatDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
                                           style: qalbeBnStyle(
                                             fontSize: 11.2,
                                             color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -507,7 +507,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                   borderRadius: BorderRadius.circular(13),
                                 ),
                                 child: Text(
-                                  toBnDigits(s.number),
+                                  QalbeLocaleService.formatDigits(s.number),
                                   style: qalbeBnStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
                                 ),
                               ),
@@ -527,7 +527,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                     ),
                                     const SizedBox(height: 3),
                                     Text(
-                                      '${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${isBn ? s.fazilatBn : s.nameEn}',
+                                      '${QalbeLocaleService.formatDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${isBn ? s.fazilatBn : s.nameEn}',
                                       maxLines: 2,
                                       style: qalbeBnStyle(
                                         fontSize: 11.2,
@@ -626,7 +626,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 child: _subModePill(
                   isDark: isDark,
                   active: _articleSubMode == 0,
-                  label: '${QalbeLocaleService.tr('বিজ্ঞান ও যুক্তি', 'Science & Logic')} (${toBnDigits(kQuranMiracles.length)})',
+                  label: '${QalbeLocaleService.tr('বিজ্ঞান ও যুক্তি', 'Science & Logic')} (${QalbeLocaleService.formatDigits(kQuranMiracles.length)})',
                   icon: Icons.science_rounded,
                   onTap: () => setState(() => _articleSubMode = 0),
                 ),
@@ -636,7 +636,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 child: _subModePill(
                   isDark: isDark,
                   active: _articleSubMode == 1,
-                  label: '${QalbeLocaleService.tr('আয়াত ও তাফসির', 'Tafsir Articles')} (${toBnDigits(kQuranAyats.length)})',
+                  label: '${QalbeLocaleService.tr('আয়াত ও তাফসির', 'Tafsir Articles')} (${QalbeLocaleService.formatDigits(kQuranAyats.length)})',
                   icon: Icons.auto_awesome_rounded,
                   onTap: () => setState(() => _articleSubMode = 1),
                 ),
@@ -854,7 +854,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           ),
                         ),
                         child: Text(
-                          '${entry.value} (${toBnDigits(count)})',
+                          '${entry.value} (${QalbeLocaleService.formatDigits(count)})',
                           style: qalbeBnStyle(
                             fontSize: 11.8,
                             fontWeight: FontWeight.w800,
@@ -886,7 +886,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           isDark: isDark,
                           bookmarkId: 'hadith_${h.id}',
                           bookmarkType: 'hadith',
-                          header: '#${toBnDigits(i + 1)} · ${QalbeLocaleService.tr('সূত্র', 'Source')}: ${h.source}',
+                          header: '#${QalbeLocaleService.formatDigits(i + 1)} · ${QalbeLocaleService.tr('সূত্র', 'Source')}: ${h.source}',
                           badgeColor: QalbePalette.emerald,
                           title: h.displayTitle,
                           arabic: h.arabic,
@@ -944,7 +944,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   borderRadius: BorderRadius.circular(99),
                 ),
                 child: Text(
-                  toBnDigits(n.number),
+                  QalbeLocaleService.formatDigits(n.number),
                   style: qalbeBnStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1403,7 +1403,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             borderRadius: BorderRadius.circular(11),
                           ),
                           child: Text(
-                            toBnDigits('${i}'),
+                            QalbeLocaleService.formatDigits('${i}'),
                             style: qalbeBnStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w900),
                           ),
                         ),
@@ -1563,12 +1563,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 ScaffoldMessenger.of(ctx).showSnackBar(
                                   SnackBar(
                                     duration: const Duration(seconds: 2),
-                                    content: Text('আখিরাতের খুতবা কপি হয়েছে', style: qalbeBnStyle(color: Colors.white)),
+                                    content: Text(QalbeLocaleService.tr('আখিরাতের খুতবা কপি হয়েছে', 'Khutbah copied'), style: qalbeBnStyle(color: Colors.white)),
                                   ),
                                 );
                               },
                               icon: const Icon(Icons.copy_rounded, size: 16),
-                              label: Text('কপি', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                              label: Text(QalbeLocaleService.tr('কপি', 'Copy'), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800)),
                             ),
                           ],
                         ),

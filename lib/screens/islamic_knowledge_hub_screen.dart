@@ -199,7 +199,7 @@ class _IslamicKnowledgeHubScreenState extends State<IslamicKnowledgeHubScreen> {
                           ),
                           child: Text(
                             QalbeLocaleService.tr(
-                              'সোর্স রেজিস্ট্রি ও বই-পাঠ মোডসহ · ${toBnDigits(kQalbeSourceRegistry.length)}টি ধ্রুপদী উৎস',
+                              'সোর্স রেজিস্ট্রি ও বই-পাঠ মোডসহ · ${QalbeLocaleService.formatDigits(kQalbeSourceRegistry.length)}টি ধ্রুপদী উৎস',
                               'Book Reader & ${kQalbeSourceRegistry.length} Verified Classical Sources',
                             ),
                             style: qalbeBnStyle(
@@ -240,7 +240,7 @@ class _IslamicKnowledgeHubScreenState extends State<IslamicKnowledgeHubScreen> {
                               style: qalbeBnStyle(fontSize: 11.4, fontWeight: FontWeight.w800, color: Colors.white),
                             ),
                             Text(
-                              '${toBnDigits(done)}/${toBnDigits(total)}',
+                              '${QalbeLocaleService.formatDigits(done)}/${QalbeLocaleService.formatDigits(total)}',
                               style: qalbeBnStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w900,
@@ -522,7 +522,7 @@ class _IslamicKnowledgeHubScreenState extends State<IslamicKnowledgeHubScreen> {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                '${toBnDigits(art.readMinutes)} ${QalbeLocaleService.tr('মিনিট পাঠ', 'min read')}',
+                                '${QalbeLocaleService.formatDigits(art.readMinutes)} ${QalbeLocaleService.tr('মিনিট পাঠ', 'min read')}',
                                 style: qalbeBnStyle(
                                   fontSize: 10.8,
                                   fontWeight: FontWeight.w700,
@@ -630,7 +630,7 @@ void _showSourceRegistrySheet(BuildContext context, bool isDark) {
             ),
             const SizedBox(height: 12),
             Text(
-              'স্বীকৃত সোর্স রেজিস্ট্রি (${toBnDigits(kQalbeSourceRegistry.length)}টি গ্রন্থ)',
+              'স্বীকৃত সোর্স রেজিস্ট্রি (${QalbeLocaleService.formatDigits(kQalbeSourceRegistry.length)}টি গ্রন্থ)',
               style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 4),
@@ -1045,7 +1045,7 @@ class _KnowledgeArticleReaderScreenState extends State<_KnowledgeArticleReaderSc
                       ),
                     const Spacer(),
                     Text(
-                      '${toBnDigits((_progress * 100).round())}%',
+                      '${QalbeLocaleService.formatDigits((_progress * 100).round())}%',
                       style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: mutedInk),
                     ),
                   ],

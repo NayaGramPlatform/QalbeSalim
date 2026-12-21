@@ -156,7 +156,7 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                               style: qalbeBnStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
                             ),
                             Text(
-                              '${toBnDigits(done)}/${toBnDigits(total)} ${QalbeLocaleService.tr('সম্পন্ন', 'Completed')}',
+                              '${QalbeLocaleService.formatDigits(done)}/${QalbeLocaleService.formatDigits(total)} ${QalbeLocaleService.tr('সম্পন্ন', 'Completed')}',
                               style: qalbeBnStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w900,
@@ -319,7 +319,7 @@ class _AkhirahJourneyScreenState extends State<AkhirahJourneyScreen> {
                               child: isDone
                                   ? const Icon(Icons.check_rounded, color: Colors.white, size: 22)
                                   : Text(
-                                      toBnDigits(idx + 1),
+                                      QalbeLocaleService.formatDigits(idx + 1),
                                       style: qalbeBnStyle(
                                         color: Colors.white,
                                         fontSize: 15,

@@ -292,7 +292,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                                   child: _buildKeyButton(
                                     onTap: () => _onDigit(row[c]),
                                     child: Text(
-                                      toBnDigits(row[c]),
+                                      QalbeLocaleService.formatDigits(row[c]),
                                       style: qalbeBnStyle(
                                         color: Colors.white,
                                         fontSize: 23,
@@ -324,7 +324,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
                               child: _buildKeyButton(
                                 onTap: () => _onDigit('0'),
                                 child: Text(
-                                  toBnDigits('0'),
+                                  QalbeLocaleService.formatDigits('0'),
                                   style: qalbeBnStyle(
                                     color: Colors.white,
                                     fontSize: 23,

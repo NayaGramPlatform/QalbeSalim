@@ -250,21 +250,21 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
             Row(
               children: [
                 Expanded(
-                  child: _certStat(isDark, 'মোট পয়েন্ট', '${toBnDigits(_totalXp)} XP', QalbePalette.emerald),
+                  child: _certStat(isDark, 'মোট পয়েন্ট', '${QalbeLocaleService.formatDigits(_totalXp)} XP', QalbePalette.emerald),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _certStat(isDark, 'অর্জিত তারকা', '${toBnDigits(_totalEarnedStars)} / ১৫', QalbePalette.softGold),
+                  child: _certStat(isDark, 'অর্জিত তারকা', '${QalbeLocaleService.formatDigits(_totalEarnedStars)} / ১৫', QalbePalette.softGold),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _certStat(isDark, 'সর্বোচ্চ স্ট্রিক', '${toBnDigits(_bestStreak)}টি', QalbePalette.cyan),
+                  child: _certStat(isDark, 'সর্বোচ্চ স্ট্রিক', '${QalbeLocaleService.formatDigits(_bestStreak)}টি', QalbePalette.cyan),
                 ),
               ],
             ),
             const SizedBox(height: 16),
             QalbePrimaryButton(
-              label: 'মাশাআল্লাহ · বন্ধ করুন',
+              label: QalbeLocaleService.tr('মাশাআল্লাহ · বন্ধ করুন', 'MashaAllah · Close'),
               icon: Icons.check_circle_rounded,
               onTap: () => Navigator.pop(ctx),
             ),
@@ -328,13 +328,13 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
           actions: [
             if (!inQuiz)
               IconButton(
-                tooltip: 'ডিজিটাল সম্মাননা সনদ',
+                tooltip: QalbeLocaleService.tr('ডিজিটাল সম্মাননা সনদ', 'Digital Certificate'),
                 icon: const Icon(Icons.workspace_premium_rounded, color: QalbePalette.softGold),
                 onPressed: () => _showCertificateSheet(isDark),
               )
             else
               IconButton(
-                tooltip: 'পুনরায় শুরু',
+                tooltip: QalbeLocaleService.tr('পুনরায় শুরু', 'Restart'),
                 icon: const Icon(Icons.replay_rounded),
                 onPressed: () => _startCategory(_activeCategory!),
               ),
@@ -444,19 +444,19 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: _heroMetric('মোট XP', toBnDigits(_totalXp), Icons.bolt_rounded),
+                    child: _heroMetric('মোট XP', QalbeLocaleService.formatDigits(_totalXp), Icons.bolt_rounded),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _heroMetric('তারকা', '${toBnDigits(_totalEarnedStars)}/১৫', Icons.star_rounded),
+                    child: _heroMetric('তারকা', '${QalbeLocaleService.formatDigits(_totalEarnedStars)}/১৫', Icons.star_rounded),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _heroMetric('ব্যাজ', '${toBnDigits(_unlockedBadgesCount)}/৫', Icons.military_tech_rounded),
+                    child: _heroMetric('ব্যাজ', '${QalbeLocaleService.formatDigits(_unlockedBadgesCount)}/৫', Icons.military_tech_rounded),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _heroMetric('প্রশ্নভাণ্ডার', '${toBnDigits(totalQuestions)}+', Icons.quiz_rounded),
+                    child: _heroMetric('প্রশ্নভাণ্ডার', '${QalbeLocaleService.formatDigits(totalQuestions)}+', Icons.quiz_rounded),
                   ),
                 ],
               ),
@@ -660,7 +660,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                   ),
                 const SizedBox(width: 8),
                 Text(
-                  'সর্বোচ্চ স্কোর: ${toBnDigits(best)} / ${toBnDigits(total)}',
+                  'সর্বোচ্চ স্কোর: ${QalbeLocaleService.formatDigits(best)} / ${QalbeLocaleService.formatDigits(total)}',
                   style: qalbeBnStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -669,7 +669,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                 ),
                 const Spacer(),
                 Text(
-                  '${toBnDigits((progress * 100).round())}%',
+                  '${QalbeLocaleService.formatDigits((progress * 100).round())}%',
                   style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w900, color: accent),
                 ),
               ],
@@ -705,7 +705,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
         Row(
           children: [
             Text(
-              'প্রশ্ন ${toBnDigits(_idx + 1)} / ${toBnDigits(total)}',
+              'প্রশ্ন ${QalbeLocaleService.formatDigits(_idx + 1)} / ${QalbeLocaleService.formatDigits(total)}',
               style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900),
             ),
             const Spacer(),
@@ -717,7 +717,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  'স্ট্রিক ${toBnDigits(_currentStreak)}x',
+                  'স্ট্রিক ${QalbeLocaleService.formatDigits(_currentStreak)}x',
                   style: qalbeBnStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w900,
@@ -734,7 +734,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                '+${toBnDigits(_sessionXp)} XP',
+                '+${QalbeLocaleService.formatDigits(_sessionXp)} XP',
                 style: qalbeBnStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,
@@ -782,7 +782,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                   ),
                   const Spacer(),
                   Text(
-                    'সঠিক: ${toBnDigits(_score)}',
+                    'সঠিক: ${QalbeLocaleService.formatDigits(_score)}',
                     style: qalbeBnStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
@@ -860,7 +860,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
           ),
           const SizedBox(height: 16),
           QalbePrimaryButton(
-            label: _idx + 1 >= total ? 'ফলাফল ও পুরস্কার দেখুন' : QalbeLocaleService.t('quiz_next_q'),
+            label: _idx + 1 >= total ? QalbeLocaleService.tr('ফলাফল ও পুরস্কার দেখুন', 'View Results & Award') : QalbeLocaleService.t('quiz_next_q'),
             icon: Icons.arrow_forward_rounded,
             onTap: _next,
           ),
@@ -1002,22 +1002,22 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                '${cat.titleBn} · স্কোর: ${toBnDigits(_score)} / ${toBnDigits(total)}',
+                '${cat.titleBn} · স্কোর: ${QalbeLocaleService.formatDigits(_score)} / ${QalbeLocaleService.formatDigits(total)}',
                 style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w800, color: accent),
               ),
               const SizedBox(height: 14),
               Row(
                 children: [
                   Expanded(
-                    child: _certStat(isDark, 'অর্জিত XP', '+${toBnDigits(_sessionXp)}', QalbePalette.emerald),
+                    child: _certStat(isDark, 'অর্জিত XP', '+${QalbeLocaleService.formatDigits(_sessionXp)}', QalbePalette.emerald),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _certStat(isDark, 'সর্বোচ্চ স্ট্রিক', '${toBnDigits(_sessionMaxStreak)}x', const Color(0xFFD97706)),
+                    child: _certStat(isDark, 'সর্বোচ্চ স্ট্রিক', '${QalbeLocaleService.formatDigits(_sessionMaxStreak)}x', const Color(0xFFD97706)),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _certStat(isDark, 'সঠিকতার হার', '${toBnDigits(((_score / total) * 100).round())}%', QalbePalette.cyan),
+                    child: _certStat(isDark, 'সঠিকতার হার', '${QalbeLocaleService.formatDigits(((_score / total) * 100).round())}%', QalbePalette.cyan),
                   ),
                 ],
               ),
@@ -1056,7 +1056,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
               ],
               const SizedBox(height: 18),
               QalbePrimaryButton(
-                label: 'ডিজিটাল সম্মাননা সনদ দেখুন',
+                label: QalbeLocaleService.tr('ডিজিটাল সম্মাননা সনদ দেখুন', 'View Digital Certificate'),
                 icon: Icons.workspace_premium_rounded,
                 onTap: () => _showCertificateSheet(isDark),
               ),
@@ -1075,7 +1075,7 @@ class _IslamicQuizScreenState extends State<IslamicQuizScreen> {
                     child: OutlinedButton.icon(
                       onPressed: _exitToHub,
                       icon: const Icon(Icons.grid_view_rounded, size: 18),
-                      label: Text('সব ক্যাটাগরি', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+                      label: Text(QalbeLocaleService.tr('সব ক্যাটাগরি', 'All Categories'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
                     ),
                   ),
                 ],

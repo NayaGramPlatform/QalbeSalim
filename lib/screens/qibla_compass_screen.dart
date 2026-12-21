@@ -224,9 +224,9 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
     if (isAligned) {
       guidanceBn = 'মাশাআল্লাহ! সঠিক ক্বিবলামুখী হয়েছেন';
     } else if (signedDelta > 0) {
-      guidanceBn = 'ডানে ঘুরুন ${toBnDigits(absDelta.round())}°';
+      guidanceBn = 'ডানে ঘুরুন ${QalbeLocaleService.formatDigits(absDelta.round())}°';
     } else {
-      guidanceBn = 'বামে ঘুরুন ${toBnDigits(absDelta.round())}°';
+      guidanceBn = 'বামে ঘুরুন ${QalbeLocaleService.formatDigits(absDelta.round())}°';
     }
 
     return Scaffold(
@@ -237,7 +237,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
         ),
         actions: [
           IconButton(
-            tooltip: 'ক্যালিব্রেশন গাইড',
+            tooltip: QalbeLocaleService.tr('ক্যালিব্রেশন গাইড', 'Calibration Guide'),
             onPressed: () {
               QalbeNativeBridge.playSound('click');
               _showCalibrationDialog(context);
@@ -333,7 +333,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'ক্বিবলার কোণ: ${toBnDigits(_qiblaBearing.toStringAsFixed(1))}° · আপনার দিক: ${toBnDigits(_heading.round())}°',
+                            'ক্বিবলার কোণ: ${QalbeLocaleService.formatDigits(_qiblaBearing.toStringAsFixed(1))}° · আপনার দিক: ${QalbeLocaleService.formatDigits(_heading.round())}°',
                             style: qalbeBnStyle(
                               color: const Color(0xFFCCFBF1),
                               fontSize: 12.5,
@@ -493,7 +493,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                           const Icon(Icons.mosque_rounded, color: Colors.white, size: 22),
                           const SizedBox(height: 1),
                           Text(
-                            '${toBnDigits(_heading.round())}°',
+                            '${QalbeLocaleService.formatDigits(_heading.round())}°',
                             style: qalbeBnStyle(
                               color: Colors.white,
                               fontSize: 12.5,
@@ -533,7 +533,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                         child: Text(
                           !_hasLiveSensor
                               ? 'ফোনে ম্যাগনেটিক সেন্সর সাড়া দিচ্ছে না — ডায়াল ঘুরিয়ে বা সূর্য গাইড দিয়ে দিক ঠিক করুন'
-                              : 'ম্যানুয়াল কম্পাস অ্যাডজাস্টমেন্ট (${toBnDigits(_heading.round())}°)',
+                              : 'ম্যানুয়াল কম্পাস অ্যাডজাস্টমেন্ট (${QalbeLocaleService.formatDigits(_heading.round())}°)',
                           style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -587,7 +587,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                           ),
                           Text(
                             sunAz != null
-                                ? 'এখন সূর্যের দিক: ${toBnDigits(sunAz.round())}° · সূর্যের চিহ্নটি সূর্যের দিকে ধরুন'
+                                ? 'এখন সূর্যের দিক: ${QalbeLocaleService.formatDigits(sunAz.round())}° · সূর্যের চিহ্নটি সূর্যের দিকে ধরুন'
                                 : 'এখন সূর্য অস্ত গেছে — দিনের বেলায় সূর্য চিহ্ন সক্রিয় থাকবে',
                             style: qalbeBnStyle(
                               fontSize: 12,
@@ -616,7 +616,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
                       child: Text(
                         'সঠিক দিক পেতে ফোনটি বাতাসে ৮ (∞) আকৃতিতে ৩ বার ঘোরান এবং চুম্বক বা ধাতব কভার থেকে দূরে রাখুন। '
                         '${_declinationDeg != 0 ? '(True-North সংশোধন: ${_declinationDeg.toStringAsFixed(1)}°)' : ''}'
-                        '${_accuracy > 0 ? ' · সেন্সর মান: ${toBnDigits(_accuracy)}/৩' : ''}',
+                        '${_accuracy > 0 ? ' · সেন্সর মান: ${QalbeLocaleService.formatDigits(_accuracy)}/৩' : ''}',
                         style: qalbeBnStyle(
                           fontSize: 12,
                           height: 1.45,
@@ -678,7 +678,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('কম্পাস ক্যালিব্রেশন গাইড', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+        title: Text(QalbeLocaleService.tr('কম্পাস ক্যালিব্রেশন গাইড', 'Compass Calibration Guide'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
         content: Text(
           '১. ফোনটি হাতের তালুতে সমতলভাবে ধরুন।\n'
           '২. বাতাসে ইংরেজি 8 (∞) আকৃতিতে ৩-৪ বার ঘোরান।\n'
@@ -689,7 +689,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('বুঝেছি', style: qalbeBnStyle(fontWeight: FontWeight.w700)),
+            child: Text(QalbeLocaleService.tr('বুঝেছি', 'Got it'), style: qalbeBnStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),

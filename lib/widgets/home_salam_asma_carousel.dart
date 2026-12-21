@@ -111,16 +111,16 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
     ];
     final wd = isBn ? wdBn[(dt.weekday - 1) % 7] : wdEn[(dt.weekday - 1) % 7];
     final mon = isBn ? monBn[(dt.month - 1) % 12] : monEn[(dt.month - 1) % 12];
-    final d = toBnDigits(dt.day);
-    final y = toBnDigits(dt.year);
+    final d = QalbeLocaleService.formatDigits(dt.day);
+    final y = QalbeLocaleService.formatDigits(dt.year);
     return '$wd, $d $mon $y';
   }
 
   String _formatLiveTime(DateTime dt) {
     final h12 = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
-    final hh = toBnDigits(h12.toString().padLeft(2, '0'));
-    final mm = toBnDigits(dt.minute.toString().padLeft(2, '0'));
-    final ss = toBnDigits(dt.second.toString().padLeft(2, '0'));
+    final hh = QalbeLocaleService.formatDigits(h12.toString().padLeft(2, '0'));
+    final mm = QalbeLocaleService.formatDigits(dt.minute.toString().padLeft(2, '0'));
+    final ss = QalbeLocaleService.formatDigits(dt.second.toString().padLeft(2, '0'));
     final amPm = dt.hour >= 12 ? 'PM' : 'AM';
     final period = qalbeTimePeriodLocalized(dt.hour, dt.minute);
     return '$period · $hh:$mm:$ss $amPm';
@@ -573,7 +573,7 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 border: Border.all(color: badgeBorder),
               ),
               child: Text(
-                '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${toBnDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${toBnDigits(15)})',
+                '✦ ${QalbeLocaleService.t('asmaul_carousel_15_label')} (${QalbeLocaleService.formatDigits((_asmaBatchIndex * 3) + _asmaStepInBatch + 1)}/${QalbeLocaleService.formatDigits(15)})',
                 style: qalbeBnStyle(
                   color: Colors.white,
                   fontSize: 10.6,

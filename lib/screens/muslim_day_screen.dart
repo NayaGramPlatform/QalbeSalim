@@ -159,14 +159,14 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
       'নভেম্বর',
       'ডিসেম্বর',
     ];
-    return '${toBnDigits(dt.day)} ${months[dt.month - 1]} ${toBnDigits(dt.year)}';
+    return '${QalbeLocaleService.formatDigits(dt.day)} ${months[dt.month - 1]} ${QalbeLocaleService.formatDigits(dt.year)}';
   }
 
   String _formatCountdown(Duration d) {
     final h = d.inHours;
     final m = d.inMinutes.remainder(60);
     final s = d.inSeconds.remainder(60);
-    return '${toBnDigits(h.toString().padLeft(2, '0'))}:${toBnDigits(m.toString().padLeft(2, '0'))}:${toBnDigits(s.toString().padLeft(2, '0'))}';
+    return '${QalbeLocaleService.formatDigits(h.toString().padLeft(2, '0'))}:${QalbeLocaleService.formatDigits(m.toString().padLeft(2, '0'))}:${QalbeLocaleService.formatDigits(s.toString().padLeft(2, '0'))}';
   }
 
   @override
@@ -196,7 +196,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
             ),
             actions: [
               IconButton(
-                tooltip: 'শহর ও হিজরি সেটিংস',
+                tooltip: QalbeLocaleService.tr('শহর ও হিজরি সেটিংস', 'City & Hijri Settings'),
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const WorldPrayerSettingsScreen()),
@@ -204,7 +204,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                 icon: const Icon(Icons.public_rounded, color: QalbePalette.cyan),
               ),
               IconButton(
-                tooltip: 'স্মার্ট নোটিফিকেশন',
+                tooltip: QalbeLocaleService.tr('স্মার্ট নোটিফিকেশন', 'Smart Notifications'),
                 onPressed: () => showNotificationCenterSheet(context),
                 icon: const Icon(Icons.notifications_active_outlined, color: QalbePalette.gold),
               ),
@@ -255,7 +255,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
-                                  '${toBnDigits((pct * 100).round())}%',
+                                  '${QalbeLocaleService.formatDigits((pct * 100).round())}%',
                                   style: qalbeBnStyle(
                                     color: Colors.white,
                                     fontSize: 15,
@@ -279,12 +279,12 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                           Row(
                             children: [
                               Text(
-                                'আজকের আমল: ${toBnDigits(doneCount)}/${toBnDigits(totalAmal)}',
+                                'আজকের আমল: ${QalbeLocaleService.formatDigits(doneCount)}/${QalbeLocaleService.formatDigits(totalAmal)}',
                                 style: qalbeBnStyle(color: Colors.white, fontSize: 11.8, fontWeight: FontWeight.w700),
                               ),
                               const Spacer(),
                               Text(
-                                'আজকের তাসবিহ: ${toBnDigits(_todayTasbihTotal)} বার',
+                                'আজকের তাসবিহ: ${QalbeLocaleService.formatDigits(_todayTasbihTotal)} বার',
                                 style: qalbeBnStyle(
                                   color: const Color(0xFFCCFBF1),
                                   fontSize: 11.8,
@@ -338,7 +338,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
               // 2. Daily Amal Tracker
               _cardWrapper(
                 isDark: isDark,
-                title: 'দৈনিক আমল ট্র্যাকার (Daily Amal)',
+                title: QalbeLocaleService.tr('দৈনিক আমল ট্র্যাকার', 'Daily Amal Tracker'),
                 icon: Icons.task_alt_rounded,
                 accent: QalbePalette.emerald,
                 child: Column(
@@ -367,7 +367,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
               // 3. Daily Quran Ayah
               _cardWrapper(
                 isDark: isDark,
-                title: 'আজকের কুরআন আয়াত',
+                title: QalbeLocaleService.t('ayah_of_day'),
                 icon: Icons.menu_book_rounded,
                 accent: QalbePalette.royalBlue,
                 trailing: TextButton(
@@ -375,7 +375,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                     context,
                     MaterialPageRoute(builder: (_) => const SurahReaderScreen(startInAll114: true)),
                   ),
-                  child: Text('১১৪ সূরা', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+                  child: Text(QalbeLocaleService.tr('১১৪ সূরা', '114 Surahs'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -401,7 +401,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
               // 4. Daily Sahih Hadith
               _cardWrapper(
                 isDark: isDark,
-                title: 'আজকের সহীহ হাদীস',
+                title: QalbeLocaleService.t('hadith_of_day'),
                 icon: Icons.auto_stories_rounded,
                 accent: QalbePalette.cyan,
                 child: Column(
@@ -428,7 +428,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
               // 5. Daily Dua & Daily Dhikr Quick Cards
               _cardWrapper(
                 isDark: isDark,
-                title: 'আজকের মাসনূন দোয়া',
+                title: QalbeLocaleService.t('dua_of_day'),
                 icon: Icons.volunteer_activism_rounded,
                 accent: QalbePalette.violet,
                 trailing: TextButton(
@@ -436,7 +436,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                     context,
                     MaterialPageRoute(builder: (_) => const MunajatDuasScreen()),
                   ),
-                  child: Text('১৮টি মুনাজাত', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+                  child: Text(QalbeLocaleService.tr('১৮টি মুনাজাত', '18 Munajat Duas'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -463,7 +463,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
 
               _cardWrapper(
                 isDark: isDark,
-                title: 'আজকের যিকির ও তাসবিহ',
+                title: QalbeLocaleService.tr('আজকের যিকির ও তাসবিহ', 'Daily Dhikr & Tasbih'),
                 icon: Icons.radio_button_checked_rounded,
                 accent: QalbePalette.emerald,
                 trailing: TextButton(
@@ -474,7 +474,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                     );
                     _loadProgress();
                   },
-                  child: Text('তাসবিহ খুলুন', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
+                  child: Text(QalbeLocaleService.tr('তাসবিহ খুলুন', 'Open Tasbih'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -502,7 +502,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
               // 6. Islamic Events Calendar
               _cardWrapper(
                 isDark: isDark,
-                title: 'গুরুত্বপূর্ণ ইসলামী দিবসসমূহ',
+                title: QalbeLocaleService.tr('গুরুত্বপূর্ণ ইসলামী দিবসসমূহ', 'Important Islamic Days'),
                 icon: Icons.event_available_rounded,
                 accent: QalbePalette.gold,
                 child: Column(

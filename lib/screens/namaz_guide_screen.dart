@@ -176,7 +176,7 @@ class _NamazGuideScreenState extends State<NamazGuideScreen> {
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
-                      child: Text(toBnDigits(i), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w900, color: QalbePalette.cyan)),
+                      child: Text(QalbeLocaleService.formatDigits(i), style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w900, color: QalbePalette.cyan)),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

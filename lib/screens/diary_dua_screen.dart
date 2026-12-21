@@ -443,15 +443,34 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
         const SizedBox(height: 14),
 
         if (_tab == 0) ...[
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: qalbeCardDecoration(isDark),
-            child: Column(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+            decoration: qalbeCardDecoration(
+              isDark,
+              accentBorder: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.42 : 0.25),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: IslamicGeometricPainter(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.09 : 0.05),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
                   QalbeLocaleService.tr('আজকের মনের কথা (১০০% অফলাইন)', 'Private Reflection (100% Offline)'),
-                  style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 15.2),
+                  style: qalbeBnStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 15.5,
+                    color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                  ),
                 ),
                 const SizedBox(height: 10),
                 TextField(
@@ -480,28 +499,56 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                   ),
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size.fromHeight(50),
-                    backgroundColor: QalbePalette.violet,
+                    backgroundColor: QalbePalette.royalBlue,
                     foregroundColor: Colors.white,
+                    elevation: 3,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
                 ),
               ],
+                  ),
+                ),
+              ],
+            ),
             ),
           ),
           const SizedBox(height: 14),
           for (final e in _entries)
-            Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(16),
-              decoration: qalbeCardDecoration(isDark),
-              child: Column(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Container(
+                  decoration: qalbeCardDecoration(
+                    isDark,
+                    accentBorder: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.36 : 0.20),
+                  ),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: IslamicGeometricPainter(
+                            color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.08 : 0.045),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: Text(e['title'] ?? '', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                        child: Text(
+                          e['title'] ?? '',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            fontSize: 15.2,
+                            color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                          ),
+                        ),
                       ),
                       IconButton(
                         onPressed: () => _deleteEntry(e['id'] ?? ''),
@@ -513,6 +560,11 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                   const SizedBox(height: 6),
                   Text(e['body'] ?? '', style: const TextStyle(height: 1.5)),
                 ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
         ] else if (_tab == 1) ...[

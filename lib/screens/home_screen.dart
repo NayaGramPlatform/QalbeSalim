@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../data/content_manifest.dart';
 import '../data/offline_library.dart';
 import '../services/hadith_library_loader.dart';
 import '../services/bookmark_service.dart';
@@ -13,6 +14,7 @@ import '../widgets/home_salam_asma_carousel.dart';
 import '../widgets/notification_center_sheet.dart';
 import '../widgets/ramadan_countdown_widget.dart';
 import '../widgets/qalbe_components.dart';
+import 'about_qalbe_salim_screen.dart';
 import 'bookmarks_screen.dart';
 import 'islamic_quiz_screen.dart';
 import 'azan_library_screen.dart';
@@ -354,7 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.auto_awesome_rounded,
             color: QalbePalette.emerald,
             title: QalbeLocaleService.t('muslim_day_title'),
-            trailingLabel: '${toBnDigits(completedNamaz)}/${toBnDigits(5)}',
+            trailingLabel: '${QalbeLocaleService.formatDigits(completedNamaz)}/${QalbeLocaleService.formatDigits(5)}',
           ),
           const SizedBox(height: 10),
           _buildNamazTrackerCard(isDark, fullSchedule.fiveWaqts, completedNamaz),
@@ -381,6 +383,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // 7. Daily Dua of the Day (with Bookmark & Copy)
           _buildDailyDuaCard(context, isDark, dailyDua),
+
+          const SizedBox(height: 18),
+
+          // 8. Royal Blue Geometric Sanctuary Footer
+          _buildHomeSanctuaryFooter(context, isDark),
+          const SizedBox(height: 12),
         ],
       ),
         );
@@ -571,7 +579,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 const SizedBox(height: 1),
                                 Text(
-                                  '${toBnDigits(hh)}:${toBnDigits(mm)}:${toBnDigits(ss)}',
+                                  '${QalbeLocaleService.formatDigits(hh)}:${QalbeLocaleService.formatDigits(mm)}:${QalbeLocaleService.formatDigits(ss)}',
                                   style: qalbeBnStyle(
                                     color: isDark ? Colors.white : const Color(0xFF0D47A1),
                                     fontSize: 17.5,
@@ -686,11 +694,11 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Row(
                 children: [
-                  _miniStat(isDark, QalbeLocaleService.t('nav_prayer'), '${toBnDigits(completedNamaz)}/${toBnDigits(5)}', QalbePalette.emerald),
+                  _miniStat(isDark, QalbeLocaleService.t('nav_prayer'), '${QalbeLocaleService.formatDigits(completedNamaz)}/${QalbeLocaleService.formatDigits(5)}', QalbePalette.emerald),
                   const SizedBox(width: 8),
-                  _miniStat(isDark, QalbeLocaleService.tr('সুন্নাহ', 'Sunnah'), '${toBnDigits(sunnahDone)}/${toBnDigits(5)}', QalbePalette.violet),
+                  _miniStat(isDark, QalbeLocaleService.tr('সুন্নাহ', 'Sunnah'), '${QalbeLocaleService.formatDigits(sunnahDone)}/${QalbeLocaleService.formatDigits(5)}', QalbePalette.violet),
                   const SizedBox(width: 8),
-                  _miniStat(isDark, QalbeLocaleService.t('bookmarks'), toBnDigits(bms.length), QalbePalette.royalBlue),
+                  _miniStat(isDark, QalbeLocaleService.t('bookmarks'), QalbeLocaleService.formatDigits(bms.length), QalbePalette.royalBlue),
                 ],
               ),
               const SizedBox(height: 10),
@@ -718,7 +726,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '${QalbeLocaleService.t('continue_reading')}: ${QalbeLocaleService.isBengali ? QalbeReadingPrefs.lastSurahNameBn : "${QalbeLocaleService.t('surah_label')} ${QalbeLocaleService.formatDigits(QalbeReadingPrefs.lastSurahNumber)}"} (${QalbeLocaleService.t('ayah_label')} ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)})',
+                          '${QalbeLocaleService.t('continue_reading')}: ${QalbeLocaleService.isBengali ? QalbeReadingPrefs.lastSurahNameBn : "${QalbeLocaleService.t('surah_label')} ${QalbeLocaleService.formatDigits(QalbeReadingPrefs.lastSurahNumber)}"} (${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(QalbeReadingPrefs.lastAyahNumber)})',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: qalbeBnStyle(
@@ -1175,7 +1183,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(99),
                 ),
                 child: Text(
-                  '${toBnDigits(done)}/${toBnDigits(5)}',
+                  '${QalbeLocaleService.formatDigits(done)}/${QalbeLocaleService.formatDigits(5)}',
                   style: qalbeBnStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1356,7 +1364,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(QalbeLocaleService.t('purity_streak_title'), style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                         Text(
-                          QalbeLocaleService.tr('$badge · সর্বোচ্চ ${toBnDigits(_bestDays)} দিন · বিজয় ${toBnDigits(_victories)} বার', '$badge · Best ${toBnDigits(_bestDays)}d · ${toBnDigits(_victories)} wins'),
+                          QalbeLocaleService.tr('$badge · সর্বোচ্চ ${QalbeLocaleService.formatDigits(_bestDays)} দিন · বিজয় ${QalbeLocaleService.formatDigits(_victories)} বার', '$badge · Best ${QalbeLocaleService.formatDigits(_bestDays)}d · ${QalbeLocaleService.formatDigits(_victories)} wins'),
                           style: qalbeBnStyle(
                             fontSize: 11.5,
                             color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
@@ -1375,13 +1383,13 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  _timeUnit(isDark, toBnDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
+                  _timeUnit(isDark, QalbeLocaleService.formatDigits(days), QalbeLocaleService.tr('দিন', 'Days')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hrs')),
+                  _timeUnit(isDark, QalbeLocaleService.formatDigits(hours.toString().padLeft(2, '0')), QalbeLocaleService.tr('ঘণ্টা', 'Hrs')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Min')),
+                  _timeUnit(isDark, QalbeLocaleService.formatDigits(mins.toString().padLeft(2, '0')), QalbeLocaleService.tr('মিনিট', 'Min')),
                   const SizedBox(width: 8),
-                  _timeUnit(isDark, toBnDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Sec')),
+                  _timeUnit(isDark, QalbeLocaleService.formatDigits(secs.toString().padLeft(2, '0')), QalbeLocaleService.tr('সেকেন্ড', 'Sec')),
                 ],
               ),
               const SizedBox(height: 16),
@@ -1592,20 +1600,47 @@ class _HomeScreenState extends State<HomeScreen> {
       valueListenable: QalbeBookmarkService.notifier,
       builder: (_, __, ___) {
         final saved = QalbeBookmarkService.isBookmarked(bmId);
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: qalbeCardDecoration(isDark),
-          child: Column(
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            decoration: qalbeCardDecoration(
+              isDark,
+              accentBorder: QalbePalette.emerald.withValues(alpha: isDark ? 0.42 : 0.24),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: IslamicGeometricPainter(
+                      color: QalbePalette.emerald.withValues(alpha: isDark ? 0.10 : 0.055),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.auto_stories_rounded, color: QalbePalette.emerald, size: 19),
-                  const SizedBox(width: 8),
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: QalbePalette.emerald.withValues(alpha: isDark ? 0.25 : 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.auto_stories_rounded, color: QalbePalette.emerald, size: 18),
+                  ),
+                  const SizedBox(width: 9),
                   Expanded(
                     child: Text(
                       '${QalbeLocaleService.t('hadith_of_day')} · ${hadith.titleBn}',
-                      style: qalbeBnStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                      style: qalbeBnStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? const Color(0xFF6EE7B7) : const Color(0xFF065F46),
+                      ),
                     ),
                   ),
                   IconButton(
@@ -1653,6 +1688,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -1665,20 +1704,47 @@ class _HomeScreenState extends State<HomeScreen> {
       valueListenable: QalbeBookmarkService.notifier,
       builder: (_, __, ___) {
         final saved = QalbeBookmarkService.isBookmarked(bmId);
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: qalbeCardDecoration(isDark),
-          child: Column(
+        return ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            decoration: qalbeCardDecoration(
+              isDark,
+              accentBorder: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.42 : 0.25),
+            ),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: IslamicGeometricPainter(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.10 : 0.055),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.volunteer_activism_rounded, color: QalbePalette.violet, size: 19),
-                  const SizedBox(width: 8),
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.26 : 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: const Icon(Icons.volunteer_activism_rounded, color: QalbePalette.royalBlue, size: 18),
+                  ),
+                  const SizedBox(width: 9),
                   Expanded(
                     child: Text(
                       '${QalbeLocaleService.t('dua_of_day')} · ${dua.titleBn}',
-                      style: qalbeBnStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                      style: qalbeBnStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                      ),
                     ),
                   ),
                   IconButton(
@@ -1729,13 +1795,181 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: qalbeBnStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                  color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
                 ),
               ),
             ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _buildHomeSanctuaryFooter(BuildContext context, bool isDark) {
+    Widget quickTile(IconData icon, String label, VoidCallback onTap) {
+      return Expanded(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            QalbeNativeBridge.playSound('click');
+            onTap();
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: Colors.white, size: 19),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: qalbeBnStyle(
+                    color: Colors.white,
+                    fontSize: 10.2,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
+          ),
+        ),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: CustomPaint(
+                painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+              child: Column(
+                children: [
+                  Container(
+                    width: 54,
+                    height: 54,
+                    padding: const EdgeInsets.all(2.5),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.22),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/images/qalbe_salim_logo.png',
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: qalbeArabicStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    QalbeLocaleService.tr(
+                      '“কেবল যে ব্যক্তি আল্লাহর কাছে আসবে বিশুদ্ধ অন্তর নিয়ে।” · সূরা আশ-শু‘আরা ২৬:৮৯',
+                      '“Except one who comes to Allah with a sound heart.” · Quran 26:89',
+                    ),
+                    textAlign: TextAlign.center,
+                    style: qalbeBnStyle(
+                      fontSize: 11.4,
+                      color: const Color(0xFFE0F2FE),
+                      fontWeight: FontWeight.w600,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 13),
+                  Row(
+                    children: [
+                      quickTile(
+                        Icons.touch_app_rounded,
+                        QalbeLocaleService.tr('তাসবীহ', 'Tasbih'),
+                        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DigitalTasbihScreen())),
+                      ),
+                      const SizedBox(width: 7),
+                      quickTile(
+                        Icons.explore_rounded,
+                        QalbeLocaleService.tr('কিবলা', 'Qibla'),
+                        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QiblaCompassScreen())),
+                      ),
+                      const SizedBox(width: 7),
+                      quickTile(
+                        Icons.grid_view_rounded,
+                        QalbeLocaleService.tr('সব ফিচার', 'All Tools'),
+                        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AllFeaturesHubScreen())),
+                      ),
+                      const SizedBox(width: 7),
+                      quickTile(
+                        Icons.info_outline_rounded,
+                        QalbeLocaleService.tr('পরিচিতি', 'About'),
+                        () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutQalbeSalimScreen())),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(99),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
+                    ),
+                    child: Text(
+                      QalbeLocaleService.tr(
+                        'ক্বালবে সালীম · জ্ঞান • ঈমান • প্রযুক্তি · ১০০% অফলাইন · v${QalbeBuildManifest.appVersion}',
+                        'Qalbe Salim · Knowledge • Faith • Tech · 100% Offline · v${QalbeBuildManifest.appVersion}',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: qalbeBnStyle(
+                        fontSize: 10.2,
+                        color: Colors.white.withValues(alpha: 0.94),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -356,7 +356,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
           badge: QalbeLocaleService.t('fajr_maghrib_badge'),
           title: QalbeLocaleService.t('fajr_maghrib_title'),
           subtitle: QalbeLocaleService.t('fajr_maghrib_subtitle'),
-          progressLabel: '${toBnDigits(doneZikrs)} / ${toBnDigits(visibleZikrs.length)}',
+          progressLabel: '${QalbeLocaleService.formatDigits(doneZikrs)} / ${QalbeLocaleService.formatDigits(visibleZikrs.length)}',
           progress: ratio,
         ),
         const SizedBox(height: 14),
@@ -367,21 +367,21 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
             children: [
               _periodChip(
                 'morning',
-                '${QalbeLocaleService.t('after_fajr')} (${toBnDigits(fajrCount)})',
+                '${QalbeLocaleService.t('after_fajr')} (${QalbeLocaleService.formatDigits(fajrCount)})',
                 Icons.wb_sunny_rounded,
                 isDark,
               ),
               const SizedBox(width: 8),
               _periodChip(
                 'evening',
-                '${QalbeLocaleService.t('after_maghrib')} (${toBnDigits(maghribCount)})',
+                '${QalbeLocaleService.t('after_maghrib')} (${QalbeLocaleService.formatDigits(maghribCount)})',
                 Icons.nights_stay_rounded,
                 isDark,
               ),
               const SizedBox(width: 8),
               _periodChip(
                 'all',
-                '${QalbeLocaleService.t('all_adhkar')} (${toBnDigits(kMasnoonZikrs.length)})',
+                '${QalbeLocaleService.t('all_adhkar')} (${QalbeLocaleService.formatDigits(kMasnoonZikrs.length)})',
                 Icons.auto_awesome_rounded,
                 isDark,
               ),
@@ -474,7 +474,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  toBnDigits(orderNum),
+                  QalbeLocaleService.formatDigits(orderNum),
                   style: qalbeBnStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
@@ -585,8 +585,8 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
               Expanded(
                 child: QalbePrimaryButton(
                   label: completed
-                      ? '${QalbeLocaleService.t('completed_done')} (${toBnDigits(count)}/${toBnDigits(z.targetCount)})'
-                      : '${QalbeLocaleService.t('tap_to_count')} · ${toBnDigits(count)} / ${toBnDigits(z.targetCount)}',
+                      ? '${QalbeLocaleService.t('completed_done')} (${QalbeLocaleService.formatDigits(count)}/${QalbeLocaleService.formatDigits(z.targetCount)})'
+                      : '${QalbeLocaleService.t('tap_to_count')} · ${QalbeLocaleService.formatDigits(count)} / ${QalbeLocaleService.formatDigits(z.targetCount)}',
                   icon: completed ? Icons.check_circle_rounded : Icons.touch_app_rounded,
                   onTap: () => _tapZikr(z),
                 ),
@@ -631,7 +631,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
           badge: QalbeLocaleService.t('daily_sunnah_badge'),
           title: QalbeLocaleService.t('daily_sunnah_hero_title'),
           subtitle: QalbeLocaleService.t('daily_sunnah_hero_sub'),
-          progressLabel: '${QalbeLocaleService.t('daily_sunnah_progress_label')}: ${toBnDigits(doneCount)}/${toBnDigits(total)}',
+          progressLabel: '${QalbeLocaleService.t('daily_sunnah_progress_label')}: ${QalbeLocaleService.formatDigits(doneCount)}/${QalbeLocaleService.formatDigits(total)}',
           progress: total == 0 ? 0.0 : doneCount / total,
         ),
         const SizedBox(height: 12),
@@ -688,7 +688,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
         // 3 Crisp Sub-Tabs: Today's Sunnah (30) | Key Duas | Virtues
         Row(
           children: [
-            _dailySubTabBtn(0, isBn ? 'আজকের সুন্নাহ (${toBnDigits(total)})' : 'Sunnah ($total)', isDark),
+            _dailySubTabBtn(0, isBn ? 'আজকের সুন্নাহ (${QalbeLocaleService.formatDigits(total)})' : 'Sunnah ($total)', isDark),
             const SizedBox(width: 7),
             _dailySubTabBtn(1, isBn ? 'দোয়াসমূহ' : 'Duas', isDark),
             const SizedBox(width: 7),
@@ -715,7 +715,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
                       ),
                     ),
                     Text(
-                      '${toBnDigits((progress * 100).round())}%',
+                      '${QalbeLocaleService.formatDigits((progress * 100).round())}%',
                       style: qalbeBnStyle(fontSize: 14, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
                     ),
                   ],
@@ -739,7 +739,7 @@ class _FajrMaghribDailyAmalScreenState extends State<FajrMaghribDailyAmalScreen>
             child: Row(
               children: [
                 for (final item in <MapEntry<int, String>>[
-                  MapEntry(0, isBn ? 'সব (${toBnDigits(total)})' : 'All ($total)'),
+                  MapEntry(0, isBn ? 'সব (${QalbeLocaleService.formatDigits(total)})' : 'All ($total)'),
                   MapEntry(1, isBn ? '১–৩০ · মূল রুটিন' : '1–30 · Core Routine'),
                   MapEntry(2, isBn ? '৩১–৬০ · ইবাদত ও আদব' : '31–60 · Worship & Adab'),
                   MapEntry(3, isBn ? '৬১–৮৫ · সামাজিক ও রাত' : '61–85 · Social & Night'),

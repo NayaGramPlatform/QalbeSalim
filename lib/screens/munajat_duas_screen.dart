@@ -235,7 +235,7 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
                     borderRadius: BorderRadius.circular(9),
                   ),
                   child: Text(
-                    toBnDigits(index),
+                    QalbeLocaleService.formatDigits(index),
                     style: qalbeBnStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w900,

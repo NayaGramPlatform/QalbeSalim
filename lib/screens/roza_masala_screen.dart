@@ -798,11 +798,11 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
                               const SizedBox(height: 12),
                               Row(
                                 children: [
-                                  _heroStat(toBnDigits(safeCount), QalbeLocaleService.tr('ভাঙে না', 'Valid')),
+                                  _heroStat(QalbeLocaleService.formatDigits(safeCount), QalbeLocaleService.tr('ভাঙে না', 'Valid')),
                                   const SizedBox(width: 8),
-                                  _heroStat(toBnDigits(breakCount), QalbeLocaleService.tr('ভেঙে যায়', 'Breaks Fast')),
+                                  _heroStat(QalbeLocaleService.formatDigits(breakCount), QalbeLocaleService.tr('ভেঙে যায়', 'Breaks Fast')),
                                   const SizedBox(width: 8),
-                                  _heroStat(toBnDigits(_masalas.length), QalbeLocaleService.tr('মাসআলা', 'Q&A Rules')),
+                                  _heroStat(QalbeLocaleService.formatDigits(_masalas.length), QalbeLocaleService.tr('মাসআলা', 'Q&A Rules')),
                                 ],
                               ),
                             ],
@@ -1015,7 +1015,7 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
               decoration: InputDecoration(
                 isDense: true,
                 hintText: QalbeLocaleService.tr(
-                  '${toBnDigits(_masalas.length)}টি মাসআলার মধ্যে খুঁজুন (যেমন: তারাবিহ, ইনসুলিন, শবে কদর, ফিতরা)...',
+                  '${QalbeLocaleService.formatDigits(_masalas.length)}টি মাসআলার মধ্যে খুঁজুন (যেমন: তারাবিহ, ইনসুলিন, শবে কদর, ফিতরা)...',
                   'Search ${_masalas.length} Ramadan rules (Tarawih, Insulin, Qadr, Fitrana)...',
                 ),
                 hintStyle: qalbeBnStyle(fontSize: 12.2),
@@ -1038,7 +1038,7 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
             leading: CircleAvatar(
               radius: 15,
               backgroundColor: QalbePalette.royalBlue.withValues(alpha: 0.14),
-              child: Text(toBnDigits(idx + 1), style: qalbeBnStyle(color: QalbePalette.royalBlue, fontWeight: FontWeight.w900, fontSize: 12)),
+              child: Text(QalbeLocaleService.formatDigits(idx + 1), style: qalbeBnStyle(color: QalbePalette.royalBlue, fontWeight: FontWeight.w900, fontSize: 12)),
             ),
             title: Text(
               QalbeLocaleService.isBengali ? m['qBn']! : m['qEn']!,

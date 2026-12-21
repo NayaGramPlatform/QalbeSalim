@@ -138,13 +138,13 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           Text(
-                            toBnDigits(_selectedDate.day),
+                            QalbeLocaleService.formatDigits(_selectedDate.day),
                             style: qalbeBnStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w900),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              '${isBn ? _gregMonthsBn[_selectedDate.month - 1] : _gregMonthsEn[_selectedDate.month - 1]} ${toBnDigits(_selectedDate.year)}',
+                              '${isBn ? _gregMonthsBn[_selectedDate.month - 1] : _gregMonthsEn[_selectedDate.month - 1]} ${QalbeLocaleService.formatDigits(_selectedDate.year)}',
                               style: qalbeBnStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w800),
                             ),
                           ),
@@ -169,7 +169,7 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    '${toBnDigits(selHijri.day)} ${isBn ? selHijri.monthBn : selHijri.monthEn} ${toBnDigits(selHijri.year)}',
+                                    '${QalbeLocaleService.formatDigits(selHijri.day)} ${isBn ? selHijri.monthBn : selHijri.monthEn} ${QalbeLocaleService.formatDigits(selHijri.year)}',
                                     style: qalbeBnStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
                                   ),
                                 ],
@@ -228,11 +228,11 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                       child: Column(
                         children: [
                           Text(
-                            '${isBn ? _gregMonthsBn[_viewMonth.month - 1] : _gregMonthsEn[_viewMonth.month - 1]} ${toBnDigits(_viewMonth.year)}',
+                            '${isBn ? _gregMonthsBn[_viewMonth.month - 1] : _gregMonthsEn[_viewMonth.month - 1]} ${QalbeLocaleService.formatDigits(_viewMonth.year)}',
                             style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900, color: isDark ? Colors.white : QalbePalette.deepSapphire),
                           ),
                           Text(
-                            '${isBn ? firstHijri.monthBn : firstHijri.monthEn}${firstHijri.month != lastHijri.month ? " - ${isBn ? lastHijri.monthBn : lastHijri.monthEn}" : ""} ${toBnDigits(lastHijri.year)} · ${firstBangla.monthBn}${firstBangla.monthIndex != lastBangla.monthIndex ? " - ${lastBangla.monthBn}" : ""} ${toBnDigits(lastBangla.year)}',
+                            '${isBn ? firstHijri.monthBn : firstHijri.monthEn}${firstHijri.month != lastHijri.month ? " - ${isBn ? lastHijri.monthBn : lastHijri.monthEn}" : ""} ${QalbeLocaleService.formatDigits(lastHijri.year)} · ${firstBangla.monthBn}${firstBangla.monthIndex != lastBangla.monthIndex ? " - ${lastBangla.monthBn}" : ""} ${QalbeLocaleService.formatDigits(lastBangla.year)}',
                             textAlign: TextAlign.center,
                             style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w700, color: QalbePalette.royalBlue),
                           ),
@@ -308,7 +308,7 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              toBnDigits(dayNum),
+                              QalbeLocaleService.formatDigits(dayNum),
                               style: qalbeBnStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w900,
@@ -318,7 +318,7 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                               ),
                             ),
                             Text(
-                              toBnDigits(h.day),
+                              QalbeLocaleService.formatDigits(h.day),
                               style: qalbeBnStyle(
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w700,
@@ -445,7 +445,7 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
                         ),
                         const Spacer(),
                         Text(
-                          '${toBnDigits(todayH.day)} ${isBn ? todayH.monthBn : todayH.monthEn} ${toBnDigits(todayH.year)}',
+                          '${QalbeLocaleService.formatDigits(todayH.day)} ${isBn ? todayH.monthBn : todayH.monthEn} ${QalbeLocaleService.formatDigits(todayH.year)}',
                           style: qalbeBnStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
                         ),
                       ],
@@ -479,7 +479,7 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
                             child: Text(
                               nearest.daysLeft == 0
                                   ? QalbeLocaleService.tr('আজ!', 'Today!')
-                                  : '${toBnDigits(nearest.daysLeft)} ${QalbeLocaleService.tr('দিন বাকি', 'days left')}',
+                                  : '${QalbeLocaleService.formatDigits(nearest.daysLeft)} ${QalbeLocaleService.tr('দিন বাকি', 'days left')}',
                               style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900),
                             ),
                           ),
@@ -567,7 +567,7 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
             ),
             child: Column(
               children: [
-                Text(toBnDigits(u.event.hDay), style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900, color: QalbePalette.royalBlue)),
+                Text(QalbeLocaleService.formatDigits(u.event.hDay), style: qalbeBnStyle(fontSize: 16, fontWeight: FontWeight.w900, color: QalbePalette.royalBlue)),
                 Text(isBn ? u.hijri.monthBn.split(' ').first : u.hijri.monthEn.split(' ').first, style: qalbeBnStyle(fontSize: 9.8, fontWeight: FontWeight.w800, color: QalbePalette.cyan)),
               ],
             ),
@@ -582,7 +582,7 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
                 Text(isBn ? u.event.subBn : u.event.subEn, style: qalbeBnStyle(fontSize: 11.6, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted)),
                 const SizedBox(height: 4),
                 Text(
-                  '${toBnDigits(u.date.day)}/${toBnDigits(u.date.month)}/${toBnDigits(u.date.year)}',
+                  '${QalbeLocaleService.formatDigits(u.date.day)}/${QalbeLocaleService.formatDigits(u.date.month)}/${QalbeLocaleService.formatDigits(u.date.year)}',
                   style: qalbeBnStyle(fontSize: 11, fontWeight: FontWeight.w700, color: QalbePalette.emerald),
                 ),
               ],
@@ -595,7 +595,7 @@ class _IslamicDaysScreenState extends State<IslamicDaysScreen> with SingleTicker
               borderRadius: BorderRadius.circular(9),
             ),
             child: Text(
-              u.daysLeft == 0 ? QalbeLocaleService.tr('আজ', 'Today') : '${toBnDigits(u.daysLeft)} ${QalbeLocaleService.tr('দিন', 'd')}',
+              u.daysLeft == 0 ? QalbeLocaleService.tr('আজ', 'Today') : '${QalbeLocaleService.formatDigits(u.daysLeft)} ${QalbeLocaleService.tr('দিন', 'd')}',
               style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
             ),
           ),

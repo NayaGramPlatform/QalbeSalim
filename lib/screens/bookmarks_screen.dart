@@ -48,8 +48,8 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                 if (items.isEmpty) {
                   return const QalbeEmptyState(
                     icon: Icons.bookmark_border_rounded,
-                    title: 'এখনো কোনো বুকমার্ক নেই',
-                    subtitle: 'পছন্দের কুরআনের আয়াত, সহীহ হাদিস, দোয়া বা বিজ্ঞান নিবন্ধের বুকমার্ক আইকনে ট্যাপ করলে এখানে সংরক্ষিত হবে।',
+                    title: QalbeLocaleService.tr('এখনো কোনো বুকমার্ক নেই', 'No Bookmarks Yet'),
+                    subtitle: QalbeLocaleService.tr('পছন্দের কুরআনের আয়াত, সহীহ হাদিস, দোয়া বা বিজ্ঞান নিবন্ধের বুকমার্ক আইকনে ট্যাপ করলে এখানে সংরক্ষিত হবে।', 'Tap the bookmark icon on any verse, hadith, dua, or article to save it here.'),
                   );
                 }
                 return ListView.builder(
@@ -77,20 +77,20 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                                 ),
                               ),
                               IconButton(
-                                tooltip: 'কপি করুন',
+                                tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
                                 onPressed: () {
                                   QalbeNativeBridge.playSound('click');
                                   Clipboard.setData(
                                     ClipboardData(text: '${b.title}\n${b.arabic}\n${b.body}\n${b.subtitle}'),
                                   );
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('কপি হয়েছে', style: qalbeBnStyle())),
+                                    SnackBar(content: Text(QalbeLocaleService.tr('কপি হয়েছে', 'Copied'), style: qalbeBnStyle())),
                                   );
                                 },
                                 icon: const Icon(Icons.copy_rounded, size: 19),
                               ),
                               IconButton(
-                                tooltip: 'সরান',
+                                tooltip: QalbeLocaleService.tr('সরান', 'Remove'),
                                 onPressed: () {
                                   QalbeNativeBridge.playSound('click');
                                   QalbeBookmarkService.remove(b.id);

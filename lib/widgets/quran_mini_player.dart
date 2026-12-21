@@ -101,7 +101,7 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${QalbeLocaleService.t('surah_label')} ${toBnDigits(pb.surah)} · ${QalbeLocaleService.t('ayah_label')} ${toBnDigits(pb.ayah)}',
+                                '${QalbeLocaleService.t('surah_label')} ${QalbeLocaleService.formatDigits(pb.surah)} · ${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(pb.ayah)}',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: qalbeBnStyle(

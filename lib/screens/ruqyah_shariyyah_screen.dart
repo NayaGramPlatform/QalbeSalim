@@ -967,7 +967,7 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
                 Expanded(
                   child: Text(
                     isBn
-                        ? 'আয়াত: ${toBnDigits(doneAyahs)}/${toBnDigits(_quranAyahs.length)} · দোয়া: ${toBnDigits(doneDuas)}/${toBnDigits(_masnoonDuas.length)} সম্পন্ন'
+                        ? 'আয়াত: ${QalbeLocaleService.formatDigits(doneAyahs)}/${QalbeLocaleService.formatDigits(_quranAyahs.length)} · দোয়া: ${QalbeLocaleService.formatDigits(doneDuas)}/${QalbeLocaleService.formatDigits(_masnoonDuas.length)} সম্পন্ন'
                         : 'Ayahs: $doneAyahs/${_quranAyahs.length} · Duas: $doneDuas/${_masnoonDuas.length} completed',
                     style: qalbeBnStyle(fontSize: 12.5, fontWeight: FontWeight.w800),
                   ),
@@ -988,14 +988,14 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
               const SizedBox(width: 7),
               _tabPill(
                 1,
-                '${QalbeLocaleService.t('ruqyah_tab_ayahs')} (${toBnDigits(_quranAyahs.length)})',
+                '${QalbeLocaleService.t('ruqyah_tab_ayahs')} (${QalbeLocaleService.formatDigits(_quranAyahs.length)})',
                 Icons.menu_book_rounded,
                 isDark,
               ),
               const SizedBox(width: 7),
               _tabPill(
                 2,
-                '${QalbeLocaleService.t('ruqyah_tab_duas')} (${toBnDigits(_masnoonDuas.length)})',
+                '${QalbeLocaleService.t('ruqyah_tab_duas')} (${QalbeLocaleService.formatDigits(_masnoonDuas.length)})',
                 Icons.volunteer_activism_rounded,
                 isDark,
               ),
@@ -1231,7 +1231,7 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
                       borderRadius: BorderRadius.circular(7),
                     ),
                     child: Text(
-                      toBnDigits(i + 1),
+                      QalbeLocaleService.formatDigits(i + 1),
                       style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w900, color: accent),
                     ),
                   ),
@@ -1386,7 +1386,7 @@ class _RuqyahShariyyahScreenState extends State<RuqyahShariyyahScreen> {
                       ),
                       const SizedBox(width: 5),
                       Text(
-                        '${toBnDigits(cur)}/${toBnDigits(item.targetCount)} ${isBn ? 'বার' : 'x'}',
+                        '${QalbeLocaleService.formatDigits(cur)}/${QalbeLocaleService.formatDigits(item.targetCount)} ${isBn ? 'বার' : 'x'}',
                         style: qalbeBnStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w900,

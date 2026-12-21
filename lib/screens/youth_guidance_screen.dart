@@ -490,7 +490,7 @@ class _YouthGuidanceScreenState extends State<YouthGuidanceScreen> with SingleTi
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              _catChip('all', QalbeLocaleService.tr('সব প্রশ্ন (${toBnDigits(_qaItems.length)})', 'All (${_qaItems.length})'), isDark),
+              _catChip('all', QalbeLocaleService.tr('সব প্রশ্ন (${QalbeLocaleService.formatDigits(_qaItems.length)})', 'All (${_qaItems.length})'), isDark),
               const SizedBox(width: 8),
               _catChip('chastity', QalbeLocaleService.tr('চরিত্র ও পবিত্রতা', 'Chastity & Fiqh'), isDark),
               const SizedBox(width: 8),
@@ -841,7 +841,7 @@ class _YouthGuidanceScreenState extends State<YouthGuidanceScreen> with SingleTi
                         style: qalbeBnStyle(color: Colors.white, fontSize: 13.8, fontWeight: FontWeight.w900),
                       ),
                       Text(
-                        QalbeLocaleService.tr('ব্রিদিং টাইমার, আয়াত, হাদিস ও তাৎক্ষণিক আমল (${toBnDigits(_victories)} বার বিজয়)', 'Breathing timer, Quran, Hadith & steps'),
+                        QalbeLocaleService.tr('ব্রিদিং টাইমার, আয়াত, হাদিস ও তাৎক্ষণিক আমল (${QalbeLocaleService.formatDigits(_victories)} বার বিজয়)', 'Breathing timer, Quran, Hadith & steps'),
                         style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.2, fontWeight: FontWeight.w700),
                       ),
                     ],
@@ -959,7 +959,7 @@ class _YouthGuidanceScreenState extends State<YouthGuidanceScreen> with SingleTi
                     CircleAvatar(
                       radius: 13,
                       backgroundColor: QalbePalette.violet,
-                      child: Text(toBnDigits(s.$1), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
+                      child: Text(QalbeLocaleService.formatDigits(s.$1), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
                     ),
                     const SizedBox(width: 9),
                     Expanded(child: Text(s.$2, style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: QalbePalette.violet))),

@@ -345,13 +345,13 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('কাস্টম টার্গেট নির্ধারণ করুন', style: qalbeBnStyle(fontWeight: FontWeight.w900)),
+        title: Text(QalbeLocaleService.tr('কাস্টম টার্গেট নির্ধারণ করুন', 'Set Custom Target'), style: qalbeBnStyle(fontWeight: FontWeight.w900)),
         content: TextField(
           controller: ctrl,
           keyboardType: TextInputType.number,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: 'যেমন: ৩৩, ৯৯, ১০০, ৫০০, ১০০০',
+            hintText: QalbeLocaleService.tr('যেমন: ৩৩, ৯৯, ১০০, ৫০০, ১০০০', 'e.g., 33, 99, 100, 500, 1000'),
             hintStyle: qalbeBnStyle(fontSize: 13),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -359,7 +359,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('বাতিল', style: qalbeBnStyle()),
+            child: Text(QalbeLocaleService.t('cancel'), style: qalbeBnStyle()),
           ),
           ElevatedButton(
             onPressed: () {
@@ -373,7 +373,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
               backgroundColor: QalbePalette.royalBlue,
               foregroundColor: Colors.white,
             ),
-            child: Text('সেভ করুন', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+            child: Text(QalbeLocaleService.tr('সেভ করুন', 'Save'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
           ),
         ],
       ),
@@ -390,7 +390,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('কাস্টম জিকির যোগ করুন', style: qalbeBnStyle(fontWeight: FontWeight.w900)),
+        title: Text(QalbeLocaleService.tr('কাস্টম জিকির যোগ করুন', 'Add Custom Dhikr'), style: qalbeBnStyle(fontWeight: FontWeight.w900)),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -400,7 +400,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                 decoration: InputDecoration(
                   labelText: 'জিকিরের নাম (বাংলা) *',
                   labelStyle: qalbeBnStyle(fontSize: 12.5),
-                  hintText: 'যেমন: সুবহানাল্লাহি ওয়া বিহামদিহি',
+                  hintText: QalbeLocaleService.tr('যেমন: সুবহানাল্লাহি ওয়া বিহামদিহি', 'e.g., SubhanAllahi wa bihamdihi'),
                 ),
               ),
               const SizedBox(height: 8),
@@ -444,7 +444,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('বাতিল', style: qalbeBnStyle()),
+            child: Text(QalbeLocaleService.t('cancel'), style: qalbeBnStyle()),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -477,7 +477,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
               backgroundColor: QalbePalette.emerald,
               foregroundColor: Colors.white,
             ),
-            child: Text('যোগ করুন', style: qalbeBnStyle(fontWeight: FontWeight.w800)),
+            child: Text(QalbeLocaleService.tr('যোগ করুন', 'Add'), style: qalbeBnStyle(fontWeight: FontWeight.w800)),
           ),
         ],
       ),
@@ -506,11 +506,11 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                 children: [
                   const Icon(Icons.history_rounded, color: QalbePalette.royalBlue),
                   const SizedBox(width: 8),
-                  Text('দৈনিক তাসবিহ ইতিহাস', style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
+                  Text(QalbeLocaleService.t('tasbih_history'), style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900)),
                 ],
               ),
               const SizedBox(height: 12),
-              Text('আজকের জিকির বিভাজন', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+              Text(QalbeLocaleService.tr('আজকের জিকির বিভাজন', 'Today’s Dhikr Breakdown'), style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
               const SizedBox(height: 6),
               ..._allDhikrs.where((d) => (_todayCounts[d.id] ?? 0) > 0 || (_lifetimeCounts[d.id] ?? 0) > 0).map((d) => Padding(
                     padding: const EdgeInsets.only(bottom: 6),
@@ -520,7 +520,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                           child: Text(d.titleBn, style: qalbeBnStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                         ),
                         Text(
-                          'আজ ${toBnDigits(_todayCounts[d.id] ?? 0)} · মোট ${toBnDigits(_lifetimeCounts[d.id] ?? 0)}',
+                          'আজ ${QalbeLocaleService.formatDigits(_todayCounts[d.id] ?? 0)} · মোট ${QalbeLocaleService.formatDigits(_lifetimeCounts[d.id] ?? 0)}',
                           style: qalbeBnStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
@@ -531,10 +531,10 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                     ),
                   )),
               const Divider(height: 20),
-              Text('তারিখ অনুযায়ী মোট জিকির', style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w800, color: QalbePalette.cyan)),
+              Text(QalbeLocaleService.tr('তারিখ অনুযায়ী মোট জিকির', 'Daily Totals by Date'), style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w800, color: QalbePalette.cyan)),
               const SizedBox(height: 6),
               if (sortedDates.isEmpty)
-                Text('এখনও কোনো ইতিহাস সংরক্ষিত হয়নি। জিকির শুরু করুন!', style: qalbeBnStyle(fontSize: 12.5))
+                Text(QalbeLocaleService.tr('এখনও কোনো ইতিহাস সংরক্ষিত হয়নি। জিকির শুরু করুন!', 'No history saved yet. Start counting dhikr!'), style: qalbeBnStyle(fontSize: 12.5))
               else
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 200),
@@ -549,7 +549,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.calendar_today_rounded, size: 16, color: QalbePalette.cyan),
                         title: Text(dateKey == _todayKey ? 'আজ ($dateKey)' : dateKey, style: qalbeBnStyle(fontSize: 13, fontWeight: FontWeight.w700)),
-                        trailing: Text('${toBnDigits(cnt)} বার', style: qalbeBnStyle(fontWeight: FontWeight.w900, color: QalbePalette.emerald)),
+                        trailing: Text('${QalbeLocaleService.formatDigits(cnt)} বার', style: qalbeBnStyle(fontWeight: FontWeight.w900, color: QalbePalette.emerald)),
                       );
                     },
                   ),
@@ -593,7 +593,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
               ),
             ),
             Text(
-              'আজকের মোট জিকির: ${toBnDigits(_todayGrandTotal)} বার',
+              'আজকের মোট জিকির: ${QalbeLocaleService.formatDigits(_todayGrandTotal)} বার',
               style: qalbeBnStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
@@ -758,7 +758,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
-                                'টার্গেট: ${toBnDigits(target)} বার',
+                                'টার্গেট: ${QalbeLocaleService.formatDigits(target)} বার',
                                 style: qalbeBnStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w800,
@@ -817,7 +817,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
               _targetPill('৯৯ বার', target == 99, () => _setTarget(99), isDark, cardColor, borderColor),
               const SizedBox(width: 8),
               _targetPill(
-                (target != 33 && target != 99) ? 'কাস্টম (${toBnDigits(target)})' : QalbeLocaleService.t('tasbih_custom'),
+                (target != 33 && target != 99) ? 'কাস্টম (${QalbeLocaleService.formatDigits(target)})' : QalbeLocaleService.t('tasbih_custom'),
                 target != 33 && target != 99,
                 _showCustomTargetDialog,
                 isDark,
@@ -857,7 +857,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                       border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.4)),
                     ),
                     child: Text(
-                      'মাশাআল্লাহ! ${toBnDigits(target)} বারের চক্র পূর্ণ হয়েছে (মোট চক্র: ${toBnDigits(cyclesDone)})',
+                      'মাশাআল্লাহ! ${QalbeLocaleService.formatDigits(target)} বারের চক্র পূর্ণ হয়েছে (মোট চক্র: ${QalbeLocaleService.formatDigits(cyclesDone)})',
                       style: qalbeBnStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
@@ -937,7 +937,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      toBnDigits(cur),
+                                      QalbeLocaleService.formatDigits(cur),
                                       style: qalbeBnStyle(
                                         fontSize: 48,
                                         height: 1.05,
@@ -953,7 +953,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Text(
-                                        '${toBnDigits(cyclePos)} / ${toBnDigits(target)}',
+                                        '${QalbeLocaleService.formatDigits(cyclePos)} / ${QalbeLocaleService.formatDigits(target)}',
                                         style: qalbeBnStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w900,
@@ -991,9 +991,9 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                   ),
                   child: Row(
                     children: [
-                      _statBox('চক্র পূর্ণ', toBnDigits(cyclesDone), QalbePalette.emerald),
-                      _statBox('আজ (এই জিকির)', toBnDigits(_todayDhikrCount), QalbePalette.royalBlue),
-                      _statBox('সর্বমোট', toBnDigits(_lifetimeDhikrCount), QalbePalette.cyan),
+                      _statBox('চক্র পূর্ণ', QalbeLocaleService.formatDigits(cyclesDone), QalbePalette.emerald),
+                      _statBox('আজ (এই জিকির)', QalbeLocaleService.formatDigits(_todayDhikrCount), QalbePalette.royalBlue),
+                      _statBox('সর্বমোট', QalbeLocaleService.formatDigits(_lifetimeDhikrCount), QalbePalette.cyan),
                     ],
                   ),
                 ),
@@ -1154,7 +1154,7 @@ class _DigitalTasbihScreenState extends State<DigitalTasbihScreen>
                       ),
                     ),
                     Text(
-                      '${toBnDigits((_volume * 100).round())}%',
+                      '${QalbeLocaleService.formatDigits((_volume * 100).round())}%',
                       style: qalbeBnStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,

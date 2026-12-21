@@ -501,7 +501,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              '${toBnDigits(_features.length)}টি ${QalbeLocaleService.tr('ফিচার', 'Features')}',
+                              '${QalbeLocaleService.formatDigits(_features.length)}টি ${QalbeLocaleService.tr('ফিচার', 'Features')}',
                               style: qalbeBnStyle(
                                 color: Colors.white,
                                 fontSize: 22,

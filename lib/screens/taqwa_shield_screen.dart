@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../services/locale_service.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -128,7 +129,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                             style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700),
                           ),
                           Text(
-                            'মোট বিজয়: ${toBnDigits(widget.totalVictories)} বার · নিরাপদ আশ্রয়',
+                            'মোট বিজয়: ${QalbeLocaleService.formatDigits(widget.totalVictories)} বার · নিরাপদ আশ্রয়',
                             style: const TextStyle(color: Color(0xFFBAE6FD), fontSize: 12),
                           ),
                         ],
@@ -183,7 +184,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                             ),
-                            child: const Text('হোম স্ক্রিনে ফিরুন', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                            child: Text(QalbeLocaleService.tr('হোম স্ক্রিনে ফিরুন', 'Return Home'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                           ),
                         ),
                       ],
@@ -223,7 +224,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      '${toBnDigits(mins)}:${toBnDigits(secs)}',
+                                      '${QalbeLocaleService.formatDigits(mins)}:${QalbeLocaleService.formatDigits(secs)}',
                                       style: const TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.w800),
                                     ),
                                     const SizedBox(height: 4),
@@ -248,7 +249,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                                   setState(() => _running = !_running);
                                 },
                                 icon: Icon(_running ? Icons.pause_rounded : Icons.play_arrow_rounded, color: Colors.white),
-                                label: Text(_running ? 'বিরতি' : 'চালু', style: const TextStyle(color: Colors.white)),
+                                label: Text(_running ? QalbeLocaleService.tr('বিরতি', 'Pause') : QalbeLocaleService.tr('চালু', 'Start'), style: const TextStyle(color: Colors.white)),
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: const Size.fromHeight(46),
                                   side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
@@ -269,7 +270,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                                   });
                                 },
                                 icon: const Icon(Icons.check_circle_rounded),
-                                label: const Text('আমি জিতেছি'),
+                                label: Text(QalbeLocaleService.tr('আমি জিতেছি', 'I Stayed Strong')),
                                 style: ElevatedButton.styleFrom(
                                   minimumSize: const Size.fromHeight(46),
                                   backgroundColor: QalbePalette.emerald,
@@ -334,7 +335,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                   ),
                   const SizedBox(height: 14),
                   _shieldCard(
-                    title: 'কোরআনের আয়াত · ${ayat.surah}',
+                    title: '${QalbeLocaleService.tr('কোরআনের আয়াত', 'Quran Verse')} · ${ayat.surah}',
                     titleColor: const Color(0xFF67E8F9),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -343,7 +344,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                           onPressed: () {
                             Clipboard.setData(ClipboardData(text: '${ayat.arabic}\n${ayat.meaningBn} (${ayat.surah})'));
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('আয়াত কপি হয়েছে')),
+                              SnackBar(content: Text(QalbeLocaleService.tr('আয়াত কপি হয়েছে', 'Verse copied'))),
                             );
                           },
                           icon: const Icon(Icons.copy_rounded, color: Colors.white70, size: 18),
@@ -354,7 +355,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                             setState(() => _seed++);
                           },
                           icon: const Icon(Icons.refresh_rounded, color: Colors.white, size: 16),
-                          label: const Text('পরবর্তী', style: TextStyle(color: Colors.white, fontSize: 12)),
+                          label: Text(QalbeLocaleService.tr('পরবর্তী', 'Next'), style: const TextStyle(color: Colors.white, fontSize: 12)),
                         ),
                       ],
                     ),
@@ -375,7 +376,7 @@ class _TaqwaShieldScreenState extends State<TaqwaShieldScreen> {
                   ),
                   const SizedBox(height: 12),
                   _shieldCard(
-                    title: 'সহিহ হাদিস · ${hadith.source}',
+                    title: '${QalbeLocaleService.tr('সহিহ হাদিস', 'Sahih Hadith')} · ${hadith.source}',
                     titleColor: const Color(0xFF7DD3FC),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

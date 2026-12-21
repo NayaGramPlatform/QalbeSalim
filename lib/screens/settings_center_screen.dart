@@ -418,7 +418,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                       icon: Icons.mosque_rounded,
                       color: QalbePalette.cyan,
                       title: '6. ${QalbeLocaleService.t('set_azan_title')}',
-                      subtitle: '${AzanManagerService.titleForId(AzanManagerService.defaultAzanId)} · ${toBnDigits(files.length)} ${QalbeLocaleService.t('azan_offline_ready')}',
+                      subtitle: '${AzanManagerService.titleForId(AzanManagerService.defaultAzanId)} · ${QalbeLocaleService.formatDigits(files.length)} ${QalbeLocaleService.t('azan_offline_ready')}',
                       onTap: () {
                         QalbeNativeBridge.playSound('click');
                         Navigator.push(context, MaterialPageRoute(builder: (_) => const AzanLibraryScreen()));
@@ -469,7 +469,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(QalbeLocaleService.tr('আরবি ফন্ট', 'Arabic Font'), style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700)),
-                            Text('${toBnDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
+                            Text('${QalbeLocaleService.formatDigits(QalbeReadingPrefs.arabicSize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue)),
                           ],
                         ),
                         Slider(
@@ -483,7 +483,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(QalbeLocaleService.tr('অনুবাদ / বাংলা ফন্ট', 'Translation / UI Font'), style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700)),
-                            Text('${toBnDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
+                            Text('${QalbeLocaleService.formatDigits(QalbeReadingPrefs.bodySize.round())} pt', style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.emerald)),
                           ],
                         ),
                         Slider(

@@ -447,28 +447,29 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             Container(
                               decoration: BoxDecoration(
                                 color: isDark ? const Color(0xFF0A1927) : Colors.white,
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
                                 border: Border(
                                   top: BorderSide(
                                     color: isDark
-                                        ? QalbePalette.darkBorder.withValues(alpha: 0.9)
-                                        : const Color(0xFFD8E8F4),
-                                    width: 1,
+                                        ? const Color(0xFF0284C7).withValues(alpha: 0.45)
+                                        : const Color(0xFF0284C7).withValues(alpha: 0.24),
+                                    width: 1.4,
                                   ),
                                 ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: isDark
-                                        ? Colors.black.withValues(alpha: 0.40)
-                                        : QalbePalette.deepSapphire.withValues(alpha: 0.08),
-                                    blurRadius: 18,
-                                    offset: const Offset(0, -4),
+                                        ? Colors.black.withValues(alpha: 0.54)
+                                        : const Color(0xFF0D47A1).withValues(alpha: 0.14),
+                                    blurRadius: 24,
+                                    offset: const Offset(0, -6),
                                   ),
                                 ],
                               ),
                               child: SafeArea(
                                 top: false,
                                 child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                                  padding: const EdgeInsets.fromLTRB(8, 12, 8, 11),
                                   child: Row(
                                     children: [
                                       _buildNavDockItem(
@@ -543,67 +544,88 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     final active = _tab == index;
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         onTap: () => _selectTab(index),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutBack,
+          transform: Matrix4.translationValues(0, active ? -6.0 : 0.0, 0),
+          padding: EdgeInsets.symmetric(vertical: active ? 7 : 6, horizontal: 2),
           decoration: BoxDecoration(
             color: active
-                ? color.withValues(alpha: isDark ? 0.18 : 0.10)
+                ? color.withValues(alpha: isDark ? 0.22 : 0.11)
                 : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(19),
+            border: active
+                ? Border.all(
+                    color: color.withValues(alpha: isDark ? 0.45 : 0.24),
+                    width: 1.0,
+                  )
+                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                padding: EdgeInsets.symmetric(horizontal: active ? 14 : 10, vertical: 5),
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                padding: EdgeInsets.symmetric(
+                  horizontal: active ? 16 : 11,
+                  vertical: active ? 7.5 : 6.0,
+                ),
                 decoration: BoxDecoration(
                   gradient: active ? gradient : null,
                   color: active
                       ? null
-                      : color.withValues(alpha: isDark ? 0.22 : 0.12),
+                      : color.withValues(alpha: isDark ? 0.22 : 0.11),
                   borderRadius: BorderRadius.circular(99),
                   border: active
-                      ? null
+                      ? Border.all(color: Colors.white.withValues(alpha: 0.42), width: 1.0)
                       : Border.all(
-                          color: color.withValues(alpha: isDark ? 0.38 : 0.22),
-                          width: 0.85,
+                          color: color.withValues(alpha: isDark ? 0.36 : 0.22),
+                          width: 0.9,
                         ),
                   boxShadow: active
                       ? [
                           BoxShadow(
-                            color: color.withValues(alpha: 0.38),
-                            blurRadius: 10,
-                            offset: const Offset(0, 3),
+                            color: color.withValues(alpha: 0.45),
+                            blurRadius: 14,
+                            offset: const Offset(0, 5),
                           ),
                         ]
                       : null,
                 ),
                 child: Icon(
                   active ? activeIcon : icon,
-                  size: active ? 21 : 19,
+                  size: active ? 23 : 20,
                   color: active
                       ? Colors.white
                       : (isDark ? Color.lerp(color, Colors.white, 0.38) : color),
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 5),
               Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: qalbeBnStyle(
-                  fontSize: active ? 11.2 : 10.6,
+                  fontSize: active ? 11.4 : 10.7,
                   fontWeight: active ? FontWeight.w900 : FontWeight.w700,
                   color: active
                       ? (isDark ? Colors.white : color)
                       : (isDark
                           ? Colors.white.withValues(alpha: 0.88)
                           : color.withValues(alpha: 0.90)),
+                ),
+              ),
+              const SizedBox(height: 2.5),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                width: active ? 16 : 0,
+                height: 3,
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(99),
                 ),
               ),
             ],

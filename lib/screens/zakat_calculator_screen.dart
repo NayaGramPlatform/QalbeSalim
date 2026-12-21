@@ -49,7 +49,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
         buf.write(',');
       }
     }
-    return '৳ ${toBnDigits(buf.toString())}';
+    return '৳ ${QalbeLocaleService.formatDigits(buf.toString())}';
   }
 
   void _resetAll() {
@@ -88,7 +88,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
           TextButton.icon(
             onPressed: _resetAll,
             icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: Text('রিসেট', style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
+            label: Text(QalbeLocaleService.t('reset'), style: qalbeBnStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
           ),
         ],
       ),
@@ -165,7 +165,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('নিট যাকাতযোগ্য সম্পদ', style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11)),
+                                  Text(QalbeLocaleService.tr('নিট যাকাতযোগ্য সম্পদ', 'Net Zakatable Wealth'), style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11)),
                                   Text(_fmtTaka(_netWealth), style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5)),
                                 ],
                               ),
@@ -176,7 +176,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('নিসাব সীমা (রুপা ৫২.৫ ভরি)', style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11)),
+                                  Text(QalbeLocaleService.tr('নিসাব সীমা (রুপা ৫২.৫ ভরি)', 'Nisab Threshold (Silver 612.36g)'), style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11)),
                                   Text(_fmtTaka(_nisab), style: qalbeBnStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13.5)),
                                 ],
                               ),

@@ -113,7 +113,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
-                                '${QalbeLocaleService.t('qaida_letter_num')} ${toBnDigits(letter.index)}/${toBnDigits(29)}',
+                                '${QalbeLocaleService.t('qaida_letter_num')} ${QalbeLocaleService.formatDigits(letter.index)}/${QalbeLocaleService.formatDigits(29)}',
                                 style: qalbeBnStyle(fontSize: 10.8, fontWeight: FontWeight.w800, color: accent),
                               ),
                             ),
@@ -369,10 +369,10 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                           const SizedBox(height: 14),
                           Row(
                             children: [
-                              _heroStat(toBnDigits(29), QalbeLocaleService.t('qaida_tab_letters')),
-                              _heroStat(toBnDigits(17), QalbeLocaleService.t('qaida_tab_makhraj')),
-                              _heroStat(toBnDigits(5), QalbeLocaleService.t('qaida_zones_short')),
-                              _heroStat(toBnDigits(7), QalbeLocaleService.t('qaida_heavy_short')),
+                              _heroStat(QalbeLocaleService.formatDigits(29), QalbeLocaleService.t('qaida_tab_letters')),
+                              _heroStat(QalbeLocaleService.formatDigits(17), QalbeLocaleService.t('qaida_tab_makhraj')),
+                              _heroStat(QalbeLocaleService.formatDigits(5), QalbeLocaleService.t('qaida_zones_short')),
+                              _heroStat(QalbeLocaleService.formatDigits(7), QalbeLocaleService.t('qaida_heavy_short')),
                             ],
                           ),
                         ],
@@ -809,7 +809,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      toBnDigits(m.number),
+                      QalbeLocaleService.formatDigits(m.number),
                       style: qalbeBnStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w900),
                     ),
                   ),
@@ -1269,7 +1269,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                toBnDigits(i + 1),
+                                QalbeLocaleService.formatDigits(i + 1),
                                 style: qalbeBnStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w900,

@@ -44,7 +44,7 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
     final h12 = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
     final mm = dt.minute.toString().padLeft(2, '0');
     final suffix = dt.hour >= 12 ? 'PM' : 'AM';
-    return '${toBnDigits(h12)}:${toBnDigits(mm)} $suffix';
+    return '${QalbeLocaleService.formatDigits(h12)}:${QalbeLocaleService.formatDigits(mm)} $suffix';
   }
 
   @override
@@ -336,14 +336,14 @@ class _WorldPrayerSettingsScreenState extends State<WorldPrayerSettingsScreen> {
 
               // Global City Search
               Text(
-                'বাংলাদেশের ৬৪ জেলা ও বিশ্ব শহর (${toBnDigits(kWorldPrayerCities.length)}টি)',
+                'বাংলাদেশের ৬৪ জেলা ও বিশ্ব শহর (${QalbeLocaleService.formatDigits(kWorldPrayerCities.length)}টি)',
                 style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900),
               ),
               const SizedBox(height: 8),
               TextField(
                 onChanged: (v) => setState(() => _query = v),
                 decoration: InputDecoration(
-                  hintText: 'শহর বা দেশের নাম লিখুন (যেমন: ঢাকা, Makkah, London, New York)...',
+                  hintText: QalbeLocaleService.tr('শহর বা দেশের নাম লিখুন (যেমন: ঢাকা, Makkah, London)...', 'Search city or country (e.g., Dhaka, Makkah, London)...'),
                   hintStyle: qalbeBnStyle(fontSize: 12.5),
                   prefixIcon: const Icon(Icons.search_rounded, size: 20),
                   filled: true,

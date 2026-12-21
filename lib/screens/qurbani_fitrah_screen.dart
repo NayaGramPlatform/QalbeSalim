@@ -207,7 +207,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
               CircleAvatar(
                 radius: 13,
                 backgroundColor: color,
-                child: Text(toBnDigits(num), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
+                child: Text(QalbeLocaleService.formatDigits(num), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
               ),
               const SizedBox(width: 8),
               Container(
@@ -429,7 +429,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
               CircleAvatar(
                 radius: 13,
                 backgroundColor: color,
-                child: Text(toBnDigits(num), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
+                child: Text(QalbeLocaleService.formatDigits(num), style: qalbeBnStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w900)),
               ),
               const SizedBox(width: 9),
               Expanded(child: Text(title, style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: color))),
@@ -669,7 +669,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
               ),
               const SizedBox(height: 12),
               Text(
-                '${QalbeLocaleService.tr('শরীক সংখ্যা', 'Number of Shares')}: ${toBnDigits(_shares)}',
+                '${QalbeLocaleService.tr('শরীক সংখ্যা', 'Number of Shares')}: ${QalbeLocaleService.formatDigits(_shares)}',
                 style: qalbeBnStyle(fontSize: 12.6, fontWeight: FontWeight.w800),
               ),
               Slider(
@@ -696,12 +696,12 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${QalbeLocaleService.tr('প্রতি শরীকের খরচ', 'Cost per Share')}: ${toBnDigits(perShareCost.toStringAsFixed(0))} ৳',
+                      '${QalbeLocaleService.tr('প্রতি শরীকের খরচ', 'Cost per Share')}: ${QalbeLocaleService.formatDigits(perShareCost.toStringAsFixed(0))} ৳',
                       style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${QalbeLocaleService.tr('প্রতি শরীকের গোশত', 'Meat per Share')}: ${toBnDigits(perShareMeat.toStringAsFixed(1))} kg · ${QalbeLocaleService.tr('প্রতি ১/৩ ভাগ (নিজ / আত্মীয় / গরিব)', 'Each 1/3 portion')}: ${toBnDigits(thirdShare.toStringAsFixed(1))} kg',
+                      '${QalbeLocaleService.tr('প্রতি শরীকের গোশত', 'Meat per Share')}: ${QalbeLocaleService.formatDigits(perShareMeat.toStringAsFixed(1))} kg · ${QalbeLocaleService.tr('প্রতি ১/৩ ভাগ (নিজ / আত্মীয় / গরিব)', 'Each 1/3 portion')}: ${QalbeLocaleService.formatDigits(thirdShare.toStringAsFixed(1))} kg',
                       style: qalbeBnStyle(fontSize: 12.2, fontWeight: FontWeight.w700),
                     ),
                   ],
@@ -737,7 +737,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                 children: [
                   Expanded(
                     child: Text(
-                      '${QalbeLocaleService.tr('পরিবারের সদস্য', 'Family Members')}: ${toBnDigits(_familyMembers)}',
+                      '${QalbeLocaleService.tr('পরিবারের সদস্য', 'Family Members')}: ${QalbeLocaleService.formatDigits(_familyMembers)}',
                       style: qalbeBnStyle(fontSize: 12.8, fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -759,7 +759,7 @@ class _QurbaniFitrahScreenState extends State<QurbaniFitrahScreen> with SingleTi
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${QalbeLocaleService.tr('মোট প্রদেয় ফিতরা', 'Total Fitrah Due')}: ${toBnDigits(totalFitrah.toStringAsFixed(0))} ৳',
+                  '${QalbeLocaleService.tr('মোট প্রদেয় ফিতরা', 'Total Fitrah Due')}: ${QalbeLocaleService.formatDigits(totalFitrah.toStringAsFixed(0))} ৳',
                   style: qalbeBnStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: QalbePalette.royalBlue),
                 ),
               ),
