@@ -182,8 +182,8 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
         appBar: AppBar(
           title: Text(
             QalbeLocaleService.tr(
-              'আখিরাত ও মুজিযা এনসাইক্লোপিডিয়া',
-              'Akhirah & Miracles Encyclopedia',
+              'আখিরাত ও মুজিযা',
+              'Akhirah & Miracles',
             ),
             style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 16),
           ),
@@ -297,7 +297,7 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                               ),
                             ),
                             Text(
-                              '${toBnDigits(done)}/${toBnDigits(total)}',
+                              '${QalbeLocaleService.formatDigits(done)}/${QalbeLocaleService.formatDigits(total)}',
                               style: qalbeBnStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w900,
@@ -587,7 +587,7 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      '${toBnDigits(ch.sections.length)}টি মূল পরিচ্ছেদ · ~${toBnDigits(ch.readMinutes)} মিনিট পাঠ',
+                                      '${QalbeLocaleService.formatDigits(ch.sections.length)}টি মূল পরিচ্ছেদ · ~${QalbeLocaleService.formatDigits(ch.readMinutes)} মিনিট পাঠ',
                                       style: qalbeBnStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
@@ -641,13 +641,13 @@ class _AkhirahEncyclopediaScreenState extends State<AkhirahEncyclopediaScreen> {
                             children: [
                               _metaTag(
                                 Icons.menu_book_rounded,
-                                '${toBnDigits(ch.quranEvidences.length)} আয়াত · ${toBnDigits(ch.hadithEvidences.length)} হাদিস',
+                                '${QalbeLocaleService.formatDigits(ch.quranEvidences.length)} আয়াত · ${QalbeLocaleService.formatDigits(ch.hadithEvidences.length)} হাদিস',
                                 isDark,
                                 accent,
                               ),
                               _metaTag(
                                 Icons.library_books_rounded,
-                                '${toBnDigits(ch.references.length)} রেফারেন্স',
+                                '${QalbeLocaleService.formatDigits(ch.references.length)} রেফারেন্স',
                                 isDark,
                                 QalbePalette.royalBlue,
                               ),
@@ -728,6 +728,14 @@ class _EncyclopediaChapterReaderScreenState
   void initState() {
     super.initState();
     _isCompleted = widget.completed;
+    final lc = QalbeLocaleService.current.toLowerCase();
+    if (lc.startsWith('ar')) {
+      _summaryLang = _EncSummaryLang.ar;
+    } else if (QalbeLocaleService.isBengali) {
+      _summaryLang = _EncSummaryLang.bn;
+    } else {
+      _summaryLang = _EncSummaryLang.en;
+    }
     _scrollCtrl.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final sysDark = Theme.of(context).brightness == Brightness.dark;
@@ -1023,13 +1031,24 @@ class _EncyclopediaChapterReaderScreenState
           return Scaffold(
             backgroundColor: bgColor,
             appBar: AppBar(
+              titleSpacing: 0,
               title: Text(
-                ch.categoryLabelBn,
-                style: qalbeBnStyle(fontSize: 15, fontWeight: FontWeight.w900),
+                QalbeLocaleService.isBengali
+                    ? ch.categoryLabelBn.split(' ও ').first
+                    : ch.categoryLabelEn.split(' & ').first,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.ellipsis,
+                style: qalbeBnStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w900,
+                  color: isDarkPaper ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                ),
               ),
               actions: [
                 IconButton(
-                  tooltip: 'সূচিপত্র',
+                  visualDensity: VisualDensity.compact,
+                  tooltip: QalbeLocaleService.tr('সূচিপত্র', 'Contents'),
                   icon: const Icon(Icons.toc_rounded, size: 22),
                   onPressed: () {
                     QalbeNativeBridge.playSound('click');
@@ -1037,7 +1056,8 @@ class _EncyclopediaChapterReaderScreenState
                   },
                 ),
                 IconButton(
-                  tooltip: 'বুকমার্ক',
+                  visualDensity: VisualDensity.compact,
+                  tooltip: QalbeLocaleService.tr('বুকমার্ক', 'Bookmark'),
                   onPressed: () {
                     QalbeNativeBridge.playSound('click');
                     QalbeBookmarkService.toggle(
@@ -1060,7 +1080,7 @@ class _EncyclopediaChapterReaderScreenState
                   ),
                 ),
                 IconButton(
-                  tooltip: 'কপি করুন',
+                  tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
                   onPressed: () {
                     QalbeNativeBridge.playSound('click');
                     final txt =
@@ -1070,7 +1090,7 @@ class _EncyclopediaChapterReaderScreenState
                       SnackBar(
                         duration: const Duration(seconds: 2),
                         content: Text(
-                          'অধ্যায়ের সারসংক্ষেপ কপি হয়েছে',
+                          QalbeLocaleService.tr('অধ্যায়ের সারসংক্ষেপ কপি হয়েছে', 'Chapter summary copied'),
                           style: qalbeBnStyle(color: Colors.white),
                         ),
                       ),
@@ -1132,10 +1152,10 @@ class _EncyclopediaChapterReaderScreenState
                                 ),
                                 child: Text(
                                   m == _EncPaperMode.light
-                                      ? 'হালকা'
+                                      ? QalbeLocaleService.tr('হালকা', 'Light')
                                       : m == _EncPaperMode.sepia
-                                          ? 'সেপিয়া'
-                                          : 'ডার্ক',
+                                          ? QalbeLocaleService.tr('সেপিয়া', 'Sepia')
+                                          : QalbeLocaleService.tr('ডার্ক', 'Dark'),
                                   style: qalbeBnStyle(
                                     fontSize: 11.4,
                                     fontWeight: FontWeight.w800,
@@ -1153,7 +1173,7 @@ class _EncyclopediaChapterReaderScreenState
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          '${toBnDigits((_progress * 100).round())}%',
+                          '${QalbeLocaleService.formatDigits((_progress * 100).round())}%',
                           style: qalbeBnStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w900,
@@ -1233,7 +1253,7 @@ class _EncyclopediaChapterReaderScreenState
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '${verificationLabelBn(ch.verificationStatus)} · ${translationStatusLabelBn(ch.translationStatus)}',
+                          QalbeLocaleService.isBengali ? '${verificationLabelBn(ch.verificationStatus)} · ${translationStatusLabelBn(ch.translationStatus)}' : 'Source-compiled · Pending Scholar Review · Full text in Bengali (EN/AR summary below)',
                           style: qalbeBnStyle(
                             fontSize: 11.2,
                             fontWeight: FontWeight.w800,
@@ -1268,7 +1288,7 @@ class _EncyclopediaChapterReaderScreenState
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            'সংক্ষিপ্ত সারসংক্ষেপ (পূর্ণাঙ্গ অধ্যায়ের বিকল্প নয়)',
+                            QalbeLocaleService.tr('সংক্ষিপ্ত সারসংক্ষেপ (পূর্ণাঙ্গ অধ্যায়ের বিকল্প নয়)', 'Short Summary (not a substitute for full chapter)'),
                             style: qalbeBnStyle(
                               fontSize: 11.2,
                               fontWeight: FontWeight.w800,

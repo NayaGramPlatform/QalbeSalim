@@ -81,7 +81,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
     ];
     final isBn = QalbeLocaleService.isBengali;
     final mon = isBn ? monBn[dt.month - 1] : monEn[dt.month - 1];
-    return '${toBnDigits(dt.day)} $mon ${toBnDigits(dt.year)}';
+    return '${QalbeLocaleService.formatDigits(dt.day)} $mon ${QalbeLocaleService.formatDigits(dt.year)}';
   }
 
   @override
@@ -219,7 +219,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  '${toBnDigits(hh)}:${toBnDigits(mm)}:${toBnDigits(ss)}',
+                                  '${QalbeLocaleService.formatDigits(hh)}:${QalbeLocaleService.formatDigits(mm)}:${QalbeLocaleService.formatDigits(ss)}',
                                   style: qalbeBnStyle(
                                     color: Colors.white,
                                     fontSize: 30,
@@ -358,7 +358,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                               child: Text(
                                 daysLeft == 0
                                     ? (isBn ? 'আজ' : 'Today')
-                                    : (isBn ? '${toBnDigits(daysLeft)} দিন বাকি' : '${daysLeft}d left'),
+                                    : (isBn ? '${QalbeLocaleService.formatDigits(daysLeft)} দিন বাকি' : '${daysLeft}d left'),
                                 style: qalbeBnStyle(
                                   color: QalbePalette.emerald,
                                   fontSize: 10.5,
@@ -449,7 +449,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
 
   Widget _buildDayRow(bool isDark, DateTime date, bool isToday) {
     final sched = computeFullDaySchedule(date);
-    final dateStr = '${toBnDigits(date.day)}/${toBnDigits(date.month)}';
+    final dateStr = '${QalbeLocaleService.formatDigits(date.day)}/${QalbeLocaleService.formatDigits(date.month)}';
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
@@ -502,31 +502,31 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
 
     final ashras = [
       (
-        title: '১ম দশক · রহমত (রহমতের ১০ দিন)',
-        days: '১–১০ রমজান',
+        title: QalbeLocaleService.tr('১ম দশক · রহমত (রহমতের ১০ দিন)', '1st Ashra · Mercy (Days 1–10)'),
+        days: QalbeLocaleService.tr('১–১০ রমজান', '1–10 Ramadan'),
         arabic: 'رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ',
         pronunciation: 'রব্বিগফির ওয়ারহাম ওয়া আনতা খাইরুর রাহিমীন',
-        meaning: 'হে আমার প্রতিপালক! ক্ষমা করুন ও দয়া করুন; আপনিই সর্বশ্রেষ্ঠ দয়ালু।',
+        meaning: QalbeLocaleService.tr('হে আমার প্রতিপালক! ক্ষমা করুন ও দয়া করুন; আপনিই সর্বশ্রেষ্ঠ দয়ালু।', 'My Lord, forgive and have mercy; You are the best of the merciful.'),
         tip: 'বেশি বেশি তিলাওয়াত, দয়া, দান-সদকা ও পিতা-মাতার সেবা।',
         colors: const [Color(0xFF0D47A1), Color(0xFF0284C7)],
         icon: Icons.water_drop_rounded,
       ),
       (
-        title: '২য় দশক · মাগফিরাত (ক্ষমার ১০ দিন)',
-        days: '১১–২০ রমজান',
+        title: QalbeLocaleService.tr('২য় দশক · মাগফিরাত (ক্ষমার ১০ দিন)', '2nd Ashra · Forgiveness (Days 11–20)'),
+        days: QalbeLocaleService.tr('১১–২০ রমজান', '11–20 Ramadan'),
         arabic: 'أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ وَأَتُوبُ إِلَيْهِ',
         pronunciation: 'আস্তাগফিরুল্লাহা রাব্বী মিন কুল্লি যাম্বিঁও ওয়া আতূবু ইলাইহ',
-        meaning: 'আমি আমার সকল গুনাহের জন্য প্রতিপালক আল্লাহর কাছে ক্ষমা চাই ও তাঁর দিকে তাওবা করছি।',
+        meaning: QalbeLocaleService.tr('আমি আমার সকল গুনাহের জন্য প্রতিপালক আল্লাহর কাছে ক্ষমা চাই ও তাঁর দিকে তাওবা করছি।', 'I seek forgiveness from Allah my Lord for every sin and turn to Him in repentance.'),
         tip: 'খাঁটি তাওবা, ইস্তিগফার, মানুষের হক আদায় ও ক্ষমাশীলতা।',
         colors: const [Color(0xFF0284C7), Color(0xFF00838F)],
         icon: Icons.volunteer_activism_rounded,
       ),
       (
-        title: '৩য় দশক · নাজাত (মুক্তির ১০ দিন ও কদর)',
-        days: '২১–৩০ রমজান',
+        title: QalbeLocaleService.tr('৩য় দশক · নাজাত (মুক্তির ১০ দিন ও কদর)', '3rd Ashra · Refuge & Laylat al-Qadr'),
+        days: QalbeLocaleService.tr('২১–৩০ রমজান', '21–30 Ramadan'),
         arabic: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
         pronunciation: 'আল্লাহুম্মা ইন্নাকা ‘আফুউউন তুহিব্বুল ‘আফওয়া ফা‘ফু ‘আন্নী',
-        meaning: 'হে আল্লাহ! আপনি পরম ক্ষমাশীল, ক্ষমা পছন্দ করেন; অতএব আমাকে ক্ষমা করে দিন। (তিরমিযী ৩৫১৩, সহীহ)',
+        meaning: QalbeLocaleService.tr('হে আল্লাহ! আপনি পরম ক্ষমাশীল, ক্ষমা পছন্দ করেন; অতএব আমাকে ক্ষমা করে দিন। (তিরমিযী ৩৫১৩, সহীহ)', 'O Allah, You are Most Forgiving and love forgiveness, so forgive me. (Tirmidhi 3513, Sahih)'),
         tip: 'শেষ দশকের বিজোড় রাতে লাইলাতুল কদর অনুসন্ধান, ইতিকাফ ও তাহাজ্জুদ।',
         colors: const [Color(0xFF0A2A66), Color(0xFF0D47A1)],
         icon: Icons.nights_stay_rounded,
@@ -539,14 +539,14 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const QalbeSectionHeader(
+          QalbeSectionHeader(
             icon: Icons.auto_awesome_rounded,
             color: QalbePalette.royalBlue,
-            title: 'রমজানের ৩টি ভাগ (রহমত, মাগফিরাত ও নাজাত)',
+            title: QalbeLocaleService.tr('রমজানের ৩টি ভাগ (রহমত, মাগফিরাত ও নাজাত)', '3 Ashras of Ramadan (Mercy, Forgiveness & Refuge)'),
           ),
           const SizedBox(height: 6),
           Text(
-            'ফরজ রোজার এই তিন দশকের প্রতিটিতেই আল্লাহর অশেষ রহমত, ক্ষমা ও নাজাত বিরাজমান। প্রচলিত আধ্যাত্মিক বিন্যাস অনুযায়ী বিশেষ আমল ও দোয়া:',
+            QalbeLocaleService.tr('ফরজ রোজার এই তিন দশকের প্রতিটিতেই আল্লাহর অশেষ রহমত, ক্ষমা ও নাজাত বিরাজমান। প্রচলিত আধ্যাত্মিক বিন্যাস অনুযায়ী বিশেষ আমল ও দোয়া:', 'Every day of Ramadan carries mercy, forgiveness, and salvation. Traditional spiritual grouping and authentic duas:'),
             style: qalbeBnStyle(
               fontSize: 11.8,
               color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,

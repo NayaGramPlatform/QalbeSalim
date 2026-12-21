@@ -1,6 +1,7 @@
 import 'dart:ui' show FontFeature;
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../data/azan_library.dart';
 import '../services/azan_manager_service.dart';
 import '../services/global_prayer_service.dart';
@@ -103,7 +104,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
     final h = safe.inHours.toString().padLeft(2, '0');
     final m = (safe.inMinutes % 60).toString().padLeft(2, '0');
     final s = (safe.inSeconds % 60).toString().padLeft(2, '0');
-    return '${toBnDigits(h)}:${toBnDigits(m)}:${toBnDigits(s)}';
+    return '${QalbeLocaleService.formatDigits(h)}:${QalbeLocaleService.formatDigits(m)}:${QalbeLocaleService.formatDigits(s)}';
   }
 
   @override
@@ -124,7 +125,14 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
             foregroundColor: Colors.white,
             title: Text(
               QalbeLocaleService.t('adhan_hub_title'),
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w900,
+                fontSize: 16.5,
+              ),
             ),
             actions: [
               IconButton(
@@ -145,7 +153,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                   children: [
                     const Positioned.fill(
                       child: CustomPaint(
-                        painter: IslamicGeometricPainter(color: Color(0x24FFFFFF)),
+                        painter: IslamicGeometricPainter(color: Color(0x3CFFFFFF)),
                       ),
                     ),
                     SafeArea(
@@ -241,6 +249,10 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                       children: [
                         // Advanced Audio Player Deck
                         _buildAudioPlayerDeck(isDark, ink, muted, playback),
+                        const SizedBox(height: 12),
+
+                        // Post-Adhan Dua & Fajr Special Phrase Card
+                        _buildAdhanDuaCard(isDark, ink, muted),
                         const SizedBox(height: 12),
 
                         // Honest Audio Attribution Badge
@@ -406,7 +418,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                                           height: 13,
                                           child: CircularProgressIndicator(strokeWidth: 2),
                                         ),
-                                        label: Text('${toBnDigits(dlPct)}%'),
+                                        label: Text('${QalbeLocaleService.formatDigits(dlPct)}%'),
                                       )
                                     else if (AzanManagerService.isBundledVoice(track.id))
                                       Container(
@@ -552,226 +564,524 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
     final maxMs = playback.durationMs > 0 ? playback.durationMs : 1;
     final curMs = playback.positionMs.clamp(0, maxMs);
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: isDark
-            ? const LinearGradient(
-                colors: [Color(0xFF0E2942), Color(0xFF0B3A4E)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              )
-            : const LinearGradient(
-                colors: [Color(0xFFEFF8FF), Color(0xFFE6FFFA)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: QalbePalette.royalBlue.withValues(alpha: 0.28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  gradient: QalbePalette.primaryBtnGradient,
-                  borderRadius: BorderRadius.circular(13),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? const LinearGradient(
+                  colors: [Color(0xFF0A2E5C), Color(0xFF0369A1), Color(0xFF0E4A6B)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                )
+              : const LinearGradient(
+                  colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-                child: const Icon(Icons.graphic_eq_rounded, color: Colors.white),
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.28 : 0.26),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            const Positioned.fill(
+              child: CustomPaint(
+                painter: IslamicGeometricPainter(color: Color(0x2EFFFFFF)),
               ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      QalbeLocaleService.t('adhan_player_title'),
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        color: QalbePalette.royalBlue,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.22),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/qalbe_salim_logo.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  playback.isPlaying ? Icons.graphic_eq_rounded : Icons.mosque_rounded,
+                                  size: 13.5,
+                                  color: const Color(0xFFBAE6FD),
+                                ),
+                                const SizedBox(width: 5),
+                                Flexible(
+                                  child: Text(
+                                    QalbeLocaleService.t('adhan_player_title'),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 11.2,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xFFBAE6FD),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              activeTitle,
+                              style: const TextStyle(
+                                fontSize: 15.0,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (playback.isOffline)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF10B981).withValues(alpha: 0.28),
+                            borderRadius: BorderRadius.circular(99),
+                            border: Border.all(color: const Color(0xFF6EE7B7).withValues(alpha: 0.6)),
+                          ),
+                          child: Text(
+                            QalbeLocaleService.tr('অফলাইন', 'OFFLINE'),
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (playback.errorCode != null && playback.errorCode!.isNotEmpty)
+                    Container(
+                      margin: const EdgeInsets.only(top: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF7F1D1D).withValues(alpha: 0.55),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFFFCA5A5).withValues(alpha: 0.6)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.wifi_off_rounded, color: Colors.white, size: 16),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              playback.errorCode == 'NO_INTERNET'
+                                  ? QalbeLocaleService.tr(
+                                      'ইন্টারনেট সংযোগ নেই — অনলাইন হয়ে ডাউনলোড করলে অফলাইনেও বাজবে।',
+                                      'No internet connection — download once online for offline playback.',
+                                    )
+                                  : QalbeLocaleService.tr(
+                                      'অডিও লোড হতে সমস্যা হয়েছে — আবার ট্যাপ করুন অথবা ডাউনলোড করে শুনুন।',
+                                      'Audio stream hiccup — tap Play again or Download for offline playback.',
+                                    ),
+                              style: const TextStyle(fontSize: 11.4, color: Colors.white, fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Text(
-                      activeTitle,
-                      style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, color: ink),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                  const SizedBox(height: 12),
+                  // Glowing Progress Timeline Container
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.24)),
                     ),
-                  ],
-                ),
-              ),
-              if (playback.isOffline)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: QalbePalette.emerald.withValues(alpha: 0.16),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Text(
-                    'OFFLINE',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      color: QalbePalette.emerald,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-
-          if (playback.errorCode != null && playback.errorCode!.isNotEmpty)
-            Container(
-              margin: const EdgeInsets.only(top: 8, bottom: 4),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-              decoration: BoxDecoration(
-                color: Colors.redAccent.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Colors.redAccent.withValues(alpha: 0.35)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.wifi_off_rounded, color: Colors.redAccent, size: 16),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      playback.errorCode == 'NO_INTERNET'
-                          ? QalbeLocaleService.tr(
-                              'ইন্টারনেট সংযোগ নেই — অনলাইন হয়ে ডাউনলোড করলে অফলাইনেও বাজবে।',
-                              'No internet connection — download once online for offline playback.',
-                            )
-                          : QalbeLocaleService.tr(
-                              'অডিও লোড হতে সমস্যা হয়েছে — আবার ট্যাপ করুন অথবা ডাউনলোড করে শুনুন।',
-                              'Audio stream hiccup — tap Play again or Download for offline playback.',
+                    child: Column(
+                      children: [
+                        SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            trackHeight: 6,
+                            activeTrackColor: const Color(0xFF7DD3FC),
+                            inactiveTrackColor: Colors.white.withValues(alpha: 0.25),
+                            thumbColor: Colors.white,
+                            overlayColor: Colors.white.withValues(alpha: 0.22),
+                            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8, elevation: 3),
+                            trackShape: const RoundedRectSliderTrackShape(),
+                          ),
+                          child: Slider(
+                            value: curMs.toDouble(),
+                            min: 0,
+                            max: maxMs.toDouble(),
+                            onChanged: playback.durationMs > 0
+                                ? (v) => unawaited(AzanManagerService.seekTo(v.round()))
+                                : null,
+                          ),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.22),
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: Text(
+                                QalbeLocaleService.formatDigits(AzanManagerService.formatDuration(playback.positionMs)),
+                                style: const TextStyle(
+                                  fontSize: 10.8,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
                             ),
-                      style: const TextStyle(fontSize: 11.5, color: Colors.redAccent, fontWeight: FontWeight.w700),
+                            Flexible(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                child: Text(
+                                  QalbeLocaleService.t('adhan_player_lockscreen'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 10.2,
+                                    color: Color(0xFFE0F2FE),
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.22),
+                                borderRadius: BorderRadius.circular(99),
+                              ),
+                              child: Text(
+                                QalbeLocaleService.formatDigits(AzanManagerService.formatDuration(playback.durationMs)),
+                                style: const TextStyle(
+                                  fontSize: 10.8,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  // Playback Transport Controls + Repeat
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ValueListenableBuilder<bool>(
+                        valueListenable: AzanManagerService.loopingNotifier,
+                        builder: (_, loop, __) => Container(
+                          decoration: BoxDecoration(
+                            color: loop
+                                ? Colors.white.withValues(alpha: 0.28)
+                                : Colors.white.withValues(alpha: 0.12),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: loop ? Colors.white : Colors.white.withValues(alpha: 0.28),
+                            ),
+                          ),
+                          child: IconButton(
+                            tooltip: QalbeLocaleService.t('adhan_player_repeat'),
+                            icon: Icon(
+                              Icons.repeat_rounded,
+                              color: loop ? Colors.white : const Color(0xFFBAE6FD),
+                            ),
+                            onPressed: () => unawaited(AzanManagerService.setLooping(!loop)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: const Color(0xFF0D47A1),
+                          elevation: 4,
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(99)),
+                        ),
+                        onPressed: () {
+                          final targetId = playback.activeId.isNotEmpty
+                              ? playback.activeId
+                              : AzanManagerService.defaultAzanId;
+                          unawaited(AzanManagerService.preview(targetId));
+                        },
+                        icon: Icon(
+                          playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                          size: 24,
+                        ),
+                        label: Text(
+                          playback.isPlaying
+                              ? QalbeLocaleService.tr('বিরতি', 'Pause')
+                              : QalbeLocaleService.tr('আজান শুনুন', 'Play Adhan'),
+                          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.12),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                        ),
+                        child: IconButton(
+                          tooltip: QalbeLocaleService.tr('বন্ধ', 'Stop'),
+                          onPressed: playback.hasActiveTrack
+                              ? () => unawaited(AzanManagerService.stop())
+                              : null,
+                          icon: const Icon(Icons.stop_rounded, color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  // Volume Slider
+                  ValueListenableBuilder<double>(
+                    valueListenable: AzanManagerService.volumeNotifier,
+                    builder: (_, vol, __) => Row(
+                      children: [
+                        Icon(
+                          vol == 0 ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          QalbeLocaleService.t('adhan_player_volume'),
+                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFFE0F2FE)),
+                        ),
+                        Expanded(
+                          child: SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              trackHeight: 4,
+                              activeTrackColor: const Color(0xFFBAE6FD),
+                              inactiveTrackColor: Colors.white.withValues(alpha: 0.25),
+                              thumbColor: Colors.white,
+                              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
+                            ),
+                            child: Slider(
+                              value: vol,
+                              min: 0.0,
+                              max: 1.0,
+                              onChanged: (v) => unawaited(AzanManagerService.setVolume(v)),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '${QalbeLocaleService.formatDigits((vol * 100).round())}%',
+                          style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Colors.white),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-          // Interactive Seek Progress Bar
-          SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              trackHeight: 4,
-              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-            ),
-            child: Slider(
-              value: curMs.toDouble(),
-              min: 0,
-              max: maxMs.toDouble(),
-              activeColor: QalbePalette.royalBlue,
-              inactiveColor: QalbePalette.royalBlue.withValues(alpha: 0.2),
-              onChanged: playback.durationMs > 0
-                  ? (v) => unawaited(AzanManagerService.seekTo(v.round()))
-                  : null,
-            ),
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                AzanManagerService.formatDuration(playback.positionMs),
-                style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w700),
-              ),
-              Text(
-                QalbeLocaleService.t('adhan_player_lockscreen'),
-                style: TextStyle(fontSize: 10.5, color: QalbePalette.cyan, fontWeight: FontWeight.w700),
-              ),
-              Text(
-                AzanManagerService.formatDuration(playback.durationMs),
-                style: TextStyle(fontSize: 11, color: muted, fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
+          ],
+        ),
+      ),
+    );
+  }
 
-          // Playback Transport Controls + Repeat
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ValueListenableBuilder<bool>(
-                valueListenable: AzanManagerService.loopingNotifier,
-                builder: (_, loop, __) => IconButton(
-                  tooltip: QalbeLocaleService.t('adhan_player_repeat'),
-                  icon: Icon(
-                    Icons.repeat_rounded,
-                    color: loop ? QalbePalette.violet : muted,
-                  ),
-                  onPressed: () => unawaited(AzanManagerService.setLooping(!loop)),
-                ),
-              ),
-              const SizedBox(width: 10),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: QalbePalette.royalBlue,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                ),
-                onPressed: () {
-                  final targetId = playback.activeId.isNotEmpty
-                      ? playback.activeId
-                      : AzanManagerService.defaultAzanId;
-                  unawaited(AzanManagerService.preview(targetId));
-                },
-                icon: Icon(
-                  playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                ),
-                label: Text(
-                  playback.isPlaying
-                      ? QalbeLocaleService.tr('বিরতি', 'Pause')
-                      : QalbeLocaleService.tr('চালান', 'Play'),
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-              const SizedBox(width: 10),
-              IconButton.filledTonal(
-                tooltip: QalbeLocaleService.tr('বন্ধ', 'Stop'),
-                onPressed: playback.hasActiveTrack
-                    ? () => unawaited(AzanManagerService.stop())
-                    : null,
-                icon: const Icon(Icons.stop_rounded),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
+  Widget _buildAdhanDuaCard(bool isDark, Color ink, Color muted) {
+    const duaArabic =
+        'اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ';
+    final duaTranslit = QalbeLocaleService.tr(
+      'আল্লাহুম্মা রব্বা হাযিহিদ দাওয়াতিৎ তাম্মাহ, ওয়াস সালাতিল কা-ইমাহ, আতি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদীলাহ, ওয়াবআছহু মাকামাম মাহমূদানিল্লাযী ওয়াআত্তাহ।',
+      'Allahumma Rabba hadhihid-da‘watit-tammah, was-salatil-qa’imah, ati Muhammadanil-wasilata wal-fadilah, wab‘ath-hu maqaman mahmudanil-ladhi wa‘adtah.',
+    );
+    final duaMeaning = QalbeLocaleService.tr(
+      'হে আল্লাহ! এই পরিপূর্ণ আহ্বান ও প্রতিষ্ঠিত নামাজের রব, আপনি মুহাম্মদ (সা.)-কে ওয়াসীলা ও সর্বোচ্চ মর্যাদা দান করুন এবং তাঁকে সেই প্রশংসিত স্থানে অধিষ্ঠিত করুন, যার ওয়াদা আপনি করেছেন।',
+      'O Allah, Lord of this perfect call and established prayer, grant Muhammad the intercession and favor, and raise him to the praised station You have promised him.',
+    );
 
-          // Volume Slider
-          ValueListenableBuilder<double>(
-            valueListenable: AzanManagerService.volumeNotifier,
-            builder: (_, vol, __) => Row(
-              children: [
-                Icon(
-                  vol == 0 ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-                  size: 18,
-                  color: QalbePalette.royalBlue,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        decoration: qalbeCardDecoration(
+          isDark,
+          accentBorder: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.45 : 0.30),
+        ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: IslamicGeometricPainter(
+                  color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.09 : 0.05),
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  QalbeLocaleService.t('adhan_player_volume'),
-                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: muted),
-                ),
-                Expanded(
-                  child: Slider(
-                    value: vol,
-                    min: 0.0,
-                    max: 1.0,
-                    activeColor: QalbePalette.cyan,
-                    onChanged: (v) => unawaited(AzanManagerService.setVolume(v)),
-                  ),
-                ),
-                Text(
-                  '${toBnDigits((vol * 100).round())}%',
-                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: ink),
-                ),
-              ],
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(15),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 34,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          gradient: QalbePalette.primaryBtnGradient,
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 18),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              QalbeLocaleService.tr('আজানের পরের মাসনুন দোয়া', 'Post-Adhan Sunnah Dua'),
+                              style: TextStyle(
+                                fontSize: 13.8,
+                                fontWeight: FontWeight.w900,
+                                color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                              ),
+                            ),
+                            Text(
+                              QalbeLocaleService.tr('সহীহ বুখারী ৬১৪', 'Sahih al-Bukhari 614'),
+                              style: TextStyle(fontSize: 10.8, fontWeight: FontWeight.w700, color: muted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
+                        icon: Icon(
+                          Icons.copy_rounded,
+                          size: 18,
+                          color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                        ),
+                        onPressed: () {
+                          Clipboard.setData(
+                            ClipboardData(text: '$duaArabic\n\n$duaTranslit\n\n$duaMeaning\n(${QalbeLocaleService.tr('সহীহ বুখারী ৬১৪', 'Sahih al-Bukhari 614')})'),
+                          );
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(QalbeLocaleService.tr('আজানের দোয়া কপি হয়েছে', 'Post-Adhan Dua copied')),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.14 : 0.06),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Text(
+                      duaArabic,
+                      textAlign: TextAlign.right,
+                      textDirection: TextDirection.rtl,
+                      style: qalbeArabicStyle(
+                        fontSize: 21,
+                        height: 1.8,
+                        color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0B2545),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    duaTranslit,
+                    style: qalbeBnStyle(
+                      fontSize: 12.0,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.sapphire,
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    duaMeaning,
+                    style: qalbeBnStyle(fontSize: 12.0, color: ink, height: 1.48),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: QalbePalette.emerald.withValues(alpha: isDark ? 0.16 : 0.09),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.30)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          QalbeLocaleService.tr(
+                            'ফজরের আজানের বিশেষ বাক্য (সহীহ মুসলিম ৩৮২ · আবু দাউদ ৫০০)',
+                            'Special Fajr Adhan Phrase (Sahih Muslim 382 · Abu Dawud 500)',
+                          ),
+                          style: TextStyle(
+                            fontSize: 10.6,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? const Color(0xFF6EE7B7) : QalbePalette.deepEmerald,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          'الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ',
+                          textAlign: TextAlign.right,
+                          textDirection: TextDirection.rtl,
+                          style: qalbeArabicStyle(
+                            fontSize: 18,
+                            color: isDark ? Colors.white : QalbePalette.deepEmerald,
+                          ),
+                        ),
+                        Text(
+                          QalbeLocaleService.tr(
+                            'অর্থ: ঘুমের চেয়ে নামাজ উত্তম। (আজানের জবাবে মুয়াজ্জিনের সাথে একই বাক্য বলা সহীহ মুসলিম ৩৮৩-এর সাধারণ বর্ণনায় অন্তর্ভুক্ত)',
+                            'Meaning: Prayer is better than sleep.',
+                          ),
+                          style: qalbeBnStyle(fontSize: 11.2, color: muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1197,7 +1507,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                     children: [
                       Expanded(
                         child: Text(
-                          '${QalbeLocaleService.t('adhan_hijri_adjust')} (${GlobalPrayerService.hijriDayOffset >= 0 ? '+' : ''}${toBnDigits(GlobalPrayerService.hijriDayOffset)})',
+                          '${QalbeLocaleService.t('adhan_hijri_adjust')} (${GlobalPrayerService.hijriDayOffset >= 0 ? '+' : ''}${QalbeLocaleService.formatDigits(GlobalPrayerService.hijriDayOffset)})',
                           style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: ink),
                         ),
                       ),
@@ -1262,7 +1572,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                         label: Text(
                           min == 0
                               ? QalbeLocaleService.t('adhan_pre_off')
-                              : '${toBnDigits(min)} ${QalbeLocaleService.t('adhan_min_before')}',
+                              : '${QalbeLocaleService.formatDigits(min)} ${QalbeLocaleService.t('adhan_min_before')}',
                         ),
                         selected: AzanManagerService.prePrayerMinutes == min,
                         onSelected: (_) async {
@@ -1413,7 +1723,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('${QalbeLocaleService.t('adhan_alarms_synced')} (${toBnDigits(count)})'),
+                    content: Text('${QalbeLocaleService.t('adhan_alarms_synced')} (${QalbeLocaleService.formatDigits(count)})'),
                   ),
                 );
               },

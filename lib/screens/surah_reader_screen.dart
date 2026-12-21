@@ -226,7 +226,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                       ),
                                       const SizedBox(height: 1),
                                       Text(
-                                        '${QalbeReadingPrefs.lastSurahNameBn} · আয়াত ${toBnDigits(QalbeReadingPrefs.lastAyahNumber)}',
+                                        '${QalbeReadingPrefs.lastSurahNameBn} · ${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(QalbeReadingPrefs.lastAyahNumber)}',
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                         style: qalbeBnStyle(
@@ -279,7 +279,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 8),
             child: QalbeSegmentedBar(
-              labels: const ['সম্পূর্ণ ১১৪ সূরা (৬,২৩৬)', '১৮টি নামাজ সূরা'],
+              labels: [QalbeLocaleService.tr('সম্পূর্ণ ১১৪ সূরা (৬,২৩৬)', 'All 114 Surahs (6,236)'), QalbeLocaleService.tr('১৮টি নামাজ সূরা', '18 Prayer Surahs')],
               selectedIndex: _libraryMode == 'all114' ? 0 : 1,
               activeColor: QalbePalette.royalBlue,
               onChanged: (i) {
@@ -296,8 +296,8 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
               onChanged: (v) => setState(() => _searchQuery = v),
               decoration: InputDecoration(
                 hintText: _libraryMode == 'all114'
-                    ? 'সূরার নাম, নম্বর (১-১১৪) বা আয়াতের অর্থ খুঁজুন...'
-                    : '১৮টি নামাজের সূরার নাম বা নম্বর খুঁজুন...',
+                    ? QalbeLocaleService.tr('সূরার নাম, নম্বর (১-১১৪) বা আয়াতের অর্থ খুঁজুন...', 'Search Surah name, number (1-114) or verse...')
+                    : QalbeLocaleService.tr('১৮টি নামাজের সূরার নাম বা নম্বর খুঁজুন...', 'Search 18 prayer Surahs...'),
                 hintStyle: qalbeBnStyle(fontSize: 12.5),
                 prefixIcon: const Icon(Icons.search_rounded, size: 20),
                 filled: true,
@@ -343,7 +343,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                           children: [
                             const CircularProgressIndicator(),
                             const SizedBox(height: 12),
-                            Text('সম্পূর্ণ ১১৪ সূরা (৬,২৩৬ আয়াত) প্রস্তুত হচ্ছে...', style: qalbeBnStyle(fontSize: 13)),
+                            Text(QalbeLocaleService.tr('সম্পূর্ণ ১১৪ সূরা (৬,২৩৬ আয়াত) প্রস্তুত হচ্ছে...', 'Loading all 114 Surahs (6,236 ayahs)...'), style: qalbeBnStyle(fontSize: 13)),
                           ],
                         ),
                       )
@@ -362,7 +362,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                   nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
                                   nameAr: s.nameAr,
                                   subtitle:
-                                      '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${QalbeLocaleService.isBengali ? s.nameEn : s.meaningEn}',
+                                      '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${QalbeLocaleService.formatDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')} · ${QalbeLocaleService.isBengali ? s.nameEn : s.meaningEn}',
                                   badgeColor: hasPron ? QalbePalette.emerald : QalbePalette.royalBlue,
                                   onTap: () {
                                     QalbeNativeBridge.playSound('click');
@@ -376,7 +376,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                               if (ayahHits.isNotEmpty) ...[
                                 const SizedBox(height: 12),
                                 Text(
-                                  'আয়াতের অনুবাদে মিল পাওয়া গেছে (${toBnDigits(ayahHits.length)}টি)',
+                                  QalbeLocaleService.tr('আয়াতের অনুবাদে মিল পাওয়া গেছে (${QalbeLocaleService.formatDigits(ayahHits.length)}টি)', 'Matching ayahs (${ayahHits.length})'),
                                   style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 13.5, color: QalbePalette.cyan),
                                 ),
                                 const SizedBox(height: 8),
@@ -395,7 +395,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                           _openSurahByNumber(hit.surahNumber, initialAyah: hit.ayahNumber);
                                         },
                                         title: Text(
-                                          '${hit.surahNameBn} · আয়াত ${toBnDigits(hit.ayahNumber)}',
+                                          '${hit.surahNameBn} · আয়াত ${QalbeLocaleService.formatDigits(hit.ayahNumber)}',
                                           style: qalbeBnStyle(
                                               fontWeight: FontWeight.w800, fontSize: 13, color: QalbePalette.royalBlue),
                                         ),
@@ -450,7 +450,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                   border: Border.all(color: badgeColor.withValues(alpha: 0.35)),
                 ),
                 child: Text(
-                  toBnDigits(number),
+                  QalbeLocaleService.formatDigits(number),
                   style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 13, color: badgeColor),
                 ),
               ),
@@ -572,9 +572,9 @@ class _UnifiedSurah {
       nameAr: s.nameAr,
       nameBn: QalbeLocaleService.isBengali ? s.nameBn : s.nameEn,
       nameEn: '${s.nameEn} (${s.meaningEn})',
-      typeBn: '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${toBnDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
+      typeBn: '${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))} · ${QalbeLocaleService.formatDigits(s.ayahs.length)} ${QalbeLocaleService.t('ayahs_label')}',
       fazilatBn: namazEnrichment?.fazilatBn ??
-          'পবিত্র আল-কোরআনের ${toBnDigits(s.number)} নং সূরা (${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))}, মোট ${toBnDigits(s.ayahs.length)} আয়াত)। বিশুদ্ধ উসমানী আরবি লিপি, মাওলানা মুহিউদ্দীন খান বাংলা অনুবাদ ও Saheeh International ইংরেজি অর্থসহ।',
+          'পবিত্র আল-কোরআনের ${QalbeLocaleService.formatDigits(s.number)} নং সূরা (${(s.isMakki ? QalbeLocaleService.t('makki') : QalbeLocaleService.t('madani'))}, মোট ${QalbeLocaleService.formatDigits(s.ayahs.length)} আয়াত)। বিশুদ্ধ উসমানী আরবি লিপি, মাওলানা মুহিউদ্দীন খান বাংলা অনুবাদ ও Saheeh International ইংরেজি অর্থসহ।',
       showBismillah: s.showBismillah,
       ayahs: s.ayahs
           .map((a) => _UnifiedAyah(
@@ -750,7 +750,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
       case 1:
         return '৩x';
       case 2:
-        return 'আয়াত';
+        return QalbeLocaleService.t('ayah_label');
       case 3:
         return 'সূরা';
       default:
@@ -762,7 +762,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     final totalSec = (ms / 1000).floor().clamp(0, 36000);
     final m = totalSec ~/ 60;
     final s = totalSec % 60;
-    return '${toBnDigits(m)}:${toBnDigits(s.toString().padLeft(2, '0'))}';
+    return '${QalbeLocaleService.formatDigits(m)}:${QalbeLocaleService.formatDigits(s.toString().padLeft(2, '0'))}';
   }
 
   void _showAyahJumpDialog() {
@@ -770,12 +770,12 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('নির্দিষ্ট আয়াতে যান', style: qalbeBnStyle(fontWeight: FontWeight.w900)),
+        title: Text(QalbeLocaleService.tr('নির্দিষ্ট আয়াতে যান', 'Go to Ayah'), style: qalbeBnStyle(fontWeight: FontWeight.w900)),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
           decoration: InputDecoration(
-            hintText: '১ থেকে ${toBnDigits(widget.surah.ayahs.length)} এর মধ্যে লিখুন',
+            hintText: QalbeLocaleService.tr('১ থেকে ${QalbeLocaleService.formatDigits(widget.surah.ayahs.length)} এর মধ্যে লিখুন', 'Enter 1 to ${widget.surah.ayahs.length}'),
             hintStyle: qalbeBnStyle(fontSize: 13),
           ),
         ),
@@ -832,7 +832,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
               ),
               if (s.ayahs.length > 10)
                 IconButton(
-                  tooltip: 'আয়াতে যান',
+                  tooltip: QalbeLocaleService.tr('আয়াতে যান', 'Go to Ayah'),
                   onPressed: _showAyahJumpDialog,
                   icon: const Icon(Icons.low_priority_rounded, color: QalbePalette.cyan),
                 ),
@@ -901,7 +901,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                             const Spacer(),
                             if (isDownloadingThis) ...[
                               Text(
-                                '${toBnDigits(dl.downloaded)}/${toBnDigits(dl.total)}',
+                                '${QalbeLocaleService.formatDigits(dl.downloaded)}/${QalbeLocaleService.formatDigits(dl.total)}',
                                 style: qalbeBnStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w800,
@@ -1139,7 +1139,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    'আয়াত ${toBnDigits(s.ayahs[_activeAyahIdx].number)} / ${toBnDigits(s.ayahs.length)}',
+                                    '${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(s.ayahs[_activeAyahIdx].number)} / ${QalbeLocaleService.formatDigits(s.ayahs.length)}',
                                     style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w900),
                                   ),
                                   Text(
@@ -1300,7 +1300,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '${QalbeLocaleService.t('ayah_label')} ${toBnDigits(ayah.number)}',
+                    '${QalbeLocaleService.t('ayah_label')} ${QalbeLocaleService.formatDigits(ayah.number)}',
                     style: qalbeBnStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w900,
@@ -1338,7 +1338,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                     final saved = QalbeBookmarkService.isBookmarked(bookmarkId);
                     return IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: saved ? 'বুকমার্ক সরান' : 'আয়াত বুকমার্ক করুন',
+                      tooltip: saved ? QalbeLocaleService.tr('বুকমার্ক সরান', 'Remove Bookmark') : QalbeLocaleService.tr('আয়াত বুকমার্ক করুন', 'Bookmark Ayah'),
                       icon: Icon(
                         saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
                         size: 20,
@@ -1348,7 +1348,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                         await QalbeBookmarkService.toggle(QalbeBookmark(
                           id: bookmarkId,
                           type: 'quran',
-                          title: '${s.nameBn} · আয়াত ${toBnDigits(ayah.number)}',
+                          title: '${s.nameBn} · আয়াত ${QalbeLocaleService.formatDigits(ayah.number)}',
                           subtitle: s.nameEn,
                           arabic: ayah.arabic,
                           body: (QalbeLocaleService.isBengali ? ayah.meaningBn : (ayah.meaningEn.isNotEmpty ? ayah.meaningEn : ayah.meaningBn)),
@@ -1360,7 +1360,7 @@ class _SurahDetailScreenState extends State<_SurahDetailScreen> {
                 ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
-                  tooltip: 'আয়াত কপি করুন',
+                  tooltip: QalbeLocaleService.tr('আয়াত কপি করুন', 'Copy Ayah'),
                   icon: const Icon(Icons.copy_rounded, size: 18, color: QalbePalette.lightMuted),
                   onPressed: () {
                     QalbeNativeBridge.playSound('click');

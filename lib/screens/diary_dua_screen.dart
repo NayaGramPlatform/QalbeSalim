@@ -9,6 +9,7 @@ import '../services/native_bridge.dart';
 import '../services/bookmark_service.dart';
 import '../services/locale_service.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
 import 'azan_library_screen.dart';
 import 'bookmarks_screen.dart';
 import 'language_selector_screen.dart';
@@ -156,44 +157,104 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
-        // 1. Clean Profile Hero Header
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: const BoxDecoration(
-            gradient: QalbePalette.heroGradient,
-            borderRadius: BorderRadius.all(Radius.circular(22)),
-          ),
-          child: Row(
-            children: [
-              ClipOval(
-                child: Image.asset(
-                  'assets/images/qalbe_salim_logo.png',
-                  width: 50,
-                  height: 50,
-                  fit: BoxFit.cover,
-                ),
+        // 1. Royal Blue Geometric Profile Hero Header
+        ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF0D47A1), Color(0xFF0284C7), Color(0xFF00A3E0)],
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Qalbe Salim · قلب سليم',
-                      style: qalbeBnStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      QalbeLocaleService.tr(
-                        'প্রোফাইল, ডায়েরি ও ব্যক্তিগত সেটিংস · v${QalbeBuildManifest.appVersion}',
-                        'Profile, Reflection & Privacy · v${QalbeBuildManifest.appVersion}',
+            ),
+            child: Stack(
+              children: [
+                const Positioned.fill(
+                  child: CustomPaint(
+                    painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 60,
+                        height: 60,
+                        padding: const EdgeInsets.all(2.5),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.22),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/qalbe_salim_logo.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
-                      style: qalbeBnStyle(color: const Color(0xFFBAE6FD), fontSize: 11.8, fontWeight: FontWeight.w700),
-                    ),
-                  ],
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Qalbe Salim · قلب سليم',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(
+                                color: Colors.white,
+                                fontSize: 17.5,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              QalbeLocaleService.tr(
+                                'প্রোফাইল, ডায়েরি ও ব্যক্তিগত সেটিংস',
+                                'Profile, Reflection & Privacy',
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: qalbeBnStyle(
+                                color: const Color(0xFFE0F2FE),
+                                fontSize: 12.0,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(99),
+                                border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+                              ),
+                              child: Text(
+                                'v${QalbeBuildManifest.appVersion} · ${QalbeLocaleService.tr('১০০% অফলাইন ও নিরাপদ', '100% Offline & Private')}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 14),
@@ -227,7 +288,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                 icon: Icons.bookmarks_rounded,
                 color: QalbePalette.cyan,
                 title: QalbeLocaleService.tr('প্রিয় ও বুকমার্ক', 'Saved Bookmarks'),
-                subtitle: QalbeLocaleService.tr('${toBnDigits(bmList.length)}টি সংরক্ষিত', '${bmList.length} saved items'),
+                subtitle: QalbeLocaleService.tr('${QalbeLocaleService.formatDigits(bmList.length)}টি সংরক্ষিত', '${bmList.length} saved items'),
                 onTap: () {
                   QalbeNativeBridge.playSound('click');
                   Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksScreen()));
@@ -272,70 +333,94 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 11,
                 crossAxisSpacing: 11,
-                mainAxisExtent: 122,
+                mainAxisExtent: 128,
               ),
               itemBuilder: (_, idx) {
                 final c = cards[idx];
                 return InkWell(
                   onTap: c.onTap,
-                  borderRadius: BorderRadius.circular(18),
-                  child: Container(
-                    padding: const EdgeInsets.all(13),
-                    decoration: qalbeCardDecoration(
-                      isDark,
-                      accentBorder: c.color.withValues(alpha: isDark ? 0.36 : 0.22),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 38,
-                              height: 38,
-                              decoration: BoxDecoration(
-                                color: c.color.withValues(alpha: isDark ? 0.24 : 0.12),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Icon(c.icon, color: c.color, size: 20),
-                            ),
-                            const Spacer(),
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 13,
-                              color: isDark ? QalbePalette.darkMuted : const Color(0xFF94A3B8),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              c.title,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: qalbeBnStyle(
-                                fontSize: 13.0,
-                                height: 1.22,
-                                fontWeight: FontWeight.w800,
-                                color: isDark ? Colors.white : QalbePalette.deepSapphire,
+                  borderRadius: BorderRadius.circular(19),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(19),
+                    child: Container(
+                      decoration: qalbeCardDecoration(
+                        isDark,
+                        accentBorder: c.color.withValues(alpha: isDark ? 0.42 : 0.28),
+                      ),
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: IslamicGeometricPainter(
+                                color: c.color.withValues(alpha: isDark ? 0.11 : 0.065),
                               ),
                             ),
-                            const SizedBox(height: 2),
-                            Text(
-                              c.subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: qalbeBnStyle(
-                                fontSize: 10.8,
-                                fontWeight: FontWeight.w600,
-                                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
-                              ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(13),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            c.color.withValues(alpha: isDark ? 0.34 : 0.18),
+                                            c.color.withValues(alpha: isDark ? 0.18 : 0.08),
+                                          ],
+                                        ),
+                                        borderRadius: BorderRadius.circular(13),
+                                        border: Border.all(color: c.color.withValues(alpha: 0.30)),
+                                      ),
+                                      child: Icon(c.icon, color: c.color, size: 21),
+                                    ),
+                                    const Spacer(),
+                                    Icon(
+                                      Icons.arrow_forward_ios_rounded,
+                                      size: 13,
+                                      color: c.color.withValues(alpha: 0.72),
+                                    ),
+                                  ],
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      c.title,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 13.0,
+                                        height: 1.22,
+                                        fontWeight: FontWeight.w900,
+                                        color: isDark ? const Color(0xFFBAE6FD) : c.color,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      c.subtitle,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: qalbeBnStyle(
+                                        fontSize: 10.8,
+                                        fontWeight: FontWeight.w600,
+                                        color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -424,7 +509,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                       ),
                     ],
                   ),
-                  Text(toBnDigits(e['date'] ?? ''), style: const TextStyle(fontSize: 11.5, color: QalbePalette.cyan)),
+                  Text(QalbeLocaleService.formatDigits(e['date'] ?? ''), style: const TextStyle(fontSize: 11.5, color: QalbePalette.cyan)),
                   const SizedBox(height: 6),
                   Text(e['body'] ?? '', style: const TextStyle(height: 1.5)),
                 ],
@@ -576,19 +661,19 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
           decoration: BoxDecoration(
-            gradient: active ? QalbePalette.violetBtnGradient : null,
+            gradient: active ? QalbePalette.primaryBtnGradient : null,
             color: active ? null : (isDark ? QalbePalette.darkCard : const Color(0xFFF3F8FF)),
             borderRadius: BorderRadius.circular(15),
             border: Border.all(
               width: active ? 1.5 : 1.2,
               color: active
-                  ? QalbePalette.violet
+                  ? QalbePalette.royalBlue
                   : (isDark ? QalbePalette.darkBorder : const Color(0xFFBBD3EB)),
             ),
             boxShadow: active
                 ? [
                     BoxShadow(
-                      color: QalbePalette.violet.withValues(alpha: 0.24),
+                      color: QalbePalette.royalBlue.withValues(alpha: 0.28),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),

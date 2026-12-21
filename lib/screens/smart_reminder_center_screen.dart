@@ -44,11 +44,11 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
     final suffix = h >= 12 ? 'PM' : 'AM';
     final h12 = (h % 12 == 0) ? 12 : h % 12;
     final period = qalbeTimePeriodLocalized(h, m);
-    return '$period · ${toBnDigits(h12.toString().padLeft(2, '0'))}:${toBnDigits(m.toString().padLeft(2, '0'))} $suffix';
+    return '$period · ${QalbeLocaleService.formatDigits(h12.toString().padLeft(2, '0'))}:${QalbeLocaleService.formatDigits(m.toString().padLeft(2, '0'))} $suffix';
   }
 
   String _fmtDate(DateTime d) {
-    return '${toBnDigits(d.day.toString().padLeft(2, '0'))}/${toBnDigits(d.month.toString().padLeft(2, '0'))}/${toBnDigits(d.year)}';
+    return '${QalbeLocaleService.formatDigits(d.day.toString().padLeft(2, '0'))}/${QalbeLocaleService.formatDigits(d.month.toString().padLeft(2, '0'))}/${QalbeLocaleService.formatDigits(d.year)}';
   }
 
   Future<void> _pickTime({
@@ -254,7 +254,9 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                 foregroundColor: Colors.white,
                 title: Text(
                   QalbeLocaleService.t('rem_center_title'),
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16.5),
                 ),
                 flexibleSpace: FlexibleSpaceBar(
                   background: Container(
@@ -341,7 +343,7 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    '${toBnDigits(enabledPrayerCount)}/5 • ${AzanManagerService.titleForId(AzanManagerService.defaultAzanId)}',
+                                    '${QalbeLocaleService.formatDigits(enabledPrayerCount)}/5 • ${AzanManagerService.titleForId(AzanManagerService.defaultAzanId)}',
                                     style: TextStyle(fontSize: 12.5, color: muted),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -495,7 +497,7 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5, color: ink),
                             ),
                             subtitle: Text(
-                              '${QalbeLocaleService.t(upcomingDays.first.titleKey)} (${toBnDigits(upcomingDays.first.daysRemaining)} ${QalbeLocaleService.t('rem_days_left')})',
+                              '${QalbeLocaleService.t(upcomingDays.first.titleKey)} (${QalbeLocaleService.formatDigits(upcomingDays.first.daysRemaining)} ${QalbeLocaleService.t('rem_days_left')})',
                               style: TextStyle(fontSize: 12, color: muted),
                             ),
                             value: ReminderManagerService.islamicDaysEnabled,
@@ -557,7 +559,7 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                         child: Text(
                                           day.daysRemaining == 0
                                               ? QalbeLocaleService.t('rem_today_badge')
-                                              : '${toBnDigits(day.daysRemaining)}d',
+                                              : '${QalbeLocaleService.formatDigits(day.daysRemaining)}d',
                                           style: const TextStyle(
                                             fontSize: 11.5,
                                             fontWeight: FontWeight.w800,
@@ -708,7 +710,7 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                 _StatusChip(
                                   ok: true,
                                   label:
-                                      '${QalbeLocaleService.t('adhan_active_alarms_label')}: ${toBnDigits(_reliability['activeAlarms'] ?? 0)}',
+                                      '${QalbeLocaleService.t('adhan_active_alarms_label')}: ${QalbeLocaleService.formatDigits(_reliability['activeAlarms'] ?? 0)}',
                                 ),
                               ],
                             ),

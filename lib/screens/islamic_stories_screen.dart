@@ -74,7 +74,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
             ),
           ),
           child: Text(
-            '$label (${toBnDigits(count)})',
+            '$label (${QalbeLocaleService.formatDigits(count)})',
             style: qalbeBnStyle(
               fontSize: 12,
               fontWeight: FontWeight.w800,
@@ -121,7 +121,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
           ),
           actions: [
             IconButton(
-              tooltip: 'ফন্ট ও রিডিং সেটিংস',
+              tooltip: QalbeLocaleService.tr('ফন্ট ও রিডিং সেটিংস', 'Font & Reading Settings'),
               icon: const Icon(Icons.tune_rounded, size: 21),
               onPressed: () {
                 QalbeNativeBridge.playSound('click');
@@ -177,7 +177,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        '${toBnDigits(kIslamicStories.length)}টি বিস্তারিত নবী-সাহাবা জীবনী ও ইতিহাস',
+                                        '${QalbeLocaleService.formatDigits(kIslamicStories.length)}টি বিস্তারিত নবী-সাহাবা জীবনী ও ইতিহাস',
                                         style: qalbeBnStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.w900,
@@ -282,11 +282,11 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.fromLTRB(16, 2, 24, 2),
                 children: [
-                  _chip(isDark, 'all', 'সবগুলো', kIslamicStories.length),
-                  _chip(isDark, 'prophet', 'নবী-রাসূল', prophetCnt),
-                  _chip(isDark, 'sahaba', 'সাহাবা ও সালাফ', sahabaCnt),
-                  _chip(isDark, 'women', 'আদর্শ নারী', womenCnt),
-                  _chip(isDark, 'miracle', 'ইতিহাস ও অলৌকিক', miracleCnt),
+                  _chip(isDark, 'all', QalbeLocaleService.tr('সবগুলো', 'All'), kIslamicStories.length),
+                  _chip(isDark, 'prophet', QalbeLocaleService.tr('নবী-রাসূল', 'Prophets'), prophetCnt),
+                  _chip(isDark, 'sahaba', QalbeLocaleService.tr('সাহাবা ও সালাফ', 'Sahaba & Salaf'), sahabaCnt),
+                  _chip(isDark, 'women', QalbeLocaleService.tr('আদর্শ নারী', 'Noble Women'), womenCnt),
+                  _chip(isDark, 'miracle', QalbeLocaleService.tr('ইতিহাস ও অলৌকিক', 'History & Miracles'), miracleCnt),
                 ],
               ),
             ),
@@ -327,7 +327,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
-                                      '${toBnDigits(idx + 1)}. ${item.categoryLabelBn}',
+                                      '${QalbeLocaleService.formatDigits(idx + 1)}. ${item.categoryLabelBn}',
                                       style: qalbeBnStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w800,

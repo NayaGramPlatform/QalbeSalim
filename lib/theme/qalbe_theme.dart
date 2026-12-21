@@ -483,8 +483,15 @@ ThemeData buildQalbeLightTheme() {
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: QalbePalette.lightCard,
+      foregroundColor: Color(0xFF0D47A1),
       surfaceTintColor: Colors.transparent,
       elevation: 0,
+      titleTextStyle: TextStyle(
+        color: Color(0xFF0D47A1),
+        fontSize: 17.5,
+        fontWeight: FontWeight.w800,
+      ),
+      iconTheme: IconThemeData(color: Color(0xFF0D47A1)),
     ),
   );
 }
@@ -512,8 +519,15 @@ ThemeData buildQalbeDarkTheme() {
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: QalbePalette.darkCard,
+      foregroundColor: Color(0xFF7DD3FC),
       surfaceTintColor: Colors.transparent,
       elevation: 0,
+      titleTextStyle: TextStyle(
+        color: Color(0xFF7DD3FC),
+        fontSize: 17.5,
+        fontWeight: FontWeight.w800,
+      ),
+      iconTheme: IconThemeData(color: Color(0xFF7DD3FC)),
     ),
   );
 }
