@@ -343,7 +343,8 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
                 channelId = CHANNEL_PRE_PRAYER;
             } else if ("qalbe_salim_worship_v1".equals(channelId)
                     || "qalbe_salim_worship_v2".equals(channelId)
-                    || "qalbe_salim_worship_v3", "qalbe_salim_worship_v4".equals(channelId)
+                    || "qalbe_salim_worship_v3".equals(channelId)
+                    || "qalbe_salim_worship_v4".equals(channelId)
                     || "qalbe_salim_daily_worship_channel".equals(channelId)
                     || CHANNEL_DAILY_WORSHIP.equals(channelId)) {
                 channelId = CHANNEL_DAILY_WORSHIP;
