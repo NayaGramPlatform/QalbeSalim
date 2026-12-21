@@ -46,7 +46,7 @@ class _BookmarksScreenState extends State<BookmarksScreen> {
                     ? all
                     : all.where((b) => b.type == _filter).toList();
                 if (items.isEmpty) {
-                  return const QalbeEmptyState(
+                  return QalbeEmptyState(
                     icon: Icons.bookmark_border_rounded,
                     title: QalbeLocaleService.tr('এখনো কোনো বুকমার্ক নেই', 'No Bookmarks Yet'),
                     subtitle: QalbeLocaleService.tr('পছন্দের কুরআনের আয়াত, সহীহ হাদিস, দোয়া বা বিজ্ঞান নিবন্ধের বুকমার্ক আইকনে ট্যাপ করলে এখানে সংরক্ষিত হবে।', 'Tap the bookmark icon on any verse, hadith, dua, or article to save it here.'),
