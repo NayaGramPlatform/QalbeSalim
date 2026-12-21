@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/qalbe_chime,@raw/qalbe_notif_prayer,@raw/qalbe_notif_pre_prayer,@raw/qalbe_notif_worship,@raw/adhan_*" />

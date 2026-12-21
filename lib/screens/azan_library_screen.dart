@@ -841,14 +841,27 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                               : AzanManagerService.defaultAzanId;
                           unawaited(AzanManagerService.preview(targetId));
                         },
-                        icon: Icon(
-                          playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                          size: 24,
-                        ),
+                        icon: playback.isLoading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF0D47A1)),
+                                ),
+                              )
+                            : Icon(
+                                playback.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                size: 24,
+                              ),
                         label: Text(
-                          playback.isPlaying
-                              ? QalbeLocaleService.tr('বিরতি', 'Pause')
-                              : QalbeLocaleService.tr('আজান শুনুন', 'Play Adhan'),
+                          playback.isLoading
+                              ? QalbeLocaleService.tr('লোড হচ্ছে…', 'Loading…')
+                              : playback.isPlaying
+                                  ? QalbeLocaleService.tr('বিরতি', 'Pause')
+                                  : playback.isPaused
+                                      ? QalbeLocaleService.tr('চালু করুন', 'Resume')
+                                      : QalbeLocaleService.tr('আজান শুনুন', 'Play Adhan'),
                           style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
                         ),
                       ),
@@ -861,7 +874,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                         ),
                         child: IconButton(
                           tooltip: QalbeLocaleService.tr('বন্ধ', 'Stop'),
-                          onPressed: playback.hasActiveTrack
+                          onPressed: (playback.hasActiveTrack || playback.isPlaying || playback.isLoading)
                               ? () => unawaited(AzanManagerService.stop())
                               : null,
                           icon: const Icon(Icons.stop_rounded, color: Colors.white),

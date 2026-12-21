@@ -57,6 +57,8 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
   bool _locked = false;
   bool _soundEnabled = true;
   bool _showSplash = true;
+  bool _showThemeToggleInHeader = false;
+  Timer? _topRightToggleTimer;
   DateTime? _lastBackPress;
 
   @override
@@ -64,10 +66,15 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     super.initState();
     _initPrefs();
     _notifSub = QalbeNativeBridge.notificationTapStream().listen(_handleNotificationTap);
+    _topRightToggleTimer = Timer.periodic(const Duration(seconds: 45), (_) {
+      if (!mounted) return;
+      setState(() => _showThemeToggleInHeader = !_showThemeToggleInHeader);
+    });
   }
 
   @override
   void dispose() {
+    _topRightToggleTimer?.cancel();
     _notifSub?.cancel();
     QalbeLocaleService.langNotifier.removeListener(_syncHomeWidget);
     GlobalPrayerService.notifier.removeListener(_syncHomeWidget);
@@ -282,6 +289,7 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                     child: Builder(
                       builder: (shellCtx) => Scaffold(
                         key: _scaffoldKey,
+                        extendBody: true,
                         drawer: QalbeDrawer(
                           currentTab: _tab,
                           isDark: isDark,
@@ -393,31 +401,83 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                             ),
                             Padding(
                               padding: const EdgeInsets.only(right: 10),
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(13),
-                                onTap: () {
-                                  QalbeNativeBridge.playSound('click');
-                                  Navigator.push(
-                                    shellCtx,
-                                    MaterialPageRoute(
-                                      builder: (_) => PlatformSettingsCenterScreen(
-                                        isDarkMode: isDark,
-                                        onToggleTheme: _toggleTheme,
-                                        onOpenSecurityTab: () => _selectTab(4),
+                              child: Tooltip(
+                                message: _showThemeToggleInHeader
+                                    ? (isDark
+                                        ? QalbeLocaleService.tr('লাইট মোড চালু করুন', 'Switch to Light Mode')
+                                        : QalbeLocaleService.tr('ডার্ক মোড চালু করুন', 'Switch to Dark Mode'))
+                                    : QalbeLocaleService.t('settings_center_title'),
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(999),
+                                  onTap: () {
+                                    if (_showThemeToggleInHeader) {
+                                      unawaited(_toggleTheme());
+                                    } else {
+                                      QalbeNativeBridge.playSound('click');
+                                      Navigator.push(
+                                        shellCtx,
+                                        MaterialPageRoute(
+                                          builder: (_) => PlatformSettingsCenterScreen(
+                                            isDarkMode: isDark,
+                                            onToggleTheme: _toggleTheme,
+                                            onOpenSecurityTab: () => _selectTab(4),
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  },
+                                  child: AnimatedContainer(
+                                    duration: const Duration(milliseconds: 380),
+                                    curve: Curves.easeOutCubic,
+                                    width: 40,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      gradient: _showThemeToggleInHeader
+                                          ? (isDark
+                                              ? const LinearGradient(
+                                                  colors: [Color(0xFFF59E0B), Color(0xFF0284C7)],
+                                                  begin: Alignment.topLeft,
+                                                  end: Alignment.bottomRight,
+                                                )
+                                              : const LinearGradient(
+                                                  colors: [Color(0xFF0D47A1), Color(0xFF312E81)],
+                                                  begin: Alignment.topLeft,
+                                                  end: Alignment.bottomRight,
+                                                ))
+                                          : QalbePalette.primaryBtnGradient,
+                                      borderRadius: BorderRadius.circular(999),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: (_showThemeToggleInHeader && isDark
+                                                  ? const Color(0xFFF59E0B)
+                                                  : const Color(0xFF0284C7))
+                                              .withValues(alpha: 0.32),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 3),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Center(
+                                      child: AnimatedSwitcher(
+                                        duration: const Duration(milliseconds: 420),
+                                        transitionBuilder: (child, anim) => ScaleTransition(
+                                          scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+                                          child: FadeTransition(opacity: anim, child: child),
+                                        ),
+                                        child: Icon(
+                                          _showThemeToggleInHeader
+                                              ? (isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded)
+                                              : Icons.settings_rounded,
+                                          key: ValueKey<String>(
+                                            _showThemeToggleInHeader
+                                                ? (isDark ? 'hdr_sun' : 'hdr_moon')
+                                                : 'hdr_gear',
+                                          ),
+                                          size: 19,
+                                          color: Colors.white,
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    gradient: QalbePalette.primaryBtnGradient,
-                                    borderRadius: BorderRadius.circular(13),
-                                  ),
-                                  child: const Icon(
-                                    Icons.settings_rounded,
-                                    size: 19,
-                                    color: Colors.white,
                                   ),
                                 ),
                               ),
@@ -444,32 +504,38 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const QalbeFloatingAudioBar(),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: isDark ? const Color(0xFF0A1927) : Colors.white,
-                                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                                border: Border(
-                                  top: BorderSide(
+                            SafeArea(
+                              top: false,
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+                                  decoration: BoxDecoration(
                                     color: isDark
-                                        ? const Color(0xFF0284C7).withValues(alpha: 0.45)
-                                        : const Color(0xFF0284C7).withValues(alpha: 0.24),
-                                    width: 1.4,
+                                        ? const Color(0xEC0C1D2E)
+                                        : const Color(0xFAFFFFFF),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: isDark
+                                          ? const Color(0xFF38BDF8).withValues(alpha: 0.28)
+                                          : const Color(0xFF0284C7).withValues(alpha: 0.16),
+                                      width: 1.0,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: isDark
+                                            ? Colors.black.withValues(alpha: 0.48)
+                                            : const Color(0xFF0D47A1).withValues(alpha: 0.15),
+                                        blurRadius: 22,
+                                        offset: const Offset(0, 7),
+                                      ),
+                                      BoxShadow(
+                                        color: const Color(0xFF0284C7).withValues(alpha: isDark ? 0.10 : 0.06),
+                                        blurRadius: 6,
+                                        offset: const Offset(0, 1),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: isDark
-                                        ? Colors.black.withValues(alpha: 0.54)
-                                        : const Color(0xFF0D47A1).withValues(alpha: 0.14),
-                                    blurRadius: 24,
-                                    offset: const Offset(0, -6),
-                                  ),
-                                ],
-                              ),
-                              child: SafeArea(
-                                top: false,
-                                child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(8, 12, 8, 11),
                                   child: Row(
                                     children: [
                                       _buildNavDockItem(
@@ -542,93 +608,51 @@ class _QalbeSalimAppState extends State<QalbeSalimApp> {
     required bool isDark,
   }) {
     final active = _tab == index;
+    final activeTint = isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0284C7);
+    final inactiveTint = isDark ? const Color(0xFFCBD5E1) : const Color(0xFF1E293B);
     return Expanded(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => _selectTab(index),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 240),
-          curve: Curves.easeOutBack,
-          transform: Matrix4.translationValues(0, active ? -6.0 : 0.0, 0),
-          padding: EdgeInsets.symmetric(vertical: active ? 7 : 6, horizontal: 2),
-          decoration: BoxDecoration(
-            color: active
-                ? color.withValues(alpha: isDark ? 0.22 : 0.11)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(19),
-            border: active
-                ? Border.all(
-                    color: color.withValues(alpha: isDark ? 0.45 : 0.24),
-                    width: 1.0,
-                  )
-                : null,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 240),
-                curve: Curves.easeOutCubic,
-                padding: EdgeInsets.symmetric(
-                  horizontal: active ? 16 : 11,
-                  vertical: active ? 7.5 : 6.0,
-                ),
-                decoration: BoxDecoration(
-                  gradient: active ? gradient : null,
-                  color: active
-                      ? null
-                      : color.withValues(alpha: isDark ? 0.22 : 0.11),
-                  borderRadius: BorderRadius.circular(99),
-                  border: active
-                      ? Border.all(color: Colors.white.withValues(alpha: 0.42), width: 1.0)
-                      : Border.all(
-                          color: color.withValues(alpha: isDark ? 0.36 : 0.22),
-                          width: 0.9,
-                        ),
-                  boxShadow: active
-                      ? [
-                          BoxShadow(
-                            color: color.withValues(alpha: 0.45),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5),
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Icon(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: () => _selectTab(index),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+            decoration: BoxDecoration(
+              color: active
+                  ? (isDark
+                      ? const Color(0xFF0284C7).withValues(alpha: 0.28)
+                      : const Color(0xFFE0F2FE))
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
                   active ? activeIcon : icon,
-                  size: active ? 23 : 20,
-                  color: active
-                      ? Colors.white
-                      : (isDark ? Color.lerp(color, Colors.white, 0.38) : color),
+                  size: active ? 23 : 21.5,
+                  color: active ? activeTint : inactiveTint,
                 ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: qalbeBnStyle(
-                  fontSize: active ? 11.4 : 10.7,
-                  fontWeight: active ? FontWeight.w900 : FontWeight.w700,
-                  color: active
-                      ? (isDark ? Colors.white : color)
-                      : (isDark
-                          ? Colors.white.withValues(alpha: 0.88)
-                          : color.withValues(alpha: 0.90)),
+                const SizedBox(height: 2.5),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    softWrap: false,
+                    textAlign: TextAlign.center,
+                    style: qalbeBnStyle(
+                      fontSize: active ? 11.2 : 10.6,
+                      fontWeight: active ? FontWeight.w900 : FontWeight.w600,
+                      color: active ? activeTint : inactiveTint,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 2.5),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                width: active ? 16 : 0,
-                height: 3,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

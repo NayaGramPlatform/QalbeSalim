@@ -407,8 +407,15 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
           children: [
             Icon(icon, color: const Color(0xFFA5F3FC), size: 17),
             const SizedBox(height: 3),
-            Text(title, style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11, fontWeight: FontWeight.w600)),
-            Text(time, style: qalbeBnStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w800)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(title, maxLines: 1, style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11, fontWeight: FontWeight.w700)),
+            ),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(time, maxLines: 1, style: qalbeBnStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w900)),
+            ),
           ],
         ),
       ),

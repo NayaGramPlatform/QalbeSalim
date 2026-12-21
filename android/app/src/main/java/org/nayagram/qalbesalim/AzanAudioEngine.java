@@ -146,6 +146,16 @@ public final class AzanAudioEngine {
 
     public void setEventListener(AzanEventListener l) {
         this.listener = l;
+        if (l != null && currentId != null && !currentId.isEmpty()) {
+            mainHandler.post(() -> {
+                ExoPlayer p = player;
+                int pos = p != null ? (int) Math.max(0, p.getCurrentPosition()) : 0;
+                long rawDur = p != null ? p.getDuration() : C.TIME_UNSET;
+                int dur = (rawDur == C.TIME_UNSET || rawDur < 0) ? 0 : (int) rawDur;
+                String st = isPlaying ? "playing" : (p != null && p.getPlaybackState() == Player.STATE_BUFFERING ? "loading" : (p != null && p.getMediaItemCount() > 0 ? "paused" : "idle"));
+                emitPlayback(st, pos, dur, null);
+            });
+        }
     }
 
     public void detachUiListener() {
@@ -336,6 +346,7 @@ public final class AzanAudioEngine {
                 player.setMediaItem(MediaItem.fromUri(uri));
                 player.setVolume(currentVolume);
                 player.setRepeatMode(looping ? Player.REPEAT_MODE_ONE : Player.REPEAT_MODE_OFF);
+                emitPlayback("loading", 0, 0, null);
                 player.prepare();
                 player.setPlayWhenReady(true);
             } catch (Throwable t) {
@@ -371,8 +382,11 @@ public final class AzanAudioEngine {
                 }
                 player.setPlayWhenReady(true);
                 isPlaying = true;
+                long rDur = player.getDuration();
+                int dMs = (rDur == C.TIME_UNSET || rDur < 0) ? 0 : (int) rDur;
+                emitPlayback("playing", (int) Math.max(0, player.getCurrentPosition()), dMs, null);
                 mainHandler.removeCallbacks(progressTick);
-                mainHandler.postDelayed(progressTick, 350);
+                mainHandler.postDelayed(progressTick, 300);
             }
         });
         return true;
@@ -701,12 +715,14 @@ public final class AzanAudioEngine {
         AzanEventListener l = listener;
         if (l == null) return;
         Map<String, Object> map = new HashMap<>();
-        map.put("type", "playback");
+        map.put("type", "azan_playback");
         map.put("id", currentId);
         map.put("state", state);
         map.put("positionMs", posMs);
         map.put("durationMs", durMs);
         map.put("isOffline", isOffline);
+        map.put("volume", (double) currentVolume);
+        map.put("looping", looping);
         if (errorCode != null) map.put("errorCode", errorCode);
         mainHandler.post(() -> {
             AzanEventListener active = listener;
@@ -718,7 +734,7 @@ public final class AzanAudioEngine {
         AzanEventListener l = listener;
         if (l == null) return;
         Map<String, Object> map = new HashMap<>();
-        map.put("type", "download");
+        map.put("type", "azan_download");
         map.put("id", id);
         map.put("progress", pct);
         map.put("done", done);

@@ -109,7 +109,7 @@ class AzanManagerService {
     _sub ??= _events.receiveBroadcastStream().listen((ev) {
       if (ev is! Map) return;
       final type = ev['type']?.toString() ?? '';
-      if (type == 'azan_playback') {
+      if (type == 'azan_playback' || type == 'playback') {
         final vol = (ev['volume'] as num?)?.toDouble() ?? volumeNotifier.value;
         final loop = ev['looping'] == true;
         volumeNotifier.value = vol.clamp(0.0, 1.0);
@@ -124,7 +124,7 @@ class AzanManagerService {
           looping: loop,
           errorCode: ev['errorCode']?.toString(),
         );
-      } else if (type == 'azan_download') {
+      } else if (type == 'azan_download' || type == 'download') {
         final id = ev['id']?.toString() ?? '';
         final pct = (ev['progress'] as num?)?.toInt() ?? 0;
         final done = ev['done'] == true;
@@ -214,6 +214,15 @@ class AzanManagerService {
     final resolvedUrl = url ?? track?.audioUrl ?? '';
     final resolvedFallback = track?.fallbackUrl ?? 'https://cdn.aladhan.com/audio/adhans/a1.mp3';
     final resolvedTitle = title ?? titleForId(id);
+    playbackNotifier.value = AzanPlaybackState(
+      activeId: id,
+      state: 'loading',
+      positionMs: 0,
+      durationMs: 0,
+      isOffline: isDownloaded(id),
+      volume: volumeNotifier.value,
+      looping: loopingNotifier.value,
+    );
     try {
       final ok = await _ch.invokeMethod<bool>('azanPreview', {
         'id': id,
@@ -268,6 +277,15 @@ class AzanManagerService {
   }
 
   static Future<void> stop() async {
+    playbackNotifier.value = AzanPlaybackState(
+      activeId: '',
+      state: 'stopped',
+      positionMs: 0,
+      durationMs: 0,
+      isOffline: true,
+      volume: volumeNotifier.value,
+      looping: loopingNotifier.value,
+    );
     try {
       await _ch.invokeMethod('azanStop');
     } catch (_) {}
@@ -461,7 +479,7 @@ class AzanManagerService {
             title: '${w.localizedName} • $prePrayerMinutes ${QalbeLocaleService.t('adhan_min_before')}',
             body: '${QalbeLocaleService.t('adhan_prepare_wudu')} • $cityName (${w.formatted12hBn})',
             route: 'prayer_${w.key}',
-            channelId: 'qalbe_salim_pre_prayer_v4',
+            channelId: 'qalbe_salim_pre_prayer_v5',
             mode: 'vibration',
           );
           scheduled++;

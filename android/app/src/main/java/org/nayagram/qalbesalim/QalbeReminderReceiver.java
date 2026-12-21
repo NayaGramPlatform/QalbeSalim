@@ -32,9 +32,9 @@ import java.util.Locale;
  */
 public final class QalbeReminderReceiver extends BroadcastReceiver {
     public static final String CHANNEL_ADHAN_ALERT = "qalbe_salim_adhan_voice_v2";
-    public static final String CHANNEL_ID = "qalbe_salim_namaz_v4";
-    public static final String CHANNEL_PRE_PRAYER = "qalbe_salim_pre_prayer_v4";
-    public static final String CHANNEL_DAILY_WORSHIP = "qalbe_salim_worship_v4";
+    public static final String CHANNEL_ID = "qalbe_salim_namaz_v5";
+    public static final String CHANNEL_PRE_PRAYER = "qalbe_salim_pre_prayer_v5";
+    public static final String CHANNEL_DAILY_WORSHIP = "qalbe_salim_worship_v5";
     public static final String CHANNEL_SILENT = "qalbe_salim_silent_channel";
     public static final String CHANNEL_VIBRATE = "qalbe_salim_vibe_channel";
 
@@ -177,9 +177,9 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
         }
         // Clean up older channel versions so Android refreshes the 3 real chime URIs
         String[] stale = new String[]{
-                "qalbe_salim_namaz_channel", "qalbe_salim_namaz_v1", "qalbe_salim_namaz_v2", "qalbe_salim_namaz_v3",
-                "qalbe_salim_pre_prayer_v1", "qalbe_salim_pre_prayer_v2", "qalbe_salim_pre_prayer_v3",
-                "qalbe_salim_daily_worship_channel", "qalbe_salim_worship_v1", "qalbe_salim_worship_v2", "qalbe_salim_worship_v3"
+                "qalbe_salim_namaz_channel", "qalbe_salim_namaz_v1", "qalbe_salim_namaz_v2", "qalbe_salim_namaz_v3", "qalbe_salim_namaz_v4",
+                "qalbe_salim_pre_prayer_v1", "qalbe_salim_pre_prayer_v2", "qalbe_salim_pre_prayer_v3", "qalbe_salim_pre_prayer_v4",
+                "qalbe_salim_daily_worship_channel", "qalbe_salim_worship_v1", "qalbe_salim_worship_v2", "qalbe_salim_worship_v3", "qalbe_salim_worship_v4"
         };
         for (String sid : stale) {
             try { nm.deleteNotificationChannel(sid); } catch (Throwable ignored) {}
@@ -338,11 +338,12 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
             } else if ("qalbe_salim_pre_prayer_v1".equals(channelId)
                     || "qalbe_salim_pre_prayer_v2".equals(channelId)
                     || "qalbe_salim_pre_prayer_v3".equals(channelId)
+                    || "qalbe_salim_pre_prayer_v4".equals(channelId)
                     || CHANNEL_PRE_PRAYER.equals(channelId)) {
                 channelId = CHANNEL_PRE_PRAYER;
             } else if ("qalbe_salim_worship_v1".equals(channelId)
                     || "qalbe_salim_worship_v2".equals(channelId)
-                    || "qalbe_salim_worship_v3".equals(channelId)
+                    || "qalbe_salim_worship_v3", "qalbe_salim_worship_v4".equals(channelId)
                     || "qalbe_salim_daily_worship_channel".equals(channelId)
                     || CHANNEL_DAILY_WORSHIP.equals(channelId)) {
                 channelId = CHANNEL_DAILY_WORSHIP;
@@ -351,6 +352,7 @@ public final class QalbeReminderReceiver extends BroadcastReceiver {
                     || "qalbe_salim_namaz_v1".equals(channelId)
                     || "qalbe_salim_namaz_v2".equals(channelId)
                     || "qalbe_salim_namaz_v3".equals(channelId)
+                    || "qalbe_salim_namaz_v4".equals(channelId)
                     || "qalbe_salim_namaz_channel".equals(channelId)) {
                 channelId = CHANNEL_ID;
             }

@@ -771,11 +771,12 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                             ),
                                             onPressed: () async {
                                               await QalbeNativeBridge.playSound('notif_prayer');
+                                              await Future<void>.delayed(const Duration(milliseconds: 380));
                                               await QalbeNativeBridge.showLocalNotification(
                                                 QalbeLocaleService.tr('নামাজের সময় অ্যালার্ট', 'Prayer Time Chime'),
                                                 QalbeLocaleService.tr('ওয়াক্তের নামাজের স্নিগ্ধ নোটিফিকেশন সাউন্ড।', 'Warm Mosque Chime for daily prayer alerts.'),
                                                 route: 'namaz_zikr',
-                                                channelId: 'qalbe_salim_namaz_v4',
+                                                channelId: 'qalbe_salim_namaz_v5',
                                               );
                                             },
                                             icon: const Icon(Icons.mosque_rounded, size: 15),
@@ -788,11 +789,12 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                             ),
                                             onPressed: () async {
                                               await QalbeNativeBridge.playSound('notif_pre_prayer');
+                                              await Future<void>.delayed(const Duration(milliseconds: 380));
                                               await QalbeNativeBridge.showLocalNotification(
                                                 QalbeLocaleService.tr('পূর্ব-প্রস্তুতি রিমাইন্ডার', 'Pre-Prayer Wudu Alert'),
                                                 QalbeLocaleService.tr('ওযু ও জামাতের প্রস্তুতির শান্ত সুর।', 'Gentle droplet bell before prayer time.'),
                                                 route: 'namaz_zikr',
-                                                channelId: 'qalbe_salim_pre_prayer_v4',
+                                                channelId: 'qalbe_salim_pre_prayer_v5',
                                               );
                                             },
                                             icon: const Icon(Icons.water_drop_rounded, size: 15),
@@ -805,11 +807,12 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                                             ),
                                             onPressed: () async {
                                               await QalbeNativeBridge.playSound('notif_worship');
+                                              await Future<void>.delayed(const Duration(milliseconds: 380));
                                               await QalbeNativeBridge.showLocalNotification(
                                                 QalbeLocaleService.tr('কোরআন, হাদিস ও জুমআ অ্যালার্ট', 'Daily Worship Chime'),
                                                 QalbeLocaleService.tr('দৈনিক তেলাওয়াত, যিকির ও জুমআর প্রশান্ত সুর।', 'Serene chime for Quran, Hadith & Jumuah.'),
                                                 route: 'reminder_detail',
-                                                channelId: 'qalbe_salim_worship_v4',
+                                                channelId: 'qalbe_salim_worship_v5',
                                               );
                                             },
                                             icon: const Icon(Icons.auto_awesome_rounded, size: 15),

@@ -196,7 +196,7 @@ class _HomeScreenState extends State<HomeScreen> {
       valueListenable: QalbeLocaleService.langNotifier,
       builder: (_, __, ___) => ListView(
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 108),
+        padding: EdgeInsets.fromLTRB(18, 14, 18, MediaQuery.paddingOf(context).bottom + 14),
         children: [
           // 1. Animated Salam (3s) + 5 Names of Allah (5s) Hero Carousel & Live Country Clock
           Padding(
@@ -388,7 +388,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // 8. Royal Blue Geometric Sanctuary Footer
           _buildHomeSanctuaryFooter(context, isDark),
-          const SizedBox(height: 12),
         ],
       ),
         );

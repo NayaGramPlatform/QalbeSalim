@@ -364,7 +364,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ? const Center(child: CircularProgressIndicator())
                   : ListView.builder(
                       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 48),
+                      padding: EdgeInsets.fromLTRB(16, 2, 16, MediaQuery.paddingOf(context).bottom + 20),
                       itemCount: filtered114.length,
                       itemBuilder: (ctx, i) {
                         final s = filtered114[i];
@@ -473,7 +473,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     ))
               : ListView.builder(
                   physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 48),
+                  padding: EdgeInsets.fromLTRB(16, 2, 16, MediaQuery.paddingOf(context).bottom + 20),
                   itemCount: filtered18.length,
                   itemBuilder: (ctx, i) {
                     final s = filtered18[i];
@@ -712,7 +712,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
     return ListView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
+      padding: EdgeInsets.fromLTRB(18, 10, 18, MediaQuery.paddingOf(context).bottom + 18),
       itemCount: items.length + 1,
       itemBuilder: (ctx, i) {
         if (i == 0) {
@@ -921,7 +921,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     }
     return GridView.builder(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
+      padding: EdgeInsets.fromLTRB(18, 10, 18, MediaQuery.paddingOf(context).bottom + 18),
       itemCount: items.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
@@ -998,7 +998,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             .toList();
     return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 36),
+      padding: EdgeInsets.fromLTRB(18, 10, 18, MediaQuery.paddingOf(context).bottom + 18),
       children: [
         Container(
           margin: const EdgeInsets.only(bottom: 14),

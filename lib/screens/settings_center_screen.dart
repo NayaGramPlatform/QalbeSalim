@@ -8,6 +8,7 @@ import '../services/native_bridge.dart';
 import '../services/quran_audio_service.dart';
 import '../services/tajweed_engine.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
 import '../widgets/notification_center_sheet.dart';
 import 'azan_library_screen.dart';
 import 'language_selector_screen.dart';
@@ -89,47 +90,126 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
               appBar: AppBar(
                 title: Text(
                   QalbeLocaleService.t('settings_center_title'),
-                  style: qalbeBnStyle(fontSize: 16.5, fontWeight: FontWeight.w900),
+                  style: qalbeBnStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w900,
+                    color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.royalBlue,
+                  ),
                 ),
               ),
               body: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
                 children: [
-                  // Header Hero Card
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: QalbePlatformPrefs.activeHeroGradient,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 46,
-                          height: 46,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.20),
-                            borderRadius: BorderRadius.circular(14),
+                  // Animated Royal Blue Geometric Settings Hero Card
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: QalbePlatformPrefs.activeHeroGradient,
+                        boxShadow: [
+                          BoxShadow(
+                            color: QalbePalette.royalBlue.withValues(alpha: 0.28),
+                            blurRadius: 18,
+                            offset: const Offset(0, 7),
                           ),
-                          child: const Icon(Icons.tune_rounded, color: Colors.white, size: 24),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                QalbeLocaleService.t('settings_center_title'),
-                                style: qalbeBnStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
-                              ),
-                              Text(
-                                QalbeLocaleService.t('settings_center_sub'),
-                                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.6),
-                              ),
-                            ],
+                        ],
+                      ),
+                      child: Stack(
+                        children: [
+                          const Positioned.fill(
+                            child: AnimatedIslamicPatternOverlay(
+                              color: Color(0x36FFFFFF),
+                              duration: Duration(seconds: 28),
+                            ),
                           ),
-                        ),
-                      ],
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 52,
+                                      height: 52,
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.22),
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(
+                                          color: Colors.white.withValues(alpha: 0.35),
+                                        ),
+                                      ),
+                                      child: const Icon(Icons.tune_rounded, color: Colors.white, size: 26),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            QalbeLocaleService.t('settings_center_title'),
+                                            style: qalbeBnStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            QalbeLocaleService.t('settings_center_sub'),
+                                            style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.6, height: 1.3),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(99),
+                                        border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                                      ),
+                                      child: Text(
+                                        '${lang.flag} ${lang.nativeName}',
+                                        style: qalbeBnStyle(color: Colors.white, fontSize: 11.2, fontWeight: FontWeight.w800),
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(99),
+                                        border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                                      ),
+                                      child: Text(
+                                        '📍 ${city.displayName}',
+                                        style: qalbeBnStyle(color: Colors.white, fontSize: 11.2, fontWeight: FontWeight.w800),
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(99),
+                                        border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
+                                      ),
+                                      child: Text(
+                                        isDark
+                                            ? QalbeLocaleService.tr('🌙 ডার্ক', '🌙 Dark')
+                                            : QalbeLocaleService.tr('☀️ লাইট', '☀️ Light'),
+                                        style: qalbeBnStyle(color: Colors.white, fontSize: 11.2, fontWeight: FontWeight.w800),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -196,22 +276,104 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SwitchListTile(
-                          contentPadding: EdgeInsets.zero,
-                          dense: true,
-                          title: Text(
-                            QalbeLocaleService.t('dark_mode'),
-                            style: qalbeBnStyle(fontSize: 13.2, fontWeight: FontWeight.w800),
-                          ),
-                          subtitle: Text(
-                            isDark
-                                ? QalbeLocaleService.tr('বর্তমানে: ডার্ক মোড চালু', 'Current: Dark Mode')
-                                : QalbeLocaleService.tr('বর্তমানে: লাইট মোড চালু', 'Current: Light Mode'),
-                            style: qalbeBnStyle(fontSize: 11.4, color: isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue),
-                          ),
-                          value: isDark,
-                          activeThumbColor: QalbePalette.royalBlue,
-                          onChanged: (_) => widget.onToggleTheme(),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () {
+                                  if (isDark) widget.onToggleTheme();
+                                },
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 220),
+                                  padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                                  decoration: BoxDecoration(
+                                    gradient: !isDark ? QalbePalette.primaryBtnGradient : null,
+                                    color: !isDark ? null : QalbePalette.darkSurface,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: !isDark
+                                          ? Colors.white.withValues(alpha: 0.4)
+                                          : QalbePalette.darkBorder,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.light_mode_rounded,
+                                        size: 18,
+                                        color: !isDark ? Colors.white : const Color(0xFFFCD34D),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Flexible(
+                                        child: Text(
+                                          QalbeLocaleService.tr('লাইট মোড', 'Light Mode'),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: qalbeBnStyle(
+                                            fontSize: 12.2,
+                                            fontWeight: FontWeight.w800,
+                                            color: !isDark ? Colors.white : Colors.white70,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () {
+                                  if (!isDark) widget.onToggleTheme();
+                                },
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 220),
+                                  padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
+                                  decoration: BoxDecoration(
+                                    gradient: isDark
+                                        ? const LinearGradient(
+                                            colors: [Color(0xFF0D47A1), Color(0xFF312E81)],
+                                          )
+                                        : null,
+                                    color: isDark ? null : const Color(0xFFF1F5F9),
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                      color: isDark
+                                          ? const Color(0xFF38BDF8).withValues(alpha: 0.5)
+                                          : const Color(0xFFCBD5E1),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.dark_mode_rounded,
+                                        size: 18,
+                                        color: isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0D47A1),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Flexible(
+                                        child: Text(
+                                          QalbeLocaleService.tr('ডার্ক মোড', 'Dark Mode'),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: qalbeBnStyle(
+                                            fontSize: 12.2,
+                                            fontWeight: FontWeight.w800,
+                                            color: isDark ? Colors.white : const Color(0xFF0D47A1),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 6),
                         Wrap(
@@ -678,29 +840,59 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
     VoidCallback? onTap,
   }) {
     final content = Container(
-      margin: const EdgeInsets.only(bottom: 11),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.only(bottom: 12),
       decoration: qalbeCardDecoration(isDark),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: isDark ? 0.22 : 0.10),
-                  borderRadius: BorderRadius.circular(12),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: IslamicGeometricPainter(
+                  color: color.withValues(alpha: isDark ? 0.08 : 0.06),
                 ),
-                child: Icon(icon, color: color, size: 20),
               ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Text(title, style: qalbeBnStyle(fontSize: 14.2, fontWeight: FontWeight.w800)),
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            color.withValues(alpha: isDark ? 0.34 : 0.16),
+                            color.withValues(alpha: isDark ? 0.18 : 0.06),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: color.withValues(alpha: isDark ? 0.42 : 0.24),
+                        ),
+                      ),
+                      child: Icon(icon, color: isDark ? Color.lerp(color, Colors.white, 0.3) : color, size: 20),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: qalbeBnStyle(
+                              fontSize: 14.4,
+                              fontWeight: FontWeight.w900,
+                              color: isDark ? Color.lerp(color, Colors.white, 0.5) : color,
+                            ),
+                          ),
                     Text(
                       subtitle,
                       style: qalbeBnStyle(
@@ -715,10 +907,13 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                 Icon(Icons.arrow_forward_ios_rounded, size: 14, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
             ],
           ),
-          if (child != null) ...[
-            const SizedBox(height: 10),
-            child,
-          ],
+                if (child != null) ...[
+                  const SizedBox(height: 10),
+                  child,
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );

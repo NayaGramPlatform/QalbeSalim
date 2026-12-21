@@ -213,7 +213,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
         final nextKey = computeNextPrayer(DateTime.now()).key;
         return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 36),
+      padding: EdgeInsets.fromLTRB(18, 16, 18, MediaQuery.paddingOf(context).bottom + 18),
       children: [
         // 1. Astronomical Prayer Times Dashboard
         Container(

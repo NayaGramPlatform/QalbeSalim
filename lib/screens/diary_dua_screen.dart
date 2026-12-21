@@ -155,7 +155,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return ListView(
       physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+      padding: EdgeInsets.fromLTRB(16, 12, 16, MediaQuery.paddingOf(context).bottom + 18),
       children: [
         // 1. Royal Blue Geometric Profile Hero Header
         ClipRRect(

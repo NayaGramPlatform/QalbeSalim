@@ -311,7 +311,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
         : filteredNames;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+      padding: EdgeInsets.fromLTRB(16, 14, 16, MediaQuery.paddingOf(context).bottom + 18),
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(0, 4, 0, 10),

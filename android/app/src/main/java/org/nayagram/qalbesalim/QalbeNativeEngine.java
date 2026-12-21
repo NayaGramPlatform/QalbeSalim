@@ -19,6 +19,9 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import android.content.pm.PackageManager;
 import android.hardware.GeomagneticField;
 import android.hardware.Sensor;
@@ -206,27 +209,107 @@ public final class QalbeNativeEngine implements SensorEventListener {
         return "click";
     }
 
-    private synchronized boolean playNotificationChimePreview(String key) {
+    private void playRawWavViaAudioTrack(int resId) {
+        AudioTrack track = null;
+        InputStream in = null;
         try {
-            if (notifPreviewPlayer != null) {
-                try {
-                    if (notifPreviewPlayer.isPlaying()) notifPreviewPlayer.stop();
-                    notifPreviewPlayer.release();
-                } catch (Throwable ignored) {}
-                notifPreviewPlayer = null;
+            in = activity.getResources().openRawResource(resId);
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                bos.write(buf, 0, n);
             }
-            int resId = R.raw.qalbe_notif_prayer;
-            if ("notif_pre_prayer".equals(key)) resId = R.raw.qalbe_notif_pre_prayer;
-            else if ("notif_worship".equals(key)) resId = R.raw.qalbe_notif_worship;
-            MediaPlayer mp = MediaPlayer.create(activity.getApplicationContext(), resId);
-            if (mp == null) return false;
+            byte[] wav = bos.toByteArray();
+            if (wav.length <= 44) return;
+            int pcmLen = wav.length - 44;
+            int sampleRate = 44100;
+            if (wav.length >= 28) {
+                int parsedRate = (wav[24] & 0xFF)
+                        | ((wav[25] & 0xFF) << 8)
+                        | ((wav[26] & 0xFF) << 16)
+                        | ((wav[27] & 0xFF) << 24);
+                if (parsedRate >= 8000 && parsedRate <= 96000) sampleRate = parsedRate;
+            }
+            int minBuf = AudioTrack.getMinBufferSize(
+                    sampleRate, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+            int bufBytes = Math.max(minBuf, pcmLen);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                track = new AudioTrack.Builder()
+                        .setAudioAttributes(new AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                                .build())
+                        .setAudioFormat(new AudioFormat.Builder()
+                                .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                                .build())
+                        .setBufferSizeInBytes(bufBytes)
+                        .setTransferMode(AudioTrack.MODE_STATIC)
+                        .build();
+            } else {
+                //noinspection deprecation
+                track = new AudioTrack(
+                        AudioManager.STREAM_MUSIC, sampleRate,
+                        AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT,
+                        bufBytes, AudioTrack.MODE_STATIC);
+            }
+            if (track.getState() == AudioTrack.STATE_INITIALIZED) {
+                track.write(wav, 44, pcmLen);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    track.setVolume(1.0f);
+                }
+                track.play();
+                long waitMs = Math.max(500L, (long) ((pcmLen / (double) (sampleRate * 2)) * 1000.0) + 300L);
+                Thread.sleep(waitMs);
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (in != null) { try { in.close(); } catch (Throwable ignored) {} }
+            if (track != null) {
+                try { track.stop(); } catch (Throwable ignored) {}
+                try { track.release(); } catch (Throwable ignored) {}
+            }
+        }
+    }
+
+    private synchronized boolean playNotificationChimePreview(String key) {
+        int resId = R.raw.qalbe_notif_prayer;
+        if ("notif_pre_prayer".equals(key)) resId = R.raw.qalbe_notif_pre_prayer;
+        else if ("notif_worship".equals(key)) resId = R.raw.qalbe_notif_worship;
+        final int targetResId = resId;
+
+        if (notifPreviewPlayer != null) {
             try {
+                if (notifPreviewPlayer.isPlaying()) notifPreviewPlayer.stop();
+                notifPreviewPlayer.release();
+            } catch (Throwable ignored) {}
+            notifPreviewPlayer = null;
+        }
+
+        AssetFileDescriptor afd = null;
+        MediaPlayer mp = null;
+        try {
+            mp = new MediaPlayer();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
                 mp.setAudioAttributes(new AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                         .build());
-            } catch (Throwable ignored) {}
-            mp.setVolume(0.95f, 0.95f);
+            } else {
+                //noinspection deprecation
+                mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            }
+            afd = activity.getResources().openRawResourceFd(targetResId);
+            if (afd != null) {
+                mp.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength());
+            } else {
+                mp.setDataSource(activity.getApplicationContext(),
+                        Uri.parse("android.resource://" + activity.getPackageName() + "/" + targetResId));
+            }
+            mp.setVolume(1.0f, 1.0f);
+            final MediaPlayer playerRef = mp;
             mp.setOnCompletionListener(player -> {
                 try { player.release(); } catch (Throwable ignored) {}
                 synchronized (QalbeNativeEngine.this) {
@@ -238,13 +321,23 @@ public final class QalbeNativeEngine implements SensorEventListener {
                 synchronized (QalbeNativeEngine.this) {
                     if (notifPreviewPlayer == player) notifPreviewPlayer = null;
                 }
+                soundExecutor.execute(() -> playRawWavViaAudioTrack(targetResId));
                 return true;
             });
-            notifPreviewPlayer = mp;
+            mp.prepare();
+            notifPreviewPlayer = playerRef;
             mp.start();
             return true;
         } catch (Throwable ignored) {
-            return false;
+            if (mp != null) {
+                try { mp.release(); } catch (Throwable ignored2) {}
+            }
+            soundExecutor.execute(() -> playRawWavViaAudioTrack(targetResId));
+            return true;
+        } finally {
+            if (afd != null) {
+                try { afd.close(); } catch (Throwable ignored) {}
+            }
         }
     }
 
@@ -855,12 +948,14 @@ public final class QalbeNativeEngine implements SensorEventListener {
             if (QalbeReminderReceiver.CHANNEL_PRE_PRAYER.equals(channelId)
                     || "qalbe_salim_pre_prayer_v2".equals(channelId)
                     || "qalbe_salim_pre_prayer_v3".equals(channelId)
+                    || "qalbe_salim_pre_prayer_v4".equals(channelId)
                     || "pre_prayer".equals(channelId)) {
                 resolvedCh = QalbeReminderReceiver.CHANNEL_PRE_PRAYER;
                 resolvedColor = 0xFF0891B2;
             } else if (QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP.equals(channelId)
                     || "qalbe_salim_worship_v2".equals(channelId)
                     || "qalbe_salim_worship_v3".equals(channelId)
+                    || "qalbe_salim_worship_v4".equals(channelId)
                     || "worship".equals(channelId)) {
                 resolvedCh = QalbeReminderReceiver.CHANNEL_DAILY_WORSHIP;
                 resolvedColor = 0xFF7C3AED;
