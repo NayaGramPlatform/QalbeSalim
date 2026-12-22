@@ -10,7 +10,7 @@ class IslamicGeometricPainter extends CustomPainter {
   final double rotationRadians;
 
   const IslamicGeometricPainter({
-    this.color = const Color(0x30FFFFFF),
+    this.color = const Color(0x3EFFFFFF),
     this.rotationRadians = 0.0,
   });
 
@@ -20,22 +20,22 @@ class IslamicGeometricPainter extends CustomPainter {
     final mainPaint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.45;
+      ..strokeWidth = 1.72;
     final midPaint = Paint()
-      ..color = color.withValues(alpha: (baseAlpha * 0.78).clamp(0.0, 1.0))
+      ..color = color.withValues(alpha: (baseAlpha * 0.84).clamp(0.0, 1.0))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
+      ..strokeWidth = 1.28;
     final softPaint = Paint()
-      ..color = color.withValues(alpha: (baseAlpha * 0.48).clamp(0.0, 1.0))
+      ..color = color.withValues(alpha: (baseAlpha * 0.58).clamp(0.0, 1.0))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.9;
+      ..strokeWidth = 1.0;
     final fillDotPaint = Paint()
-      ..color = color.withValues(alpha: (baseAlpha * 0.52).clamp(0.0, 1.0))
+      ..color = color.withValues(alpha: (baseAlpha * 0.72).clamp(0.0, 1.0))
       ..style = PaintingStyle.fill;
 
     // 1. Primary right focal rosette
     final rightCenter = Offset(size.width * 0.87, size.height * 0.36);
-    final rightRadius = (math.min(size.width, size.height) * 0.46).clamp(38.0, 108.0);
+    final rightRadius = (math.min(size.width, size.height) * 0.46).clamp(36.0, 112.0);
     _drawOrnateRosette(
       canvas,
       rightCenter,
@@ -49,12 +49,12 @@ class IslamicGeometricPainter extends CustomPainter {
 
     // 2. Harmonious opposite-corner echo rosette
     final leftCenter = Offset(size.width * 0.09, size.height * 0.84);
-    final leftRadius = rightRadius * 0.72;
+    final leftRadius = rightRadius * 0.74;
     _drawOrnateRosette(
       canvas,
       leftCenter,
       leftRadius,
-      -rotationRadians * 0.65,
+      -rotationRadians * 0.70,
       midPaint,
       softPaint,
       softPaint,
@@ -62,15 +62,15 @@ class IslamicGeometricPainter extends CustomPainter {
     );
 
     // 3. Delicate top-left small accent star on wider/taller cards
-    if (size.width > 200 && size.height > 110) {
-      final accentCenter = Offset(size.width * 0.14, size.height * 0.14);
-      final accentR = rightRadius * 0.34;
+    if (size.width > 180 && size.height > 92) {
+      final accentCenter = Offset(size.width * 0.14, size.height * 0.15);
+      final accentR = rightRadius * 0.36;
       canvas.save();
       canvas.translate(accentCenter.dx, accentCenter.dy);
-      canvas.rotate(rotationRadians * 0.5 + math.pi / 8);
+      canvas.rotate(rotationRadians * 0.55 + math.pi / 8);
       canvas.translate(-accentCenter.dx, -accentCenter.dy);
-      _drawEightPointStar(canvas, accentCenter, accentR, softPaint);
-      canvas.drawCircle(accentCenter, accentR * 0.35, softPaint);
+      _drawEightPointStar(canvas, accentCenter, accentR, midPaint);
+      canvas.drawCircle(accentCenter, accentR * 0.38, softPaint);
       canvas.restore();
     }
   }
@@ -97,14 +97,28 @@ class IslamicGeometricPainter extends CustomPainter {
     canvas.translate(center.dx, center.dy);
     canvas.rotate(math.pi / 8);
     canvas.translate(-center.dx, -center.dy);
-    _drawEightPointStar(canvas, center, radius * 0.72, innerPaint);
+    _drawEightPointStar(canvas, center, radius * 0.74, innerPaint);
     canvas.restore();
 
-    // Inner core star + delicate flower dots
-    _drawEightPointStar(canvas, center, radius * 0.42, innerPaint);
+    // Inner core star + delicate radial spokes + concentric rings
+    _drawEightPointStar(canvas, center, radius * 0.44, innerPaint);
     canvas.drawCircle(center, radius * 1.18, haloPaint);
     canvas.drawCircle(center, radius * 1.02, innerPaint);
-    canvas.drawCircle(center, radius * 0.20, outerPaint);
+    canvas.drawCircle(center, radius * 0.22, outerPaint);
+
+    // 8 delicate compass rays linking core to outer tips
+    for (int i = 0; i < 8; i++) {
+      final ang = i * (math.pi / 4);
+      final innerPt = Offset(
+        center.dx + radius * 0.22 * math.cos(ang),
+        center.dy + radius * 0.22 * math.sin(ang),
+      );
+      final outerPt = Offset(
+        center.dx + radius * 0.98 * math.cos(ang),
+        center.dy + radius * 0.98 * math.sin(ang),
+      );
+      canvas.drawLine(innerPt, outerPt, haloPaint);
+    }
 
     // 8 cardinal/diagonal jewel dots between star points
     for (int i = 0; i < 8; i++) {
@@ -113,7 +127,7 @@ class IslamicGeometricPainter extends CustomPainter {
         center.dx + radius * 1.10 * math.cos(ang),
         center.dy + radius * 1.10 * math.sin(ang),
       );
-      canvas.drawCircle(pt, 2.0, dotPaint);
+      canvas.drawCircle(pt, 2.35, dotPaint);
     }
 
     canvas.restore();
@@ -145,7 +159,7 @@ class IslamicGeometricPainter extends CustomPainter {
       oldDelegate.color != color || oldDelegate.rotationRadians != rotationRadians;
 }
 
-/// Low-CPU, battery-friendly gentle geometric overlay.
+/// Low-CPU, battery-friendly gentle geometric overlay with smooth rotation + luminous shimmer pulse.
 /// Wraps in RepaintBoundary and disables animation automatically when system Reduce Motion is enabled.
 class AnimatedIslamicPatternOverlay extends StatefulWidget {
   final Color color;
@@ -153,8 +167,8 @@ class AnimatedIslamicPatternOverlay extends StatefulWidget {
 
   const AnimatedIslamicPatternOverlay({
     super.key,
-    this.color = const Color(0x30FFFFFF),
-    this.duration = const Duration(seconds: 26),
+    this.color = const Color(0x3EFFFFFF),
+    this.duration = const Duration(seconds: 24),
   });
 
   @override
@@ -197,12 +211,19 @@ class _AnimatedIslamicPatternOverlayState extends State<AnimatedIslamicPatternOv
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: _ctrl,
-        builder: (_, __) => CustomPaint(
-          painter: IslamicGeometricPainter(
-            color: widget.color,
-            rotationRadians: _ctrl.value * 2 * math.pi,
-          ),
-        ),
+        builder: (_, __) {
+          // Gentle calm breathing shimmer (0.82 -> 1.0) paired with slow geometric rotation
+          final pulse = 0.82 + 0.18 * (0.5 + 0.5 * math.sin(_ctrl.value * 4 * math.pi));
+          final tinted = widget.color.withValues(
+            alpha: (widget.color.a * pulse).clamp(0.0, 1.0),
+          );
+          return CustomPaint(
+            painter: IslamicGeometricPainter(
+              color: tinted,
+              rotationRadians: _ctrl.value * 2 * math.pi,
+            ),
+          );
+        },
       ),
     );
   }

@@ -98,7 +98,7 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
               child: Stack(
                 children: [
                   const Positioned.fill(
-                    child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
+                    child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x2CFFFFFF))),
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

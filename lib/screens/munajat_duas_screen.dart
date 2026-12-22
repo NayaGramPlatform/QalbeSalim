@@ -90,9 +90,7 @@ class _MunajatDuasScreenState extends State<MunajatDuasScreen> {
                   child: Stack(
                     children: [
                       const Positioned.fill(
-                        child: CustomPaint(
-                          painter: IslamicGeometricPainter(color: Color(0x16FFFFFF)),
-                        ),
+                        child: AnimatedIslamicPatternOverlay(color: Color(0x2CFFFFFF), duration: Duration(seconds: 24)),
                       ),
                       Row(
                         children: [

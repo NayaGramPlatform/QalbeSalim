@@ -171,9 +171,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
             child: Stack(
               children: [
                 const Positioned.fill(
-                  child: CustomPaint(
-                    painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
-                  ),
+                  child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 18, 16, 18),

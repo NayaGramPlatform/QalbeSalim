@@ -140,7 +140,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                 children: [
                   const Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: Color(0x3AFFFFFF),
+                      color: Color(0x46FFFFFF),
                       duration: Duration(seconds: 26),
                     ),
                   ),
@@ -593,9 +593,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPainter(color: Color(0x32FFFFFF)),
-                      ),
+                      child: AnimatedIslamicPatternOverlay(color: Color(0x40FFFFFF), duration: Duration(seconds: 24)),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(14),

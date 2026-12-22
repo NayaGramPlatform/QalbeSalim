@@ -628,9 +628,7 @@ class _QuranAudioPlayerScreenState extends State<QuranAudioPlayerScreen>
                           child: Stack(
                             children: [
                               const Positioned.fill(
-                                child: CustomPaint(
-                                  painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
-                                ),
+                                child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
                               ),
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),

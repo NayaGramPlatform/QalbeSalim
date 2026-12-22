@@ -118,7 +118,7 @@ class _PlatformSettingsCenterScreenState extends State<PlatformSettingsCenterScr
                         children: [
                           const Positioned.fill(
                             child: AnimatedIslamicPatternOverlay(
-                              color: Color(0x36FFFFFF),
+                              color: Color(0x44FFFFFF),
                               duration: Duration(seconds: 28),
                             ),
                           ),

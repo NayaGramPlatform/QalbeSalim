@@ -105,12 +105,12 @@ class _AppLockScreenState extends State<AppLockScreen> {
           height: 62,
           decoration: BoxDecoration(
             color: accent
-                ? const Color(0xFF06B6D4).withValues(alpha: 0.22)
+                ? Colors.white.withValues(alpha: 0.24)
                 : Colors.white.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
               color: accent
-                  ? const Color(0xFF67E8F9).withValues(alpha: 0.50)
+                  ? Colors.white.withValues(alpha: 0.72)
                   : Colors.white.withValues(alpha: 0.36),
               width: 1.1,
             ),
@@ -137,7 +137,7 @@ class _AppLockScreenState extends State<AppLockScreen> {
           children: [
             const Positioned.fill(
               child: AnimatedIslamicPatternOverlay(
-                color: Color(0x3CFFFFFF),
+                color: Color(0x48FFFFFF),
                 duration: Duration(seconds: 24),
               ),
             ),
@@ -315,8 +315,8 @@ class _AppLockScreenState extends State<AppLockScreen> {
                                 onTap: _biometric,
                                 child: const Icon(
                                   Icons.fingerprint_rounded,
-                                  color: Color(0xFFA5F3FC),
-                                  size: 28,
+                                  color: Colors.white,
+                                  size: 31,
                                 ),
                               ),
                             ),

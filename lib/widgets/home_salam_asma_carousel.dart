@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../data/asmaul_husna.dart';
@@ -188,7 +189,21 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
                 children: [
                   const Positioned.fill(
                     child: AnimatedIslamicPatternOverlay(
-                      color: Color(0x36FFFFFF),
+                      color: Color(0x44FFFFFF),
+                    ),
+                  ),
+                  // Country-aware progressive twinkling white night stars (Maghrib+dusk -> Tahajjud peak -> vanishes by sunrise)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: ValueListenableBuilder<int>(
+                        valueListenable: GlobalPrayerService.notifier,
+                        builder: (_, __, ___) => ValueListenableBuilder<DateTime>(
+                          valueListenable: _clockNotifier,
+                          builder: (_, __, ___) => _NightSkyStarsOverlay(
+                            localNow: GlobalPrayerService.cityNow(DateTime.now()),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   // Soft Luminous Sky/Emerald Orb Glow
@@ -695,4 +710,251 @@ class _HomeSalamAsmaCarouselState extends State<HomeSalamAsmaCarousel> {
       ),
     );
   }
+}
+
+
+/// Country-aware progressive white twinkling starfield for the blue Salam Hero Card.
+/// Dynamically computes night progression from the selected city/country's own Maghrib -> Sunrise:
+///   • Daytime / early dusk (<14% of night): 0 stars
+///   • ~14% (BD ~7:15 PM):  5 gentle white stars fade in
+///   • ~38% (BD ~10:25 PM): 10 twinkling stars
+///   • ~56% (BD ~12:45 AM): 16 stars
+///   • ~71% (BD ~2:45 AM):  22 stars
+///   • ~82% (BD ~4:18 AM):  30 sparkling pre-Fajr stars (serene, not overcrowded)
+///   • ~97% -> 100% (BD ~6:30 AM -> Sunrise): smoothly fades out and vanishes
+class _NightSkyStarsOverlay extends StatefulWidget {
+  final DateTime localNow;
+
+  const _NightSkyStarsOverlay({required this.localNow});
+
+  @override
+  State<_NightSkyStarsOverlay> createState() => _NightSkyStarsOverlayState();
+}
+
+class _NightSkyStarsOverlayState extends State<_NightSkyStarsOverlay>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _twinkleCtrl;
+
+  // 30 balanced, hand-spaced deterministic coordinates across the card (avoiding center Salam text clutter)
+  static const List<List<double>> _stars = [
+    // Tier 1 (5 stars — ~7:15 PM BD / 14% of night)
+    [0.09, 0.19, 2.3, 0.2],
+    [0.88, 0.18, 2.6, 1.4],
+    [0.24, 0.13, 1.7, 2.8],
+    [0.76, 0.22, 1.9, 4.1],
+    [0.93, 0.68, 2.2, 5.2],
+    // Tier 2 (+5 -> 10 stars — ~10:25 PM BD / 38% of night)
+    [0.05, 0.44, 1.8, 0.9],
+    [0.18, 0.80, 2.1, 2.3],
+    [0.64, 0.12, 1.6, 3.6],
+    [0.82, 0.83, 2.0, 4.8],
+    [0.37, 0.11, 1.5, 5.9],
+    // Tier 3 (+6 -> 16 stars — ~12:45 AM BD / 56% of night)
+    [0.14, 0.31, 1.4, 0.5],
+    [0.49, 0.09, 1.7, 1.9],
+    [0.71, 0.86, 1.8, 3.1],
+    [0.95, 0.42, 1.6, 4.4],
+    [0.30, 0.87, 1.5, 5.4],
+    [0.08, 0.72, 1.9, 1.1],
+    // Tier 4 (+6 -> 22 stars — ~2:45 AM BD / 71% of night)
+    [0.57, 0.18, 1.4, 2.6],
+    [0.84, 0.36, 1.5, 3.9],
+    [0.42, 0.89, 1.7, 5.0],
+    [0.12, 0.58, 1.3, 0.7],
+    [0.91, 0.55, 1.4, 2.1],
+    [0.21, 0.23, 1.5, 4.6],
+    // Tier 5 (+8 -> 30 stars — ~4:18 AM BD / 82% of night, serene pre-Fajr sparkle)
+    [0.66, 0.29, 1.3, 1.5],
+    [0.53, 0.87, 1.4, 2.9],
+    [0.04, 0.25, 1.5, 3.4],
+    [0.78, 0.11, 1.6, 4.9],
+    [0.33, 0.22, 1.2, 5.7],
+    [0.87, 0.74, 1.3, 0.3],
+    [0.25, 0.74, 1.2, 1.8],
+    [0.62, 0.82, 1.4, 3.2],
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _twinkleCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 3600),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+      if (!reduceMotion) _twinkleCtrl.repeat();
+    });
+  }
+
+  @override
+  void dispose() {
+    _twinkleCtrl.dispose();
+    super.dispose();
+  }
+
+  /// Returns (targetStarCount, globalFadeOpacity) based on selected country's actual Maghrib -> Sunrise night progress.
+  static (int, double) _computeNightSkyState(DateTime localNow) {
+    final todaySched = computeFullDaySchedule(localNow);
+    final maghribToday = DateTime(
+      localNow.year,
+      localNow.month,
+      localNow.day,
+      todaySched.maghrib.hour,
+      todaySched.maghrib.minute,
+    );
+    final sunriseToday = DateTime(
+      localNow.year,
+      localNow.month,
+      localNow.day,
+      todaySched.sunrise.hour,
+      todaySched.sunrise.minute,
+    );
+
+    DateTime nightStart;
+    DateTime nightEnd;
+    if (!localNow.isBefore(maghribToday)) {
+      final tomorrow = localNow.add(const Duration(days: 1));
+      final tomSched = computeFullDaySchedule(tomorrow);
+      nightStart = maghribToday;
+      nightEnd = DateTime(
+        tomorrow.year,
+        tomorrow.month,
+        tomorrow.day,
+        tomSched.sunrise.hour,
+        tomSched.sunrise.minute,
+      );
+    } else if (localNow.isBefore(sunriseToday)) {
+      final yesterday = localNow.subtract(const Duration(days: 1));
+      final yestSched = computeFullDaySchedule(yesterday);
+      nightStart = DateTime(
+        yesterday.year,
+        yesterday.month,
+        yesterday.day,
+        yestSched.maghrib.hour,
+        yestSched.maghrib.minute,
+      );
+      nightEnd = sunriseToday;
+    } else {
+      // Daytime: completely clear sky
+      return (0, 0.0);
+    }
+
+    final totalMins = nightEnd.difference(nightStart).inMinutes.toDouble();
+    if (totalMins <= 60.0) return (0, 0.0);
+    final elapsedMins = localNow.difference(nightStart).inSeconds / 60.0;
+    final p = (elapsedMins / totalMins).clamp(0.0, 1.0);
+
+    // Before ~13% of night (BD ~7:05 PM), sky is still bright dusk
+    if (p < 0.13) return (0, 0.0);
+
+    // Fade in gently between 13% -> 17% (clearly glowing by ~7:15 PM BD), then fade out smoothly before sunrise (94% -> 99%)
+    double fade = 1.0;
+    if (p < 0.17) {
+      fade = ((p - 0.13) / 0.04).clamp(0.0, 1.0);
+    } else if (p > 0.94) {
+      fade = ((0.99 - p) / 0.05).clamp(0.0, 1.0);
+    }
+
+    int count;
+    if (p < 0.38) {
+      // ~7:15 PM -> ~10:25 PM BD
+      count = 5;
+    } else if (p < 0.55) {
+      // ~10:25 PM -> ~12:45 AM BD
+      count = 10;
+    } else if (p < 0.70) {
+      // ~12:45 AM -> ~2:45 AM BD
+      count = 16;
+    } else if (p < 0.82) {
+      // ~2:45 AM -> ~4:18 AM BD
+      count = 22;
+    } else {
+      // ~4:18 AM -> ~6:30 AM BD (peak serene Tahajjud sky)
+      count = 30;
+    }
+    return (count, fade);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final (starCount, fade) = _computeNightSkyState(widget.localNow);
+    if (starCount <= 0 || fade <= 0.01) return const SizedBox.shrink();
+
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _twinkleCtrl,
+        builder: (_, __) => CustomPaint(
+          painter: _NightStarsPainter(
+            stars: _stars,
+            visibleCount: starCount,
+            globalFade: fade,
+            phase: reduceMotion ? 0.0 : _twinkleCtrl.value * 2 * math.pi,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NightStarsPainter extends CustomPainter {
+  final List<List<double>> stars;
+  final int visibleCount;
+  final double globalFade;
+  final double phase;
+
+  const _NightStarsPainter({
+    required this.stars,
+    required this.visibleCount,
+    required this.globalFade,
+    required this.phase,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final limit = math.min(visibleCount, stars.length);
+    for (int i = 0; i < limit; i++) {
+      final s = stars[i];
+      final cx = s[0] * size.width;
+      final cy = s[1] * size.height;
+      final baseR = s[2];
+      final offset = s[3];
+
+      // Individual calm sparkling wave (never harsh flashing)
+      final wave = 0.5 + 0.5 * math.sin(phase + offset);
+      final alpha = (0.36 + 0.62 * wave) * globalFade;
+      final radius = baseR * (0.82 + 0.34 * wave);
+
+      // Soft ambient white glow halo
+      final glowPaint = Paint()
+        ..color = Colors.white.withValues(alpha: (alpha * 0.32).clamp(0.0, 1.0))
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.8);
+      canvas.drawCircle(Offset(cx, cy), radius * 1.9, glowPaint);
+
+      // Bright white pinpoint core
+      final corePaint = Paint()
+        ..color = Colors.white.withValues(alpha: alpha.clamp(0.0, 1.0))
+        ..style = PaintingStyle.fill;
+      canvas.drawCircle(Offset(cx, cy), radius * 0.85, corePaint);
+
+      // Delicate 4-point sparkle cross on brighter stars
+      if (baseR >= 1.75) {
+        final rayLen = radius * 2.55;
+        final rayPaint = Paint()
+          ..color = Colors.white.withValues(alpha: (alpha * 0.85).clamp(0.0, 1.0))
+          ..strokeWidth = 0.85
+          ..strokeCap = StrokeCap.round;
+        canvas.drawLine(Offset(cx - rayLen, cy), Offset(cx + rayLen, cy), rayPaint);
+        canvas.drawLine(Offset(cx, cy - rayLen), Offset(cx, cy + rayLen), rayPaint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _NightStarsPainter old) =>
+      old.visibleCount != visibleCount ||
+      old.globalFade != globalFade ||
+      old.phase != phase;
 }

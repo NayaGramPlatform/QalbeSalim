@@ -106,9 +106,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> {
               child: Stack(
                 children: [
                   const Positioned.fill(
-                    child: CustomPaint(
-                      painter: IslamicGeometricPainter(color: Color(0x18FFFFFF)),
-                    ),
+                    child: AnimatedIslamicPatternOverlay(color: Color(0x48FFFFFF), duration: Duration(seconds: 24)),
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

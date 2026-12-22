@@ -152,9 +152,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPainter(color: Color(0x3CFFFFFF)),
-                      ),
+                      child: AnimatedIslamicPatternOverlay(color: Color(0x48FFFFFF), duration: Duration(seconds: 24)),
                     ),
                     SafeArea(
                       child: Padding(
@@ -591,9 +589,7 @@ class _AzanLibraryScreenState extends State<AzanLibraryScreen>
         child: Stack(
           children: [
             const Positioned.fill(
-              child: CustomPaint(
-                painter: IslamicGeometricPainter(color: Color(0x2EFFFFFF)),
-              ),
+              child: AnimatedIslamicPatternOverlay(color: Color(0x48FFFFFF), duration: Duration(seconds: 24)),
             ),
             Padding(
               padding: const EdgeInsets.all(16),

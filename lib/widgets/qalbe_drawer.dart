@@ -74,9 +74,7 @@ class QalbeDrawer extends StatelessWidget {
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
-                      ),
+                      child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
                     ),
                     Padding(
                       padding: EdgeInsets.fromLTRB(18, MediaQuery.of(context).padding.top + 18, 18, 16),
@@ -166,7 +164,7 @@ class QalbeDrawer extends StatelessWidget {
                     child: IgnorePointer(
                       child: CustomPaint(
                         painter: IslamicGeometricPainter(
-                          color: isDark ? const Color(0x16FFFFFF) : const Color(0x120284C7),
+                          color: isDark ? const Color(0x2CFFFFFF) : const Color(0x120284C7),
                         ),
                       ),
                     ),

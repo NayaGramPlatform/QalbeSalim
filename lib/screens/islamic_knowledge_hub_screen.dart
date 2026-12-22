@@ -185,7 +185,7 @@ class _IslamicKnowledgeHubScreenState extends State<IslamicKnowledgeHubScreen> {
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: AnimatedIslamicPatternOverlay(color: Color(0x18FFFFFF)),
+                      child: AnimatedIslamicPatternOverlay(color: Color(0x48FFFFFF)),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

@@ -313,7 +313,7 @@ class _YouthGuidanceScreenState extends State<YouthGuidanceScreen> with SingleTi
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
+                      child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x2CFFFFFF))),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

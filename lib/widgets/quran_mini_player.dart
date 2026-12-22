@@ -72,7 +72,7 @@ class QalbeFloatingAudioBar extends StatelessWidget {
                       child: IgnorePointer(
                         child: CustomPaint(
                           painter: IslamicGeometricPainter(
-                            color: isDark ? const Color(0x1EFFFFFF) : const Color(0x160284C7),
+                            color: isDark ? const Color(0x34FFFFFF) : const Color(0x160284C7),
                           ),
                         ),
                       ),

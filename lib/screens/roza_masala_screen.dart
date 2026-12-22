@@ -764,7 +764,7 @@ class _RozaMasalaScreenState extends State<RozaMasalaScreen> with SingleTickerPr
                       child: Stack(
                         children: [
                           const Positioned.fill(
-                            child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x16FFFFFF))),
+                            child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x2CFFFFFF))),
                           ),
                           Column(
                             children: [

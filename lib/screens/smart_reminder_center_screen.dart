@@ -264,9 +264,7 @@ class _SmartReminderCenterScreenState extends State<SmartReminderCenterScreen> {
                     child: Stack(
                       children: [
                         const Positioned.fill(
-                          child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x22FFFFFF)),
-                          ),
+                          child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
                         ),
                         SafeArea(
                           child: Padding(

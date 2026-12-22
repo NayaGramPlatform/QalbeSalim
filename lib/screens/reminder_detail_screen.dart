@@ -40,9 +40,7 @@ class ReminderDetailScreen extends StatelessWidget {
                 child: Stack(
                   children: [
                     const Positioned.fill(
-                      child: CustomPaint(
-                        painter: IslamicGeometricPainter(color: Color(0x1EFFFFFF)),
-                      ),
+                      child: AnimatedIslamicPatternOverlay(color: Color(0x34FFFFFF), duration: Duration(seconds: 24)),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(20),

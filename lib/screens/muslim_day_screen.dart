@@ -222,7 +222,7 @@ class _MuslimDayScreenState extends State<MuslimDayScreen> {
                   child: Stack(
                     children: [
                       const Positioned.fill(
-                        child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x18FFFFFF))),
+                        child: CustomPaint(painter: IslamicGeometricPainter(color: Color(0x48FFFFFF))),
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

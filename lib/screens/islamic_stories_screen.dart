@@ -153,9 +153,7 @@ class _IslamicStoriesScreenState extends State<IslamicStoriesScreen> {
                     child: Stack(
                       children: [
                         const Positioned.fill(
-                          child: CustomPaint(
-                            painter: IslamicGeometricPainter(color: Color(0x36FFFFFF)),
-                          ),
+                          child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

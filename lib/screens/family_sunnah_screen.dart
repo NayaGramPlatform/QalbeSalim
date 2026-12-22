@@ -441,9 +441,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
           child: Stack(
             children: [
               const Positioned.fill(
-                child: CustomPaint(
-                  painter: IslamicGeometricPainter(color: Color(0x38FFFFFF)),
-                ),
+                child: AnimatedIslamicPatternOverlay(color: Color(0x44FFFFFF), duration: Duration(seconds: 24)),
               ),
               Padding(
                 padding: const EdgeInsets.all(18),
@@ -1116,9 +1114,7 @@ class _FamilySunnahScreenState extends State<FamilySunnahScreen> with SingleTick
       child: Stack(
         children: [
           const Positioned.fill(
-            child: CustomPaint(
-              painter: IslamicGeometricPainter(color: Color(0x32FFFFFF)),
-            ),
+            child: AnimatedIslamicPatternOverlay(color: Color(0x40FFFFFF), duration: Duration(seconds: 24)),
           ),
           Padding(
             padding: const EdgeInsets.all(16),
