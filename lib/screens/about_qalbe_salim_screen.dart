@@ -5,6 +5,7 @@ import '../data/content_manifest.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../theme/qalbe_theme.dart';
+import '../widgets/islamic_pattern.dart';
 import 'privacy_transparency_screen.dart';
 
 class AboutQalbeSalimScreen extends StatelessWidget {
@@ -48,7 +49,11 @@ class AboutQalbeSalimScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(
             QalbeLocaleService.t('about_title'),
-            style: qalbeBnStyle(fontWeight: FontWeight.w900, fontSize: 17),
+            style: qalbeBnStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 17,
+              color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.royalBlue,
+            ),
           ),
         ),
         body: ListView(
@@ -89,6 +94,12 @@ class AboutQalbeSalimScreen extends StatelessWidget {
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                         ),
+                      ),
+                    ),
+                    const Positioned.fill(
+                      child: AnimatedIslamicPatternOverlay(
+                        color: Color(0x42FFFFFF),
+                        duration: Duration(seconds: 24),
                       ),
                     ),
                     Padding(
@@ -253,6 +264,153 @@ class AboutQalbeSalimScreen extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // 2b. Platform Policies, Governance & Ethical Principles
+            Text(
+              QalbeLocaleService.tr(
+                'প্লাটফর্ম নীতিমালা ও মূল আদর্শ',
+                'Platform Policies & Core Principles',
+              ),
+              style: qalbeBnStyle(
+                fontSize: 14.8,
+                fontWeight: FontWeight.w900,
+                color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.royalBlue,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              QalbeLocaleService.tr(
+                'ক্বালবে সালীম শুধু কোরআন-হাদিস সংগ্রাহক নয় — বিশুদ্ধতা, গোপনীয়তা, সততা ও সম্মানের স্পষ্ট নীতিমালায় পরিচালিত একটি দায়িত্বশীল ইসলামিক প্লাটফর্ম।',
+                'Qalbe Salim is not just a collection of Quran & Hadith — it operates under clear policies of authenticity, privacy, honesty, and mutual respect.',
+              ),
+              style: qalbeBnStyle(
+                fontSize: 12.0,
+                height: 1.42,
+                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+              ),
+            ),
+            const SizedBox(height: 10),
+
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.verified_rounded,
+              color: QalbePalette.emerald,
+              title: QalbeLocaleService.tr(
+                '১. বিশুদ্ধ ও যাচাইকৃত সূত্র নীতি',
+                '1. Authentic Source & Citation Policy',
+              ),
+              body: QalbeLocaleService.tr(
+                'প্রতিটি আয়াত, হাদিস ও দলিল যথাযথ সূত্র ও নম্বরসহ উপস্থাপন করা হয়। জাল বা ভিত্তিহীন বর্ণনা পরিহার করা হয় এবং জটিল ফিকহি বিষয়ে স্থানীয় যোগ্য আলেমের পরামর্শ নেওয়ার নির্দেশনা থাকে।',
+                'Every ayah, Hadith, and reference includes clear citations. Fabricated narrations are excluded, and users are guided to consult qualified local scholars for complex jurisprudence matters.',
+              ),
+            ),
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.fact_check_rounded,
+              color: QalbePalette.royalBlue,
+              title: QalbeLocaleService.tr(
+                '২. সম্পাদনা সততা ও স্বচ্ছ পর্যালোচনা নীতি',
+                '2. Editorial Integrity & Honest Review',
+              ),
+              body: QalbeLocaleService.tr(
+                'কোনো বিষয় আনুষ্ঠানিকভাবে আলেম কর্তৃক অনুমোদিত না হলে তা কখনোই অনুমোদিত বলে প্রচার করা হয় না। প্রতিটি কনটেন্ট সৎ পর্যালোচনা স্ট্যাটাসসহ প্রকাশ করা হয়।',
+                'No article is ever falsely labeled as scholar-approved before formal review. Every reference entry maintains an honest editorial review status.',
+              ),
+            ),
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.shield_rounded,
+              color: QalbePalette.cyan,
+              title: QalbeLocaleService.tr(
+                '৩. গোপনীয়তা ও শূন্য-ট্র্যাকিং নীতি',
+                '3. Privacy-First & Zero-Tracking Policy',
+              ),
+              body: QalbeLocaleService.tr(
+                'কোনো অ্যাকাউন্ট, ক্লাউড সার্ভার, বিজ্ঞাপন, বিশ্লেষণ বা ট্র্যাকার নেই। আপনার ডায়েরি, নামাজ ট্র্যাকার, বুকমার্ক ও SHA-256 পিন শুধু আপনার ডিভাইসেই সংরক্ষিত থাকে।',
+                'Zero accounts, cloud servers, ads, analytics, or trackers. Your diary, prayer logs, bookmarks, and SHA-256 hashed PIN stay exclusively on your device.',
+              ),
+            ),
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.wifi_off_rounded,
+              color: QalbePalette.violet,
+              title: QalbeLocaleService.tr(
+                '৪. অফলাইন ও ন্যূনতম পারমিশন নীতি',
+                '4. Offline-First & Minimal Permissions',
+              ),
+              body: QalbeLocaleService.tr(
+                'মূল সব সেবা ১০০% অফলাইন। ইন্টারনেট কেবল আপনার ইচ্ছায় কোরআন বা আজান অডিও স্ট্রিম/ডাউনলোডের সময় লাগে। কন্টাক্টস, ক্যামেরা, মাইক্রোফোন বা অ্যাড আইডি নেওয়া হয় না।',
+                'Core features work 100% offline. Internet is used solely when you choose to stream or download Quran or Adhan audio. No Contacts, Camera, Mic, or Ad ID permissions are requested.',
+              ),
+            ),
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.volunteer_activism_rounded,
+              color: const Color(0xFFD97706),
+              title: QalbeLocaleService.tr(
+                '৫. অবাণিজ্যিক ও ওপেন সোর্স নীতি (GPL-3.0)',
+                '5. Non-Commercial & Open Source (GPL-3.0)',
+              ),
+              body: QalbeLocaleService.tr(
+                'ক্বালবে সালীম চিরকাল ফ্রি, বিজ্ঞাপনমুক্ত ও GNU GPL-3.0 ওপেন সোর্স লাইসেন্সে উন্মুক্ত — যেন উম্মাহর কল্যাণে সবাই স্বচ্ছভাবে ব্যবহার ও যাচাই করতে পারে।',
+                'Qalbe Salim remains permanently free, ad-free, and open source under GNU GPL-3.0 so anyone can transparently audit and benefit from it.',
+              ),
+            ),
+            _policyCard(
+              isDark: isDark,
+              icon: Icons.handshake_rounded,
+              color: const Color(0xFF0D9488),
+              title: QalbeLocaleService.tr(
+                '৬. শালীনতা, মাযহাব সম্মান ও সংশোধন নীতি',
+                '6. Respect, Tolerance & Correction Policy',
+              ),
+              body: QalbeLocaleService.tr(
+                'সব স্বীকৃত মাযহাবের প্রতি সম্মান ও ভ্রাতৃত্ব বজায় রাখা হয়। কোনো বানান বা তথ্যগত ভুল চোখে পড়লে নিচের ইমেইলে জানালে তা যাচাই করে পরবর্তী আপডেটে সংশোধন করা হয়।',
+                'We uphold respect across recognized schools of thought. If you spot any typo or factual issue, please email us so we can verify and correct it promptly.',
+              ),
+            ),
+
+            const SizedBox(height: 6),
+            // Disclaimer Banner
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: isDark
+                    ? const Color(0xFF0F2942)
+                    : const Color(0xFFF0F9FF),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: QalbePalette.royalBlue.withValues(alpha: isDark ? 0.40 : 0.22),
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline_rounded,
+                    size: 20,
+                    color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.royalBlue,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      QalbeLocaleService.tr(
+                        'দায়মুক্তি ঘোষণা: এই অ্যাপটি শিক্ষামূলক ও আত্মশুদ্ধিমূলক সহায়ক। এটি কোনো বিশেষজ্ঞ মুফতির ফতোয়া বা চিকিৎসকের পরামর্শের বিকল্প নয়।',
+                        'Disclaimer: This app is an educational and devotional companion. It does not replace formal fatwas from qualified jurists or professional medical advice.',
+                      ),
+                      style: qalbeBnStyle(
+                        fontSize: 11.6,
+                        height: 1.42,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? const Color(0xFFE0F2FE) : QalbePalette.deepSapphire,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -435,6 +593,82 @@ class AboutQalbeSalimScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _policyCard({
+    required bool isDark,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String body,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: qalbeCardDecoration(isDark),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: IslamicGeometricPainter(
+                  color: color.withValues(alpha: isDark ? 0.11 : 0.08),
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: isDark ? 0.24 : 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: color.withValues(alpha: isDark ? 0.42 : 0.22),
+                    ),
+                  ),
+                  child: Icon(
+                    icon,
+                    color: isDark ? Color.lerp(color, Colors.white, 0.35) : color,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: qalbeBnStyle(
+                          fontSize: 13.6,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? Color.lerp(color, Colors.white, 0.48) : color,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        body,
+                        style: qalbeBnStyle(
+                          fontSize: 11.9,
+                          height: 1.44,
+                          color: isDark ? const Color(0xFFE2E8F0) : const Color(0xFF334155),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
