@@ -264,6 +264,9 @@ VerifiedSourceEntry? resolveQalbeSource(String? sourceId, String fallbackText) {
     if (direct != null) return direct;
   }
   final lower = fallbackText.toLowerCase();
+  if (lower.contains('quranenc')) return getSourceById('src_quranenc');
+  if (lower.contains('hadeethenc')) return getSourceById('src_hadeethenc');
+  if (lower.contains('islamhouse')) return getSourceById('src_islamhouse');
   if (lower.contains('কুরআন') || lower.contains('কোরআন') || lower.contains('quran') || lower.contains('সূরা')) {
     return getSourceById('src_quran');
   }
@@ -287,9 +290,6 @@ VerifiedSourceEntry? resolveQalbeSource(String? sourceId, String fallbackText) {
   if (lower.contains('খালদুন') || lower.contains('khaldun')) return getSourceById('src_ibn_khaldun');
   if (lower.contains('তাযকিরাহ') || lower.contains('কুরতুবি') || lower.contains('কুরতুবী')) return getSourceById('src_tadhkirah');
   if (lower.contains('রূহ') || lower.contains('ইবনুল কাই')) return getSourceById('src_kitab_ruh');
-  if (lower.contains('quranenc')) return getSourceById('src_quranenc');
-  if (lower.contains('hadeethenc')) return getSourceById('src_hadeethenc');
-  if (lower.contains('islamhouse')) return getSourceById('src_islamhouse');
   return null;
 }
 
