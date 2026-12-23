@@ -468,6 +468,74 @@ class AboutQalbeSalimScreen extends StatelessWidget {
               },
             ),
 
+            const SizedBox(height: 14),
+
+            // Open Islamic Resources & Attribution
+            Text(
+              QalbeLocaleService.tr(
+                'ওপেন ইসলামিক রিসোর্স ও কৃতজ্ঞতা',
+                'Open Islamic Resources & Attribution',
+              ),
+              style: qalbeBnStyle(
+                fontSize: 14.8,
+                fontWeight: FontWeight.w900,
+                color: isDark ? Colors.white : QalbePalette.royalBlue,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              QalbeLocaleService.tr(
+                'যাচাইকৃত রেফারেন্স ও ভবিষ্যৎ বহুভাষিক কন্টেন্ট মান উন্নয়নে নিম্নোক্ত উন্মুক্ত ইসলামিক প্রকল্পসমূহের প্রতি কৃতজ্ঞতা (এটি কোনো আনুষ্ঠানিক পার্টনারশিপ নয়)।',
+                'Grateful acknowledgement to these open multilingual Islamic knowledge projects for reference integrity (no formal partnership implied).',
+              ),
+              style: qalbeBnStyle(
+                fontSize: 11.4,
+                height: 1.4,
+                color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+              ),
+            ),
+            const SizedBox(height: 9),
+            _channelCard(
+              context: context,
+              isDark: isDark,
+              icon: Icons.menu_book_rounded,
+              color: QalbePalette.emerald,
+              title: 'QuranEnc.com',
+              subtitle: QalbeLocaleService.tr('উন্মুক্ত বহুভাষিক কুরআন অনুবাদ রেফারেন্স', 'Open multilingual Quran translations'),
+              buttonLabel: QalbeLocaleService.tr('খুলুন', 'Open'),
+              onTap: () => _openUrl(context, 'https://quranenc.com', fallbackCopy: 'https://quranenc.com'),
+            ),
+            _channelCard(
+              context: context,
+              isDark: isDark,
+              icon: Icons.library_books_rounded,
+              color: QalbePalette.royalBlue,
+              title: 'HadeethEnc.com',
+              subtitle: QalbeLocaleService.tr('উন্মুক্ত বহুভাষিক হাদিস বিশ্বকোষ', 'Open multilingual Hadith encyclopedia'),
+              buttonLabel: QalbeLocaleService.tr('খুলুন', 'Open'),
+              onTap: () => _openUrl(context, 'https://hadeethenc.com', fallbackCopy: 'https://hadeethenc.com'),
+            ),
+            _channelCard(
+              context: context,
+              isDark: isDark,
+              icon: Icons.public_rounded,
+              color: const Color(0xFF0D9488),
+              title: 'IslamHouse.com',
+              subtitle: QalbeLocaleService.tr('উন্মুক্ত ইসলামিক জ্ঞান ভাণ্ডার ও API হাব', 'Open Islamic content library & API hub'),
+              buttonLabel: QalbeLocaleService.tr('খুলুন', 'Open'),
+              onTap: () => _openUrl(context, 'https://islamhouse.com', fallbackCopy: 'https://islamhouse.com'),
+            ),
+            _channelCard(
+              context: context,
+              isDark: isDark,
+              icon: Icons.code_rounded,
+              color: QalbePalette.violet,
+              title: 'dev.islamiccontent.org',
+              subtitle: QalbeLocaleService.tr('ওপেন ইসলামিক ডেটাবেস ডকুমেন্টেশন', 'Open Islamic content API hub'),
+              buttonLabel: QalbeLocaleService.tr('খুলুন', 'Open'),
+              onTap: () => _openUrl(context, 'https://dev.islamiccontent.org', fallbackCopy: 'https://dev.islamiccontent.org'),
+            ),
+
             const SizedBox(height: 8),
 
             // 4. Privacy & Transparency Center Shortcut

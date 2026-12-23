@@ -205,9 +205,13 @@ public final class QuranAudioEngine {
 
     private ExoPlayer ensurePlayerOnMain() {
         if (exoPlayer == null) {
+            // Use AUDIO_CONTENT_TYPE_MUSIC so transient notification chimes duck
+            // volume briefly instead of hard-pausing ExoPlayer (Media3 pauses when
+            // contentType is SPEECH on AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK).
+            // Phone calls and headphone/Bluetooth disconnect still pause normally.
             AudioAttributes attrs = new AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
-                    .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
                     .build();
             exoPlayer = new ExoPlayer.Builder(appContext)
                     .setAudioAttributes(attrs, true)

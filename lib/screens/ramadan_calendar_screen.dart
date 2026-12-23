@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../data/ramadan_2027_data.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/global_prayer_service.dart';
 import '../theme/qalbe_theme.dart';
+import 'digital_tasbih_screen.dart';
+import 'roza_masala_screen.dart';
 import 'world_prayer_settings_screen.dart';
 import '../widgets/islamic_pattern.dart';
 import '../widgets/qalbe_components.dart';
@@ -19,7 +23,10 @@ class RamadanCalendarScreen extends StatefulWidget {
 class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   final ValueNotifier<DateTime> _nowNotifier = ValueNotifier<DateTime>(GlobalPrayerService.cityNow());
   Timer? _timer;
-  int _tab = 0; // 0 = Ramadan Sehri/Iftar, 1 = Hijri Calendar & Sacred Days
+  int _tab = 0; // 0 = Ramadan Sehri/Iftar, 1 = Hijri Calendar & Sacred Days, 2 = Ramadan 2027
+  static const String _kAmalPrefsKey = 'qalbe_ramadan_2027_amal_done';
+  final Set<String> _completedAmals = <String>{};
+  int _expandedStage = 0;
 
   // Each entry: (hijriMonth, hijriDay, hijriLabelBn, hijriLabelEn, titleBn, titleEn, descBn, descEn)
   static const _sacredDays = [
@@ -87,9 +94,51 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   @override
   void initState() {
     super.initState();
+    _loadRamadan2027Progress();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) _nowNotifier.value = GlobalPrayerService.cityNow();
     });
+  }
+
+  Future<void> _loadRamadan2027Progress() async {
+    final prefs = await QalbeNativeBridge.getPrefs();
+    final saved = prefs.getStringList(_kAmalPrefsKey) ?? const <String>[];
+    if (!mounted) return;
+    setState(() {
+      _completedAmals
+        ..clear()
+        ..addAll(saved);
+    });
+  }
+
+  Future<void> _toggleRamadanAmal(String id) async {
+    QalbeNativeBridge.playSound('toggle');
+    setState(() {
+      if (_completedAmals.contains(id)) {
+        _completedAmals.remove(id);
+      } else {
+        _completedAmals.add(id);
+      }
+    });
+    final prefs = await QalbeNativeBridge.getPrefs();
+    await prefs.setStringList(_kAmalPrefsKey, _completedAmals.toList());
+  }
+
+  Future<void> _resetRamadanAmals() async {
+    QalbeNativeBridge.playSound('click');
+    setState(() => _completedAmals.clear());
+    final prefs = await QalbeNativeBridge.getPrefs();
+    await prefs.remove(_kAmalPrefsKey);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          QalbeLocaleService.tr('রমজান ২০২৭ আমল চেকলিস্ট রিসেট হয়েছে।', 'Ramadan 2027 amal checklist reset.'),
+          style: qalbeBnStyle(color: Colors.white, fontSize: 12.5),
+        ),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   @override
@@ -257,16 +306,15 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
           const SizedBox(height: 14),
 
           // Segment Switcher
-          Row(
-            children: [
-              Expanded(
-                child: _segBtn(isDark, 0, '৩০ দিনের সাহরি-ইফতার'),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _segBtn(isDark, 1, 'ইসলামিক দিবস ও ক্যালেন্ডার'),
-              ),
+          QalbeSegmentedBar(
+            labels: [
+              QalbeLocaleService.tr('সাহরি-ইফতার', 'Schedule'),
+              QalbeLocaleService.tr('ইসলামিক দিবস', 'Sacred Days'),
+              QalbeLocaleService.tr('রমজান ২০২৭', 'Ramadan 2027'),
             ],
+            selectedIndex: _tab,
+            activeColor: QalbePalette.royalBlue,
+            onChanged: (i) => setState(() => _tab = i),
           ),
 
           const SizedBox(height: 14),
@@ -288,6 +336,8 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                 ],
               ),
             )
+          else if (_tab == 2)
+            _buildRamadan2027Section(isDark, today)
           else
             Column(
               children: _sacredDays.map((d) {
@@ -417,39 +467,6 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               child: Text(time, maxLines: 1, style: qalbeBnStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w900)),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _segBtn(bool isDark, int index, String label) {
-    final active = _tab == index;
-    return InkWell(
-      onTap: () {
-        QalbeNativeBridge.playSound('click');
-        setState(() => _tab = index);
-      },
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
-        decoration: BoxDecoration(
-          gradient: active ? QalbePalette.primaryBtnGradient : null,
-          color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: active
-                ? Colors.transparent
-                : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
-          ),
-        ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: qalbeBnStyle(
-            fontSize: 12.5,
-            fontWeight: FontWeight.w800,
-            color: active ? Colors.white : (isDark ? QalbePalette.darkInk : QalbePalette.lightInk),
-          ),
         ),
       ),
     );
@@ -719,7 +736,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               ),
             ),
             child: Text(
-              'দলিলগত নোট: রমজানকে রহমত, মাগফিরাত ও নাজাতের ৩ দশকে ভাগ করার বর্ণনাটি (ইবনে খুযাইমা/শুআবুল ঈমান) সনদগতভাবে দুর্বল বলে বহু মুহাদ্দিস মত দিয়েছেন; তবে এর অর্থ কুরআন-সুন্নাহ সমর্থিত এবং রমজানের প্রতিটি দিন-রাতই রহমত, ক্ষমা ও মুক্তির। শেষ দশকের লাইলাতুল কদরের দোয়াটি (তিরমিযী ৩৫১৩) সহীহ সনদে প্রমাণিত।',
+              QalbeLocaleService.tr(kRamadanThreeStagesDisclaimerBn, kRamadanThreeStagesDisclaimerEn),
               style: qalbeBnStyle(
                 fontSize: 10.6,
                 height: 1.4,
@@ -727,6 +744,601 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRamadan2027Section(bool isDark, DateTime today) {
+    final isBn = QalbeLocaleService.isBengali;
+    final offset = GlobalPrayerService.hijriDayOffset;
+    final estStart = estimateRamadan2027Start(moonOffsetDays: offset);
+    final estEnd = estStart.add(const Duration(days: 29));
+    final totalAmals = totalRamadan2027AmalCount;
+    final doneCount = _completedAmals.length;
+    final progress = totalAmals > 0 ? (doneCount / totalAmals).clamp(0.0, 1.0) : 0.0;
+    final todayDate = DateTime(today.year, today.month, today.day);
+    final daysUntil = estStart.difference(todayDate).inDays;
+    final inRamadan2027 = !todayDate.isBefore(estStart) && !todayDate.isAfter(estEnd);
+    final currentDay2027 = inRamadan2027 ? todayDate.difference(estStart).inDays + 1 : 0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Hero Countdown & Dynamic Moon-Sighting Adjustment Card
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0A2A66), Color(0xFF0284C7), Color(0xFF059669)],
+            ),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.nights_stay_rounded, color: Colors.white, size: 22),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          QalbeLocaleService.tr('রমজান ২০২৭ (১৪৪৮ হিজরি)', 'Ramadan 2027 (1448 AH)'),
+                          style: qalbeBnStyle(color: Colors.white, fontSize: 15.8, fontWeight: FontWeight.w900),
+                        ),
+                        Text(
+                          QalbeLocaleService.tr(
+                            'সম্ভাব্য শুরু: ${_formatGregorianBadge(estStart)} · চাঁদ দেখার ওপর নির্ভরশীল',
+                            'Estimated start: ${_formatGregorianBadge(estStart)} · Subject to moon sighting',
+                          ),
+                          style: qalbeBnStyle(color: const Color(0xFFDCFCE7), fontSize: 11.4, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
+                ),
+                child: Text(
+                  inRamadan2027
+                      ? QalbeLocaleService.tr(
+                          'চলমান রমজান ২০২৭ — আজ সম্ভাব্য ${QalbeLocaleService.formatDigits(currentDay2027)}তম রোজা',
+                          'Ramadan 2027 in progress — Est. Day $currentDay2027',
+                        )
+                      : daysUntil >= 0
+                          ? QalbeLocaleService.tr(
+                              'সম্ভাব্য রমজান ২০২৭ শুরু হতে আর ${QalbeLocaleService.formatDigits(daysUntil)} দিন বাকি',
+                              'Est. $daysUntil days until Ramadan 2027 begins',
+                            )
+                          : QalbeLocaleService.tr(
+                              'রমজান ১৪৪৮ হিজরি (২০২৭) এর শিক্ষামূলক সংকলন',
+                              'Educational archive for Ramadan 1448 AH (2027)',
+                            ),
+                  textAlign: TextAlign.center,
+                  style: qalbeBnStyle(color: Colors.white, fontSize: 13.4, fontWeight: FontWeight.w800),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                QalbeLocaleService.tr(
+                  'হিজরি তারিখ / চাঁদ দেখার সমন্বয় (দিন):',
+                  'Moon-sighting offset (days):',
+                ),
+                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.2, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: [-2, -1, 0, 1, 2].map((d) {
+                  final active = offset == d;
+                  final label = d > 0 ? '+${QalbeLocaleService.formatDigits(d)}' : QalbeLocaleService.formatDigits(d);
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () {
+                          QalbeNativeBridge.playSound('toggle');
+                          GlobalPrayerService.setHijriOffset(d);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 7),
+                          decoration: BoxDecoration(
+                            color: active ? Colors.white : Colors.white.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: active ? Colors.white : Colors.white.withValues(alpha: 0.28),
+                            ),
+                          ),
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            style: qalbeBnStyle(
+                              fontSize: 12.2,
+                              fontWeight: FontWeight.w900,
+                              color: active ? const Color(0xFF0A2A66) : Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // Scholarly Honesty Disclaimer
+        Container(
+          padding: const EdgeInsets.all(13),
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF102438) : const Color(0xFFF0F9FF),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: isDark ? const Color(0xFF1E3A5F) : const Color(0xFFBAE6FD)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline_rounded, size: 19, color: isDark ? const Color(0xFF7DD3FC) : QalbePalette.royalBlue),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  QalbeLocaleService.tr(kRamadanThreeStagesDisclaimerBn, kRamadanThreeStagesDisclaimerEn),
+                  style: qalbeBnStyle(
+                    fontSize: 11.4,
+                    height: 1.44,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? const Color(0xFFE0F2FE) : const Color(0xFF0C4A6E),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // Offline Daily Amal Progress Card
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: qalbeCardDecoration(isDark),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.task_alt_rounded, color: QalbePalette.emerald, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      QalbeLocaleService.tr(
+                        'দৈনিক ইবাদত ট্র্যাকার (${QalbeLocaleService.formatDigits(doneCount)}/${QalbeLocaleService.formatDigits(totalAmals)})',
+                        'Daily Amal Tracker ($doneCount/$totalAmals)',
+                      ),
+                      style: qalbeBnStyle(fontSize: 14, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                  if (doneCount > 0)
+                    TextButton(
+                      onPressed: _resetRamadanAmals,
+                      child: Text(
+                        QalbeLocaleService.tr('রিসেট', 'Reset'),
+                        style: qalbeBnStyle(fontSize: 12, fontWeight: FontWeight.w800, color: QalbePalette.royalBlue),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              QalbeReadingProgressBar(progress: progress, color: QalbePalette.emerald),
+              const SizedBox(height: 5),
+              Text(
+                QalbeLocaleService.tr(
+                  'সব অগ্রগতি ১০০% অফলাইনে আপনার ফোনেই সংরক্ষিত থাকে। নিচের প্রতিটি পর্যায়ে টিক চিহ্ন দিন।',
+                  'All progress is saved 100% offline on your device. Check off items inside each stage below.',
+                ),
+                style: qalbeBnStyle(fontSize: 11.2, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 3 Educational Stages Cards
+        for (int i = 0; i < kRamadan2027Stages.length; i++)
+          _buildRamadan2027StageCard(isDark, isBn, kRamadan2027Stages[i], i),
+
+        const SizedBox(height: 12),
+
+        // Laylatul Qadr Worship Guide
+        Container(
+          padding: const EdgeInsets.all(15),
+          decoration: qalbeCardDecoration(isDark, accentBorder: QalbePalette.violet.withValues(alpha: 0.45)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              QalbeSectionHeader(
+                icon: Icons.auto_awesome_rounded,
+                color: QalbePalette.violet,
+                title: QalbeLocaleService.tr('শেষ দশক ও লাইলাতুল কদরের শিক্ষা', 'Last 10 Nights & Laylatul Qadr Guide'),
+              ),
+              const SizedBox(height: 10),
+              ...kLaylatulQadrGuide.map(
+                (item) => Container(
+                  margin: const EdgeInsets.only(bottom: 9),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: isDark ? const Color(0xFF14273A) : const Color(0xFFF5F3FF),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(color: QalbePalette.violet.withValues(alpha: isDark ? 0.35 : 0.18)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              isBn ? item.titleBn : item.titleEn,
+                              style: qalbeBnStyle(fontSize: 13.4, fontWeight: FontWeight.w900),
+                            ),
+                          ),
+                          Text(
+                            item.ref,
+                            style: qalbeBnStyle(
+                              fontSize: 10.6,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? QalbePalette.brightViolet : QalbePalette.violet,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        isBn ? item.detailBn : item.detailEn,
+                        style: qalbeBnStyle(fontSize: 12.2, height: 1.46),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // Quick Links to Existing Companion Screens
+        Row(
+          children: [
+            Expanded(
+              child: QalbeSecondaryButton(
+                label: QalbeLocaleService.tr('রোজার মাসআলা', 'Fasting Masala'),
+                icon: Icons.menu_book_rounded,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const RozaMasalaScreen()),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: QalbeSecondaryButton(
+                label: QalbeLocaleService.tr('ডিজিটাল তাসবীহ', 'Digital Tasbih'),
+                icon: Icons.touch_app_rounded,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const DigitalTasbihScreen()),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRamadan2027StageCard(bool isDark, bool isBn, RamadanStage2027 stage, int idx) {
+    final isExpanded = _expandedStage == idx;
+    final startColor = Color(stage.gradientStartHex);
+    final endColor = Color(stage.gradientEndHex);
+    final stageDone = stage.dailyAmals.where((a) => _completedAmals.contains(a.id)).length;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: qalbeCardDecoration(isDark, accentBorder: isExpanded ? startColor.withValues(alpha: 0.45) : null),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () {
+              QalbeNativeBridge.playSound('click');
+              setState(() => _expandedStage = isExpanded ? -1 : idx);
+            },
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [startColor, endColor],
+                ),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      QalbeLocaleService.formatDigits(stage.stageNumber),
+                      style: qalbeBnStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isBn ? stage.titleBn : stage.titleEn,
+                          style: qalbeBnStyle(color: Colors.white, fontSize: 14.4, fontWeight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${isBn ? stage.daysLabelBn : stage.daysLabelEn} · ${QalbeLocaleService.formatDigits(stageDone)}/${QalbeLocaleService.formatDigits(stage.dailyAmals.length)}',
+                          style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 11.2, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    stage.arabicTitle,
+                    textDirection: TextDirection.rtl,
+                    style: qalbeArabicStyle(color: Colors.white, fontSize: 18, height: 1.2),
+                  ),
+                  const SizedBox(width: 6),
+                  Icon(
+                    isExpanded ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (isExpanded)
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Verified Quran Verse
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF102438) : const Color(0xFFF0F9FF),
+                      borderRadius: BorderRadius.circular(13),
+                      border: Border.all(color: startColor.withValues(alpha: 0.25)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          stage.verse.arabic,
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          style: qalbeArabicStyle(fontSize: 19, height: 1.65),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          isBn ? stage.verse.translationBn : stage.verse.translationEn,
+                          style: qalbeBnStyle(fontSize: 12.6, height: 1.5),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          stage.verse.reference,
+                          style: qalbeBnStyle(fontSize: 11.2, fontWeight: FontWeight.w800, color: startColor),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Verified Sahih Hadiths
+                  Text(
+                    QalbeLocaleService.tr('নির্ভরযোগ্য হাদিস', 'Authentic Hadiths'),
+                    style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 6),
+                  ...stage.hadiths.map(
+                    (h) => Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF112639) : const Color(0xFFF8FAFC),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(isBn ? h.textBn : h.textEn, style: qalbeBnStyle(fontSize: 12.4, height: 1.48)),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${h.source} · ${isBn ? h.gradeBn : h.gradeEn}',
+                            style: qalbeBnStyle(fontSize: 10.8, fontWeight: FontWeight.w800, color: QalbePalette.emerald),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // Duas with Copy button
+                  Text(
+                    QalbeLocaleService.tr('দোয়া, উচ্চারণ ও অর্থ', 'Duas & Meanings'),
+                    style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 6),
+                  ...stage.duas.map(
+                    (d) => Container(
+                      margin: const EdgeInsets.only(bottom: 9),
+                      padding: const EdgeInsets.all(11),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF0E2A27) : const Color(0xFFECFDF5),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: QalbePalette.emerald.withValues(alpha: 0.25)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  isBn ? d.titleBn : d.titleEn,
+                                  style: qalbeBnStyle(fontSize: 12.6, fontWeight: FontWeight.w900, color: QalbePalette.emerald),
+                                ),
+                              ),
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
+                                icon: const Icon(Icons.copy_rounded, size: 17, color: QalbePalette.emerald),
+                                onPressed: () async {
+                                  await Clipboard.setData(
+                                    ClipboardData(
+                                      text: '${d.arabic}
+${d.pronunciationBn}
+${isBn ? d.meaningBn : d.meaningEn}
+(${isBn ? d.sourceNoteBn : d.sourceNoteEn})',
+                                    ),
+                                  );
+                                  if (!mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(QalbeLocaleService.t('copied_to_clipboard')),
+                                      duration: const Duration(seconds: 2),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                          Text(
+                            d.arabic,
+                            textDirection: TextDirection.rtl,
+                            textAlign: TextAlign.right,
+                            style: qalbeArabicStyle(fontSize: 18, height: 1.6),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            '${QalbeLocaleService.tr("উচ্চারণ", "Transliteration")}: ${d.pronunciationBn}',
+                            style: qalbeBnStyle(fontSize: 11.8, fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${QalbeLocaleService.tr("অর্থ", "Meaning")}: ${isBn ? d.meaningBn : d.meaningEn}',
+                            style: qalbeBnStyle(fontSize: 12, height: 1.44),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            isBn ? d.sourceNoteBn : d.sourceNoteEn,
+                            style: qalbeBnStyle(fontSize: 10.6, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // Tazkiyah Reflection
+                  Text(
+                    isBn ? stage.reflectionTitleBn : stage.reflectionTitleEn,
+                    style: qalbeBnStyle(fontSize: 13.4, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    isBn ? stage.reflectionBn : stage.reflectionEn,
+                    style: qalbeBnStyle(fontSize: 12.4, height: 1.52, color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Checkable Daily Amals
+                  Text(
+                    QalbeLocaleService.tr('প্রতিদিনের আমল (টিক দিন)', 'Daily Amals (Tap to Track)'),
+                    style: qalbeBnStyle(fontSize: 13.5, fontWeight: FontWeight.w900),
+                  ),
+                  const SizedBox(height: 6),
+                  ...stage.dailyAmals.map((a) {
+                    final checked = _completedAmals.contains(a.id);
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(11),
+                      onTap: () => _toggleRamadanAmal(a.id),
+                      child: Container(
+                        margin: const EdgeInsets.only(bottom: 7),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: checked
+                              ? QalbePalette.emerald.withValues(alpha: isDark ? 0.22 : 0.11)
+                              : (isDark ? const Color(0xFF112639) : const Color(0xFFF6FAFC)),
+                          borderRadius: BorderRadius.circular(11),
+                          border: Border.all(
+                            color: checked
+                                ? QalbePalette.emerald.withValues(alpha: 0.55)
+                                : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              checked ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                              size: 20,
+                              color: checked ? QalbePalette.emerald : (isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted),
+                            ),
+                            const SizedBox(width: 9),
+                            Expanded(
+                              child: Text(
+                                isBn ? a.titleBn : a.titleEn,
+                                style: qalbeBnStyle(
+                                  fontSize: 12.4,
+                                  fontWeight: checked ? FontWeight.w800 : FontWeight.w600,
+                                ).copyWith(
+                                  decoration: checked ? TextDecoration.lineThrough : TextDecoration.none,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
         ],
       ),
     );

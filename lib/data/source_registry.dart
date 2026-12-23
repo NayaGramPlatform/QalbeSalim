@@ -221,6 +221,33 @@ const List<VerifiedSourceEntry> kQalbeSourceRegistry = [
     tier: SourceTier.classicalTafsir,
     canonicalDataset: false,
   ),
+  VerifiedSourceEntry(
+    id: 'src_quranenc',
+    nameBn: 'কুরআনএনক (QuranEnc.com)',
+    nameEn: 'QuranEnc.com',
+    authorBn: 'ওপেন মাল্টিলিঙ্গুয়াল কুরআন অনুবাদ প্রকল্প',
+    editionNoteBn: 'উন্মুক্ত রেফারেন্স ও পাবলিক API (https://quranenc.com) — কোনো আনুষ্ঠানিক পার্টনারশিপ দাবি নয়',
+    tier: SourceTier.modernResearch,
+    canonicalDataset: false,
+  ),
+  VerifiedSourceEntry(
+    id: 'src_hadeethenc',
+    nameBn: 'হাদিসএনক (HadeethEnc.com)',
+    nameEn: 'HadeethEnc.com',
+    authorBn: 'ওপেন মাল্টিলিঙ্গুয়াল সহীহ হাদিস বিশ্বকোষ',
+    editionNoteBn: 'উন্মুক্ত রেফারেন্স ও পাবলিক API (https://hadeethenc.com) — কোনো আনুষ্ঠানিক পার্টনারশিপ দাবি নয়',
+    tier: SourceTier.modernResearch,
+    canonicalDataset: false,
+  ),
+  VerifiedSourceEntry(
+    id: 'src_islamhouse',
+    nameBn: 'ইসলামহাউস (IslamHouse.com)',
+    nameEn: 'IslamHouse.com',
+    authorBn: 'উন্মুক্ত বহুভাষিক ইসলামিক জ্ঞান ভাণ্ডার',
+    editionNoteBn: 'উন্মুক্ত রেফারেন্স ও ডেটা হাব (https://islamhouse.com) — কৃতজ্ঞতাস্বরূপ সংযুক্ত',
+    tier: SourceTier.modernResearch,
+    canonicalDataset: false,
+  ),
 ];
 
 VerifiedSourceEntry? getSourceById(String id) {
@@ -260,6 +287,9 @@ VerifiedSourceEntry? resolveQalbeSource(String? sourceId, String fallbackText) {
   if (lower.contains('খালদুন') || lower.contains('khaldun')) return getSourceById('src_ibn_khaldun');
   if (lower.contains('তাযকিরাহ') || lower.contains('কুরতুবি') || lower.contains('কুরতুবী')) return getSourceById('src_tadhkirah');
   if (lower.contains('রূহ') || lower.contains('ইবনুল কাই')) return getSourceById('src_kitab_ruh');
+  if (lower.contains('quranenc')) return getSourceById('src_quranenc');
+  if (lower.contains('hadeethenc')) return getSourceById('src_hadeethenc');
+  if (lower.contains('islamhouse')) return getSourceById('src_islamhouse');
   return null;
 }
 
