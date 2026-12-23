@@ -1231,10 +1231,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
                                 onPressed: () async {
                                   await Clipboard.setData(
                                     ClipboardData(
-                                      text: '${d.arabic}
-${d.pronunciationBn}
-${isBn ? d.meaningBn : d.meaningEn}
-(${isBn ? d.sourceNoteBn : d.sourceNoteEn})',
+                                      text: '${d.arabic}\n${d.pronunciationBn}\n${isBn ? d.meaningBn : d.meaningEn}\n(${isBn ? d.sourceNoteBn : d.sourceNoteEn})',
                                     ),
                                   );
                                   if (!mounted) return;
