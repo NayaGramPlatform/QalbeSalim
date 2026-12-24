@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'dart:convert';
 import 'package:qalbe_salim/data/ramadan_2027_data.dart';
+import 'package:qalbe_salim/data/ramadan_science_data.dart';
 import 'package:qalbe_salim/data/salah_knowledge_data.dart';
 import 'package:qalbe_salim/data/source_registry.dart';
 
@@ -94,6 +96,51 @@ void main() {
       final content = f.readAsStringSync();
       expect(content.contains('C.AUDIO_CONTENT_TYPE_MUSIC'), isTrue);
       expect(content.contains('C.AUDIO_CONTENT_TYPE_SPEECH'), isFalse);
+    });
+  });
+
+  group('Ramadan & Science Documentary Section', () {
+    test('contains 4 structured chapters with non-empty previews and bodies', () {
+      expect(kRamadanScienceChapters.length, 4);
+      final ids = <String>{};
+      for (int i = 0; i < kRamadanScienceChapters.length; i++) {
+        final ch = kRamadanScienceChapters[i];
+        expect(ch.number, i + 1);
+        expect(ids.add(ch.id), isTrue);
+        expect(ch.previewBn.isNotEmpty, isTrue);
+        expect(ch.bodyBn.isNotEmpty, isTrue);
+        expect(ch.previewEn.isNotEmpty, isTrue);
+        expect(ch.bodyEn.isNotEmpty, isTrue);
+        expect(ch.readMinutes, greaterThan(0));
+      }
+    });
+
+    test('all 28 languages contain Ramadan & Science UI and Read More keys', () {
+      final raw = File('assets/i18n/translations.json').readAsStringSync();
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      final strings = data['strings'] as Map<String, dynamic>;
+      expect(strings.length, 28);
+      const requiredKeys = [
+        'ramadan_science_tab',
+        'ramadan_science_title',
+        'ramadan_science_subtitle',
+        'ramadan_science_read_more',
+        'ramadan_science_read_less',
+        'ramadan_science_ch1_title',
+        'ramadan_science_ch2_title',
+        'ramadan_science_ch3_title',
+        'ramadan_science_ch4_title',
+      ];
+      for (final entry in strings.entries) {
+        final map = entry.value as Map<String, dynamic>;
+        for (final k in requiredKeys) {
+          expect(
+            (map[k] ?? '').toString().trim().isNotEmpty,
+            isTrue,
+            reason: 'Missing $k in ${entry.key}',
+          );
+        }
+      }
     });
   });
 }

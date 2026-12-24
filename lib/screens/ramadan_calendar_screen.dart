@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/ramadan_2027_data.dart';
+import '../data/ramadan_science_data.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
 import '../services/global_prayer_service.dart';
@@ -27,6 +28,7 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
   static const String _kAmalPrefsKey = 'qalbe_ramadan_2027_amal_done';
   final Set<String> _completedAmals = <String>{};
   int _expandedStage = 0;
+  final Set<String> _expandedScienceChapters = <String>{};
 
   // Each entry: (hijriMonth, hijriDay, hijriLabelBn, hijriLabelEn, titleBn, titleEn, descBn, descEn)
   static const _sacredDays = [
@@ -305,16 +307,18 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
           _buildRamadanThreeAshras(isDark, today),
           const SizedBox(height: 14),
 
-          // Segment Switcher
-          QalbeSegmentedBar(
-            labels: [
-              QalbeLocaleService.tr('সাহরি-ইফতার', 'Schedule'),
-              QalbeLocaleService.tr('ইসলামিক দিবস', 'Sacred Days'),
-              QalbeLocaleService.tr('রমজান ২০২৭', 'Ramadan 2027'),
-            ],
-            selectedIndex: _tab,
-            activeColor: QalbePalette.royalBlue,
-            onChanged: (i) => setState(() => _tab = i),
+          // Segment Switcher (4 overflow-proof scrollable tabs)
+          SizedBox(
+            height: 44,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                _buildRamadanTabChip(isDark, 0, QalbeLocaleService.tr('সাহরি-ইফতার', 'Schedule'), Icons.schedule_rounded),
+                _buildRamadanTabChip(isDark, 1, QalbeLocaleService.tr('ইসলামিক দিবস', 'Sacred Days'), Icons.event_rounded),
+                _buildRamadanTabChip(isDark, 2, QalbeLocaleService.tr('রমজান ২০২৭', 'Ramadan 2027'), Icons.nights_stay_rounded),
+                _buildRamadanTabChip(isDark, 3, QalbeLocaleService.t('ramadan_science_tab'), Icons.science_rounded),
+              ],
+            ),
           ),
 
           const SizedBox(height: 14),
@@ -338,6 +342,8 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
             )
           else if (_tab == 2)
             _buildRamadan2027Section(isDark, today)
+          else if (_tab == 3)
+            _buildRamadanScienceSection(isDark)
           else
             Column(
               children: _sacredDays.map((d) {
@@ -1338,6 +1344,339 @@ class _RamadanCalendarScreenState extends State<RamadanCalendarScreen> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _buildRamadanTabChip(bool isDark, int index, String label, IconData icon) {
+    final active = _tab == index;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () {
+          if (active) return;
+          QalbeNativeBridge.playSound('toggle');
+          setState(() => _tab = index);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: active ? QalbePalette.royalBlue : (isDark ? QalbePalette.darkCard : Colors.white),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: active ? QalbePalette.royalBlue : (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 16,
+                color: active ? Colors.white : (isDark ? QalbePalette.darkMuted : QalbePalette.royalBlue),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                style: qalbeBnStyle(
+                  fontSize: 12.2,
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w700,
+                  color: active ? Colors.white : (isDark ? QalbePalette.darkInk : QalbePalette.lightInk),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRamadanScienceSection(bool isDark) {
+    final isBn = QalbeLocaleService.isBengali;
+    final total = kRamadanScienceChapters.length;
+    final opened = _expandedScienceChapters.length;
+    final allExpanded = opened == total;
+    final totalMinutes = kRamadanScienceChapters.fold<int>(0, (sum, c) => sum + c.readMinutes);
+    final progress = total > 0 ? (opened / total).clamp(0.0, 1.0) : 0.0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Hero Header Card
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF0A2A66), Color(0xFF0E7490), Color(0xFF059669)],
+            ),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Icon(Icons.science_rounded, color: Colors.white, size: 22),
+                  ),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          QalbeLocaleService.t('ramadan_science_title'),
+                          style: qalbeBnStyle(color: Colors.white, fontSize: 15.2, fontWeight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${QalbeLocaleService.formatDigits(totalMinutes)} ${QalbeLocaleService.t('ramadan_science_read_time')} · ${QalbeLocaleService.t('ramadan_science_progress_label')}: ${QalbeLocaleService.formatDigits(opened)}/${QalbeLocaleService.formatDigits(total)}',
+                          style: qalbeBnStyle(color: const Color(0xFFCCFBF1), fontSize: 11.4, fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 9),
+              Text(
+                QalbeLocaleService.t('ramadan_science_subtitle'),
+                style: qalbeBnStyle(color: const Color(0xFFE0F2FE), fontSize: 12.2, height: 1.44),
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(99),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 6,
+                  backgroundColor: Colors.white.withValues(alpha: 0.22),
+                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFA7F3D0)),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      QalbeLocaleService.t('ramadan_science_lang_note'),
+                      style: qalbeBnStyle(color: const Color(0xFFBAE6FD), fontSize: 10.8, height: 1.35),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () {
+                      QalbeNativeBridge.playSound('toggle');
+                      setState(() {
+                        if (allExpanded) {
+                          _expandedScienceChapters.clear();
+                        } else {
+                          _expandedScienceChapters.addAll(kRamadanScienceChapters.map((c) => c.id));
+                        }
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            allExpanded ? Icons.unfold_less_rounded : Icons.unfold_more_rounded,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            QalbeLocaleService.t(
+                              allExpanded ? 'ramadan_science_collapse_all' : 'ramadan_science_expand_all',
+                            ),
+                            style: qalbeBnStyle(color: Colors.white, fontSize: 11.4, fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 4 Collapsible Article Chapters with "Read More / আরও পড়ুন" button & icon
+        ...kRamadanScienceChapters.map((ch) {
+          final isExpanded = _expandedScienceChapters.contains(ch.id);
+          final preview = isBn ? ch.previewBn : ch.previewEn;
+          final body = isBn ? ch.bodyBn : ch.bodyEn;
+          final title = QalbeLocaleService.t(ch.titleKey);
+
+          return Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(15),
+            decoration: qalbeCardDecoration(
+              isDark,
+              accentBorder: isExpanded ? QalbePalette.cyan.withValues(alpha: 0.45) : null,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: QalbePalette.cyan.withValues(alpha: isDark ? 0.25 : 0.14),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        QalbeLocaleService.formatDigits(ch.number),
+                        style: qalbeBnStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? QalbePalette.brightCyan : QalbePalette.cyan,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: qalbeBnStyle(fontSize: 14.4, fontWeight: FontWeight.w900, height: 1.35),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '${QalbeLocaleService.formatDigits(ch.readMinutes)} ${QalbeLocaleService.t('ramadan_science_read_time')}',
+                            style: qalbeBnStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? QalbePalette.darkMuted : QalbePalette.lightMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (isExpanded)
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: QalbeLocaleService.tr('কপি করুন', 'Copy'),
+                        icon: const Icon(Icons.copy_rounded, size: 18, color: QalbePalette.cyan),
+                        onPressed: () async {
+                          await Clipboard.setData(
+                            ClipboardData(text: '$title\n\n$preview\n\n$body'),
+                          );
+                          if (!mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(QalbeLocaleService.t('ramadan_science_copied')),
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  preview,
+                  style: qalbeBnStyle(fontSize: 13.2, height: 1.62),
+                ),
+                AnimatedCrossFade(
+                  duration: const Duration(milliseconds: 220),
+                  crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                  firstChild: const SizedBox.shrink(),
+                  secondChild: Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Divider(height: 14),
+                        Text(
+                          body,
+                          style: qalbeBnStyle(fontSize: 13.1, height: 1.68),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 11),
+                InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    QalbeNativeBridge.playSound('toggle');
+                    setState(() {
+                      if (isExpanded) {
+                        _expandedScienceChapters.remove(ch.id);
+                      } else {
+                        _expandedScienceChapters.add(ch.id);
+                      }
+                    });
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: isExpanded
+                          ? (isDark ? const Color(0xFF14273A) : const Color(0xFFF1F5F9))
+                          : QalbePalette.royalBlue.withValues(alpha: isDark ? 0.24 : 0.10),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isExpanded
+                            ? (isDark ? QalbePalette.darkBorder : QalbePalette.lightBorder)
+                            : QalbePalette.royalBlue.withValues(alpha: 0.30),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          isExpanded ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                          size: 20,
+                          color: isExpanded
+                              ? (isDark ? QalbePalette.darkInk : QalbePalette.lightInk)
+                              : (isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          QalbeLocaleService.t(
+                            isExpanded ? 'ramadan_science_read_less' : 'ramadan_science_read_more',
+                          ),
+                          style: qalbeBnStyle(
+                            fontSize: 12.6,
+                            fontWeight: FontWeight.w800,
+                            color: isExpanded
+                                ? (isDark ? QalbePalette.darkInk : QalbePalette.lightInk)
+                                : (isDark ? QalbePalette.brightCyan : QalbePalette.royalBlue),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
     );
   }
 }
