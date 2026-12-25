@@ -31,6 +31,7 @@ class QsDocumentaryChapter {
   final String previewEn;
   final String bodyEn;
   final int readMinutes;
+  final String? coverAssetPath;
   final List<QsQuranVerse> verses;
 
   const QsDocumentaryChapter({
@@ -42,6 +43,7 @@ class QsDocumentaryChapter {
     required this.previewEn,
     required this.bodyEn,
     required this.readMinutes,
+    this.coverAssetPath,
     this.verses = const [],
   });
 }
@@ -53,6 +55,7 @@ class QsDocumentarySeries {
   final String tagKey;
   final int gradientStartHex;
   final int gradientEndHex;
+  final String? coverAssetPath;
   final List<QsDocumentaryChapter> chapters;
 
   const QsDocumentarySeries({
@@ -62,6 +65,7 @@ class QsDocumentarySeries {
     required this.tagKey,
     required this.gradientStartHex,
     required this.gradientEndHex,
+    this.coverAssetPath,
     required this.chapters,
   });
 
@@ -244,7 +248,320 @@ const List<QsDocumentaryChapter> _civilizationChapters = [
 
 /// Reuses [kRamadanScienceChapters] without duplicating text so every documentary
 /// lives together inside QS ডকুমেন্টারি.
+const List<QsDocumentaryChapter> _kWaterChapters = [
+  QsDocumentaryChapter(
+    id: 'qs_water_ch1',
+    number: 1,
+    titleKey: 'qs_doc_water_ch1_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch1_life.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণায় আমরা আলোচনা করব—পানি আসলে কেবল তৃষ্ণা মেটানোর সাধারণ কোনো উপাদান নয়, বরং কীভাবে এটি জীবন, ভূগোল, ইতিহাস ও নৈতিক দায়িত্বের সাথে জড়িয়ে আছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের Qalbe Salim-এর গবেষণায় জানতে পারবেন—নদী ও মরুভূমির ছায়ায় সভ্যতা কীভাবে গড়ে ওঠে, আর আজকের জল-সংকট আমাদের কোন সতর্কবার্তা দিচ্ছে।',
+    bodyBn:
+        'কখনো কি ভেবেছেন, যে এক গ্লাস স্বচ্ছ পানি আপনি মুহূর্তেই পান করে ফেলেন, তা আকাশ, পাহাড়, মাটি ও শতাব্দীর চক্র পেরিয়ে ঠিক কীভাবে আপনার হাতে এসে পৌঁছায়? আমরা প্রায়ই পানির উপস্থিতিকে স্বাভাবিক ধরে নিই, কিন্তু যখন খরা নামে বা নদীর বুক শুকিয়ে যায়, তখনই বোঝা যায়—পানি আসলে কোনো ভোগ্যপণ্য নয়, এটি এক আমানত।\n\n'
+        'কুরআনের সূরা আল-আম্বিয়া-এর ৩০ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি পানি থেকে প্রতিটি জীবন্ত জিনিস সৃষ্টি করেছেন। আর সূরা আল-ফুরকান-এর ৫৪ নম্বর আয়াতে মানুষ ও বংশধারার সৃষ্টিতে পানির শৃঙ্খলা ও কুদরতের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো কেবল প্রাকৃতিক বিবরণ নয়; বরং জীবনের উৎস নিয়ে বিনয়ী হওয়ার আহ্বান।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির অপচয় রোধ, কূপ বা জলাধারের অধিকার এবং পিপাসার্ত প্রাণীর প্রতি দয়ার কথা স্পষ্টভাবে এসেছে। তবে পানির ইতিহাস বা প্রাচীন সভ্যতার পতন নিয়ে আলোচনা করার সময় সতর্ক থাকা জরুরি; যেমন কোনো একটি প্রাচীন সেচব্যবস্থার ধ্বংস বা নদীপথ পরিবর্তনের একক কারণ নিয়ে প্রত্নতাত্ত্বিক ও ঐতিহাসিকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, দীর্ঘমেয়াদি খরা ও জলবায়ু পরিবর্তনই মূল আঘাত হেনেছিল; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, অতিরিক্ত ভূগর্ভস্থ উত্তোলন, লবণাক্ততা, যুদ্ধ ও দুর্বল ব্যবস্থাপনা একসাথে কাজ করেছে।\n\n'
+        'আজকের Qalbe Salim-এর এই প্রথম ধাপে আমরা দেখব, কেন পানির শৃঙ্খলা বোঝা মানেই প্রকৃতির সীমানা ও নিজেদের জবাবদিহিকে চিনে নেওয়া।\n\n'
+        'পরের অংশে আমরা কুরআনের আয়াত, সহিহ হাদিস ও তাফসিরের আলোকে পানির এই নিদর্শন আরও গভীরে দেখব।',
+    previewEn:
+        'In this Qalbe Salim research series, we explore how water is far more than something to quench thirst—it shapes life, geography, history, and moral responsibility. Read on to see how civilizations rose along rivers and oases, and what today’s water crisis warns us about.',
+    bodyEn:
+        'We rarely pause to trace how a single glass of clear water passes through sky, mountain, soil, and centuries before reaching our hands. Only during drought or when a riverbed dries up do we realize that water is not merely a commodity—it is a sacred trust.\n\n'
+        'In Surah Al-Anbiya (21:30), Allah reminds humanity that He made every living thing from water, while Surah Al-Furqan (25:54) reflects on the order and wisdom of creation from water. Authentic hadiths in Sahih al-Bukhari and Sahih Muslim emphasize preventing waste, honoring water rights, and showing mercy to thirsty creatures. Historically, scholars note that ancient irrigation collapses were rarely caused by a single factor; drought, salinity, over-extraction, conflict, and weak governance often worked together.\n\n'
+        'In the next chapter, we examine the discipline and ethics of water through Quranic verses, authentic hadiths, and classical tafsir.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ',
+        transliterationBn:
+            'ওয়া জা‘আলনা মিনাল মা-ই কুল্লা শাইয়িন হাইয়্যিন; আফালা ইউ’মিনূন',
+        meaningBn:
+            'এবং আমি পানি থেকে প্রতিটি জীবন্ত জিনিস সৃষ্টি করেছি। তবুও কি তারা বিশ্বাস করবে না?',
+        meaningEn:
+            'And We made from water every living thing. Then will they not believe?',
+        reference: 'সূরা আল-আম্বিয়া ২১:৩০ (প্রাসঙ্গিক অংশ)',
+        referenceEn: 'Surah Al-Anbiya 21:30 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'وَهُوَ الَّذِي خَلَقَ مِنَ الْمَاءِ بَشَرًا فَجَعَلَهُ نَسَبًا وَصِهْرًا ۗ وَكَانَ رَبُّكَ قَدِيرًا',
+        transliterationBn:
+            'ওয়া হুয়াল্লাযী খালাক্বা মিনাল মা-ই বাশারান ফাজা‘আলাহু নাসাবান ওয়া সিহরা; ওয়া কানা রাব্বুকা ক্বাদীরা',
+        meaningBn:
+            'আর তিনিই পানি থেকে মানুষ সৃষ্টি করেছেন, অতঃপর তাকে বংশগত ও বৈবাহিক সম্পর্কে যুক্ত করেছেন। আর আপনার প্রতিপালক সর্বশক্তিমান।',
+        meaningEn:
+            'And it is He who has created from water a human being and made him a relative by lineage and marriage. And ever is your Lord competent over all things.',
+        reference: 'সূরা আল-ফুরকান ২৫:৫৪',
+        referenceEn: 'Surah Al-Furqan 25:54',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_water_ch2',
+    number: 2,
+    titleKey: 'qs_doc_water_ch2_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch2_rain.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণার দ্বিতীয় অংশে আমরা দেখব, কীভাবে ওহীর বর্ণনায় পানি কেবল জীববিজ্ঞানের একটি উপাদান নয়, বরং মানুষের কৃতজ্ঞতা, রিজিক ও পরীক্ষার এক সূক্ষ্ম মানদণ্ড। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—কুরআনের আয়াত, সহিহ হাদিসের সতর্কতা এবং প্রাচীন মুফাসসিরদের ব্যাখ্যা কীভাবে আমাদের প্রকৃতির সামনে দায়িত্বশীল করে তোলে।',
+    bodyBn:
+        'কুরআনের সূরা আল-ওয়াকিয়াহ-এর ৬৮ থেকে ৭০ নম্বর আয়াতে আল্লাহ তাআলা প্রশ্ন তুলেছেন—তোমরা যে পানি পান করো, তা কি তোমরা মেঘ থেকে নামিয়ে আনো, নাকি তিনিই তা বর্ষণ করেন? একইভাবে সূরা আল-মুলক-এর ৩০ নম্বর আয়াতে বলা হয়েছে, যদি তোমাদের পানি ভূগর্ভের গভীরে চলে যায়, তবে কে তোমাদের জন্য বহমান ঝরনাধারা এনে দেবে? সূরা হুদ-এর ৭ নম্বর আয়াতে আরশের ওপর পানির অবস্থানের কথা এবং সূরা আন-নাহল-এর ১০ নম্বর আয়াতে আকাশ থেকে নেমে আসা পানির বহুমুখী উপকারের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো মানুষকে মনে করিয়ে দেয় যে, পানির প্রবাহ কোনো স্বয়ংক্রিয় অধিকার নয়; এটি স্রষ্টার দান ও অনুগ্রহ।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির সংরক্ষণ ও ন্যায্য বণ্টনের শিক্ষা অত্যন্ত স্পষ্ট। প্রবহমান নদীর তীরে অজু করলেও অপচয় না করার নির্দেশ, পিপাসার্ত কুকুরকে পানি পান করানোর মাধ্যমে ক্ষমার সুসংবাদ এবং উদ্বৃত্ত পানি অন্যকে দিতে বাধা না দেওয়ার সতর্কতা—এসবই ইসলামি নৈতিকতায় পানিকে সামাজিক আমানত হিসেবে প্রতিষ্ঠিত করেছে। তবে পানির ফজিলত নিয়ে সমাজে প্রচলিত সব বর্ণনা সমান মানের নয়; যেমন নির্দিষ্ট কোনো কূপ বা ঝরনার অলৌকিক উৎপত্তি নিয়ে অনেক লোককাহিনি বা দুর্বল রেওয়ায়েত প্রচলিত রয়েছে, যেগুলোর সনদ ও ঐতিহাসিক ভিত্তি নিয়ে মুহাদ্দিসদের মধ্যে সতর্কতা রয়েছে।\n\n'
+        'তাফসিরের ঐতিহ্যে দেখা যায়, মুফাসসিররা পানির মাধ্যমে একদিকে যেমন দুনিয়ার জীবন ও কৃষির বাস্তবতা বুঝিয়েছেন, অন্যদিকে কিয়ামতের আগে ওহী বা স্মরণের মাধ্যমে অন্তরকে সজীব করার রূপকও তুলে ধরেছেন। তবে গায়েবি বা অদৃশ্য বিষয়ের ব্যাখ্যায় কুরআন ও সহিহ হাদিসের সীমা ছাড়িয়ে যাওয়া দায়িত্বশীল নয়।\n\n'
+        'পরের অংশে আমরা জলচক্র, ভূগোল ও প্রাচীন সেচব্যবস্থার প্রত্নতাত্ত্বিক বিতর্ক নিয়ে আলোচনা করব।',
+    previewEn:
+        'In the second part, we reflect on how revelation portrays water not only as a biological necessity, but as a measure of gratitude, provision, and human responsibility before nature.',
+    bodyEn:
+        'Surah Al-Waqi’ah (56:68–70) asks whether humans send rain from the clouds or whether Allah does—reminding us He could make it bitter if He willed. Surah Al-Mulk (67:30) asks who could restore flowing water if it sank deep underground. Surah Hud (11:7) and Surah An-Nahl (16:10) deepen this reflection on divine grace.\n\n'
+        'Authentic prophetic teachings warn against wasting water even beside a flowing river, praise mercy shown to thirsty animals, and forbid withholding surplus water from others. At the same time, scholars advise verifying popular folklore about specific wells or springs against authentic chains of transmission, and keeping reflections on unseen matters strictly within the Quran and Sahih Sunnah.\n\n'
+        'Next, we examine the water cycle, geography, and archaeological debates surrounding ancient irrigation systems.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'أَفَرَأَيْتُمُ الْمَاءَ الَّذِي تَشْرَبُونَ ۝ أَأَنتُمْ أَنزَلْتُمُوهُ مِنَ الْمُزْنِ أَمْ نَحْنُ الْمُنزِلُونَ ۝ لَوْ نَشَاءُ جَعَلْنَاهُ أُجَاجًا فَلَوْلَا تَشْكُرُونَ',
+        transliterationBn:
+            'আফারাআইতুমুল মা-আল্লাযী তাশরাবূন। আ-আনতুম আনযালতুমূহু মিনাল মুযনি আম নাহনুল মুনযিলূন। লাও নাশা-উ জা‘আলনাহু উজাজান ফালাওলা তাশকুরূন',
+        meaningBn:
+            'তোমরা কি সেই পানি সম্পর্কে ভেবে দেখেছ যা তোমরা পান করো? তোমরা কি তা মেঘ থেকে বর্ষণ করো, নাকি আমিই তা বর্ষণকারী? আমি ইচ্ছা করলে তা লবণাক্ত করে দিতে পারতাম; তবুও কেন তোমরা কৃতজ্ঞতা প্রকাশ করো না?',
+        meaningEn:
+            'Have you seen the water that you drink? Is it you who brought it down from the clouds, or is it We who bring it down? If We willed, We could make it bitter, so why are you not grateful?',
+        reference: 'সূরা আল-ওয়াকিয়াহ ৫৬:৬৮–৭০',
+        referenceEn: 'Surah Al-Waqi’ah 56:68–70',
+      ),
+      QsQuranVerse(
+        arabic:
+            'قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَاءٍ مَّعِينٍ',
+        transliterationBn:
+            'ক্বুল আরাআইতুম ইন আসবাহা মা-উকুম গাওরান ফামাইঁ ইয়া’তীকুম বিমা-ইম মা‘ঈন',
+        meaningBn:
+            'বলুন, তোমরা ভেবে দেখেছ কি—যদি তোমাদের পানি ভূগর্ভে নেমে যায়, তবে কে তোমাদের জন্য বহমান ঝরনাধারার পানি এনে দেবে?',
+        meaningEn:
+            'Say, “Have you considered: if your water was to become sunken into the earth, then who could bring you flowing water?”',
+        reference: 'সূরা আল-মুলক ৬৭:৩০',
+        referenceEn: 'Surah Al-Mulk 67:30',
+      ),
+      QsQuranVerse(
+        arabic:
+            'وَهُوَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ وَكَانَ عَرْشُهُ عَلَى الْمَاءِ',
+        transliterationBn:
+            'ওয়া হুয়াল্লাযী খালাক্বাস সামাওয়াতি ওয়াল আরদা ফী সিত্তাতি আইয়্যামিন ওয়া কানা ‘আরশুহু ‘আলাল মা-ই',
+        meaningBn:
+            'আর তিনিই ছয় দিনে আসমান ও জমিন সৃষ্টি করেছেন, এবং তাঁর আরশ ছিল পানির ওপর।',
+        meaningEn:
+            'And it is He who created the heavens and the earth in six days—and His Throne had been upon water.',
+        reference: 'সূরা হুদ ১১:৭ (প্রথমাংশ)',
+        referenceEn: 'Surah Hud 11:7 (opening)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'هُوَ الَّذِي أَنزَلَ مِنَ السَّمَاءِ مَاءً ۖ لَّكُم مِّنْهُ شَرَابٌ وَمِنْهُ شَجَرٌ فِيهِ تُسِيمُونَ',
+        transliterationBn:
+            'হুয়াল্লাযী আনযালা মিনাস সামা-ই মা-আন লাকুম মিনহু শারাবুন ওয়া মিনহু শাজারুন ফীহি তুসীমূন',
+        meaningBn:
+            'তিনিই আকাশ থেকে পানি বর্ষণ করেন; তা তোমাদের জন্য পানীয় এবং তা থেকে গাছপালা জন্মে যাতে তোমরা পশু চরাও।',
+        meaningEn:
+            'It is He who sends down rain from the sky; from it is drink and from it is foliage in which you pasture animals.',
+        reference: 'সূরা আন-নাহল ১৬:১০',
+        referenceEn: 'Surah An-Nahl 16:10',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_water_ch3',
+    number: 3,
+    titleKey: 'qs_doc_water_ch3_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch3_cycle.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণার তৃতীয় অংশে আমরা দেখব, কীভাবে মেঘ, পাহাড়, নদী ও ভূগর্ভের স্তর পেরিয়ে পানি পৃথিবীকে সচল রাখে, আর কীভাবে প্রাচীন সেচব্যবস্থার ধ্বংসাবশেষ আমাদের ইতিহাসের সবচেয়ে কঠিন প্রশ্নগুলোর সামনে দাঁড় করায়। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—জলচক্রের শৃঙ্খলা, নদীকেন্দ্রিক সভ্যতার উত্থান এবং প্রত্নতাত্ত্বিক প্রমাণের সীমাবদ্ধতা কীভাবে একসাথে কাজ করে।',
+    bodyBn:
+        'কুরআনের সূরা আয-যুমার-এর ২১ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি আকাশ থেকে পানি বর্ষণ করেন, তারপর তা জমিনের ঝরনাধারায় প্রবাহিত করেন, আর তার মাধ্যমে নানা রঙের ফসল উৎপন্ন করেন। সূরা আল-হিজর-এর ২২ নম্বর আয়াতে বায়ু ও বর্ষণের ব্যবস্থার কথা এসেছে। এই আয়াতগুলোকে আধুনিক হাইড্রোলজির কোনো পাঠ্যবইয়ের সমতুল্য হিসেবে না দেখে বরং সৃষ্টির ধারাবাহিকতা ও সূক্ষ্ম ভারসাম্যের নিদর্শন হিসেবে বোঝাই অধিকতর দায়িত্বশীল।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে ভূমি, জলাধার ও কৃষিকাজের অধিকারের ক্ষেত্রে ন্যায়বিচার ও ক্ষতির প্রতিরোধের নীতি এসেছে। ইতিহাসের দিকে তাকালে মেসোপটেমিয়া, নীলনদ, সিন্ধু ও প্রাচীন আরবের খাল-ব্যবস্থা দেখায় যে, পানি নিয়ন্ত্রণের দক্ষতা ছাড়া নগর সভ্যতা টিকে থাকতে পারেনি। তবে প্রাচীন সেচব্যবস্থার পতন ও মরুভূমিকরণের কারণ নিয়ে গবেষকদের মধ্যে বিতর্ক আছে। কিছু গবেষক দাবি করেন, মাটির লবণাক্ততা বৃদ্ধি ও খালের পলি জমে যাওয়াই কৃষিধ্বংসের প্রধান কারণ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, দীর্ঘমেয়াদি আঞ্চলিক জলবায়ু পরিবর্তন, যুদ্ধ, প্রশাসনিক ভাঙন এবং ভূমি ব্যবহারের অনিয়ম মিলেই চূড়ান্ত সংকট তৈরি করেছিল।\n\n'
+        'প্রত্নতাত্ত্বিক অনুসন্ধানে আরেকটি বড় সীমাবদ্ধতা হলো সংরক্ষণের অসমতা: প্রাচীন বাঁধ বা কূপের ধ্বংসাবশেষ টিকে থাকলেও, সেগুলোর দৈনন্দিন বণ্টন-আইন বা সামাজিক বিরোধের সব নথি আজ আর পাওয়া যায় না। তাই একটি শুকনো খালের রেখা দেখে পুরো সভ্যতার ইতিহাস চূড়ান্ত করা যায় না।\n\n'
+        'পরের অংশে আমরা আধুনিক জল-সংকট, দূষণ ও ভূগর্ভস্থ সম্পদের নৈতিক বাস্তবতা নিয়ে আলোচনা করব।',
+    previewEn:
+        'In part three, we trace how clouds, mountains, rivers, and underground springs keep the Earth alive—and why archaeological ruins of ancient canals raise sobering historical questions.',
+    bodyEn:
+        'Surah Az-Zumar (39:21) describes rain flowing into underground springs and producing crops of varied colors, while Surah Al-Hijr (15:22) speaks of fertilizing winds and rain beyond human hoarding. Scholars wisely read these verses as signs of cosmic order and balance rather than modern hydrology textbooks.\n\n'
+        'From Mesopotamia and the Nile to the Indus and ancient Arabian channels, urban civilizations depended on water stewardship. Yet historians debate why ancient irrigation networks failed—balancing salinity and siltation against regional climate shifts, conflict, and administrative decay. Incomplete archaeological records remind us to stay humble before history.\n\n'
+        'Next, we turn to the modern water crisis, pollution, and the ethics of shared groundwater.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'أَلَمْ تَرَ أَنَّ اللَّهَ أَنزَلَ مِنَ السَّمَاءِ مَاءً فَسَلَكَهُ يَنَابِيعَ فِي الْأَرْضِ ثُمَّ يُخْرِجُ بِهِ زَرْعًا مُّخْتَلِفًا أَلْوَانُهُ',
+        transliterationBn:
+            'আলাম তারা আন্নাল্লাহা আনযালা মিনাস সামা-ই মা-আন ফাসালাকাহু ইয়ানাবী‘আ ফিল আরদি ছুম্মা ইউখরিজু বিহী যার‘আম মুখতালিফান আলওয়ানুহু',
+        meaningBn:
+            'তুমি কি দেখোনি যে, আল্লাহ আকাশ থেকে পানি বর্ষণ করেন, অতঃপর তা ভূমির ঝরনাধারায় প্রবাহিত করেন, তারপর তা দিয়ে বিচিত্র রঙের ফসল উৎপন্ন করেন?',
+        meaningEn:
+            'Do you not see that Allah sends down rain from the sky and makes it flow as springs in the earth; then He produces thereby crops of varying colors.',
+        reference: 'সূরা আয-যুমার ৩৯:২১ (প্রথমাংশ)',
+        referenceEn: 'Surah Az-Zumar 39:21 (opening)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'وَأَرْسَلْنَا الرِّيَاحَ لَوَاقِحَ فَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً فَأَسْقَيْنَاكُمُوهُ وَمَا أَنتُمْ لَهُ بِخَازِنِينَ',
+        transliterationBn:
+            'ওয়া আরসালনার রিয়াহা লাওয়াক্বিহা ফাআনযালনা মিনাস সামা-ই মা-আন ফাআসক্বাইনাকুমূহু ওয়া মা আনতুম লাহু বিখাযিনীন',
+        meaningBn:
+            'আর আমি বৃষ্টিবাহী বায়ু প্রেরণ করি, অতঃপর আকাশ থেকে পানি বর্ষণ করি এবং তোমাদেরকে তা পান করাই; অথচ তোমরা এর সংরক্ষক নও।',
+        meaningEn:
+            'And We have sent the fertilizing winds and sent down water from the sky and given you drink from it. And you are not its retainers.',
+        reference: 'সূরা আল-হিজর ১৫:২২',
+        referenceEn: 'Surah Al-Hijr 15:22',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_water_ch4',
+    number: 4,
+    titleKey: 'qs_doc_water_ch4_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch4_crisis.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণার চতুর্থ অংশে আমরা দেখব, কীভাবে আধুনিক শিল্পায়ন, নগরায়ন ও অপরিকল্পিত উত্তোলন একসময় «অফুরন্ত» মনে হওয়া পানির উৎসকে আজ ভঙ্গুর করে তুলেছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—নদী-দূষণ, ভূগর্ভস্থ পানির স্তর নেমে যাওয়া এবং আন্তঃসীমান্ত জলের রাজনীতি কীভাবে আমাদের নৈতিক সাহস ও আমানতদারিতাকে পরীক্ষা করছে।',
+    bodyBn:
+        'কুরআনের সূরা আর-রূম-এর ৪১ নম্বর আয়াতে আল্লাহ তাআলা স্পষ্ট করে দিয়েছেন যে, মানুষের নিজেদের কৃতকর্মের কারণে স্থলে ও জলে বিপর্যয় ছড়িয়ে পড়ে, যাতে তিনি তাদের কিছু কাজের স্বাদ আস্বাদন করাতে পারেন—সম্ভবত তারা ফিরে আসবে। সূরা আল-বাকারা-এর ৬০ নম্বর আয়াতে পানির বণ্টনে সীমালঙ্ঘন না করার ইঙ্গিতও আমাদের মনে করিয়ে দেয় যে, প্রাকৃতিক সম্পদ ভোগের সাথে সংযম ও ন্যায়বিচার অঙ্গাঙ্গীভাবে জড়িত।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে জলাধার দূষিত করা, অন্যের ক্ষতি করা এবং জনস্বার্থের বিরুদ্ধে কাজ করার বিরুদ্ধে কঠোর নীতিগত অবস্থান রয়েছে। তবে আধুনিক জল-সংকটের সমাধান ও দায়বদ্ধতা নিয়ে নীতি-বিশ্লেষক ও গবেষকদের মধ্যে ভিন্নমত আছে। কিছু গবেষক দাবি করেন, বাজারভিত্তিক মূল্য নির্ধারণ ও উন্নত প্রযুক্তির ব্যবহারই পানির অপচয় কমানোর সবচেয়ে কার্যকর পথ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রযুক্তি বা বাণিজ্যিক সমাধান যথেষ্ট নয়, বরং স্থানীয় জনগোষ্ঠীর অংশগ্রহণ, দূষণ নিয়ন্ত্রণ আইন, ন্যায্য বণ্টন এবং দীর্ঘমেয়াদি পরিবেশগত সংরক্ষণ ছাড়া সংকট গভীরতর হতে পারে।\n\n'
+        'নদী অববাহিকার বাস্তবতায় আরেকটি জটিল দিক হলো উজান ও ভাটির ভারসাম্যহীনতা। যখন কোনো নদীর প্রবাহে অতিরিক্ত হস্তক্ষেপ হয় বা শিল্পবর্জ্য মিশে যায়, তখন তার প্রভাব কেবল দূরের মানচিত্রে নয়—স্থানীয় কৃষক, জেলে ও সাধারণ মানুষের জীবিকা ও স্বাস্থ্যে সরাসরি পড়ে।\n\n'
+        'পরের অংশে আমরা সমাজবিজ্ঞান, পবিত্রতা ও পানির প্রতীকী নৈতিকতা নিয়ে আলোচনা করব।',
+    previewEn:
+        'In part four, we confront how industrialization, rapid urban growth, and unchecked extraction have made once-abundant water sources fragile—testing our fairness and stewardship.',
+    bodyEn:
+        'Surah Ar-Rum (30:41) warns that corruption spreads across land and sea because of human hands, inviting reflection and return. Surah Al-Baqarah (2:60) reminds communities to partake from divine provision without spreading abuse on the earth.\n\n'
+        'Prophetic ethics forbid polluting shared water or harming public well-being. Today, policy thinkers debate whether pricing and technology alone can solve scarcity; mainstream consensus stresses combining innovation with community participation, pollution laws, fair distribution across upstream and downstream basins, and long-term ecological protection.\n\n'
+        'Next, we reflect on sociology, ritual purity, and the symbolic ethics of water.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُم بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ',
+        transliterationBn:
+            'যাহারাল ফাসাদু ফিল বাররি ওয়াল বাহরি বিমা কাসাবাত আইদিন নাসি লিইউযীক্বাহুম বা‘দাল্লাযী ‘আমিলূ লা‘আল্লাহুম ইয়ারজি‘ঊন',
+        meaningBn:
+            'মানুষের কৃতকর্মের কারণে স্থলে ও জলে বিপর্যয় দেখা দিয়েছে, যাতে তিনি তাদের কিছু কাজের ফল আস্বাদন করান—যাতে তারা ফিরে আসে।',
+        meaningEn:
+            'Corruption has appeared throughout the land and sea by what the hands of people have earned so He may let them taste part of what they have done that perhaps they will return.',
+        reference: 'সূরা আর-রূম ৩০:৪১',
+        referenceEn: 'Surah Ar-Rum 30:41',
+      ),
+      QsQuranVerse(
+        arabic:
+            'كُلُوا وَاشْرَبُوا مِن رِّزْقِ اللَّهِ وَلَا تَعْثَوْا فِي الْأَرْضِ مُفْسِدِينَ',
+        transliterationBn:
+            'কুলূ ওয়াশরাবূ মির রিযক্বিল্লাহি ওয়া লা তা‘ছাও ফিল আরদি মুফসিদীন',
+        meaningBn:
+            'আল্লাহর রিজিক থেকে খাও ও পান করো এবং পৃথিবীতে বিপর্যয় সৃষ্টি করে বেড়িও না।',
+        meaningEn:
+            'Eat and drink from the provision of Allah, and do not commit abuse on the earth, spreading corruption.',
+        reference: 'সূরা আল-বাকারা ২:৬০ (শেষাংশ)',
+        referenceEn: 'Surah Al-Baqarah 2:60 (closing)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_water_ch5',
+    number: 5,
+    titleKey: 'qs_doc_water_ch5_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch5_purity.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণার পঞ্চম অংশে আমরা দেখব, কীভাবে মানুষের সমাজে পানি কেবল শরীরের তৃষ্ণা নয়, বরং পবিত্রতা, আতিথেয়তা ও নৈতিক শৃঙ্খলার এক গভীর সাংস্কৃতিক ভাষা হয়ে উঠেছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—অজু ও শুদ্ধতার চেতনা কীভাবে দৈনন্দিন আচরণে শৃঙ্খলা আনে, আর কেন পবিত্রতার প্রতীক ব্যবহার করেও সমাজে অন্যায় থেকে যাওয়া এক বড় স্ববিরোধ।',
+    bodyBn:
+        'কুরআনের সূরা আল-মায়িদাহ-এর ৬ নম্বর আয়াতে পবিত্রতা ও অজুর বিধানের কথা এসেছে, আর সূরা আল-ফুরকান-এর ৪৮ নম্বর আয়াতে আল্লাহ তাআলা আকাশ থেকে বিশুদ্ধ পানি বর্ষণের কথা উল্লেখ করেছেন—যাতে তিনি মৃত জমিনকে সজীব করতে পারেন এবং তাঁর সৃষ্ট বহু জীবজন্তু ও মানুষকে তা পান করাতে পারেন। এই আয়াতগুলো আমাদের মনে করিয়ে দেয় যে, পবিত্রতার অনুশীলন কেবল বাহ্যিক পরিচ্ছন্নতার মধ্যে সীমাবদ্ধ নয়; তা মানুষের দায়িত্ববোধ ও কৃতজ্ঞতার সাথে যুক্ত।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পবিত্রতা, আমানতদারিতা ও প্রতিবেশীর অধিকারের কথা স্পষ্টভাবে এসেছে। তবে ইতিহাস ও সমাজবিজ্ঞানে পবিত্র জলাধার বা ধর্মীয় প্রতীকী ব্যবহারের প্রভাব নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, পবিত্রতার ধারণা সমাজে পরিচ্ছন্নতা ও সামষ্টিক সংযম গড়ে তুলতে শক্তিশালী ভূমিকা রাখে; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রতীকী বা আনুষ্ঠানিক পবিত্রতা অনেক সময় দূষণ রোধ, স্যানিটেশন বা ন্যায্য বণ্টনের নিশ্চয়তা দেয় না, যদি না তার সাথে কার্যকর প্রাতিষ্ঠানিক নীতি ও নাগরিক সচেতনতা যুক্ত থাকে।\n\n'
+        'সমসাময়িক সমাজে আরেকটি বাস্তবতা হলো অসমতা: একদিকে নিরাপদ পানির সংকটে থাকা জনগোষ্ঠী দৈনন্দিন স্বাস্থ্যঝুঁকিতে পড়ে, অন্যদিকে বিলাসিতা ও অসচেতনতায় বিপুল পরিমাণ পানি নষ্ট হয়। যখন সমাজের নৈতিক ভারসাম্য নষ্ট হয়, তখন পবিত্রতার সবচেয়ে সহজ উপাদানটিও বঞ্চনার চিহ্নে পরিণত হয়।\n\n'
+        'পরের অংশে আমরা আত্মসমালোচনা, Qalbe Salim-এর চূড়ান্ত শিক্ষা এবং আল্লাহর রহমতের আশা নিয়ে এই সিরিজের সমাপ্তি টানব।',
+    previewEn:
+        'In part five, we explore how water evolved into a deep cultural language of purity, hospitality, and moral discipline—and why symbolism must be paired with justice and sanitation.',
+    bodyEn:
+        'Surah Al-Ma’idah (5:6) establishes ritual purification (wudu), and Surah Al-Furqan (25:48–49) honors pure rainwater that revives barren land for people and livestock alike. Purity is never merely external; it connects directly to responsibility and gratitude.\n\n'
+        'Sociologists note that sacred concepts of purity can inspire restraint, yet symbolism alone cannot stop pollution or inequality without civic responsibility and fair public infrastructure. When communities waste water in excess while others face health risks from unsafe supply, the simplest emblem of purity becomes a mirror of imbalance.\n\n'
+        'In the final chapter, we turn inward toward self-reflection, Qalbe Salim, and hope in Allah’s mercy.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ',
+        transliterationBn:
+            'ইয়া আইয়্যুহাল্লাযীনা আমানূ ইযা ক্বুমতুম ইলাস সালাতি ফাগসিলূ উজূহাকুম ওয়া আইদিয়াকুম ইলাল মারাফিক্বি ওয়ামসাহূ বিরুঊসিকুম ওয়া আরজুলাকুম ইলাল কা‘বাইন',
+        meaningBn:
+            'হে মুমিনগণ! যখন তোমরা সালাতের জন্য দাঁড়াবে, তখন তোমাদের মুখমণ্ডল ও কনুই পর্যন্ত হাত ধৌত করো, মাথা মাসেহ করো এবং টাখনু পর্যন্ত পা ধৌত করো।',
+        meaningEn:
+            'O you who have believed, when you rise to prayer, wash your faces and your forearms to the elbows and wipe over your heads and wash your feet to the ankles.',
+        reference: 'সূরা আল-মায়িদাহ ৫:৬ (প্রথমাংশ)',
+        referenceEn: 'Surah Al-Ma’idah 5:6 (opening)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'وَهُوَ الَّذِي أَرْسَلَ الرِّيَاحَ بُشْرًا بَيْنَ يَدَيْ رَحْمَتِهِ ۚ وَأَنزَلْنَا مِنَ السَّمَاءِ مَاءً طَهُورًا ۝ لِّنُحْيِيَ بِهِ بَلْدَةً مَّيْتًا وَنُسْقِيَهُ مِمَّا خَلَقْنَا أَنْعَامًا وَأَنَاسِيَّ كَثِيرًا',
+        transliterationBn:
+            'ওয়া হুয়াল্লাযী আরসালার রিয়াহা বুশরাম বাইনা ইয়াদাই রাহমাতিহী; ওয়া আনযালনা মিনাস সামা-ই মা-আন তাহূরা। লিনুহয়িয়া বিহী বালদাতাম মাইতান ওয়া নুসক্বিয়াহু মিম্মা খালাক্বনা আন‘আমান ওয়া আনাসিয়্যা কাছীরা',
+        meaningBn:
+            'আর তিনিই তাঁর রহমতের পূর্বে সুসংবাদস্বরূপ বায়ু প্রেরণ করেন এবং আকাশ থেকে আমি বিশুদ্ধ পানি বর্ষণ করি—যাতে তার দ্বারা মৃত জনপদকে সজীব করি এবং আমার সৃষ্ট বহু পশু ও মানুষকে তা পান করাই।',
+        meaningEn:
+            'And it is He who sends the winds as good tidings before His mercy, and We send down from the sky pure water—that We may bring to life thereby a dead land and give it as drink to numerous livestock and people.',
+        reference: 'সূরা আল-ফুরকান ২৫:৪৮–৪৯',
+        referenceEn: 'Surah Al-Furqan 25:48–49',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_water_ch6',
+    number: 6,
+    titleKey: 'qs_doc_water_ch6_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_water_ch6_mercy.jpg',
+    previewBn:
+        'আজকের Qalbe Salim-এর গবেষণার ষষ্ঠ ও সর্বশেষ অংশে আমরা পানি, জীবন ও সভ্যতার এই দীর্ঘ যাত্রার সারমর্ম খুঁজব—যেখানে নদী, মেঘ, বাঁধ ও ইতিহাসের পাতা পেরিয়ে সবচেয়ে জরুরি হয়ে ওঠে নিজের অন্তরের হিসাব নেওয়া। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই শেষ পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানের শেষে একটি শান্ত কিন্তু দৃঢ় সত্য আপনার সামনে আসবে: প্রকৃতিকে বাঁচানোর আগে আমাদের নিজেদের ভেতরের লোভ, অহংকার ও গাফিলতিকে চিনতে হবে।',
+    bodyBn:
+        'কুরআনের সূরা আশ-শুআরা-এর ৮৮ ও ৮৯ নম্বর আয়াতে আল্লাহ তাআলা সেই দিনের কথা স্মরণ করিয়ে দিয়েছেন, যেদিন ধন-সম্পদ বা সন্তান-সন্ততি কোনো কাজে আসবে না—কাজে আসবে কেবল «ক্বালবে সালিম», অর্থাৎ সুস্থ ও প্রশান্ত অন্তর। আর সূরা আয-যুমার-এর ৫৩ নম্বর আয়াতে হতাশার বদলে আশার দরজা খুলে দিয়ে বলা হয়েছে, আল্লাহর রহমত থেকে নিরাশ হয়ো না; তিনি সব গুনাহ ক্ষমা করতে পারেন।\n\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে তাওবা, ইস্তিগফার ও আমলের ধারাবাহিকতার যে শিক্ষা এসেছে, তা কোনো নিখুঁত মানুষের দাবি নয়—বরং ভুল স্বীকার করে রবের দিকে ফিরে আসার মানবিক পথ। গায়েবি বিষয় বা আখিরাতের দৃশ্য নিয়ে কল্পনানির্ভর বর্ণনা থেকে আমাদের অবশ্যই দূরে থাকতে হবে; কেবল কুরআন ও সহিহ হাদিসের সীমার ভেতরেই থাকতে হবে। একইভাবে, পরিবেশগত ও নৈতিক সংকট মোকাবিলার ধরন নিয়ে চিন্তাবিদদের মধ্যে ভিন্নমত রয়েছে: কিছু গবেষক দাবি করেন, ব্যক্তিগত আত্মশুদ্ধি ও সংযমই মূল ভিত্তি; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, ন্যায্য শাসন, প্রাতিষ্ঠানিক সংস্কার ও সমষ্টিগত জবাবদিহি ছাড়া কেবল একক অনুশোচনা দীর্ঘস্থায়ী সমাধান দিতে পারে না।\n\n'
+        'সবশেষে আমাদের বিনয়ের সাথে স্বীকার করতেই হবে—আমাদের গবেষণা অসম্পূর্ণ, আমাদের জানা সীমিত, আর ইতিহাসের প্রতিটি অধ্যায়েই মানুষ ভুল করেছে। তাই Qalbe Salim-এর এই প্রয়াস কোনো চূড়ান্ত রায় নয়; বরং সত্য, বিনয় ও আমানতের পথে হাঁটার এক দায়িত্বশীল চেষ্টা।\n\n'
+        'হে আল্লাহ, আমাদের অপচয়, অবহেলা ও ভুলত্রুটি ক্ষমা করুন, আমাদের জ্ঞানকে অহংকারমুক্ত ও কল্যাণকর করুন, এবং আমাদের অন্তরকে ক্বালবে সালিম হিসেবে কবুল করুন। আমিন।',
+    previewEn:
+        'In the final chapter, we gather the meaning of this journey: before saving rivers and ecosystems, we must confront greed, arrogance, and negligence within our own hearts.',
+    bodyEn:
+        'Surah Ash-Shu’ara (26:88–89) reminds us of the Day when neither wealth nor children will benefit anyone—only coming to Allah with a sound heart (Qalbe Salim). Surah Az-Zumar (39:53) opens the door of mercy and forbids despair.\n\n'
+        'Personal repentance and institutional accountability belong together. Acknowledging the limits of our knowledge with humility, we pray: O Allah, forgive our waste and neglect, make our knowledge free from arrogance and beneficial to others, and grant us a sound heart. Ameen.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
+        transliterationBn:
+            'ইয়াওমা লা ইয়ানফা‘উ মালুন ওয়া লা বানূন। ইল্লা মান আতাল্লাহা বিক্বালবিন সালীম',
+        meaningBn:
+            'সেদিন ধন-সম্পদ ও সন্তান-সন্ততি কোনো কাজে আসবে না—কাজে আসবে কেবল সে, যে আল্লাহর কাছে উপস্থিত হবে প্রশান্ত ও সুস্থ অন্তর (ক্বালবে সালিম) নিয়ে।',
+        meaningEn:
+            'The Day when there will not benefit anyone wealth or children, except one who comes to Allah with a sound heart.',
+        reference: 'সূরা আশ-শুআরা ২৬:৮৮–৮৯',
+        referenceEn: 'Surah Ash-Shu’ara 26:88–89',
+      ),
+      QsQuranVerse(
+        arabic:
+            'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا',
+        transliterationBn:
+            'ক্বুল ইয়া ‘ইবাদিয়াল্লাযীনা আসরাফূ ‘আলা আনফুসিহিম লা তাক্বনাতূ মির রাহমাতিল্লাহ; ইন্নাল্লাহা ইয়াগফিরুয যুনূবা জামী‘আ',
+        meaningBn:
+            'বলুন, হে আমার বান্দাগণ যারা নিজেদের ওপর সীমালঙ্ঘন করেছ, তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয় আল্লাহ সকল গুনাহ ক্ষমা করেন।',
+        meaningEn:
+            'Say, “O My servants who have transgressed against themselves, do not despair of the mercy of Allah. Indeed, Allah forgives all sins.”',
+        reference: 'সূরা আয-যুমার ৩৯:৫৩ (প্রথমাংশ)',
+        referenceEn: 'Surah Az-Zumar 39:53 (opening)',
+      ),
+    ],
+  ),
+];
+
 final List<QsDocumentarySeries> kQsDocumentaries = [
+  QsDocumentarySeries(
+    id: 'qs_doc_water',
+    titleKey: 'qs_doc_water_title',
+    subtitleKey: 'qs_doc_water_subtitle',
+    tagKey: 'qs_doc_water_tag',
+    gradientStartHex: 0xFF0369A1,
+    gradientEndHex: 0xFF059669,
+    coverAssetPath: 'assets/images/doc_water_ch1_life.jpg',
+    chapters: _kWaterChapters,
+  ),
+
   const QsDocumentarySeries(
     id: 'qs_doc_civilization',
     titleKey: 'qs_doc_civ_title',
@@ -256,6 +573,7 @@ final List<QsDocumentarySeries> kQsDocumentaries = [
   ),
   QsDocumentarySeries(
     id: 'qs_doc_ramadan_science',
+    coverAssetPath: 'assets/images/quran_science_cosmos.jpg',
     titleKey: 'ramadan_science_title',
     subtitleKey: 'ramadan_science_subtitle',
     tagKey: 'ramadan_science_tab',

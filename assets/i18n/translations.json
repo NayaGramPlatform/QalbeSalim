@@ -756,7 +756,16 @@
       "qs_doc_civ_ch2_title": "ইতিহাস, পাণ্ডুলিপি ও সত্যের অনুসন্ধান",
       "qs_doc_civ_ch3_title": "স্বর্ণযুগ, যুক্তিবোধ ও ভারসাম্যের আলো",
       "qs_doc_civ_ch4_title": "ভেতরের ক্ষয় ও আত্মপর্যালোচনার আহ্বান",
-      "qs_doc_civ_ch5_title": "ডিজিটাল কোলাহলে অন্তরের সুরক্ষা ও উপসংহার"
+      "qs_doc_civ_ch5_title": "ডিজিটাল কোলাহলে অন্তরের সুরক্ষা ও উপসংহার",
+      "qs_doc_water_title": "পানি, জীবন ও সভ্যতা — যে তরলে পৃথিবী বাঁচে",
+      "qs_doc_water_subtitle": "পানি কেবল তৃষ্ণা মেটানোর উপাদান নয়; জীবন, ভূগোল, ইতিহাস ও নৈতিক দায়িত্বের এক পবিত্র আমানত",
+      "qs_doc_water_tag": "প্রকৃতি ও সভ্যতা",
+      "qs_doc_water_ch1_title": "পানি, জীবন ও সভ্যতা — যে তরলে পৃথিবী বাঁচে",
+      "qs_doc_water_ch2_title": "কুরআনের আয়াত, সহিহ হাদিস ও তাফসিরের আলোকে পানির শৃঙ্খলা",
+      "qs_doc_water_ch3_title": "জলচক্র, ভূগোল ও প্রাচীন সেচব্যবস্থার প্রত্নতাত্ত্বিক বিতর্ক",
+      "qs_doc_water_ch4_title": "আধুনিক জল-সংকট, দূষণ ও ভূগর্ভস্থ সম্পদের নৈতিক বাস্তবতা",
+      "qs_doc_water_ch5_title": "সমাজবিজ্ঞান, পবিত্রতা ও পানির প্রতীকী নৈতিকতা",
+      "qs_doc_water_ch6_title": "আত্মসমালোচনা, Qalbe Salim-এর চূড়ান্ত শিক্ষা ও আল্লাহর রহমতের আশা"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1260,7 +1269,16 @@
       "qs_doc_civ_ch2_title": "ইতিহাস, পাণ্ডুলিপি ও সত্যের অনুসন্ধান",
       "qs_doc_civ_ch3_title": "স্বর্ণযুগ, যুক্তিবোধ ও ভারসাম্যের আলো",
       "qs_doc_civ_ch4_title": "ভেতরের ক্ষয় ও আত্মপর্যালোচনার আহ্বান",
-      "qs_doc_civ_ch5_title": "ডিজিটাল কোলাহলে অন্তরের সুরক্ষা ও উপসংহার"
+      "qs_doc_civ_ch5_title": "ডিজিটাল কোলাহলে অন্তরের সুরক্ষা ও উপসংহার",
+      "qs_doc_water_title": "পানি, জীবন ও সভ্যতা — যে তরলে পৃথিবী বাঁচে",
+      "qs_doc_water_subtitle": "পানি কেবল তৃষ্ণা মেটানোর উপাদান নয়; জীবন, ভূগোল, ইতিহাস ও নৈতিক দায়িত্বের এক পবিত্র আমানত",
+      "qs_doc_water_tag": "প্রকৃতি ও সভ্যতা",
+      "qs_doc_water_ch1_title": "পানি, জীবন ও সভ্যতা — যে তরলে পৃথিবী বাঁচে",
+      "qs_doc_water_ch2_title": "কুরআনের আয়াত, সহিহ হাদিস ও তাফসিরের আলোকে পানির শৃঙ্খলা",
+      "qs_doc_water_ch3_title": "জলচক্র, ভূগোল ও প্রাচীন সেচব্যবস্থার প্রত্নতাত্ত্বিক বিতর্ক",
+      "qs_doc_water_ch4_title": "আধুনিক জল-সংকট, দূষণ ও ভূগর্ভস্থ সম্পদের নৈতিক বাস্তবতা",
+      "qs_doc_water_ch5_title": "সমাজবিজ্ঞান, পবিত্রতা ও পানির প্রতীকী নৈতিকতা",
+      "qs_doc_water_ch6_title": "আত্মসমালোচনা, Qalbe Salim-এর চূড়ান্ত শিক্ষা ও আল্লাহর রহমতের আশা"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1764,7 +1782,16 @@
       "qs_doc_civ_ch2_title": "History, Manuscripts & the Pursuit of Truth",
       "qs_doc_civ_ch3_title": "The Golden Age, Reason & the Light of Balance",
       "qs_doc_civ_ch4_title": "Inner Decay & the Call to Self-Reflection",
-      "qs_doc_civ_ch5_title": "Protecting the Heart in Digital Noise & Conclusion"
+      "qs_doc_civ_ch5_title": "Protecting the Heart in Digital Noise & Conclusion",
+      "qs_doc_water_title": "Water, Life & Civilization — The Liquid That Sustains Earth",
+      "qs_doc_water_subtitle": "Water is more than a drink; it is a sacred trust woven into life, geography, history, and ethics",
+      "qs_doc_water_tag": "Nature & History",
+      "qs_doc_water_ch1_title": "Water, Life & Civilization — The Liquid That Sustains Earth",
+      "qs_doc_water_ch2_title": "The Discipline of Water in Quran, Sahih Hadith & Tafsir",
+      "qs_doc_water_ch3_title": "Water Cycle, Geography & Ancient Irrigation Debates",
+      "qs_doc_water_ch4_title": "Modern Water Crisis, Pollution & Groundwater Ethics",
+      "qs_doc_water_ch5_title": "Sociology, Purity & the Symbolic Ethics of Water",
+      "qs_doc_water_ch6_title": "Self-Reflection, Qalbe Salim & Hope in Allah’s Mercy"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2268,7 +2295,16 @@
       "qs_doc_civ_ch2_title": "التاريخ والمخطوطات والبحث عن الحقيقة",
       "qs_doc_civ_ch3_title": "العصر الذهبي والعقل ونور التوازن",
       "qs_doc_civ_ch4_title": "التآكل الداخلي ودعوة محاسبة النفس",
-      "qs_doc_civ_ch5_title": "حماية القلب في الضجيج الرقمي والخاتمة"
+      "qs_doc_civ_ch5_title": "حماية القلب في الضجيج الرقمي والخاتمة",
+      "qs_doc_water_title": "الماء والحياة والحضارة — السائل الذي تحيا به الأرض",
+      "qs_doc_water_subtitle": "الماء ليس مجرد شراب يروي الظمأ، بل أمانة كبرى ترتبط بالحياة والجغرافيا والتاريخ والأخلاق",
+      "qs_doc_water_tag": "الطبيعة والحضارة",
+      "qs_doc_water_ch1_title": "الماء والحياة والحضارة — السائل الذي تحيا به الأرض",
+      "qs_doc_water_ch2_title": "نظام الماء في ضوء القرآن والحديث الصحيح والتفسير",
+      "qs_doc_water_ch3_title": "دورة الماء والجغرافيا والجدل الأثري حول الري القديم",
+      "qs_doc_water_ch4_title": "أزمة المياه الحديثة والتلوث وأخلاقيات المياه الجوفية",
+      "qs_doc_water_ch5_title": "علم الاجتماع والطهارة والأخلاق الرمزية للماء",
+      "qs_doc_water_ch6_title": "محاسبة النفس وخلاصة Qalbe Salim والرجاء في رحمة الله"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2772,7 +2808,16 @@
       "qs_doc_civ_ch2_title": "تاریخ، مخطوطات اور حق کی تلاش",
       "qs_doc_civ_ch3_title": "سنہری دور، عقل اور توازن کی روشنی",
       "qs_doc_civ_ch4_title": "اندرونی زوال اور خود احتسابی کی دعوت",
-      "qs_doc_civ_ch5_title": "ڈیجیٹل شور میں دل کی حفاظت اور اختتام"
+      "qs_doc_civ_ch5_title": "ڈیجیٹل شور میں دل کی حفاظت اور اختتام",
+      "qs_doc_water_title": "پانی، زندگی اور تہذیب — وہ سیال جس سے زمین زندہ ہے",
+      "qs_doc_water_subtitle": "پانی صرف پیاس بجھانے کی چیز نہیں بلکہ زندگی، جغرافیہ، تاریخ اور اخلاقی ذمہ داری کی امانت ہے",
+      "qs_doc_water_tag": "فطرت اور تہذیب",
+      "qs_doc_water_ch1_title": "پانی، زندگی اور تہذیب — وہ سیال جس سے زمین زندہ ہے",
+      "qs_doc_water_ch2_title": "قرآن، صحیح حدیث اور تفسیر کی روشنی میں پانی کا نظام",
+      "qs_doc_water_ch3_title": "آبی چکر، جغرافیہ اور قدیم آبپاشی کے آثار قدیمہ مباحث",
+      "qs_doc_water_ch4_title": "جدید آبی بحران، آلودگی اور زیر زمین وسائل کی اخلاقیات",
+      "qs_doc_water_ch5_title": "سماجیات، پاکیزگی اور پانی کی علامتی اخلاقیات",
+      "qs_doc_water_ch6_title": "خود احتسابی، Qalbe Salim کا سبق اور اللہ کی رحمت کی امید"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3276,7 +3321,16 @@
       "qs_doc_civ_ch2_title": "Tarix, qo‘lyozmalar va haqiqat izlash",
       "qs_doc_civ_ch3_title": "Oltin asr, aql va muvozanat nuri",
       "qs_doc_civ_ch4_title": "Ichki tanazzul va o‘zini tahlil qilishga da’vat",
-      "qs_doc_civ_ch5_title": "Raqamli shovqinda qalbni himoya qilish va xulosa"
+      "qs_doc_civ_ch5_title": "Raqamli shovqinda qalbni himoya qilish va xulosa",
+      "qs_doc_water_title": "Suv, hayot va sivilizatsiya — Yerni tirik tutuvchi suyuqlik",
+      "qs_doc_water_subtitle": "Suv faqat chanqoq bosuvchi emas, balki hayot, geografiya, tarix va axloqiy omonatdir",
+      "qs_doc_water_tag": "Tabiat va tarix",
+      "qs_doc_water_ch1_title": "Suv, hayot va sivilizatsiya — Yerni tirik tutuvchi suyuqlik",
+      "qs_doc_water_ch2_title": "Qur’on, sahih hadis va tafsir nurida suv tartibi",
+      "qs_doc_water_ch3_title": "Suv aylanishi, geografiya va qadimgi sug‘orish bahslari",
+      "qs_doc_water_ch4_title": "Zamonaviy suv tanqisligi, ifloslanish va yerosti suvlari etikasi",
+      "qs_doc_water_ch5_title": "Sotsiologiya, poklik va suvning ramziy axloqi",
+      "qs_doc_water_ch6_title": "O‘zini tahlil qilish, Qalbe Salim sabog‘i va Alloh rahmatiga umid"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -3780,7 +3834,16 @@
       "qs_doc_civ_ch2_title": "इतिहास, पांडुलिपियां और सत्य की खोज",
       "qs_doc_civ_ch3_title": "स्वर्ण युग, तर्क और संतुलन का प्रकाश",
       "qs_doc_civ_ch4_title": "आंतरिक क्षय और आत्म-समीक्षा का आह्वान",
-      "qs_doc_civ_ch5_title": "डिजिटल शोर में हृदय की रक्षा और निष्कर्ष"
+      "qs_doc_civ_ch5_title": "डिजिटल शोर में हृदय की रक्षा और निष्कर्ष",
+      "qs_doc_water_title": "जल, जीवन और सभ्यता — वह तरल जिससे धरती जीती है",
+      "qs_doc_water_subtitle": "जल केवल प्यास बुझाने की वस्तु नहीं, बल्कि जीवन, भूगोल, इतिहास और नैतिक जिम्मेदारी की अमानत है",
+      "qs_doc_water_tag": "प्रकृति और सभ्यता",
+      "qs_doc_water_ch1_title": "जल, जीवन और सभ्यता — वह तरल जिससे धरती जीती है",
+      "qs_doc_water_ch2_title": "क़ुरआन, सहीह हदीस और तफ़सीर के प्रकाश में जल की व्यवस्था",
+      "qs_doc_water_ch3_title": "जल-चक्र, भूगोल और प्राचीन सिंचाई के पुरातात्विक विमर्श",
+      "qs_doc_water_ch4_title": "आधुनिक जल-संकट, प्रदूषण और भूजल नैतिकता",
+      "qs_doc_water_ch5_title": "समाजशास्त्र, पवित्रता और जल की प्रतीकात्मक नैतिकता",
+      "qs_doc_water_ch6_title": "आत्मचिंतन, Qalbe Salim की शिक्षा और अल्लाह की रहमत की आशा"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4284,7 +4347,16 @@
       "qs_doc_civ_ch2_title": "Tarih, El Yazmaları ve Hakikat Arayışı",
       "qs_doc_civ_ch3_title": "Altın Çağ, Akıl ve Denge Işığı",
       "qs_doc_civ_ch4_title": "İçsel Çöküş ve Öz Değerlendirme Çağrısı",
-      "qs_doc_civ_ch5_title": "Dijital Gürültüde Kalbi Korumak ve Sonuç"
+      "qs_doc_civ_ch5_title": "Dijital Gürültüde Kalbi Korumak ve Sonuç",
+      "qs_doc_water_title": "Su, Hayat ve Medeniyet — Dünyayı Yaşatan Sıvı",
+      "qs_doc_water_subtitle": "Su yalnızca susuzluğu gidermez; hayat, coğrafya, tarih ve ahlaki sorumluluğun kutsal emanetidir",
+      "qs_doc_water_tag": "Doğa ve Tarih",
+      "qs_doc_water_ch1_title": "Su, Hayat ve Medeniyet — Dünyayı Yaşatan Sıvı",
+      "qs_doc_water_ch2_title": "Kur’an, Sahih Hadis ve Tefsir Işığında Suyun Düzeni",
+      "qs_doc_water_ch3_title": "Su Döngüsü, Coğrafya ve Antik Sulama Tartışmaları",
+      "qs_doc_water_ch4_title": "Modern Su Krizi, Kirlilik ve Yeraltı Suyu Etiği",
+      "qs_doc_water_ch5_title": "Sosyoloji, Temizlik ve Suyun Sembolik Etiği",
+      "qs_doc_water_ch6_title": "Öz Muhasebe, Qalbe Salim ve Allah’ın Rahmetine Umut"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -4788,7 +4860,16 @@
       "qs_doc_civ_ch2_title": "Sejarah, Manuskrip & Pencarian Kebenaran",
       "qs_doc_civ_ch3_title": "Masa Keemasan, Akal & Cahaya Keseimbangan",
       "qs_doc_civ_ch4_title": "Keruntuhan Batin & Seruan Muhasabah",
-      "qs_doc_civ_ch5_title": "Menjaga Hati di Tengah Kebisingan Digital & Penutup"
+      "qs_doc_civ_ch5_title": "Menjaga Hati di Tengah Kebisingan Digital & Penutup",
+      "qs_doc_water_title": "Air, Kehidupan & Peradaban — Cairan Penopang Bumi",
+      "qs_doc_water_subtitle": "Air bukan sekadar pelepas dahaga, melainkan amanah suci bagi kehidupan, geografi, sejarah, dan etika",
+      "qs_doc_water_tag": "Alam & Sejarah",
+      "qs_doc_water_ch1_title": "Air, Kehidupan & Peradaban — Cairan Penopang Bumi",
+      "qs_doc_water_ch2_title": "Tatanan Air dalam Al-Qur’an, Hadis Sahih & Tafsir",
+      "qs_doc_water_ch3_title": "Siklus Air, Geografi & Perdebatan Irigasi Kuno",
+      "qs_doc_water_ch4_title": "Krisis Air Modern, Polusi & Etika Air Tanah",
+      "qs_doc_water_ch5_title": "Sosiologi, Kesucian & Etika Simbolik Air",
+      "qs_doc_water_ch6_title": "Muhasabah, Pelajaran Qalbe Salim & Harapan Rahmat Allah"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5292,7 +5373,16 @@
       "qs_doc_civ_ch2_title": "Sejarah, Manuskrip & Pencarian Kebenaran",
       "qs_doc_civ_ch3_title": "Zaman Keemasan, Akal & Cahaya Keseimbangan",
       "qs_doc_civ_ch4_title": "Kemerosotan Dalaman & Seruan Muhasabah",
-      "qs_doc_civ_ch5_title": "Menjaga Hati dalam Kebisingan Digital & Penutup"
+      "qs_doc_civ_ch5_title": "Menjaga Hati dalam Kebisingan Digital & Penutup",
+      "qs_doc_water_title": "Air, Kehidupan & Tamadun — Cecair Penunjang Bumi",
+      "qs_doc_water_subtitle": "Air bukan sekadar minuman; ia amanah suci yang terjalin dengan kehidupan, geografi, sejarah dan etika",
+      "qs_doc_water_tag": "Alam & Sejarah",
+      "qs_doc_water_ch1_title": "Air, Kehidupan & Tamadun — Cecair Penunjang Bumi",
+      "qs_doc_water_ch2_title": "Disiplin Air dalam Al-Quran, Hadis Sahih & Tafsir",
+      "qs_doc_water_ch3_title": "Kitaran Air, Geografi & Perbahasan Pengairan Purba",
+      "qs_doc_water_ch4_title": "Krisis Air Moden, Pencemaran & Etika Air Bawah Tanah",
+      "qs_doc_water_ch5_title": "Sosiologi, Kesucian & Etika Simbolik Air",
+      "qs_doc_water_ch6_title": "Muhasabah, Pengajaran Qalbe Salim & Harapan Rahmat Allah"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -5796,7 +5886,16 @@
       "qs_doc_civ_ch2_title": "تاریخ، نسخه‌های خطی و جست‌وجوی حقیقت",
       "qs_doc_civ_ch3_title": "عصر طلایی، خردورزی و نور تعادل",
       "qs_doc_civ_ch4_title": "فرسایش درونی و فراخوان بازنگری در خود",
-      "qs_doc_civ_ch5_title": "حفاظت از دل در هیاهوی دیجیتال و نتیجه‌گیری"
+      "qs_doc_civ_ch5_title": "حفاظت از دل در هیاهوی دیجیتال و نتیجه‌گیری",
+      "qs_doc_water_title": "آب، زندگی و تمدن — مایعی که زمین را زنده نگه می‌دارد",
+      "qs_doc_water_subtitle": "آب تنها نوشیدنی نیست؛ امانتی الهی است که با زندگی، جغرافیا، تاریخ و اخلاق پیوند دارد",
+      "qs_doc_water_tag": "طبیعت و تمدن",
+      "qs_doc_water_ch1_title": "آب، زندگی و تمدن — مایعی که زمین را زنده نگه می‌دارد",
+      "qs_doc_water_ch2_title": "نظم آب در پرتو قرآن، حدیث صحیح و تفسیر",
+      "qs_doc_water_ch3_title": "چرخه آب، جغرافیا و مباحث باستان‌شناسی آبیاری باستان",
+      "qs_doc_water_ch4_title": "بحران مدرن آب، آلودگی و اخلاق منابع زیرزمینی",
+      "qs_doc_water_ch5_title": "جامعه‌شناسی، طهارت و اخلاق نمادین آب",
+      "qs_doc_water_ch6_title": "خودانتقادی، پیام Qalbe Salim و امید به رحمت الهی"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6300,7 +6399,16 @@
       "qs_doc_civ_ch2_title": "Histoire, manuscrits et quête de vérité",
       "qs_doc_civ_ch3_title": "L’Âge d’or, la raison et la lumière de l’équilibre",
       "qs_doc_civ_ch4_title": "Déclin intérieur et appel à l’introspection",
-      "qs_doc_civ_ch5_title": "Protéger le cœur dans le bruit numérique et conclusion"
+      "qs_doc_civ_ch5_title": "Protéger le cœur dans le bruit numérique et conclusion",
+      "qs_doc_water_title": "Eau, Vie et Civilisation — Le Liquide Qui Fait Vivre la Terre",
+      "qs_doc_water_subtitle": "L’eau est un dépôt sacré lié à la vie, à la géographie, à l’histoire et à la responsabilité morale",
+      "qs_doc_water_tag": "Nature et Histoire",
+      "qs_doc_water_ch1_title": "Eau, Vie et Civilisation — Le Liquide Qui Fait Vivre la Terre",
+      "qs_doc_water_ch2_title": "L’ordre de l’eau dans le Coran, le Hadith authentique et le Tafsir",
+      "qs_doc_water_ch3_title": "Cycle de l’eau, géographie et débats sur l’irrigation antique",
+      "qs_doc_water_ch4_title": "Crise moderne de l’eau, pollution et éthique des eaux souterraines",
+      "qs_doc_water_ch5_title": "Sociologie, pureté et éthique symbolique de l’eau",
+      "qs_doc_water_ch6_title": "Introspection, leçon de Qalbe Salim et espoir en la miséricorde d’Allah"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -6804,7 +6912,16 @@
       "qs_doc_civ_ch2_title": "Geschichte, Manuskripte & die Suche nach Wahrheit",
       "qs_doc_civ_ch3_title": "Das Goldene Zeitalter, Vernunft & Licht der Balance",
       "qs_doc_civ_ch4_title": "Innerer Verfall & der Ruf zur Selbstreflexion",
-      "qs_doc_civ_ch5_title": "Das Herz im digitalen Lärm schützen & Fazit"
+      "qs_doc_civ_ch5_title": "Das Herz im digitalen Lärm schützen & Fazit",
+      "qs_doc_water_title": "Wasser, Leben & Zivilisation — Die Quelle der Erde",
+      "qs_doc_water_subtitle": "Wasser ist ein heiliges Anvertrauen, verbunden mit Leben, Geografie, Geschichte und Ethik",
+      "qs_doc_water_tag": "Natur & Geschichte",
+      "qs_doc_water_ch1_title": "Wasser, Leben & Zivilisation — Die Quelle der Erde",
+      "qs_doc_water_ch2_title": "Die Ordnung des Wassers in Koran, Sahih-Hadith & Tafsir",
+      "qs_doc_water_ch3_title": "Wasserkreislauf, Geografie & Debatten über antike Bewässerung",
+      "qs_doc_water_ch4_title": "Moderne Wasserkrise, Verschmutzung & Grundwasser-Ethik",
+      "qs_doc_water_ch5_title": "Soziologie, Reinheit & symbolische Ethik des Wassers",
+      "qs_doc_water_ch6_title": "Selbstreflexion, Qalbe Salim & Hoffnung auf Allahs Barmherzigkeit"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7308,7 +7425,16 @@
       "qs_doc_civ_ch2_title": "Historia, manuscritos y la búsqueda de la verdad",
       "qs_doc_civ_ch3_title": "La Edad de Oro, la razón y la luz del equilibrio",
       "qs_doc_civ_ch4_title": "Decadencia interior y llamado a la autorreflexión",
-      "qs_doc_civ_ch5_title": "Proteger el corazón en el ruido digital y conclusión"
+      "qs_doc_civ_ch5_title": "Proteger el corazón en el ruido digital y conclusión",
+      "qs_doc_water_title": "Agua, Vida y Civilización — El Líquido Que Sostiene la Tierra",
+      "qs_doc_water_subtitle": "El agua es un fideicomiso sagrado ligado a la vida, la geografía, la historia y la ética",
+      "qs_doc_water_tag": "Naturaleza e Historia",
+      "qs_doc_water_ch1_title": "Agua, Vida y Civilización — El Líquido Que Sostiene la Tierra",
+      "qs_doc_water_ch2_title": "El orden del agua en el Corán, el Hadiz auténtico y el Tafsir",
+      "qs_doc_water_ch3_title": "Ciclo del agua, geografía y debates sobre riego antiguo",
+      "qs_doc_water_ch4_title": "Crisis moderna del agua, contaminación y ética subterránea",
+      "qs_doc_water_ch5_title": "Sociología, pureza y ética simbólica del agua",
+      "qs_doc_water_ch6_title": "Autorreflexión, Qalbe Salim y esperanza en la misericordia de Allah"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -7812,7 +7938,16 @@
       "qs_doc_civ_ch2_title": "История, рукописи и поиск истины",
       "qs_doc_civ_ch3_title": "Золотой век, разум и свет равновесия",
       "qs_doc_civ_ch4_title": "Внутренний упадок и призыв к самоанализу",
-      "qs_doc_civ_ch5_title": "Защита сердца в цифровом шуме и заключение"
+      "qs_doc_civ_ch5_title": "Защита сердца в цифровом шуме и заключение",
+      "qs_doc_water_title": "Вода, жизнь и цивилизация — жидкость, дающая жизнь Земле",
+      "qs_doc_water_subtitle": "Вода — не просто напиток, а священный аманат жизни, географии, истории и нравственности",
+      "qs_doc_water_tag": "Природа и история",
+      "qs_doc_water_ch1_title": "Вода, жизнь и цивилизация — жидкость, дающая жизнь Земле",
+      "qs_doc_water_ch2_title": "Порядок воды в Коране, достоверных хадисах и тафсире",
+      "qs_doc_water_ch3_title": "Круговорот воды, география и споры о древнем орошении",
+      "qs_doc_water_ch4_title": "Современный водный кризис, загрязнение и этика грунтовых вод",
+      "qs_doc_water_ch5_title": "Социология, чистота и символическая этика воды",
+      "qs_doc_water_ch6_title": "Самоанализ, урок Qalbe Salim и надежда на милость Аллаха"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -8316,7 +8451,16 @@
       "qs_doc_civ_ch2_title": "历史、手稿与真理探索",
       "qs_doc_civ_ch3_title": "黄金时代、理性与平衡之光",
       "qs_doc_civ_ch4_title": "内在衰退与自我省察的呼唤",
-      "qs_doc_civ_ch5_title": "在数字喧嚣中守护内心与结语"
+      "qs_doc_civ_ch5_title": "在数字喧嚣中守护内心与结语",
+      "qs_doc_water_title": "水、生命与文明——维系地球生机的液体",
+      "qs_doc_water_subtitle": "水不仅是解渴之物，更是关乎生命、地理、历史与道德责任的神圣信托",
+      "qs_doc_water_tag": "自然与文明",
+      "qs_doc_water_ch1_title": "水、生命与文明——维系地球生机的液体",
+      "qs_doc_water_ch2_title": "古兰经、正确圣训与经注中的水之秩序",
+      "qs_doc_water_ch3_title": "水循环、地理与古代灌溉遗址的考古争论",
+      "qs_doc_water_ch4_title": "现代水危机、污染与地下水资源的道德现实",
+      "qs_doc_water_ch5_title": "社会学、洁净与水的象征伦理",
+      "qs_doc_water_ch6_title": "自我省察、Qalbe Salim 的启示与对真主仁慈的希望"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -8820,7 +8964,16 @@
       "qs_doc_civ_ch2_title": "歴史・写本と真理の探求",
       "qs_doc_civ_ch3_title": "黄金時代・理性と調和の光",
       "qs_doc_civ_ch4_title": "内なる衰退と自己省察への呼びかけ",
-      "qs_doc_civ_ch5_title": "デジタルの雑音の中で心を守ることと結び"
+      "qs_doc_civ_ch5_title": "デジタルの雑音の中で心を守ることと結び",
+      "qs_doc_water_title": "水・生命・文明 — 地球を生かす液体",
+      "qs_doc_water_subtitle": "水は単なる飲み物ではなく、生命・地理・歴史・倫理的責任に結びつく神聖な信託です",
+      "qs_doc_water_tag": "自然と文明",
+      "qs_doc_water_ch1_title": "水・生命・文明 — 地球を生かす液体",
+      "qs_doc_water_ch2_title": "クルアーン・真正ハディース・タフスィールに見る水の秩序",
+      "qs_doc_water_ch3_title": "水循環・地理・古代灌漑の考古学的議論",
+      "qs_doc_water_ch4_title": "現代の水危機・汚染・地下資源の倫理",
+      "qs_doc_water_ch5_title": "社会学・清浄・水の象徴的倫理",
+      "qs_doc_water_ch6_title": "自己省察・Qalbe Salim の教えとアッラーの慈悲への希望"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -9324,7 +9477,16 @@
       "qs_doc_civ_ch2_title": "역사, 사본과 진리의 탐구",
       "qs_doc_civ_ch3_title": "황금기, 이성과 균형의 빛",
       "qs_doc_civ_ch4_title": "내면의 쇠퇴와 자기 성찰의 부름",
-      "qs_doc_civ_ch5_title": "디지털 소음 속 마음 보호와 결론"
+      "qs_doc_civ_ch5_title": "디지털 소음 속 마음 보호와 결론",
+      "qs_doc_water_title": "물, 생명 그리고 문명 — 지구를 살리는 액체",
+      "qs_doc_water_subtitle": "물은 단순한 음료가 아니라 생명, 지리, 역사, 도덕적 책임이 담긴 신성한 신탁입니다",
+      "qs_doc_water_tag": "자연과 문명",
+      "qs_doc_water_ch1_title": "물, 생명 그리고 문명 — 지구를 살리는 액체",
+      "qs_doc_water_ch2_title": "꾸란, 사히흐 하디스, 타프시르로 본 물의 질서",
+      "qs_doc_water_ch3_title": "물 순환, 지리 및 고대 관개 유적 논쟁",
+      "qs_doc_water_ch4_title": "현대 물 위기, 오염과 지하수 윤리",
+      "qs_doc_water_ch5_title": "사회학, 정결과 물의 상징적 윤리",
+      "qs_doc_water_ch6_title": "자기 성찰, Qalbe Salim의 교훈과 알라의 자비에 대한 희망"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -9828,7 +9990,16 @@
       "qs_doc_civ_ch2_title": "História, manuscritos e a busca da verdade",
       "qs_doc_civ_ch3_title": "A Era de Ouro, a razão e a luz do equilíbrio",
       "qs_doc_civ_ch4_title": "Declínio interior e chamado à autorreflexão",
-      "qs_doc_civ_ch5_title": "Protegendo o coração no ruído digital e conclusão"
+      "qs_doc_civ_ch5_title": "Protegendo o coração no ruído digital e conclusão",
+      "qs_doc_water_title": "Água, Vida e Civilização — O Líquido Que Sustenta a Terra",
+      "qs_doc_water_subtitle": "A água é um depósito sagrado ligado à vida, geografia, história e responsabilidade ética",
+      "qs_doc_water_tag": "Natureza e História",
+      "qs_doc_water_ch1_title": "Água, Vida e Civilização — O Líquido Que Sustenta a Terra",
+      "qs_doc_water_ch2_title": "A ordem da água no Alcorão, Hadith autêntico e Tafsir",
+      "qs_doc_water_ch3_title": "Ciclo da água, geografia e debates sobre irrigação antiga",
+      "qs_doc_water_ch4_title": "Crise moderna da água, poluição e ética das águas subterrâneas",
+      "qs_doc_water_ch5_title": "Sociologia, pureza e ética simbólica da água",
+      "qs_doc_water_ch6_title": "Autorreflexão, lição de Qalbe Salim e esperança na misericórdia de Allah"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -10332,7 +10503,16 @@
       "qs_doc_civ_ch2_title": "Storia, manoscritti e ricerca della verità",
       "qs_doc_civ_ch3_title": "L’Età dell’Oro, la ragione e la luce dell’equilibrio",
       "qs_doc_civ_ch4_title": "Decadenza interiore e appello all’introspezione",
-      "qs_doc_civ_ch5_title": "Custodire il cuore nel rumore digitale e conclusione"
+      "qs_doc_civ_ch5_title": "Custodire il cuore nel rumore digitale e conclusione",
+      "qs_doc_water_title": "Acqua, Vita e Civiltà — Il Liquido Che Sostiene la Terra",
+      "qs_doc_water_subtitle": "L’acqua è un dono sacro intrecciato con vita, geografia, storia ed etica",
+      "qs_doc_water_tag": "Natura e Storia",
+      "qs_doc_water_ch1_title": "Acqua, Vita e Civiltà — Il Liquido Che Sostiene la Terra",
+      "qs_doc_water_ch2_title": "L’ordine dell’acqua nel Corano, Hadith autentico e Tafsir",
+      "qs_doc_water_ch3_title": "Ciclo dell’acqua, geografia e dibattiti sull’irrigazione antica",
+      "qs_doc_water_ch4_title": "Crisi idrica moderna, inquinamento ed etica delle falde",
+      "qs_doc_water_ch5_title": "Sociologia, purezza ed etica simbolica dell’acqua",
+      "qs_doc_water_ch6_title": "Autoriflessione, Qalbe Salim e speranza nella misericordia di Allah"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -10836,7 +11016,16 @@
       "qs_doc_civ_ch2_title": "Historia, rękopisy i poszukiwanie prawdy",
       "qs_doc_civ_ch3_title": "Złoty Wiek, rozum i światło równowagi",
       "qs_doc_civ_ch4_title": "Wewnętrzny upadek i wezwanie do refleksji",
-      "qs_doc_civ_ch5_title": "Ochrona serca w cyfrowym zgiełku i zakończenie"
+      "qs_doc_civ_ch5_title": "Ochrona serca w cyfrowym zgiełku i zakończenie",
+      "qs_doc_water_title": "Woda, życie i cywilizacja — żywioł podtrzymujący Ziemię",
+      "qs_doc_water_subtitle": "Woda to święte powiernictwo związane z życiem, geografią, historią i etyką",
+      "qs_doc_water_tag": "Natura i historia",
+      "qs_doc_water_ch1_title": "Woda, życie i cywilizacja — żywioł podtrzymujący Ziemię",
+      "qs_doc_water_ch2_title": "Porządek wody w Koranie, autentycznych hadisach i tafsirze",
+      "qs_doc_water_ch3_title": "Obieg wody, geografia i debaty o starożytnym nawadnianiu",
+      "qs_doc_water_ch4_title": "Współczesny kryzys wodny, zanieczyszczenie i etyka wód gruntowych",
+      "qs_doc_water_ch5_title": "Socjologia, czystość i symboliczna etyka wody",
+      "qs_doc_water_ch6_title": "Autorefleksja, Qalbe Salim i nadzieja w miłosierdziu Allaha"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -11340,7 +11529,16 @@
       "qs_doc_civ_ch2_title": "Geschiedenis, manuscripten en de zoektocht naar waarheid",
       "qs_doc_civ_ch3_title": "De Gouden Eeuw, rede en het licht van balans",
       "qs_doc_civ_ch4_title": "Innerlijk verval en oproep tot zelfreflectie",
-      "qs_doc_civ_ch5_title": "Het hart beschermen in digitale drukte en conclusie"
+      "qs_doc_civ_ch5_title": "Het hart beschermen in digitale drukte en conclusie",
+      "qs_doc_water_title": "Water, Leven & Beschaving — De Vloeistof Die de Aarde Voedt",
+      "qs_doc_water_subtitle": "Water is een heilig vertrouwen verbonden met leven, geografie, geschiedenis en ethiek",
+      "qs_doc_water_tag": "Natuur & Geschiedenis",
+      "qs_doc_water_ch1_title": "Water, Leven & Beschaving — De Vloeistof Die de Aarde Voedt",
+      "qs_doc_water_ch2_title": "De orde van water in Koran, Sahih Hadith & Tafsir",
+      "qs_doc_water_ch3_title": "Waterkringloop, geografie & debatten over oude irrigatie",
+      "qs_doc_water_ch4_title": "Moderne watercrisis, vervuiling & grondwaterethiek",
+      "qs_doc_water_ch5_title": "Sociologie, zuiverheid & symbolische ethiek van water",
+      "qs_doc_water_ch6_title": "Zelfreflectie, Qalbe Salim & hoop op Allahs genade"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -11844,7 +12042,16 @@
       "qs_doc_civ_ch2_title": "Historia, Maandiko ya Kale na Kutafuta Ukweli",
       "qs_doc_civ_ch3_title": "Zama za Dhahabu, Akili na Nuru ya Mizani",
       "qs_doc_civ_ch4_title": "Kudhoofika kwa Ndani na Wito wa Kujitathmini",
-      "qs_doc_civ_ch5_title": "Kulinda Moyo katika Kelele za Kidijitali na Hitimisho"
+      "qs_doc_civ_ch5_title": "Kulinda Moyo katika Kelele za Kidijitali na Hitimisho",
+      "qs_doc_water_title": "Maji, Uhai na Ustaarabu — Kioevu Kinachoshikilia Dunia",
+      "qs_doc_water_subtitle": "Maji ni amana takatifu inayohusiana na uhai, jiografia, historia na maadili",
+      "qs_doc_water_tag": "Asili na Historia",
+      "qs_doc_water_ch1_title": "Maji, Uhai na Ustaarabu — Kioevu Kinachoshikilia Dunia",
+      "qs_doc_water_ch2_title": "Nidhamu ya maji katika Qur’an, Hadithi Sahihi na Tafsiri",
+      "qs_doc_water_ch3_title": "Mzunguko wa maji, jiografia na mijadala ya umwagiliaji wa kale",
+      "qs_doc_water_ch4_title": "Mgogoro wa sasa wa maji, uchafuzi na maadili ya maji ya ardhini",
+      "qs_doc_water_ch5_title": "Sosholojia, tohara na maadili ya kiishara ya maji",
+      "qs_doc_water_ch6_title": "Kujitathmini, somo la Qalbe Salim na tumaini la rehema ya Allah"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -12348,7 +12555,16 @@
       "qs_doc_civ_ch2_title": "Taariikhda, Qoraallada Qadiimka ah iyo Raadinta Xaqiiqada",
       "qs_doc_civ_ch3_title": "Casrigii Dahabiga ahaa, Caqliga iyo Iftiinka Dheelitirka",
       "qs_doc_civ_ch4_title": "Burburka Gudaha iyo Baaqa Is-xisaabinta",
-      "qs_doc_civ_ch5_title": "Ilaalinta Qalbiga Buuqa Dijitaalka ah iyo Gunaanad"
+      "qs_doc_civ_ch5_title": "Ilaalinta Qalbiga Buuqa Dijitaalka ah iyo Gunaanad",
+      "qs_doc_water_title": "Biyaha, Nolosha iyo Xadaaradda — Dareeraha Dhulka Noolaynaya",
+      "qs_doc_water_subtitle": "Biyuhu waa ammaano muqaddas ah oo la xiriirta nolosha, juqraafiga, taariikhda iyo anshaxa",
+      "qs_doc_water_tag": "Dabeecadda & Taariikhda",
+      "qs_doc_water_ch1_title": "Biyaha, Nolosha iyo Xadaaradda — Dareeraha Dhulka Noolaynaya",
+      "qs_doc_water_ch2_title": "Nidaamka biyaha ee Quraanka, Xadiiska Saxiixa iyo Tafsiirka",
+      "qs_doc_water_ch3_title": "Wareegga biyaha, juqraafiga iyo doodaha waraabkii hore",
+      "qs_doc_water_ch4_title": "Dhibaatada biyaha casriga ah, wasakhowga iyo anshaxa biyaha dhulka",
+      "qs_doc_water_ch5_title": "Bulsho-baradka, daahirnimada iyo anshaxa astaanta u ah biyaha",
+      "qs_doc_water_ch6_title": "Is-xisaabin, casharka Qalbe Salim iyo rajada naxariista Allah"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -12852,7 +13068,16 @@
       "qs_doc_civ_ch2_title": "Historia, dorëshkrimet dhe kërkimi i së vërtetës",
       "qs_doc_civ_ch3_title": "Epoka e Artë, arsyeja dhe drita e ekuilibrit",
       "qs_doc_civ_ch4_title": "Rënia e brendshme dhe thirrja për vetëreflektim",
-      "qs_doc_civ_ch5_title": "Mbrojtja e zemrës në zhurmën digjitale dhe përfundimi"
+      "qs_doc_civ_ch5_title": "Mbrojtja e zemrës në zhurmën digjitale dhe përfundimi",
+      "qs_doc_water_title": "Uji, Jeta dhe Qytetërimi — Lëngu Që Mban Gjallë Tokën",
+      "qs_doc_water_subtitle": "Uji është një amanet i shenjtë i lidhur me jetën, gjeografinë, historinë dhe etikën",
+      "qs_doc_water_tag": "Natyra & Historia",
+      "qs_doc_water_ch1_title": "Uji, Jeta dhe Qytetërimi — Lëngu Që Mban Gjallë Tokën",
+      "qs_doc_water_ch2_title": "Rregulli i ujit në Kuran, Hadith të saktë dhe Tefsir",
+      "qs_doc_water_ch3_title": "Cikli i ujit, gjeografia dhe debatet mbi ujitjen e lashtë",
+      "qs_doc_water_ch4_title": "Kriza moderne e ujit, ndotja dhe etika e ujërave nëntokësore",
+      "qs_doc_water_ch5_title": "Sociologjia, pastërtia dhe etika simbolike e ujit",
+      "qs_doc_water_ch6_title": "Vetëreflektimi, Qalbe Salim dhe shpresa te mëshira e Allahut"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -13356,7 +13581,16 @@
       "qs_doc_civ_ch2_title": "Historija, rukopisi i potraga za istinom",
       "qs_doc_civ_ch3_title": "Zlatno doba, razum i svjetlost ravnoteže",
       "qs_doc_civ_ch4_title": "Unutrašnji pad i poziv na samopreispitivanje",
-      "qs_doc_civ_ch5_title": "Zaštita srca u digitalnoj buci i zaključak"
+      "qs_doc_civ_ch5_title": "Zaštita srca u digitalnoj buci i zaključak",
+      "qs_doc_water_title": "Voda, život i civilizacija — tečnost koja održava Zemlju",
+      "qs_doc_water_subtitle": "Voda je sveti emanet povezan sa životom, geografijom, historijom i etikom",
+      "qs_doc_water_tag": "Priroda i historija",
+      "qs_doc_water_ch1_title": "Voda, život i civilizacija — tečnost koja održava Zemlju",
+      "qs_doc_water_ch2_title": "Poredak vode u Kur’anu, vjerodostojnom hadisu i tefsiru",
+      "qs_doc_water_ch3_title": "Kruženje vode, geografija i rasprave o drevnom navodnjavanju",
+      "qs_doc_water_ch4_title": "Savremena kriza vode, zagađenje i etika podzemnih voda",
+      "qs_doc_water_ch5_title": "Sociologija, čistoća i simbolička etika vode",
+      "qs_doc_water_ch6_title": "Samopreispitivanje, pouka Qalbe Salim i nada u Allahovu milost"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -13860,7 +14094,16 @@
       "qs_doc_civ_ch2_title": "வரலாறு, கையெழுத்துப் பிரதிகள் மற்றும் உண்மைத் தேடல்",
       "qs_doc_civ_ch3_title": "பொற்காலம், பகுத்தறிவு மற்றும் சமநிலை ஒளி",
       "qs_doc_civ_ch4_title": "உள் வீழ்ச்சி மற்றும் சுயபரிசோதனைக்கான அழைப்பு",
-      "qs_doc_civ_ch5_title": "டிஜிட்டல் இரைச்சலில் இதயப் பாதுகாப்பும் முடிவும்"
+      "qs_doc_civ_ch5_title": "டிஜிட்டல் இரைச்சலில் இதயப் பாதுகாப்பும் முடிவும்",
+      "qs_doc_water_title": "நீர், உயிர் மற்றும் நாகரிகம் — பூமியை வாழவைக்கும் திரவம்",
+      "qs_doc_water_subtitle": "நீர் என்பது தாகத்தைத் தணிப்பது மட்டுமல்ல; உயிர், புவியியல், வரலாறு மற்றும் அறநெறியின் புனிதப் பொறுப்பாகும்",
+      "qs_doc_water_tag": "இயற்கை & வரலாறு",
+      "qs_doc_water_ch1_title": "நீர், உயிர் மற்றும் நாகரிகம் — பூமியை வாழவைக்கும் திரவம்",
+      "qs_doc_water_ch2_title": "குர்ஆன், ஸஹீஹ் ஹதீஸ் மற்றும் தஃப்ஸீரில் நீரின் ஒழுங்கு",
+      "qs_doc_water_ch3_title": "நீர் சுழற்சி, புவியியல் மற்றும் பண்டைய நீர்ப்பாசன விவாதங்கள்",
+      "qs_doc_water_ch4_title": "நவீன நீர் நெருக்கடி, மாசுபாடு மற்றும் நிலத்தடி நீர் அறநெறி",
+      "qs_doc_water_ch5_title": "சமூகவியல், தூய்மை மற்றும் நீரின் குறியீட்டு அறநெறி",
+      "qs_doc_water_ch6_title": "சுயபரிசோதனை, Qalbe Salim போதனை மற்றும் அல்லாஹ்வின் கருணையில் நம்பிக்கை"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -14364,7 +14607,16 @@
       "qs_doc_civ_ch2_title": "చరిత్ర, వ్రాతప్రతులు మరియు సత్య అన్వేషణ",
       "qs_doc_civ_ch3_title": "స్వర్ణయుగం, తర్కం మరియు సమతుల్యత కాంతి",
       "qs_doc_civ_ch4_title": "అంతర్గత పతనం మరియు ఆత్మపరిశీలన పిలుపు",
-      "qs_doc_civ_ch5_title": "డిజిటల్ శబ్దంలో హృదయ రక్షణ మరియు ముగింపు"
+      "qs_doc_civ_ch5_title": "డిజిటల్ శబ్దంలో హృదయ రక్షణ మరియు ముగింపు",
+      "qs_doc_water_title": "నీరు, జీవం మరియు నాగరికత — భూమిని నిలబెట్టే ద్రవం",
+      "qs_doc_water_subtitle": "నీరు దాహాన్ని తీర్చేదే కాదు; జీవం, భౌగోళికం, చరిత్ర మరియు నైతిక బాధ్యతల పవిత్ర ట్రస్ట్",
+      "qs_doc_water_tag": "ప్రకృతి & చరిత్ర",
+      "qs_doc_water_ch1_title": "నీరు, జీవం మరియు నాగరికత — భూమిని నిలబెట్టే ద్రవం",
+      "qs_doc_water_ch2_title": "ఖురాన్, సహీహ్ హదీస్ మరియు తఫ్సీర్‌లో నీటి క్రమం",
+      "qs_doc_water_ch3_title": "జలచక్రం, భౌగోళికం మరియు ప్రాచీన సాగునీటి చర్చలు",
+      "qs_doc_water_ch4_title": "ఆధునిక నీటి సంక్షోభం, కాలుష్యం మరియు భూగర్భ జల నైతికత",
+      "qs_doc_water_ch5_title": "సమాజశాస్త్రం, పవిత్రత మరియు నీటి ప్రతీకాత్మక నైతికత",
+      "qs_doc_water_ch6_title": "ఆత్మపరిశీలన, Qalbe Salim సందేశం మరియు అల్లాహ్ కరుణపై ఆశ"
     }
   }
 }

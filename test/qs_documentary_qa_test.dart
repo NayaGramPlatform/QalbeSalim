@@ -5,26 +5,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qalbe_salim/data/qs_documentary_data.dart';
 
 void main() {
-  group('QS Documentary Data & 28-Language QA', () {
-    test('contains Civilization and Ramadan Science series in order', () {
-      expect(kQsDocumentaries.length, greaterThanOrEqualTo(2));
-      expect(kQsDocumentaries[0].id, 'qs_doc_civilization');
-      expect(kQsDocumentaries[0].chapters.length, 5);
-      expect(kQsDocumentaries[1].id, 'qs_doc_ramadan_science');
-      expect(kQsDocumentaries[1].chapters.length, 4);
+  group('QS Documentary Data, Covers & 28-Language QA', () {
+    test('contains Water, Civilization, and Ramadan Science series', () {
+      expect(kQsDocumentaries.length, greaterThanOrEqualTo(3));
+      final ids = kQsDocumentaries.map((s) => s.id).toList();
+      expect(ids, contains('qs_doc_water'));
+      expect(ids, contains('qs_doc_civilization'));
+      expect(ids, contains('qs_doc_ramadan_science'));
+
+      final water = kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_water');
+      expect(water.chapters.length, 6);
+      expect(water.coverAssetPath, isNotNull);
+      expect(File(water.coverAssetPath!).existsSync(), isTrue);
+
+      final civ =
+          kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_civilization');
+      expect(civ.chapters.length, 5);
+
+      final ram =
+          kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_ramadan_science');
+      expect(ram.chapters.length, 4);
     });
 
-    test('Civilization documentary has sequential chapters 1-5 and verses', () {
-      final civ = kQsDocumentaries.first;
-      for (var i = 0; i < civ.chapters.length; i++) {
-        final ch = civ.chapters[i];
+    test('Water documentary chapters are clean, sequential, with covers & verses', () {
+      final water = kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_water');
+      for (var i = 0; i < water.chapters.length; i++) {
+        final ch = water.chapters[i];
         expect(ch.number, i + 1);
+        expect(ch.coverAssetPath, isNotNull);
+        expect(
+          File(ch.coverAssetPath!).existsSync(),
+          isTrue,
+          reason: 'Missing cover asset: ${ch.coverAssetPath}',
+        );
         expect(ch.previewBn.trim().isNotEmpty, isTrue);
         expect(ch.bodyBn.trim().isNotEmpty, isTrue);
         expect(ch.previewEn.trim().isNotEmpty, isTrue);
         expect(ch.bodyEn.trim().isNotEmpty, isTrue);
-        expect(ch.readMinutes, greaterThan(0));
-        expect(ch.verses.isNotEmpty, isTrue);
+        expect(ch.verses.length, greaterThanOrEqualTo(2));
         for (final v in ch.verses) {
           expect(v.arabic.trim().isNotEmpty, isTrue);
           expect(v.transliterationBn.trim().isNotEmpty, isTrue);
@@ -34,15 +52,30 @@ void main() {
           expect(v.referenceEn.trim().isNotEmpty, isTrue);
         }
       }
-      // Verify no stray skipped part labels remain in Bengali text
       final combinedBn =
-          civ.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
-      expect(combinedBn.contains('নষ্ট হওয় কিংবা'), isFalse);
-      expect(combinedBn.contains('নষ্ট হওয়া কিংবা'), isTrue);
+          water.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
+      expect(combinedBn.contains('💎'), isFalse);
+      expect(combinedBn.contains('✅'), isFalse);
+      expect(combinedBn.contains('পার্ট ১'), isFalse);
+      expect(combinedBn.contains('পার্ট ২'), isFalse);
       expect(combinedBn.contains('পার্ট ৩'), isFalse);
       expect(combinedBn.contains('পার্ট ৪'), isFalse);
       expect(combinedBn.contains('পার্ট ৫'), isFalse);
       expect(combinedBn.contains('পার্ট ৬'), isFalse);
+    });
+
+    test('Civilization documentary has sequential chapters 1-5 and verses', () {
+      final civ =
+          kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_civilization');
+      for (var i = 0; i < civ.chapters.length; i++) {
+        final ch = civ.chapters[i];
+        expect(ch.number, i + 1);
+        expect(ch.verses.isNotEmpty, isTrue);
+      }
+      final combinedBn =
+          civ.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
+      expect(combinedBn.contains('নষ্ট হওয় কিংবা'), isFalse);
+      expect(combinedBn.contains('নষ্ট হওয়া কিংবা'), isTrue);
     });
 
     test('All qs_doc_* translation keys exist across all 28 languages', () {

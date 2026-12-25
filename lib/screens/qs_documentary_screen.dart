@@ -197,7 +197,7 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
           const SizedBox(height: 14),
           // Series switcher cards
           SizedBox(
-            height: 112,
+            height: 118,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: kQsDocumentaries.length,
@@ -213,9 +213,10 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
                   onTap: () => _selectSeries(item.id),
                   borderRadius: BorderRadius.circular(18),
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    width: 248,
-                    padding: const EdgeInsets.all(14),
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOutCubic,
+                    width: 256,
+                    clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(18),
                       gradient: isSelected
@@ -232,66 +233,100 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
                               : QalbePalette.lightCard),
                       border: Border.all(
                         color: isSelected
-                            ? Colors.white.withValues(alpha: 0.28)
+                            ? Colors.white.withValues(alpha: 0.34)
                             : (isDark
                                 ? QalbePalette.darkBorder
                                 : QalbePalette.lightBorder),
-                        width: isSelected ? 1.4 : 1.0,
+                        width: isSelected ? 1.5 : 1.0,
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: isSelected
-                                      ? Colors.white.withValues(alpha: 0.2)
-                                      : start.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  QalbeLocaleService.t(item.tagKey),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: qalbeBnStyle(
-                                    color: isSelected ? Colors.white : start,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w700,
+                        if (item.coverAssetPath != null)
+                          Opacity(
+                            opacity: isSelected ? 0.36 : 0.14,
+                            child: Image.asset(
+                              item.coverAssetPath!,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) =>
+                                  const SizedBox.shrink(),
+                            ),
+                          ),
+                        if (item.coverAssetPath != null && isSelected)
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  start.withValues(alpha: 0.72),
+                                  end.withValues(alpha: 0.88),
+                                ],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                            ),
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? Colors.white
+                                                .withValues(alpha: 0.22)
+                                            : start.withValues(alpha: 0.13),
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        QalbeLocaleService.t(item.tagKey),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: qalbeBnStyle(
+                                          color:
+                                              isSelected ? Colors.white : start,
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
                                   ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    '$partsCount ${QalbeLocaleService.t('qs_doc_parts_label')}',
+                                    style: qalbeBnStyle(
+                                      color: isSelected
+                                          ? Colors.white.withValues(alpha: 0.92)
+                                          : mutedColor,
+                                      fontSize: 10.8,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                QalbeLocaleService.t(item.titleKey),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: qalbeBnStyle(
+                                  color: isSelected ? Colors.white : inkColor,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.32,
                                 ),
                               ),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '$partsCount ${QalbeLocaleService.t('qs_doc_parts_label')}',
-                              style: qalbeBnStyle(
-                                color: isSelected
-                                    ? Colors.white.withValues(alpha: 0.9)
-                                    : mutedColor,
-                                fontSize: 10.8,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Text(
-                          QalbeLocaleService.t(item.titleKey),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: qalbeBnStyle(
-                            color: isSelected ? Colors.white : inkColor,
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w800,
-                            height: 1.32,
+                            ],
                           ),
                         ),
                       ],
@@ -302,143 +337,189 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          // Active documentary overview & reading progress card
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                colors: [accentStart, accentEnd],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+          // Active documentary animated hero overview card
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 340),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: ClipRRect(
+              key: ValueKey(series.id),
+              borderRadius: BorderRadius.circular(22),
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [accentStart, accentEnd],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    if (series.coverAssetPath != null)
+                      Positioned.fill(
+                        child: _AnimatedDocumentaryCover(
+                          assetPath: series.coverAssetPath!,
+                          fallbackStart: accentStart,
+                          fallbackEnd: accentEnd,
+                          durationSeconds: 16,
+                          driftSign: 1.0,
+                        ),
+                      ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: series.coverAssetPath != null
+                                ? [
+                                    Colors.black.withValues(alpha: 0.56),
+                                    accentStart.withValues(alpha: 0.68),
+                                    Colors.black.withValues(alpha: 0.78),
+                                  ]
+                                : [
+                                    accentStart.withValues(alpha: 0.92),
+                                    accentEnd.withValues(alpha: 0.95),
+                                  ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.auto_stories_rounded,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                '${QalbeLocaleService.t('qs_doc_series_label')} • ${QalbeLocaleService.formatDigits(series.chapters.length)} ${QalbeLocaleService.t('qs_doc_parts_label')}',
+                                style: qalbeBnStyle(
+                                  color: Colors.white.withValues(alpha: 0.94),
+                                  fontSize: 11.8,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const Spacer(),
+                              const Icon(
+                                Icons.schedule_rounded,
+                                color: Colors.white70,
+                                size: 15,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '${QalbeLocaleService.formatDigits(totalMinutes)} ${QalbeLocaleService.t('qs_doc_read_time')}',
+                                style: qalbeBnStyle(
+                                  color: Colors.white.withValues(alpha: 0.94),
+                                  fontSize: 11.2,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            QalbeLocaleService.t(series.titleKey),
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              height: 1.35,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            QalbeLocaleService.t(series.subtitleKey),
+                            style: qalbeBnStyle(
+                              color: Colors.white.withValues(alpha: 0.92),
+                              fontSize: 12.6,
+                              height: 1.5,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                QalbeLocaleService.t('qs_doc_progress_label'),
+                                style: qalbeBnStyle(
+                                  color: Colors.white.withValues(alpha: 0.92),
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(
+                                '${QalbeLocaleService.formatDigits(openedCount)}/${QalbeLocaleService.formatDigits(series.chapters.length)}',
+                                style: qalbeBnStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: LinearProgressIndicator(
+                              value: progress,
+                              minHeight: 7,
+                              backgroundColor:
+                                  Colors.white.withValues(alpha: 0.28),
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                Colors.white,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: TextButton.icon(
+                              onPressed: () => _toggleAllInSeries(series),
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                backgroundColor:
+                                    Colors.white.withValues(alpha: 0.2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 7,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              icon: Icon(
+                                allExpanded
+                                    ? Icons.unfold_less_rounded
+                                    : Icons.unfold_more_rounded,
+                                size: 17,
+                              ),
+                              label: Text(
+                                QalbeLocaleService.t(
+                                  allExpanded
+                                      ? 'qs_doc_collapse_all'
+                                      : 'qs_doc_expand_all',
+                                ),
+                                style: qalbeBnStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.auto_stories_rounded,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      '${QalbeLocaleService.t('qs_doc_series_label')} • ${QalbeLocaleService.formatDigits(series.chapters.length)} ${QalbeLocaleService.t('qs_doc_parts_label')}',
-                      style: qalbeBnStyle(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        fontSize: 11.8,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const Spacer(),
-                    const Icon(
-                      Icons.schedule_rounded,
-                      color: Colors.white70,
-                      size: 15,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${QalbeLocaleService.formatDigits(totalMinutes)} ${QalbeLocaleService.t('qs_doc_read_time')}',
-                      style: qalbeBnStyle(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        fontSize: 11.2,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  QalbeLocaleService.t(series.titleKey),
-                  style: qalbeBnStyle(
-                    color: Colors.white,
-                    fontSize: 17.5,
-                    fontWeight: FontWeight.w800,
-                    height: 1.35,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  QalbeLocaleService.t(series.subtitleKey),
-                  style: qalbeBnStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 12.6,
-                    height: 1.5,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      QalbeLocaleService.t('qs_doc_progress_label'),
-                      style: qalbeBnStyle(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Text(
-                      '${QalbeLocaleService.formatDigits(openedCount)}/${QalbeLocaleService.formatDigits(series.chapters.length)}',
-                      style: qalbeBnStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: progress,
-                    minHeight: 7,
-                    backgroundColor: Colors.white.withValues(alpha: 0.24),
-                    valueColor: const AlwaysStoppedAnimation<Color>(
-                      Colors.white,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: () => _toggleAllInSeries(series),
-                    style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: Colors.white.withValues(alpha: 0.18),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 7,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    icon: Icon(
-                      allExpanded
-                          ? Icons.unfold_less_rounded
-                          : Icons.unfold_more_rounded,
-                      size: 17,
-                    ),
-                    label: Text(
-                      QalbeLocaleService.t(
-                        allExpanded
-                            ? 'qs_doc_collapse_all'
-                            : 'qs_doc_expand_all',
-                      ),
-                      style: qalbeBnStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
             ),
           ),
           if (!isBn) ...[
@@ -449,7 +530,7 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.translate_rounded,
                     size: 18,
                     color: QalbePalette.royalBlue,
@@ -470,17 +551,34 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
             ),
           ],
           const SizedBox(height: 16),
-          // Collapsible chapters
-          for (final chapter in series.chapters) ...[
-            _buildChapterCard(
-              chapter: chapter,
-              isDark: isDark,
-              isBn: isBn,
-              accent: accentStart,
-              inkColor: inkColor,
-              mutedColor: mutedColor,
+          // Collapsible chapters with gentle staggered reveal animation
+          for (var idx = 0; idx < series.chapters.length; idx++) ...[
+            TweenAnimationBuilder<double>(
+              key: ValueKey('${series.id}_${series.chapters[idx].id}'),
+              tween: Tween(begin: 0.0, end: 1.0),
+              duration: Duration(milliseconds: 280 + (idx * 55)),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, child) {
+                return Opacity(
+                  opacity: value,
+                  child: Transform.translate(
+                    offset: Offset(0, 14 * (1 - value)),
+                    child: child,
+                  ),
+                );
+              },
+              child: _buildChapterCard(
+                chapter: series.chapters[idx],
+                index: idx,
+                isDark: isDark,
+                isBn: isBn,
+                accent: accentStart,
+                accentEnd: accentEnd,
+                inkColor: inkColor,
+                mutedColor: mutedColor,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
           ],
           const SizedBox(height: 4),
           // Footer note for upcoming documentaries
@@ -516,184 +614,331 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
 
   Widget _buildChapterCard({
     required QsDocumentaryChapter chapter,
+    required int index,
     required bool isDark,
     required bool isBn,
     required Color accent,
+    required Color accentEnd,
     required Color inkColor,
     required Color mutedColor,
   }) {
     final isExpanded = _expandedChapterIds.contains(chapter.id);
     final isOpened = _openedChapterIds.contains(chapter.id);
+    final hasCover = chapter.coverAssetPath != null;
 
     return Container(
+      clipBehavior: Clip.antiAlias,
       decoration: qalbeCardDecoration(
         isDark,
-        accentBorder: isExpanded ? accent.withValues(alpha: 0.45) : null,
+        accentBorder: isExpanded ? accent.withValues(alpha: 0.48) : null,
       ),
-      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 34,
-                height: 34,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: isDark ? 0.24 : 0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  QalbeLocaleService.formatDigits(chapter.number),
-                  style: qalbeBnStyle(
-                    color: accent,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w800,
+          if (hasCover)
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _AnimatedDocumentaryCover(
+                    assetPath: chapter.coverAssetPath!,
+                    fallbackStart: accent,
+                    fallbackEnd: accentEnd,
+                    durationSeconds: 13 + (index % 3) * 2,
+                    driftSign: index.isEven ? 1.0 : -1.0,
                   ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      QalbeLocaleService.t(chapter.titleKey),
-                      style: qalbeBnStyle(
-                        color: inkColor,
-                        fontSize: 14.8,
-                        fontWeight: FontWeight.w800,
-                        height: 1.35,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.black.withValues(alpha: 0.08),
+                          Colors.black.withValues(alpha: 0.22),
+                          Colors.black.withValues(alpha: 0.72),
+                        ],
+                        stops: const [0.0, 0.55, 1.0],
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.schedule_rounded,
-                          size: 13.5,
-                          color: mutedColor,
+                  ),
+                  Positioned(
+                    top: 10,
+                    left: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.52),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.24),
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${QalbeLocaleService.formatDigits(chapter.readMinutes)} ${QalbeLocaleService.t('qs_doc_read_time')}',
-                          style: qalbeBnStyle(
-                            color: mutedColor,
-                            fontSize: 11.4,
-                            fontWeight: FontWeight.w600,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${QalbeLocaleService.t('qs_doc_parts_label')} ${QalbeLocaleService.formatDigits(chapter.number)}',
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 11.2,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            '• ${QalbeLocaleService.formatDigits(chapter.readMinutes)} ${QalbeLocaleService.t('qs_doc_read_time')}',
+                            style: qalbeBnStyle(
+                              color: Colors.white.withValues(alpha: 0.88),
+                              fontSize: 10.8,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 6,
+                    right: 6,
+                    child: Material(
+                      color: Colors.black.withValues(alpha: 0.45),
+                      shape: const CircleBorder(),
+                      child: IconButton(
+                        onPressed: () => _copyChapter(chapter, isBn),
+                        tooltip: QalbeLocaleService.t('qs_doc_copied'),
+                        icon: const Icon(
+                          Icons.copy_rounded,
+                          size: 17,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 14,
+                    right: 14,
+                    bottom: 12,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            QalbeLocaleService.t(chapter.titleKey),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: qalbeBnStyle(
+                              color: Colors.white,
+                              fontSize: 15.2,
+                              fontWeight: FontWeight.w800,
+                              height: 1.32,
+                            ),
                           ),
                         ),
                         if (isOpened) ...[
                           const SizedBox(width: 8),
-                          const Icon(
-                            Icons.check_circle_rounded,
-                            size: 14,
-                            color: QalbePalette.emerald,
+                          Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: const BoxDecoration(
+                              color: QalbePalette.emerald,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.check_rounded,
+                              size: 13,
+                              color: Colors.white,
+                            ),
                           ),
                         ],
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              IconButton(
-                onPressed: () => _copyChapter(chapter, isBn),
-                tooltip: QalbeLocaleService.t('qs_doc_copied'),
-                icon: Icon(
-                  Icons.copy_rounded,
-                  size: 18,
-                  color: mutedColor,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            isBn ? chapter.previewBn : chapter.previewEn,
-            style: qalbeBnStyle(
-              color: inkColor.withValues(alpha: 0.92),
-              fontSize: 13.8,
-              height: 1.72,
             ),
-          ),
-          AnimatedCrossFade(
-            duration: const Duration(milliseconds: 240),
-            crossFadeState: isExpanded
-                ? CrossFadeState.showSecond
-                : CrossFadeState.showFirst,
-            firstChild: const SizedBox.shrink(),
-            secondChild: Column(
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 12),
-                Text(
-                  isBn ? chapter.bodyBn : chapter.bodyEn,
-                  style: qalbeBnStyle(
-                    color: inkColor.withValues(alpha: 0.92),
-                    fontSize: 13.8,
-                    height: 1.78,
-                  ),
-                ),
-                if (chapter.verses.isNotEmpty) ...[
-                  const SizedBox(height: 16),
+                if (!hasCover) ...[
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
-                        Icons.menu_book_rounded,
-                        size: 16,
-                        color: QalbePalette.emerald,
+                      Container(
+                        width: 34,
+                        height: 34,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: isDark ? 0.24 : 0.12),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          QalbeLocaleService.formatDigits(chapter.number),
+                          style: qalbeBnStyle(
+                            color: accent,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        QalbeLocaleService.t('qs_doc_verse_label'),
-                        style: qalbeBnStyle(
-                          color: QalbePalette.emerald,
-                          fontSize: 12.6,
-                          fontWeight: FontWeight.w800,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              QalbeLocaleService.t(chapter.titleKey),
+                              style: qalbeBnStyle(
+                                color: inkColor,
+                                fontSize: 14.8,
+                                fontWeight: FontWeight.w800,
+                                height: 1.35,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.schedule_rounded,
+                                  size: 13.5,
+                                  color: mutedColor,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${QalbeLocaleService.formatDigits(chapter.readMinutes)} ${QalbeLocaleService.t('qs_doc_read_time')}',
+                                  style: qalbeBnStyle(
+                                    color: mutedColor,
+                                    fontSize: 11.4,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                if (isOpened) ...[
+                                  const SizedBox(width: 8),
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+                                    size: 14,
+                                    color: QalbePalette.emerald,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => _copyChapter(chapter, isBn),
+                        tooltip: QalbeLocaleService.t('qs_doc_copied'),
+                        icon: Icon(
+                          Icons.copy_rounded,
+                          size: 18,
+                          color: mutedColor,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  for (final verse in chapter.verses) ...[
-                    _buildVerseCard(verse, isDark, isBn, inkColor, mutedColor),
-                    const SizedBox(height: 10),
-                  ],
+                  const SizedBox(height: 12),
                 ],
+                Text(
+                  isBn ? chapter.previewBn : chapter.previewEn,
+                  style: qalbeBnStyle(
+                    color: inkColor.withValues(alpha: 0.92),
+                    fontSize: 13.8,
+                    height: 1.72,
+                  ),
+                ),
+                AnimatedCrossFade(
+                  duration: const Duration(milliseconds: 260),
+                  sizeCurve: Curves.easeOutCubic,
+                  crossFadeState: isExpanded
+                      ? CrossFadeState.showSecond
+                      : CrossFadeState.showFirst,
+                  firstChild: const SizedBox.shrink(),
+                  secondChild: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 12),
+                      Text(
+                        isBn ? chapter.bodyBn : chapter.bodyEn,
+                        style: qalbeBnStyle(
+                          color: inkColor.withValues(alpha: 0.92),
+                          fontSize: 13.8,
+                          height: 1.78,
+                        ),
+                      ),
+                      if (chapter.verses.isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.menu_book_rounded,
+                              size: 16,
+                              color: QalbePalette.emerald,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              QalbeLocaleService.t('qs_doc_verse_label'),
+                              style: qalbeBnStyle(
+                                color: QalbePalette.emerald,
+                                fontSize: 12.6,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        for (final verse in chapter.verses) ...[
+                          _buildVerseCard(
+                            verse,
+                            isDark,
+                            isBn,
+                            inkColor,
+                            mutedColor,
+                          ),
+                          const SizedBox(height: 10),
+                        ],
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _toggleChapter(chapter.id),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: accent,
+                      side: BorderSide(color: accent.withValues(alpha: 0.45)),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: AnimatedRotation(
+                      turns: isExpanded ? 0.5 : 0.0,
+                      duration: const Duration(milliseconds: 240),
+                      curve: Curves.easeOutCubic,
+                      child: const Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        size: 20,
+                      ),
+                    ),
+                    label: Text(
+                      QalbeLocaleService.t(
+                        isExpanded ? 'qs_doc_read_less' : 'qs_doc_read_more',
+                      ),
+                      style: qalbeBnStyle(
+                        color: accent,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
               ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => _toggleChapter(chapter.id),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: accent,
-                side: BorderSide(color: accent.withValues(alpha: 0.45)),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              icon: Icon(
-                isExpanded
-                    ? Icons.keyboard_arrow_up_rounded
-                    : Icons.keyboard_arrow_down_rounded,
-                size: 20,
-              ),
-              label: Text(
-                QalbeLocaleService.t(
-                  isExpanded ? 'qs_doc_read_less' : 'qs_doc_read_more',
-                ),
-                style: qalbeBnStyle(
-                  color: accent,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
             ),
           ),
         ],
@@ -773,6 +1018,103 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Peaceful Ken Burns cinematic pan/zoom + subtle ambient light sheen for covers.
+class _AnimatedDocumentaryCover extends StatefulWidget {
+  final String assetPath;
+  final Color fallbackStart;
+  final Color fallbackEnd;
+  final int durationSeconds;
+  final double driftSign;
+
+  const _AnimatedDocumentaryCover({
+    required this.assetPath,
+    required this.fallbackStart,
+    required this.fallbackEnd,
+    this.durationSeconds = 14,
+    this.driftSign = 1.0,
+  });
+
+  @override
+  State<_AnimatedDocumentaryCover> createState() =>
+      _AnimatedDocumentaryCoverState();
+}
+
+class _AnimatedDocumentaryCoverState extends State<_AnimatedDocumentaryCover>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: widget.durationSeconds),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          final t = Curves.easeInOutSine.transform(_controller.value);
+          final scale = 1.03 + (0.07 * t);
+          final dx = widget.driftSign * (-6.0 + 12.0 * t);
+          final dy = -3.0 + 6.0 * t;
+          final sheenAlign = -1.8 + (3.6 * t);
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Transform.translate(
+                offset: Offset(dx, dy),
+                child: Transform.scale(
+                  scale: scale,
+                  child: child,
+                ),
+              ),
+              IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment(sheenAlign - 0.6, -1.0),
+                      end: Alignment(sheenAlign + 0.6, 1.0),
+                      colors: [
+                        Colors.white.withValues(alpha: 0.0),
+                        Colors.white.withValues(alpha: 0.07),
+                        Colors.white.withValues(alpha: 0.0),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+        child: Image.asset(
+          widget.assetPath,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [widget.fallbackStart, widget.fallbackEnd],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
