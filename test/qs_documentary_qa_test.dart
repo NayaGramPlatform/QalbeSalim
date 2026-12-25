@@ -1,0 +1,99 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:qalbe_salim/data/qs_documentary_data.dart';
+
+void main() {
+  group('QS Documentary Data & 28-Language QA', () {
+    test('contains Civilization and Ramadan Science series in order', () {
+      expect(kQsDocumentaries.length, greaterThanOrEqualTo(2));
+      expect(kQsDocumentaries[0].id, 'qs_doc_civilization');
+      expect(kQsDocumentaries[0].chapters.length, 5);
+      expect(kQsDocumentaries[1].id, 'qs_doc_ramadan_science');
+      expect(kQsDocumentaries[1].chapters.length, 4);
+    });
+
+    test('Civilization documentary has sequential chapters 1-5 and verses', () {
+      final civ = kQsDocumentaries.first;
+      for (var i = 0; i < civ.chapters.length; i++) {
+        final ch = civ.chapters[i];
+        expect(ch.number, i + 1);
+        expect(ch.previewBn.trim().isNotEmpty, isTrue);
+        expect(ch.bodyBn.trim().isNotEmpty, isTrue);
+        expect(ch.previewEn.trim().isNotEmpty, isTrue);
+        expect(ch.bodyEn.trim().isNotEmpty, isTrue);
+        expect(ch.readMinutes, greaterThan(0));
+        expect(ch.verses.isNotEmpty, isTrue);
+        for (final v in ch.verses) {
+          expect(v.arabic.trim().isNotEmpty, isTrue);
+          expect(v.transliterationBn.trim().isNotEmpty, isTrue);
+          expect(v.meaningBn.trim().isNotEmpty, isTrue);
+          expect(v.meaningEn.trim().isNotEmpty, isTrue);
+          expect(v.reference.trim().isNotEmpty, isTrue);
+          expect(v.referenceEn.trim().isNotEmpty, isTrue);
+        }
+      }
+      // Verify no stray skipped part labels remain in Bengali text
+      final combinedBn =
+          civ.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
+      expect(combinedBn.contains('নষ্ট হওয় কিংবা'), isFalse);
+      expect(combinedBn.contains('নষ্ট হওয়া কিংবা'), isTrue);
+      expect(combinedBn.contains('পার্ট ৩'), isFalse);
+      expect(combinedBn.contains('পার্ট ৪'), isFalse);
+      expect(combinedBn.contains('পার্ট ৫'), isFalse);
+      expect(combinedBn.contains('পার্ট ৬'), isFalse);
+    });
+
+    test('All qs_doc_* translation keys exist across all 28 languages', () {
+      final file = File('assets/i18n/translations.json');
+      expect(file.existsSync(), isTrue);
+      final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final languages = data['languages'] as List<dynamic>;
+      final strings = data['strings'] as Map<String, dynamic>;
+      expect(languages.length, 28);
+
+      final requiredKeys = <String>{
+        'qs_doc_title',
+        'qs_doc_subtitle',
+        'qs_doc_series_label',
+        'qs_doc_parts_label',
+        'qs_doc_read_time',
+        'qs_doc_read_more',
+        'qs_doc_read_less',
+        'qs_doc_expand_all',
+        'qs_doc_collapse_all',
+        'qs_doc_verse_label',
+        'qs_doc_translit_label',
+        'qs_doc_meaning_label',
+        'qs_doc_copied',
+        'qs_doc_progress_label',
+        'qs_doc_upcoming_note',
+        'qs_doc_lang_note',
+        for (final s in kQsDocumentaries) ...[
+          s.titleKey,
+          s.subtitleKey,
+          s.tagKey,
+          for (final c in s.chapters) c.titleKey,
+        ],
+      };
+
+      final bengaliRegex = RegExp(r'[\u0980-\u09FF]');
+      for (final lang in languages) {
+        final code = (lang as Map<String, dynamic>)['code'] as String;
+        final dict = strings[code] as Map<String, dynamic>;
+        for (final key in requiredKeys) {
+          final value = (dict[key] as String?)?.trim() ?? '';
+          expect(value.isNotEmpty, isTrue, reason: 'Missing $code.$key');
+          if (code != 'bn_BD' && code != 'bn_IN') {
+            expect(
+              bengaliRegex.hasMatch(value),
+              isFalse,
+              reason: 'Bengali leak in $code.$key: $value',
+            );
+          }
+        }
+      }
+    });
+  });
+}

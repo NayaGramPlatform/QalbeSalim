@@ -27,6 +27,7 @@ import '../screens/all_features_hub_screen.dart';
 import '../screens/youth_guidance_screen.dart';
 import '../screens/akhirah_journey_screen.dart';
 import '../screens/islamic_knowledge_hub_screen.dart';
+import '../screens/qs_documentary_screen.dart';
 import '../screens/library_screen.dart';
 import '../services/locale_service.dart';
 import '../services/native_bridge.dart';
@@ -489,6 +490,18 @@ class QalbeDrawer extends StatelessWidget {
                       QalbeNativeBridge.playSound('click');
                       Navigator.pop(context);
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicKnowledgeHubScreen()));
+                    },
+                  ),
+                  _item(
+                    context,
+                    icon: Icons.auto_stories_rounded,
+                    color: QalbePalette.gold,
+                    title: QalbeLocaleService.t('qs_doc_title'),
+                    selected: false,
+                    onTap: () {
+                      QalbeNativeBridge.playSound('click');
+                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const QsDocumentaryScreen()));
                     },
                   ),
                   _item(

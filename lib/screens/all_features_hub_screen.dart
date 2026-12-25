@@ -20,6 +20,7 @@ import 'namaz_zikr_screen.dart';
 import 'noorani_qaida_screen.dart';
 import 'qibla_compass_screen.dart';
 import 'quran_audio_player_screen.dart';
+import 'qs_documentary_screen.dart';
 import 'qurbani_fitrah_screen.dart';
 import 'ramadan_calendar_screen.dart';
 import 'roza_masala_screen.dart';
@@ -260,6 +261,16 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
       icon: Icons.library_books_rounded,
       color: QalbePalette.emerald,
       builder: () => const IslamicKnowledgeHubScreen(),
+    ),
+    _HubFeature(
+      category: 'knowledge',
+      titleBn: 'QS ডকুমেন্টারি',
+      titleEn: 'QS Documentary',
+      subBn: 'বিশ্বাস, জ্ঞান, ইতিহাস ও বিজ্ঞানের গবেষণাভিত্তিক ধারাবাহিক আলোচনা',
+      subEn: 'Research documentaries on faith, knowledge, history & science',
+      icon: Icons.auto_stories_rounded,
+      color: QalbePalette.emerald,
+      builder: () => const QsDocumentaryScreen(),
     ),
     _HubFeature(
       category: 'knowledge',
