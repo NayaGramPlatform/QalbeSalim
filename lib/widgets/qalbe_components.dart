@@ -26,14 +26,17 @@ class QalbeSectionHeader extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 32,
-          height: 32,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
-            color: color.withValues(alpha: isDark ? 0.20 : 0.10),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: color.withValues(alpha: isDark ? 0.34 : 0.22)),
+            color: color.withValues(alpha: isDark ? 0.26 : 0.14),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(
+              width: 1.2,
+              color: color.withValues(alpha: isDark ? 0.42 : 0.28),
+            ),
           ),
-          child: Icon(icon, size: 17, color: color),
+          child: Icon(icon, size: 20, color: color),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -541,23 +544,42 @@ class _QalbeFeatureTileState extends State<QalbeFeatureTile> {
               Row(
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 46,
+                    height: 46,
                     decoration: BoxDecoration(
-                      color: c,
-                      borderRadius: BorderRadius.circular(11),
-                      border: Border(
-                        top: BorderSide(color: Colors.white.withValues(alpha: 0.34)),
-                        bottom: BorderSide(color: Colors.black.withValues(alpha: 0.20), width: 2.0),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [c, c.withValues(alpha: 0.82)],
                       ),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border(
+                        top: BorderSide(color: Colors.white.withValues(alpha: 0.36)),
+                        bottom: BorderSide(color: Colors.black.withValues(alpha: 0.18), width: 2.0),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: c.withValues(alpha: isDark ? 0.34 : 0.26),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
                     ),
-                    child: Icon(widget.icon, color: Colors.white, size: 20),
+                    child: Icon(widget.icon, color: Colors.white, size: 25),
                   ),
                   const Spacer(),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    size: 12,
-                    color: isDark ? QalbePalette.darkMuted : const Color(0xFF7FA0B8),
+                  Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: c.withValues(alpha: isDark ? 0.18 : 0.10),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 12,
+                      color: c,
+                    ),
                   ),
                 ],
               ),

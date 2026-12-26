@@ -158,6 +158,7 @@ class _MadhhabGuideScreenState extends State<MadhhabGuideScreen> {
               ),
               const SizedBox(height: 10),
               GridView.count(
+                padding: EdgeInsets.zero,
                 crossAxisCount: 2,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

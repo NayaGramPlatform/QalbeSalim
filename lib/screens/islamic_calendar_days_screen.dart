@@ -268,6 +268,7 @@ class _ThreeInOneCalendarScreenState extends State<ThreeInOneCalendarScreen> {
                 ),
                 const SizedBox(height: 8),
                 GridView.builder(
+                  padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: startCol + daysInMonth,

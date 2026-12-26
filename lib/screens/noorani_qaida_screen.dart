@@ -520,6 +520,7 @@ class _NooraniQaidaScreenState extends State<NooraniQaidaScreen> {
       Directionality(
         textDirection: TextDirection.rtl,
         child: GridView.builder(
+          padding: EdgeInsets.zero,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: kQaidaLetters.length,

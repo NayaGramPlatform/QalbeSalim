@@ -646,6 +646,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                   children: [
                     // Per-Zikr Interactive Selector Grid showing exact individual counts!
                     GridView.builder(
+                      padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: _presets.length,
@@ -671,10 +672,26 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                             duration: const Duration(milliseconds: 140),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                             decoration: BoxDecoration(
+                              gradient: active
+                                  ? const LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [QalbePalette.emerald, QalbePalette.deepEmerald],
+                                    )
+                                  : null,
                               color: active
-                                  ? QalbePalette.deepEmerald
+                                  ? null
                                   : (isDark ? const Color(0xFF0E2131) : const Color(0xFFF6FAFC)),
-                              borderRadius: BorderRadius.circular(13),
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: active
+                                  ? [
+                                      BoxShadow(
+                                        color: QalbePalette.emerald.withValues(alpha: 0.28),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 3),
+                                      ),
+                                    ]
+                                  : null,
                               border: Border(
                                 top: BorderSide(
                                   color: active
@@ -733,7 +750,7 @@ class _NamazZikrScreenState extends State<NamazZikrScreen> {
                       },
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
 
                     // Framed Active Zikr Calligraphy Plaque
                     Container(

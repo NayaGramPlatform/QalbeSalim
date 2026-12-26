@@ -324,6 +324,7 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
               ),
             ];
             return GridView.builder(
+              padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: cards.length,
@@ -363,27 +364,41 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
                                 Row(
                                   children: [
                                     Container(
-                                      width: 40,
-                                      height: 40,
+                                      width: 46,
+                                      height: 46,
                                       decoration: BoxDecoration(
                                         gradient: LinearGradient(
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
                                           colors: [
-                                            c.color.withValues(alpha: isDark ? 0.34 : 0.18),
-                                            c.color.withValues(alpha: isDark ? 0.18 : 0.08),
+                                            c.color,
+                                            c.color.withValues(alpha: 0.80),
                                           ],
                                         ),
-                                        borderRadius: BorderRadius.circular(13),
-                                        border: Border.all(color: c.color.withValues(alpha: 0.30)),
+                                        borderRadius: BorderRadius.circular(14),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: c.color.withValues(alpha: isDark ? 0.36 : 0.28),
+                                            blurRadius: 8,
+                                            offset: const Offset(0, 3),
+                                          ),
+                                        ],
                                       ),
-                                      child: Icon(c.icon, color: c.color, size: 21),
+                                      child: Icon(c.icon, color: Colors.white, size: 24),
                                     ),
                                     const Spacer(),
-                                    Icon(
-                                      Icons.arrow_forward_ios_rounded,
-                                      size: 13,
-                                      color: c.color.withValues(alpha: 0.72),
+                                    Container(
+                                      width: 26,
+                                      height: 26,
+                                      decoration: BoxDecoration(
+                                        color: c.color.withValues(alpha: isDark ? 0.22 : 0.11),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        Icons.arrow_forward_ios_rounded,
+                                        size: 12,
+                                        color: c.color,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -431,11 +446,11 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
         // 3. Large Interactive Profile Section Switcher
         Row(
           children: [
-            _tabBtn(QalbeLocaleService.t('diary_tab'), 0, isDark),
-            const SizedBox(width: 8),
-            _tabBtn(QalbeLocaleService.t('dua_book_tab'), 1, isDark),
-            const SizedBox(width: 8),
-            _tabBtn(QalbeLocaleService.t('security_tab'), 2, isDark),
+            _tabBtn(QalbeLocaleService.t('diary_tab'), Icons.edit_note_rounded, 0, isDark),
+            const SizedBox(width: 9),
+            _tabBtn(QalbeLocaleService.t('dua_book_tab'), Icons.menu_book_rounded, 1, isDark),
+            const SizedBox(width: 9),
+            _tabBtn(QalbeLocaleService.t('security_tab'), Icons.shield_rounded, 2, isDark),
           ],
         ),
         const SizedBox(height: 14),
@@ -698,50 +713,68 @@ class _DiaryDuaScreenState extends State<DiaryDuaScreen> {
     );
   }
 
-  Widget _tabBtn(String label, int index, bool isDark) {
+  Widget _tabBtn(String label, IconData icon, int index, bool isDark) {
     final active = _tab == index;
+    final fg = active ? Colors.white : (isDark ? const Color(0xFFBAE6FD) : QalbePalette.royalBlue);
     return Expanded(
       child: GestureDetector(
         onTap: () {
           QalbeNativeBridge.playSound('toggle');
           setState(() => _tab = index);
         },
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 50),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          constraints: const BoxConstraints(minHeight: 62),
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
           decoration: BoxDecoration(
             gradient: active ? QalbePalette.primaryBtnGradient : null,
-            color: active ? null : (isDark ? QalbePalette.darkCard : const Color(0xFFF3F8FF)),
-            borderRadius: BorderRadius.circular(15),
+            color: active ? null : (isDark ? QalbePalette.darkCard : Colors.white),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               width: active ? 1.5 : 1.2,
               color: active
                   ? QalbePalette.royalBlue
-                  : (isDark ? QalbePalette.darkBorder : const Color(0xFFBBD3EB)),
+                  : (isDark ? QalbePalette.darkBorder : const Color(0xFFBFDBFE)),
             ),
             boxShadow: active
                 ? [
                     BoxShadow(
-                      color: QalbePalette.royalBlue.withValues(alpha: 0.28),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
+                      color: QalbePalette.royalBlue.withValues(alpha: 0.30),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
                   ]
-                : null,
+                : (isDark
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: QalbePalette.royalBlue.withValues(alpha: 0.06),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                      ]),
           ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              maxLines: 1,
-              textAlign: TextAlign.center,
-              style: qalbeBnStyle(
-                fontSize: 13.0,
-                fontWeight: FontWeight.w800,
-                color: active ? Colors.white : (isDark ? Colors.white : QalbePalette.royalBlue),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22, color: fg),
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: qalbeBnStyle(
+                    fontSize: 12.2,
+                    fontWeight: FontWeight.w800,
+                    color: fg,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

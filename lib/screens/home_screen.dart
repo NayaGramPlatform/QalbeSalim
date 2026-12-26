@@ -290,13 +290,20 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Row(
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 46,
+                    height: 46,
                     decoration: BoxDecoration(
                       gradient: QalbePalette.primaryBtnGradient,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: QalbePalette.royalBlue.withValues(alpha: 0.28),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
                     ),
-                    child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 21),
+                    child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 25),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -349,7 +356,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 10),
           _buildFeatureGrid(context),
 
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
 
           // 4. Daily Muslim Day Section: 5-Waqt Tracker + Purity Streak + Nightly Muhasaba
           QalbeSectionHeader(
@@ -1137,6 +1144,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
 
     return GridView.builder(
+      padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: tiles.length,

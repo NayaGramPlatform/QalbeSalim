@@ -579,6 +579,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
           ),
           const SizedBox(height: 14),
           GridView.builder(
+            padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: list.length,
@@ -586,7 +587,7 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
               crossAxisCount: 2,
               mainAxisSpacing: 11,
               crossAxisSpacing: 11,
-              mainAxisExtent: 170,
+              mainAxisExtent: 178,
             ),
             itemBuilder: (_, idx) {
               final f = list[idx];
@@ -603,13 +604,24 @@ class _AllFeaturesHubScreenState extends State<AllFeaturesHubScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        width: 36,
-                        height: 36,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
-                          color: f.color.withValues(alpha: isDark ? 0.22 : 0.12),
-                          borderRadius: BorderRadius.circular(11),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [f.color, f.color.withValues(alpha: 0.80)],
+                          ),
+                          borderRadius: BorderRadius.circular(13),
+                          boxShadow: [
+                            BoxShadow(
+                              color: f.color.withValues(alpha: isDark ? 0.34 : 0.24),
+                              blurRadius: 7,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
                         ),
-                        child: Icon(f.icon, color: f.color, size: 20),
+                        child: Icon(f.icon, color: Colors.white, size: 23),
                       ),
                       const SizedBox(height: 10),
                       Text(
