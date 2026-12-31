@@ -918,7 +918,364 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
   ),
 ];
 
+const List<QsDocumentaryChapter> _kKahfChapters = [
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch1',
+    number: 1,
+    titleKey: 'qs_doc_kahf_ch1_title',
+    readMinutes: 5,
+    coverAssetPath: 'assets/images/doc_kahf_ch1_cave.jpg',
+    previewBn:
+        'কল্পনা করুন, আপনার চারপাশের সবাই এমন এক পথে হাঁটছে, যে পথকে আপনি ভুল জানেন। প্রতিবাদ করলে বিপদ, চুপ থাকলে বিবেক কাঁদে। আপনি কী করবেন? এমন সময়ে একদল তরুণ বেছে নিল এক অদ্ভুত আশ্রয়: একটি পাহাড়ি গুহা। আর সেখান থেকেই শুরু হলো কুরআনের অন্যতম বিস্ময়কর কাহিনি।',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুরু করছি আসহাবুল কাহফের গল্প, যেখানে মিলবে কুরআন, হাদিস, ইতিহাস আর আধুনিক বিজ্ঞানের ভাবনা।\n\n'
+        'গল্পের সূচনা\n'
+        'সূরা আল-কাহফ শুরু হয়েছে আল্লাহর প্রশংসা দিয়ে। এরপর কুরআন বলছে, গুহা ও রাকিমের অধিবাসীরা কি আমার নিদর্শনের মধ্যে কেবলই বিস্ময়কর কিছু ছিল? (সূরা আল-কাহফ, ১৮:৯)। «রাকিম» শব্দের ব্যাখ্যায় মুফাসসিরদের একাধিক মত আছে। কেউ বলেছেন, এটি পাহাড় বা উপত্যকার নাম। কেউ বলেছেন, এটি একটি লিখিত ফলক, যাতে তাদের কথা লেখা ছিল। কোনো একটি মতকে আমরা চূড়ান্ত বলছি না।\n\n'
+        'তরুণদের দোয়া\n'
+        'কুরআন তাদের আশ্রয় নেওয়ার মুহূর্ত বর্ণনা করেছে: «যখন সেই যুবকেরা গুহায় আশ্রয় নিল, তখন বলল, হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দান করুন এবং আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)। লক্ষ্য করুন, তারা ঢাল-তলোয়ার চায়নি, শক্তি বা নিরাপত্তার গ্যারান্টিও চায়নি। তারা চেয়েছে রহমত আর সঠিক পথ। আপনার মন যখন অস্থির, এই দোয়াটি নিজের ভাষায়ও বলতে পারেন: «হে আল্লাহ, আমার ওপর আপনার রহমত দিন, আর আমার জন্য সঠিক পথ সহজ করে দিন»।\n\n'
+        'অন্তর দৃঢ় করে দেওয়া\n'
+        'পরের আয়াতগুলোতে আল্লাহ জানাচ্ছেন, এরা ছিল কয়েকজন যুবক, যারা তাদের রবের প্রতি ঈমান এনেছিল, আর আল্লাহ তাদের হিদায়াত বাড়িয়ে দিয়েছিলেন (১৮:১৩)। তারপর বলা হলো: «আর আমি তাদের অন্তরকে দৃঢ় করে দিলাম» (সূরা আল-কাহফ, ১৮:১৪)। এই «রাবত» শব্দের অর্থ বেঁধে দেওয়া, স্থির করে দেওয়া। যেন ভয়ে কাঁপতে থাকা হৃদয়ে আল্লাহ এক ধরনের স্থিরতা নামিয়ে দিলেন। এটি আমাদের শেখায়, অন্তরের দৃঢ়তা মানুষের একার চেষ্টায় আসে না। সেটিও আল্লাহর দান, আর তা চাওয়া যায়।\n\n'
+        'ইতিহাস কী বলে\n'
+        'এই গল্পের সঙ্গে মিলে যায় এমন একটি কাহিনি পুরোনো খ্রিস্টান সূত্রে পাওয়া যায়, যা «ইফিসাসের সাত নিদ্রিত» নামে পরিচিত। ষষ্ঠ শতাব্দীর সিরীয় লেখক ইয়াকুব সারুগি এই কাহিনি লিখেছেন বলে জানা যায়। তবে এখানে সতর্কতা দরকার:\n'
+        '১. কুরআন গুহার স্থান, নগরীর নাম বা যুবকদের সংখ্যা নির্দিষ্ট করেনি। সূরা কাহফের ২২ নম্বর আয়াতে সংখ্যা নিয়ে মানুষের নানা অনুমানের কথা এসেছে, আর বলা হয়েছে, আমার রবই তাদের সংখ্যা ভালো জানেন।\n'
+        '২. ইফিসাস, জর্ডানের আম্মানের কাছের একটি গুহা, তুরস্ক ও অন্যান্য স্থান নিয়ে বিভিন্ন দাবি আছে। কোনোটিকেই নিশ্চিতভাবে কুরআনের বর্ণিত গুহা বলার মতো চূড়ান্ত প্রমাণ নেই।\n'
+        '৩. তাই আমরা বলব, কিছু গবেষক এই কাহিনির সঙ্গে ইফিসাসের ঐতিহ্যের মিল দেখেন, আবার এই বিষয়ে ভিন্নমতও রয়েছে। কুরআনের উদ্দেশ্য স্থান-কালের তথ্য দেওয়া নয়। উদ্দেশ্য শিক্ষা।\n\n'
+        'সূরা কাহফের ফজিলত\n'
+        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে এসেছে, যে ব্যক্তি সূরা আল-কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। এই গল্পটি তাই কেবল অতীতের কাহিনি নয়। এটি ফিতনার যুগে ঈমান রক্ষার প্রশিক্ষণ।\n\n'
+        'আজকের ফিতনা\n'
+        'আজকের তরুণ কোনো রাজার ভয়ে গুহায় যায় না। কিন্তু তাকে ঘিরে আছে আরও সূক্ষ্ম চাপ: সঙ্গীদের হাসি, অনলাইন জগতের হিংস্রতা, মানুষকে খুশি করার প্রতিযোগিতা, ভবিষ্যতের অনিশ্চয়তা। এমন সময় কিছু বাস্তব পথ আছে:\n'
+        '১. ভালো সঙ্গী খুঁজুন। গুহার তরুণেরা একা ছিল না, তারা একসঙ্গে আশ্রয় নিয়েছিল।\n'
+        '২. সবার সামনে সবকিছু প্রমাণ করার চাপ থেকে নিজেকে মুক্ত করুন।\n'
+        '৩. নিয়মিত দোয়া করুন, বিশেষ করে সিদ্ধান্ত নেওয়ার আগে।\n\n'
+        'আপনার জন্য প্রশ্ন: এই বছর কোন বিষয়টি আপনার মনে সবচেয়ে বেশি ভয় ঢুকিয়েছে? সেই ভয় কি আপনি আল্লাহর কাছে সুনির্দিষ্টভাবে বলেছেন? কখনো কখনো ভয়কে নাম দিয়ে দোয়ার ভাষায় বলতে পারলেই ভার কিছুটা হালকা হয়।\n\n'
+        'আজকের আমল\n'
+        'আজ রাতে দুই রাকাত নফল নামাজ পড়ুন। তারপর ১৮:১০ আয়াতের দোয়াটি অর্থসহ তিনবার পড়ুন। আর কাছের একজন বিশ্বস্ত মানুষকে ফোন করে বলুন, আমার মনটা ভালো নেই।\n\n'
+        'পরের পর্বে: তারা গুহায় ঢুকে ঘুমিয়ে পড়ল। আর সেই ঘুম গিয়ে ঠেকল বহু বছরে। কত বছর? আর এই দীর্ঘ ঘুম নিয়ে আধুনিক বিজ্ঞান কী বলে? আল্লাহ হাফেজ।',
+    previewEn:
+        'Imagine everyone around you walking down a path you know is wrong. Speaking out feels dangerous; staying silent breaks your conscience. What would you do? Facing that moment, a small group of youths sought shelter in a mountain cave—beginning one of the Quran’s most extraordinary stories.',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we begin the story of Ashabul Kahf—the Companions of the Cave—where Quranic guidance meets Hadith, history, and modern reflection.\n\n'
+        'Surah Al-Kahf opens with praise of Allah and asks whether the Companions of the Cave and Ar-Raqim were merely a wonder among His signs (18:9). Classical scholars differ on “Ar-Raqim”—some say a mountain or valley, others an inscribed tablet—so we leave that open honestly.\n\n'
+        'When the youths stepped into the cave, they asked neither for weapons nor guarantees of safety. They prayed: “Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance” (18:10). Allah increased them in guidance and strengthened—literally bound steady—their trembling hearts (18:13–14). Steadfastness too is a gift from Allah.\n\n'
+        'Historical note: A parallel tradition known as the Seven Sleepers of Ephesus appears in early Christian sources, including Jacob of Serugh in the 6th century. Yet the Quran intentionally omits the cave’s exact location, city, and exact count of youths (18:22). Sites near Ephesus, Amman, and Turkey are proposed without decisive proof—because the Quran’s aim is moral wisdom, not geography.\n\n'
+        'Sahih Muslim (809) teaches that memorizing the first ten verses of Surah Al-Kahf protects against the trial of Dajjal. Today’s pressures are quieter—social comparison, harsh online spaces, fear of the future—so keep righteous company, release the need to prove yourself to everyone, and turn fear into specific prayer.\n\n'
+        'Next episode: Inside the cave, they fell asleep—and woke up centuries later. How long did they sleep, and what can modern science say?',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
+        transliterationBn:
+            'ইয আওয়াল ফিতইয়াতু ইলাল কাহফি ফাকালূ, রাব্বানা আতিনা মিল্লাদুনকা রাহমাতাও ওয়া হাইয়ি‘ লানা মিন আমরিনা রাশাদা।',
+        meaningBn:
+            'যখন সেই যুবকেরা গুহায় আশ্রয় নিল, তখন বলল, হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দান করুন এবং আমাদের কাজে সঠিক পথ সহজ করে দিন।',
+        meaningEn:
+            'When the youths retreated to the cave and said, “Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.”',
+        reference: 'সূরা আল-কাহফ ১৮:১০',
+        referenceEn: 'Surah Al-Kahf 18:10',
+      ),
+      QsQuranVerse(
+        arabic: 'وَرَبَطْنَا عَلَىٰ قُلُوبِهِمْ',
+        transliterationBn: 'ওয়া রাবাতনা আলা কুলুবিহিম।',
+        meaningBn: 'আর আমি তাদের অন্তরকে দৃঢ় করে দিলাম।',
+        meaningEn: 'And We made firm their hearts.',
+        reference: 'সূরা আল-কাহফ ১৮:১৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-Kahf 18:14 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch2',
+    number: 2,
+    titleKey: 'qs_doc_kahf_ch2_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_kahf_ch2_sleep.jpg',
+    previewBn:
+        'আপনি ঘুমিয়ে পড়লেন, আর জেগে উঠে দেখলেন পৃথিবী বদলে গেছে। যে শহরে আপনি ঘুমিয়েছিলেন, সেখানে চেনা কেউ নেই। চেনা মুদ্রা চলে না। কেমন লাগবে সেই মুহূর্ত?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আসহাবুল কাহফের দীর্ঘ ঘুমের কথা।\n\n'
+        'গুহায় ঘুম\n'
+        'কুরআন বলছে, আমি গুহায় বহু বছর ধরে তাদের কানের ওপর ঘুমের পর্দা ফেলে দিলাম (সূরা আল-কাহফ, ১৮:১১)। তারপর আমি তাদের জাগিয়ে তুললাম, দেখার জন্য, দুই দলের মধ্যে কারা তাদের অবস্থানকাল ভালো হিসাব রাখে (১৮:১২)।\n\n'
+        'কত বছর\n'
+        'কুরআনের ভাষায়: «তারা তাদের গুহায় তিনশো বছর অবস্থান করেছিল, আর তার সঙ্গে আরও নয় বছর যোগ করেছে» (সূরা আল-কাহফ, ১৮:২৫)। কিছু মুফাসসির বলেছেন, তিনশো সৌর বছর চান্দ্র বছরের হিসাবে প্রায় তিনশো নয় বছরের কাছাকাছি হয়। এটি একটি ব্যাখ্যা। অন্যরা আয়াতের বক্তব্যকে সরাসরি আল্লাহর জানানো সংখ্যা হিসেবে নিয়েছেন। আমরা কোনো ব্যাখ্যাকে একমাত্র সঠিক বলছি না। আর পরের আয়াতে বলা হয়েছে, আল্লাহই ভালো জানেন তারা কত সময় ছিল (১৮:২৬)।\n\n'
+        'ঘুমের মধ্যে যত্ন\n'
+        'আয়াতে আরও বলা হয়েছে, আমি তাদের ডান ও বাম দিকে পাশ ফিরিয়ে দিতাম (১৮:১৮)। আর তাদের কুকুরটি গুহার মুখে সামনের দুই পা প্রসারিত করে ছিল। কিছু আধুনিক লেখক বলেন, দীর্ঘ সময় একই ভঙ্গিতে শুয়ে থাকলে শরীরে চাপজনিত ক্ষত তৈরি হতে পারে, তাই পাশ ফেরানোর উল্লেখ চিকিৎসার দিক থেকেও চিন্তার খোরাক। এটি একটি পর্যবেক্ষণ। আয়াতের নিশ্চিত বৈজ্ঞানিক প্রমাণ হিসেবে এটি দাবি করা ঠিক নয়।\n\n'
+        'ঘুমের বিজ্ঞান\n'
+        'আধুনিক গবেষণায় দেখা গেছে, ঘুমের সময় মস্তিষ্ক স্মৃতি গুছিয়ে রাখে ও অপ্রয়োজনীয় তথ্য সাফ করে। শীতঘুমে যাওয়া কিছু প্রাণী মাসের পর মাস কম শক্তিতে বেঁচে থাকে। কিন্তু এসবের কোনোটিই মানুষের শত শত বছরের ঘুম ব্যাখ্যা করতে পারে না। এই ঘটনা আল্লাহর কুদরতের নিদর্শন, বিজ্ঞানের নিয়মের হিসাবের বাইরে। তাই আমরা বিজ্ঞানকে ব্যাখ্যার জন্য ডাকছি না, কেবল ঘুম ও জীবনের রহস্য বুঝতে ব্যবহার করছি।\n\n'
+        'জেগে ওঠা\n'
+        'যখন তারা জাগল, একজন জিজ্ঞেস করল, তোমরা কতক্ষণ ছিলে? কেউ বলল, একদিন বা দিনের কিছু অংশ। আরেকজন বলল, তোমাদের রবই ভালো জানেন (১৮:১৯)। এই উত্তরটি শিখে রাখুন: «আল্লাহই ভালো জানেন»। যেটুকু জানি না, সেটুকু স্বীকার করাই জ্ঞানের শুরু।\n\n'
+        'আপনার জন্য প্রশ্ন: আজ কোন বিষয়ে আপনি সবকিছু জেনে ফেলেছেন ভেবে অহংকার করছেন, আর কোন বিষয়ে «আমি জানি না» বলা দরকার?\n\n'
+        'পরের পর্বে: তারা শহরে একজনকে পাঠাল খাবার কিনতে। কিন্তু তার হাতের মুদ্রা বদলে দিল পুরো গল্প। আল্লাহ হাফেজ।',
+    previewEn:
+        'Imagine falling asleep and waking to find the entire world transformed—nobody recognizes you, and the coins in your pocket belong to a vanished century.',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we reflect on the miraculous centuries-long sleep of Ashabul Kahf.\n\n'
+        'Surah Al-Kahf (18:11–12) recounts that Allah sealed their hearing in sleep inside the cave for years before raising them up. Verse 25 states they remained in their cave three hundred years and added nine. Some commentators note that 300 solar years closely match 309 lunar years, while others take the phrasing simply as Allah’s direct decree—and the very next verse reminds us Allah knows best how long they stayed (18:26).\n\n'
+        'Verse 18 adds a tender detail: Allah turned them to the right and to the left while their dog stretched its forelegs at the entrance. Modern writers sometimes note that turning prevents pressure sores during prolonged rest—an interesting reflection, though not a scientific “proof” of the miracle.\n\n'
+        'Modern sleep research and hibernation help us marvel at biology, yet nothing in nature explains a human sleep spanning centuries. This was a direct sign of Allah’s power. When they awoke guessing “a day or part of a day,” the wisest answer remained: “Your Lord knows best” (18:19). Recognizing what we do not know is the beginning of real wisdom.\n\n'
+        'Next episode: One youth goes into town to buy food—and a single ancient silver coin changes everything.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا',
+        transliterationBn:
+            'ওয়া লাবিসু ফি কাহফিহিম সালাসা মিআতিন সিনিনা ওয়াজদাদু তিসআ।',
+        meaningBn:
+            'তারা তাদের গুহায় তিনশো বছর অবস্থান করেছিল, আর তার সঙ্গে আরও নয় বছর যোগ করেছে।',
+        meaningEn:
+            'And they remained in their cave for three hundred years and exceeded by nine.',
+        reference: 'সূরা আল-কাহফ ১৮:২৫',
+        referenceEn: 'Surah Al-Kahf 18:25',
+      ),
+      QsQuranVerse(
+        arabic: 'قُلِ اللَّهُ أَعْلَمُ بِمَا لَبِثُوا',
+        transliterationBn: 'কুলিল্লাহু আ‘লামু বিমা লাবিসূ।',
+        meaningBn: 'বলো, তারা কতকাল অবস্থান করেছিল তা আল্লাহই ভালো জানেন।',
+        meaningEn: 'Say, “Allah is most knowing of how long they remained.”',
+        reference: 'সূরা আল-কাহফ ১৮:২৬ (প্রথমাংশ)',
+        referenceEn: 'Surah Al-Kahf 18:26 (opening)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch3',
+    number: 3,
+    titleKey: 'qs_doc_kahf_ch3_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_kahf_ch3_coin.jpg',
+    previewBn:
+        'একটি পুরোনো মুদ্রা কীভাবে একটি পুরো শহরকে থমকে দিতে পারে? আর সেই ঘটনার ভেতর থেকে আমরা কোন শব্দটি শিখি, যা প্রতিটি পরিকল্পনার সঙ্গে বলতে হয়?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সেই পুরোনো রৌপ্যমুদ্রা আর «ইনশাআল্লাহ»-র অমর শিক্ষা।\n\n'
+        'শহরে একজন\n'
+        'জেগে ওঠার পর তারা বলল, তোমাদের একজন এই রৌপ্যমুদ্রা নিয়ে শহরে যাক। সে দেখুক কোন খাবার সবচেয়ে পবিত্র ও ভালো। সে যেন সতর্ক থাকে, আর কাউকে তোমাদের খবর না জানায় (সূরা আল-কাহফ, ১৮:১৯)। তাদের ভয় ছিল, ধরা পড়লে আগের অত্যাচারী শাসকের লোকেরা তাদের পাথর মেরে হত্যা করবে বা জোর করে ধর্ম থেকে ফিরিয়ে নেবে (১৮:২০)। তারা জানত না, শহর এখন বদলে গেছে। শাসনব্যবস্থা বদলেছে, মানুষ বদলেছে।\n\n'
+        'প্রমাণ হয়ে যাওয়া\n'
+        'আল্লাহ বলছেন, এভাবেই আমি তাদের সন্ধান জানিয়ে দিলাম, যাতে মানুষ জানতে পারে: «যেন তারা জানতে পারে, আল্লাহর ওয়াদা সত্য, আর কিয়ামতে কোনো সন্দেহ নেই» (সূরা আল-কাহফ, ১৮:২১)। মৃত্যুর মতো ঘুম থেকে জেগে ওঠা মানুষ ছিল পুনরুত্থানের একটি ছোট নিদর্শন। যিনি তাদের জাগাতে পারেন, তিনি সবাইকে জাগাতে সক্ষম।\n\n'
+        'তর্ক ও সংখ্যা\n'
+        'এরপর লোকেরা তাদের নিয়ে মতভেদ করল। কেউ বলল, তাদের ওপর স্মৃতিস্তম্ভ গড়ো। যারা প্রভাবশালী ছিল, তারা বলল, আমরা তাদের ওপর মসজিদ বানাব (১৮:২১)। সংখ্যা নিয়েও আলোচনা হলো। কেউ বলল তিন, কেউ পাঁচ, কেউ সাত (১৮:২২)। কুরআন কোনোটিকে নির্দিষ্ট করেনি। বরং বলেছে, এ নিয়ে স্পষ্ট প্রমাণ ছাড়া তর্ক করো না, আর এদের ব্যাপারে অজ্ঞদের কাছে জিজ্ঞাসাও করো না। কিছু বিষয় জানার দরকার নেই। এই শিক্ষাটি আজকের সোশ্যাল মিডিয়ার তর্কের যুগে বিশেষ কাজের।\n\n'
+        'ইনশাআল্লাহর শিক্ষা\n'
+        'এই গল্পের মাঝখানেই আল্লাহ একটি নির্দেশ দিয়েছেন: «কোনো কিছু সম্পর্কে কখনো বলো না, আমি আগামীকাল তা করব, আল্লাহ ইচ্ছা করলে ছাড়া» (সূরা আল-কাহফ, ১৮:২৩–২৪)। এটি পরিকল্পনা বন্ধ করার নির্দেশ নয়। বরং পরিকল্পনা করে ফলাফল আল্লাহর ওপর ছেড়ে দেওয়ার প্রশিক্ষণ। নতুন বছরের শুরুতে এর চেয়ে প্রাসঙ্গিক শিক্ষা কম আছে।\n\n'
+        'আপনার জন্য প্রশ্ন: নতুন বছরে আপনার তিনটি লক্ষ্য কী কী? সেগুলো লিখুন, আর প্রতিটির শেষে লিখুন, «ইনশাআল্লাহ»। তারপর আজই প্রথম ছোট পদক্ষেপটি নিন।\n\n'
+        'পরের পর্বে: সূরা কাহফে আরও তিনটি গল্প আছে—দুই বাগানের মালিক, মূসা ও খিযির, আর যুলকারনাইন। কেন এই চারটি গল্প একসঙ্গে? আল্লাহ হাফেজ।',
+    previewEn:
+        'How can a single old coin bring an entire city to a standstill—and what timeless phrase from this very story belongs beside every plan we make for tomorrow?',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we witness an ancient silver coin—and the enduring lesson of saying “InshaAllah.”\n\n'
+        'When they awoke, they sent one companion into the city with a silver coin to bring pure food while staying cautious (18:19–20). They did not realize generations had passed. In revealing them, Allah made them a living reminder: “that they might know the promise of Allah is true and that there is no doubt about the Hour” (18:21).\n\n'
+        'Soon people argued over what monument to build and debated whether the youths were three, five, or seven (18:21–22). The Quran steers hearts away from endless speculation without evidence—a vital lesson in an age of nonstop online debate.\n\n'
+        'Right beside this narrative comes Allah’s direct instruction: “Never say of anything, ‘Indeed, I will do that tomorrow,’ except adding: ‘If Allah wills’” (18:23–24). Saying “InshaAllah” does not discourage planning; it anchors every plan in humility before Allah. Write down three goals for the new year, place “InshaAllah” beside each, and take one small step today.\n\n'
+        'Next episode: Three more stories stand inside Surah Al-Kahf—why are all four woven together?',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'لِيَعْلَمُوا أَنَّ وَعْدَ اللَّهِ حَقٌّ وَأَنَّ السَّاعَةَ لَا رَيْبَ فِيهَا',
+        transliterationBn:
+            'লিইয়ালামূ আন্না ওয়াদাল্লাহি হাক্কুওঁ ওয়া আন্নাস সা‘আতা লা রাইবা ফিহা।',
+        meaningBn:
+            'যেন তারা জানতে পারে, আল্লাহর ওয়াদা সত্য, আর কিয়ামতে কোনো সন্দেহ নেই।',
+        meaningEn:
+            'That they might know the promise of Allah is true and that of the Hour there is no doubt.',
+        reference: 'সূরা আল-কাহফ ১৮:২১ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-Kahf 18:21 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'وَلَا تَقُولَنَّ لِشَيْءٍ إِنِّي فَاعِلٌ ذَٰلِكَ غَدًا ۝ إِلَّا أَن يَشَاءَ اللَّهُ',
+        transliterationBn:
+            'ওয়া লা তাকূলান্না লিশাইইন ইন্নি ফাঈলুন যালিকা গাদা, ইল্লা আই ইয়াশাআল্লাহ।',
+        meaningBn:
+            'কোনো কিছু সম্পর্কে কখনো বলো না, আমি আগামীকাল তা করব, আল্লাহ ইচ্ছা করলে ছাড়া।',
+        meaningEn:
+            'And never say of anything, “Indeed, I will do that tomorrow,” except [when adding], “If Allah wills.”',
+        reference: 'সূরা আল-কাহফ ১৮:২৩–২৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-Kahf 18:23–24 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch4',
+    number: 4,
+    titleKey: 'qs_doc_kahf_ch4_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_kahf_ch4_trials.jpg',
+    previewBn:
+        'একটি সূরায় চারটি আলাদা কাহিনি। এগুলো কি কাকতালীয়ভাবে একসঙ্গে বসেছে? নাকি এর ভেতরে লুকিয়ে আছে জীবনের চারটি বড় পরীক্ষার মানচিত্র?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ দেখব, কীভাবে সূরা আল-কাহফের চারটি কাহিনি আমাদের জীবনের চারটি বড় পরীক্ষার পথ দেখায়।\n\n'
+        'একটি সতর্কতা\n'
+        'অনেক আলেম সূরা কাহফের চারটি কাহিনিকে চারটি ফিতনার আলোকে ব্যাখ্যা করেছেন: ঈমানের ফিতনা, সম্পদের ফিতনা, জ্ঞানের ফিতনা ও ক্ষমতার ফিতনা। এটি একটি জনপ্রিয় ও গ্রহণযোগ্য উপলব্ধি। তবে আয়াতে সরাসরি এভাবে বিভাজন করা হয়নি।\n\n'
+        '১. ঈমানের পরীক্ষা: গুহার যুবকেরা\n'
+        'এ সম্পর্কে আমরা আগের পর্বগুলোতে পড়েছি। ঈমান বাঁচাতে তারা সবকিছু ছেড়ে গুহায় গেল।\n\n'
+        '২. সম্পদের পরীক্ষা: দুই বাগানের মালিক\n'
+        'কুরআন (১৮:৩২–৪৪) এক ব্যক্তির কথা বলে, যাকে দুটি আঙুর বাগান দেওয়া হয়েছিল। সে তার সঙ্গীকে বলল, আমি সম্পদে ও জনবলে তোমার চেয়ে বেশি। সে ভাবল, এই সমৃদ্ধি কখনো শেষ হবে না। তার সঙ্গী তাকে মনে করিয়ে দিল: «তুমি যখন তোমার বাগানে প্রবেশ করেছিলে, তখন কেন বলোনি, আল্লাহ যা চেয়েছেন তা-ই হয়েছে, আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই?» (সূরা আল-কাহফ, ১৮:৩৯)। পরে সেই বাগান ধ্বংস হয়ে গেল, আর সে আফসোসে হাত কচলাতে লাগল। সাবার গল্পের কথা মনে পড়ছে না? সেখানেও দুই বাগান, আর অকৃতজ্ঞতার পরিণতি।\n\n'
+        '৩. জ্ঞানের পরীক্ষা: মূসা ও খিযির\n'
+        'মূসা আলাইহিস সালাম একজন বিশেষ জ্ঞানী ব্যক্তির সঙ্গে যাত্রা করলেন (১৮:৬০–৮২)। যা তিনি বুঝতে পারেননি, তা-ই তাঁকে ধৈর্য ধরতে শেখাল। শিক্ষা: জ্ঞান যত বড়ই হোক, আল্লাহর জ্ঞান তার ঊর্ধ্বে। আর কিছু ঘটনার প্রজ্ঞা আমরা পরে বুঝি। পরীক্ষার ফল হাতে না আসা পর্যন্ত অনেক সময় আমরা বুঝি না, আল্লাহ কেন কোনো দরজা বন্ধ করেছিলেন।\n\n'
+        '৪. ক্ষমতার পরীক্ষা: যুলকারনাইন\n'
+        'তিনি পূর্ব ও পশ্চিমে ক্ষমতা পেলেন, কিন্তু অহংকার করেননি। প্রাচীর গড়ার পর বললেন, এটি আমার রবের অনুগ্রহ (১৮:৯৮)। তাঁর পরিচয় নিয়ে ইতিহাসবিদ ও মুফাসসিরদের মধ্যে ভিন্নমত রয়েছে, আর কোনো নির্দিষ্ট ব্যক্তির নাম নিশ্চিত করার মতো চূড়ান্ত প্রমাণ নেই।\n\n'
+        'জীবনে চারটি পরীক্ষা\n'
+        'বিশ্বাস, সম্পদ, জ্ঞান ও ক্ষমতা। আপনার জীবনে এখন কোনটি সবচেয়ে বড়? একজন ছাত্রের জন্য জ্ঞানের পরীক্ষা সবচেয়ে কাছের: ফলাফলের জন্য অস্থির হয়েও সততা ও ধৈর্য ধরে রাখা।\n\n'
+        'আপনার জন্য প্রশ্ন: কোন নিয়ামত পেলে আমি নিজেকে অন্যের চেয়ে বড় ভাবি? আজ থেকে প্রতিটি অর্জনের পর বলুন, «মা শা আল্লাহ, লা কুওয়াতা ইল্লা বিল্লাহ»।\n\n'
+        'পরের পর্বে: এই সূরার ফজিলত, সহিহ হাদিসের সূত্র, আর সেই «সাকিনা»-র গল্প, যা নেমে এসেছিল কুরআন পাঠের সময়। আল্লাহ হাফেজ।',
+    previewEn:
+        'Four distinct stories appear in a single Surah. Is their pairing a coincidence—or a quiet map of the four greatest trials every human heart encounters?',
+    bodyEn:
+        'Assalamu Alaikum. Many scholars thoughtfully read Surah Al-Kahf’s four stories through the lens of four tests—faith, wealth, knowledge, and power (while noting the Surah itself does not state this division explicitly).\n\n'
+        'First, the test of faith: the youths of the cave left everything behind to protect belief. Second, the test of wealth: the owner of two lush gardens grew proud and was reminded to say “MashaAllah, la quwwata illa billah”—what Allah willed has happened; there is no power except through Allah (18:39). Just like Saba, forgetting gratitude brought loss.\n\n'
+        'Third, the test of knowledge: Prophet Musa (peace be upon him) traveled with Al-Khidr (18:60–82), learning patience when wisdom unfolds slowly—often we only understand why a door closed much later. Fourth, the test of power: Dhul-Qarnayn ruled east and west yet stayed humble, crediting his Lord after building the barrier (18:98); his exact historical identity remains debated among scholars.\n\n'
+        'Which of these four tests stands closest to your life right now? After every blessing or achievement, whisper “MashaAllah, la quwwata illa billah.”\n\n'
+        'Next episode: The virtues of Surah Al-Kahf from authentic Hadith—and the story of Sakinah descending as the Quran was recited.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'وَلَوْلَا إِذْ دَخَلْتَ جَنَّتَكَ قُلْتَ مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ',
+        transliterationBn:
+            'ওয়া লাওলা ইয দাখালতা জান্নাতাকা কুলতা মা শাআল্লাহু লা কুওয়াতা ইল্লা বিল্লাহ।',
+        meaningBn:
+            'তুমি যখন তোমার বাগানে প্রবেশ করেছিলে, তখন কেন বলোনি, আল্লাহ যা চেয়েছেন তা-ই হয়েছে, আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই?',
+        meaningEn:
+            'And why did you not, when you entered your garden, say, “What Allah willed [has occurred]; there is no power except in Allah”?',
+        reference: 'সূরা আল-কাহফ ১৮:৩৯ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-Kahf 18:39 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'قَالَ هَٰذَا رَحْمَةٌ مِّن رَّبِّي',
+        transliterationBn: 'ক্বালা হাযা রাহমাতুম মির রাব্বী।',
+        meaningBn: 'সে বলল, এটি আমার রবের অনুগ্রহ।',
+        meaningEn: 'He said, “This is a mercy from my Lord.”',
+        reference: 'সূরা আল-কাহফ ১৮:৯৮ (প্রথমাংশ)',
+        referenceEn: 'Surah Al-Kahf 18:98 (opening)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch5',
+    number: 5,
+    titleKey: 'qs_doc_kahf_ch5_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_kahf_ch5_sakinah.jpg',
+    previewBn:
+        'কুরআনের আয়াত পাঠ করার সময় আকাশ থেকে কিছু নেমে এসেছিল, যা ঘোড়াও টের পেয়ে ভয়ে লাফিয়ে উঠেছিল। সেটি কী ছিল?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সূরা কাহফের ফজিলতের কথা, সহিহ সূত্রসহ।\n\n'
+        'সাকিনার ঘটনা\n'
+        'বারা ইবনে আযিব রাদিয়াল্লাহু আনহু বর্ণনা করেছেন, এক ব্যক্তি সূরা আল-কাহফ পড়ছিলেন। তাঁর পাশে একটি ঘোড়া দুটি রশিতে বাঁধা ছিল। হঠাৎ একটি মেঘ তাঁকে ঢেকে ফেলল এবং কাছে আসতে লাগল, আর ঘোড়াটি লাফিয়ে উঠতে লাগল। সকালে তিনি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে ঘটনা বললেন। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন, এটি ছিল «সাকিনা» বা প্রশান্তি, যা কুরআন পাঠের কারণে নেমে এসেছিল। (সহিহ বুখারি: ৫০১১, সহিহ মুসলিম: ৭৯৫)। বর্ণনায় এই সাকিনা কেমন ছিল, তার আকার বা স্বরূপ আমরা কল্পনা করব না। শুধু জানি, কুরআন পাঠ হৃদয়ে প্রশান্তি নামিয়ে আনে।\n\n'
+        'প্রথম দশ আয়াত\n'
+        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে আছে, যে ব্যক্তি সূরা কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। আরেকটি বর্ণনায় শেষ দশ আয়াতের কথা এসেছে। মুহাদ্দিসদের মধ্যে বর্ণনাগুলোর শব্দ নিয়ে সামান্য ভিন্নতা আছে, তাই মুখস্থ করার সময় আলেমের কাছ থেকে যাচাই করে নিন।\n\n'
+        'জুমার দিনে সূরা কাহফ\n'
+        'জুমার দিনে সূরা কাহফ পাঠের ফজিলত নিয়ে একাধিক বর্ণনা আছে। কিছু মুহাদ্দিস এগুলোকে সহিহ বা হাসান বলেছেন, আবার কেউ কেউ কিছু বর্ণনার সনদ নিয়ে আপত্তি করেছেন। তাই কোনো নির্দিষ্ট প্রতিদানের পরিমাণ আমরা এখানে নিশ্চিত করে উল্লেখ করছি না। আমলটি বহু আলেমের কাছে মুস্তাহাব, আপনি আপনার বিশ্বস্ত আলেমের কাছ থেকে সূত্র যাচাই করে নিন।\n\n'
+        'সূরার শেষ আয়াত\n'
+        'সূরাটির শেষ আয়াত যেন পুরো সূরার সারাংশ: «যে তার রবের সাক্ষাৎ কামনা করে, সে যেন সৎকর্ম করে এবং তার রবের ইবাদতে কাউকে শরিক না করে» (সূরা আল-কাহফ, ১৮:১১০)। দুটি শর্ত: সৎকর্ম আর ইখলাস।\n\n'
+        'আপনার জন্য প্রশ্ন: আমার সৎকর্মগুলো কি কেবল আল্লাহর জন্য, নাকি মানুষের প্রশংসার জন্য? পড়ার টেবিলে যে কষ্ট করছেন, তাও যদি আল্লাহকে খুশি করার নিয়তে হয়, সেটিও ইবাদত।\n\n'
+        'আজকের আমল\n'
+        'আজ সূরা কাহফের প্রথম কয়েকটি আয়াত অর্থসহ পড়ুন। ভয় লাগলে পড়ার আগে বলুন, «আউযুবিল্লাহ», আর পড়ার পর কয়েক মিনিট চুপ করে বসে থাকুন।\n\n'
+        'পরের পর্বে: সমাপনী পর্বে আমরা পুরো সূরার শিক্ষা এক সুতোয় গাঁথব। আল্লাহ হাফেজ।',
+    previewEn:
+        'As someone recited the Quran in the quiet night, something descended from the sky so noticeably that even a tethered horse startled. What was it?',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we explore the virtues of Surah Al-Kahf through authentic Hadith references.\n\n'
+        'Al-Bara ibn Azib (may Allah be pleased with him) reported that a man was reciting Surah Al-Kahf when a cloud descended near him and his horse began leaping. In the morning, the Prophet (peace be upon him) explained: that was Sakinah—tranquility—that descended because of the Quran (Sahih al-Bukhari 5011, Sahih Muslim 795).\n\n'
+        'Sahih Muslim (809) also teaches that memorizing the first ten verses protects from the trial of Dajjal (with slight wording variations mentioning the last ten in another narration). Regarding reciting Surah Al-Kahf on Fridays, scholars differ on grading certain narrations, though many consider the practice recommended—so we state it with balanced honesty.\n\n'
+        'The Surah closes with its entire essence: “Whoever hopes for the meeting with his Lord—let him do righteous work and associate none in the worship of his Lord” (18:110). Two conditions: sincere deeds and pure devotion.\n\n'
+        'Next episode: Our closing reflection—bringing a calm, anchored heart out of the cave and into a new day.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'فَمَن كَانَ يَرْجُو لِقَاءَ رَبِّهِ فَلْيَعْمَلْ عَمَلًا صَالِحًا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِ أَحَدًا',
+        transliterationBn:
+            'ফামান কানা ইয়ারজু লিকাআ রাব্বিহি ফালইয়ামাল আমালান সালিহাও ওয়া লা ইউশরিক বিইবাদাতি রাব্বিহি আহাদা।',
+        meaningBn:
+            'যে তার রবের সাক্ষাৎ কামনা করে, সে যেন সৎকর্ম করে এবং তার রবের ইবাদতে কাউকে শরিক না করে।',
+        meaningEn:
+            'So whoever would hope for the meeting with his Lord—let him do righteous work and not associate in the worship of his Lord anyone.',
+        reference: 'সূরা আল-কাহফ ১৮:১১০',
+        referenceEn: 'Surah Al-Kahf 18:110',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_kahf_ch6',
+    number: 6,
+    titleKey: 'qs_doc_kahf_ch6_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_kahf_ch6_return.jpg',
+    previewBn:
+        'গুহার যুবকেরা বের হয়ে এসে দেখেছিল, পৃথিবী বদলে গেছে। কিন্তু তাদের রব বদলাননি। আপনার জীবনের বছর বদলাবে, সময় বদলাবে, কিন্তু যিনি আপনাকে দেখছেন, তিনি একই থাকবেন। এই সত্যটি কি আপনার ভয়কে একটু হালকা করে?',
+    bodyBn:
+        'আসসালামু আলাইকুম। এটি Qalbe Salim-এর আসহাবুল কাহফ সিরিজের শেষ পর্ব, ইনশাআল্লাহ।\n\n'
+        'ছয় পর্বের সারকথা\n'
+        'আমরা দেখলাম, তরুণেরা ঈমান বাঁচাতে গুহায় গেল, রহমত ও সঠিক পথ চাইল, আল্লাহ তাদের অন্তর দৃঢ় করে দিলেন। দীর্ঘ ঘুম থেকে জাগিয়ে তিনি পুনরুত্থানের নিদর্শন রাখলেন। তারপর চার গল্পে চার পরীক্ষার কথা শুনলাম, আর শিখলাম প্রতিটি পরিকল্পনার সঙ্গে «ইনশাআল্লাহ» বলা।\n\n'
+        'যে দোয়ায় আস্থা\n'
+        'যে দোয়াটি এই সিরিজের কেন্দ্র: «হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দিন, আর আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)।\n\n'
+        'পড়া ও পরীক্ষার দোয়া\n'
+        'মূসা আলাইহিস সালাম যখন বড় দায়িত্বের সামনে দাঁড়িয়েছিলেন, তিনি এই দোয়া করেছিলেন: «হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, আমার জিহ্বার জড়তা খুলে দিন, যেন তারা আমার কথা বোঝে» (সূরা ত্বহা, ২০:২৫–২৮)। আর শেখার জন্য এই দোয়া: «হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন» (সূরা ত্বহা, ২০:১১৪)।\n\n'
+        'আত্মসমালোচনার প্রশ্ন\n'
+        '১. আমি কি চিন্তা করতে করতে আজকের কাজটি ফেলে রাখছি?\n'
+        '২. ফলাফলের ভয়ে কি আমি দোয়া ও চেষ্টা, দুটোই কমিয়ে দিচ্ছি?\n'
+        '৩. আমার মনে কার কাছে ক্ষমা চাওয়া বা কাকে ক্ষমা করা বাকি?\n\n'
+        'শেষ কথা\n'
+        'গুহার যুবকদের ক্ষমতা ছিল না, সংখ্যা ছিল না, নিরাপত্তা ছিল না। ছিল একটি দোয়া আর আল্লাহর ওপর ভরসা। আর আল্লাহ বললেন, আমি তাদের অন্তর দৃঢ় করে দিয়েছিলাম। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের অন্তরকে দৃঢ় করুন, ভয়কে প্রশান্তিতে বদলে দিন, আমাদের কাজ সহজ করুন, আর সঠিক পথে অবিচল রাখুন। আমিন। আল্লাহ হাফেজ।',
+    previewEn:
+        'When the youths stepped out of the cave, the world had changed—yet their Lord had not changed. Years will turn and seasons shift, yet the One watching over you remains the same.',
+    bodyEn:
+        'Assalamu Alaikum. Welcome to the closing episode of Qalbe Salim’s Ashabul Kahf series.\n\n'
+        'Across six episodes we saw young believers ask for mercy and guidance, watched Allah make their hearts firm, learned humility through saying “Allah knows best” and “InshaAllah,” and mapped the four great tests of faith, wealth, knowledge, and power.\n\n'
+        'Hold close the central prayer of the cave (18:10), alongside Prophet Musa’s prayer for ease and clarity (20:25–28) and the brief prayer for knowledge (20:114). Ask yourself honestly: Is worry making me delay today’s work? Is fear weakening both my prayer and effort? Whom do I need to forgive or seek forgiveness from?\n\n'
+        'The youths had no army or guarantee—only a sincere prayer and trust in Allah. Never despair of His mercy (39:53). O Allah, make our hearts firm, turn our fear into peace, ease our affairs, and keep us steadfast on the straight path. Ameen.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
+        transliterationBn:
+            'রাব্বানা আতিনা মিল্লাদুনকা রাহমাতাও ওয়া হাইয়ি‘ লানা মিন আমরিনা রাশাদা।',
+        meaningBn:
+            'হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দিন, আর আমাদের কাজে সঠিক পথ সহজ করে দিন।',
+        meaningEn:
+            'Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.',
+        reference: 'সূরা আল-কাহফ ১৮:১০',
+        referenceEn: 'Surah Al-Kahf 18:10',
+      ),
+      QsQuranVerse(
+        arabic:
+            'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي',
+        transliterationBn:
+            'রাব্বিশরাহ লী সাদরী, ওয়া ইয়াসসির লী আমরী, ওয়াহলুল উকদাতাম মিল্লিসানী, ইয়াফকাহু কাওলী।',
+        meaningBn:
+            'হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, আমার জিহ্বার জড়তা খুলে দিন, যেন তারা আমার কথা বোঝে।',
+        meaningEn:
+            'My Lord, expand for me my breast, and ease for me my task, and untie the knot from my tongue that they may understand my speech.',
+        reference: 'সূরা ত্বহা ২০:২৫–২৮',
+        referenceEn: 'Surah Ta-Ha 20:25–28',
+      ),
+      QsQuranVerse(
+        arabic: 'رَّبِّ زِدْنِي عِلْمًا',
+        transliterationBn: 'রাব্বি যিদনী ইলমা।',
+        meaningBn: 'হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।',
+        meaningEn: 'My Lord, increase me in knowledge.',
+        reference: 'সূরা ত্বহা ২০:১১৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Ta-Ha 20:114 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',
+        transliterationBn: 'লা তাক্বনাতূ মির রাহমাতিল্লাহ।',
+        meaningBn: 'আল্লাহর রহমত থেকে নিরাশ হয়ো না।',
+        meaningEn: 'Do not despair of the mercy of Allah.',
+        reference: 'সূরা আয-যুমার ৩৯:৫৩ (আয়াতের অংশ)',
+        referenceEn: 'Surah Az-Zumar 39:53 (excerpt)',
+      ),
+    ],
+  ),
+];
+
 final List<QsDocumentarySeries> kQsDocumentaries = [
+  QsDocumentarySeries(
+    id: 'qs_doc_kahf',
+    titleKey: 'qs_doc_kahf_title',
+    subtitleKey: 'qs_doc_kahf_subtitle',
+    tagKey: 'qs_doc_kahf_tag',
+    gradientStartHex: 0xFF1E3A5F,
+    gradientEndHex: 0xFF0E7490,
+    coverAssetPath: 'assets/images/doc_kahf_ch1_cave.jpg',
+    chapters: _kKahfChapters,
+  ),
   QsDocumentarySeries(
     id: 'qs_doc_saba',
     titleKey: 'qs_doc_saba_title',

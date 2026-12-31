@@ -7,8 +7,9 @@ import 'package:qalbe_salim/data/qs_documentary_data.dart';
 void main() {
   group('QS Documentary Data, Covers & 28-Language QA', () {
     test('contains Saba, Water, Civilization, and Ramadan Science series', () {
-      expect(kQsDocumentaries.length, greaterThanOrEqualTo(4));
+      expect(kQsDocumentaries.length, greaterThanOrEqualTo(5));
       final ids = kQsDocumentaries.map((s) => s.id).toList();
+      expect(ids, contains('qs_doc_kahf'));
       expect(ids, contains('qs_doc_saba'));
       expect(ids, contains('qs_doc_water'));
       expect(ids, contains('qs_doc_civilization'));
@@ -26,6 +27,29 @@ void main() {
       final ram =
           kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_ramadan_science');
       expect(ram.chapters.length, 4);
+    });
+
+
+    test('Ashabul Kahf documentary has 6 clean story chapters, covers & Quran', () {
+      final kahf = kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_kahf');
+      expect(kahf.chapters.length, 6);
+      expect(kahf.coverAssetPath, isNotNull);
+      expect(File(kahf.coverAssetPath!).existsSync(), isTrue);
+      for (var i = 0; i < kahf.chapters.length; i++) {
+        final ch = kahf.chapters[i];
+        expect(ch.number, i + 1);
+        expect(ch.coverAssetPath, isNotNull);
+        expect(File(ch.coverAssetPath!).existsSync(), isTrue);
+        expect(ch.previewBn.trim().isNotEmpty, isTrue);
+        expect(ch.bodyBn.trim().isNotEmpty, isTrue);
+        expect(ch.verses.isNotEmpty, isTrue);
+      }
+      final combinedBn =
+          kahf.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
+      expect(combinedBn.contains('❓'), isFalse);
+      expect(combinedBn.contains('❗'), isFalse);
+      expect(combinedBn.contains('পর্ব ১:'), isFalse);
+      expect(combinedBn.contains('পর্ব ৬ (শেষ):'), isFalse);
     });
 
     test('Saba documentary has 6 clean story chapters, covers & Quran/Hadith', () {

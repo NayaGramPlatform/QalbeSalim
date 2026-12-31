@@ -774,7 +774,16 @@
       "qs_doc_saba_ch3_title": "রাণীর পরামর্শসভা ও ফিরিয়ে দেওয়া উপহার",
       "qs_doc_saba_ch4_title": "সিংহাসন, কাচের প্রাসাদ ও আত্মসমর্পণ",
       "qs_doc_saba_ch5_title": "মারিবের পাথর যা সাক্ষ্য দেয়",
-      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা"
+      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা",
+      "qs_doc_kahf_title": "আসহাবুল কাহফ: গুহা, চার পরীক্ষা ও অটল ঈমান",
+      "qs_doc_kahf_subtitle": "গুহার যুবকদের আশ্রয়, তিনশো নয় বছরের ঘুম, ইনশাআল্লাহর শিক্ষা ও চার পরীক্ষার গল্প",
+      "qs_doc_kahf_tag": "ঈমান ও প্রজ্ঞা",
+      "qs_doc_kahf_ch1_title": "যখন ভয়ের মাঝে একটি গুহা আশ্রয় হলো",
+      "qs_doc_kahf_ch2_title": "তিনশো নয় বছরের ঘুম",
+      "qs_doc_kahf_ch3_title": "একটি মুদ্রা, একটি প্রমাণ ও ‘ইনশাআল্লাহ’",
+      "qs_doc_kahf_ch4_title": "চার গল্প, চার পরীক্ষা",
+      "qs_doc_kahf_ch5_title": "যে সূরা প্রশান্তি নামিয়ে আনে",
+      "qs_doc_kahf_ch6_title": "গুহা থেকে ফিরে আসা মন"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1296,7 +1305,16 @@
       "qs_doc_saba_ch3_title": "রাণীর পরামর্শসভা ও ফিরিয়ে দেওয়া উপহার",
       "qs_doc_saba_ch4_title": "সিংহাসন, কাচের প্রাসাদ ও আত্মসমর্পণ",
       "qs_doc_saba_ch5_title": "মারিবের পাথর যা সাক্ষ্য দেয়",
-      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা"
+      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা",
+      "qs_doc_kahf_title": "আসহাবুল কাহফ: গুহা, চার পরীক্ষা ও অটল ঈমান",
+      "qs_doc_kahf_subtitle": "গুহার যুবকদের আশ্রয়, তিনশো নয় বছরের ঘুম, ইনশাআল্লাহর শিক্ষা ও চার পরীক্ষার গল্প",
+      "qs_doc_kahf_tag": "ঈমান ও প্রজ্ঞা",
+      "qs_doc_kahf_ch1_title": "যখন ভয়ের মাঝে একটি গুহা আশ্রয় হলো",
+      "qs_doc_kahf_ch2_title": "তিনশো নয় বছরের ঘুম",
+      "qs_doc_kahf_ch3_title": "একটি মুদ্রা, একটি প্রমাণ ও ‘ইনশাআল্লাহ’",
+      "qs_doc_kahf_ch4_title": "চার গল্প, চার পরীক্ষা",
+      "qs_doc_kahf_ch5_title": "যে সূরা প্রশান্তি নামিয়ে আনে",
+      "qs_doc_kahf_ch6_title": "গুহা থেকে ফিরে আসা মন"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1818,7 +1836,16 @@
       "qs_doc_saba_ch3_title": "The Queen’s Council & The Returned Gift",
       "qs_doc_saba_ch4_title": "The Throne, The Glass Palace & Surrender",
       "qs_doc_saba_ch5_title": "The Stones of Marib That Bear Witness",
-      "qs_doc_saba_ch6_title": "Who Are the Grateful Servants?"
+      "qs_doc_saba_ch6_title": "Who Are the Grateful Servants?",
+      "qs_doc_kahf_title": "Ashabul Kahf: A Cave, Four Trials & Steadfast Faith",
+      "qs_doc_kahf_subtitle": "The youths’ refuge, 309 years of sleep, saying InshaAllah, and four timeless trials",
+      "qs_doc_kahf_tag": "Faith & Wisdom",
+      "qs_doc_kahf_ch1_title": "When a Cave Became Shelter Amid Fear",
+      "qs_doc_kahf_ch2_title": "Three Hundred and Nine Years of Sleep",
+      "qs_doc_kahf_ch3_title": "A Coin, A Sign & The Lesson of InshaAllah",
+      "qs_doc_kahf_ch4_title": "Four Stories, Four Trials",
+      "qs_doc_kahf_ch5_title": "The Surah That Brings Serenity Down",
+      "qs_doc_kahf_ch6_title": "A Heart Returning From the Cave"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2340,7 +2367,16 @@
       "qs_doc_saba_ch3_title": "شورى الملكة والهدية المردودة",
       "qs_doc_saba_ch4_title": "العرش وقصر الزجاج والاستسلام لله",
       "qs_doc_saba_ch5_title": "أحجار مأرب التي تشهد",
-      "qs_doc_saba_ch6_title": "من هم العباد الشاكرون؟"
+      "qs_doc_saba_ch6_title": "من هم العباد الشاكرون؟",
+      "qs_doc_kahf_title": "أصحاب الكهف: كهف وأربع فتن وثبات الإيمان",
+      "qs_doc_kahf_subtitle": "لجوء الفتية، ونوم ثلاثمائة وتسع سنين، ودرس إن شاء الله، والفتن الأربع",
+      "qs_doc_kahf_tag": "إيمان وحكمة",
+      "qs_doc_kahf_ch1_title": "حين أصبح الكهف ملاذًا وسط الخوف",
+      "qs_doc_kahf_ch2_title": "نوم ثلاثمائة وتسع سنين",
+      "qs_doc_kahf_ch3_title": "عملة ودليل ودرس إن شاء الله",
+      "qs_doc_kahf_ch4_title": "أربع قصص وأربعة اختبارات",
+      "qs_doc_kahf_ch5_title": "السورة التي تنزل السكينة",
+      "qs_doc_kahf_ch6_title": "قلب يعود من الكهف"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2862,7 +2898,16 @@
       "qs_doc_saba_ch3_title": "ملکہ کی مجلسِ شوریٰ اور لوٹایا گیا تحفہ",
       "qs_doc_saba_ch4_title": "تخت، شیشے کا محل اور سرِ تسلیم خم",
       "qs_doc_saba_ch5_title": "مآرب کے پتھر جو گواہی دیتے ہیں",
-      "qs_doc_saba_ch6_title": "شکر گزار بندے کون ہیں؟"
+      "qs_doc_saba_ch6_title": "شکر گزار بندے کون ہیں؟",
+      "qs_doc_kahf_title": "اصحابِ کہف: ایک غار، چار آزمائشیں اور پختہ ایمان",
+      "qs_doc_kahf_subtitle": "غار کے نوجوانوں کی پناہ، تین سو نو برس کی نیند، ان شاء اللہ کا سبق اور چار آزمائشیں",
+      "qs_doc_kahf_tag": "ایمان و حکمت",
+      "qs_doc_kahf_ch1_title": "جب خوف کے درمیان ایک غار پناہ بن گیا",
+      "qs_doc_kahf_ch2_title": "تین سو نو سال کی نیند",
+      "qs_doc_kahf_ch3_title": "ایک سکہ، ایک نشانی اور ان شاء اللہ",
+      "qs_doc_kahf_ch4_title": "چار قصے، چار آزمائشیں",
+      "qs_doc_kahf_ch5_title": "وہ سورہ جو سکینہ اتارتی ہے",
+      "qs_doc_kahf_ch6_title": "غار سے لوٹنے والا دل"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3384,7 +3429,16 @@
       "qs_doc_saba_ch3_title": "Malika kengashi va qaytarilgan hadya",
       "qs_doc_saba_ch4_title": "Taxt, shisha saroy va taslim bo‘lish",
       "qs_doc_saba_ch5_title": "Guvohlik beruvchi Ma’rib toshlari",
-      "qs_doc_saba_ch6_title": "Shukr qiluvchi bandalar kimlar?"
+      "qs_doc_saba_ch6_title": "Shukr qiluvchi bandalar kimlar?",
+      "qs_doc_kahf_title": "Ashobi Kahf: G‘or, to‘rt sinov va sobit iymon",
+      "qs_doc_kahf_subtitle": "Yoshlarning panohi, 309 yillik uyqu, inshaalloh sabog‘i va to‘rt sinov",
+      "qs_doc_kahf_tag": "Iymon va hikmat",
+      "qs_doc_kahf_ch1_title": "Qo‘rquv ichida g‘or panoh bo‘lganida",
+      "qs_doc_kahf_ch2_title": "Uch yuz to‘qqiz yillik uyqu",
+      "qs_doc_kahf_ch3_title": "Bir tanga, bir dalil va inshaalloh",
+      "qs_doc_kahf_ch4_title": "To‘rt qissa, to‘rt sinov",
+      "qs_doc_kahf_ch5_title": "Sakinat tushiruvchi sura",
+      "qs_doc_kahf_ch6_title": "G‘ordan qaytgan qalb"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -3906,7 +3960,16 @@
       "qs_doc_saba_ch3_title": "रानी की मंत्रणा सभा और लौटाया गया उपहार",
       "qs_doc_saba_ch4_title": "सिंहासन, काँच का महल और समर्पण",
       "qs_doc_saba_ch5_title": "मारिब के पत्थर जो गवाही देते हैं",
-      "qs_doc_saba_ch6_title": "कृतज्ञ बंदे कौन हैं?"
+      "qs_doc_saba_ch6_title": "कृतज्ञ बंदे कौन हैं?",
+      "qs_doc_kahf_title": "असहाबुल कहफ़: गुफ़ा, चार परीक्षाएँ और अटूट ईमान",
+      "qs_doc_kahf_subtitle": "युवकों की शरण, तीन सौ नौ वर्षों की नींद, इंशाअल्लाह की सीख और चार परीक्षाएँ",
+      "qs_doc_kahf_tag": "ईमान व विवेक",
+      "qs_doc_kahf_ch1_title": "जब भय के बीच एक गुफ़ा शरण बनी",
+      "qs_doc_kahf_ch2_title": "तीन सौ नौ वर्षों की नींद",
+      "qs_doc_kahf_ch3_title": "एक सिक्का, एक प्रमाण और इंशाअल्लाह",
+      "qs_doc_kahf_ch4_title": "चार कहानियाँ, चार परीक्षाएँ",
+      "qs_doc_kahf_ch5_title": "वह सूरह जो शांति उतारती है",
+      "qs_doc_kahf_ch6_title": "गुफ़ा से लौटा हुआ मन"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4428,7 +4491,16 @@
       "qs_doc_saba_ch3_title": "Kraliçenin Meclisi ve Geri Çevrilen Hediye",
       "qs_doc_saba_ch4_title": "Taht, Cam Saray ve Teslimiyet",
       "qs_doc_saba_ch5_title": "Tanıklık Eden Marib Taşları",
-      "qs_doc_saba_ch6_title": "Şükreden Kullar Kimlerdir?"
+      "qs_doc_saba_ch6_title": "Şükreden Kullar Kimlerdir?",
+      "qs_doc_kahf_title": "Ashab-ı Kehf: Mağara, Dört İmtihan ve Sabit İman",
+      "qs_doc_kahf_subtitle": "Gençlerin sığınağı, 309 yıllık uyku, inşaallah dersi ve dört imtihan",
+      "qs_doc_kahf_tag": "İman ve Hikmet",
+      "qs_doc_kahf_ch1_title": "Korku Ortasında Bir Mağara Sığınak Olduğunda",
+      "qs_doc_kahf_ch2_title": "Üç Yüz Dokuz Yıllık Uyku",
+      "qs_doc_kahf_ch3_title": "Bir Sikke, Bir Delil ve İnşaallah",
+      "qs_doc_kahf_ch4_title": "Dört Kıssa, Dört İmtihan",
+      "qs_doc_kahf_ch5_title": "Sekinet İndiren Sure",
+      "qs_doc_kahf_ch6_title": "Mağaradan Dönen Kalp"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -4950,7 +5022,16 @@
       "qs_doc_saba_ch3_title": "Musyawarah Ratu dan Hadiah yang Dikembalikan",
       "qs_doc_saba_ch4_title": "Singgasana, Istana Kaca, dan Ketundukan",
       "qs_doc_saba_ch5_title": "Batu-Batu Marib yang Menjadi Saksi",
-      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?"
+      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?",
+      "qs_doc_kahf_title": "Ashabul Kahfi: Gua, Empat Ujian & Iman yang Kokoh",
+      "qs_doc_kahf_subtitle": "Perlindungan para pemuda, tidur 309 tahun, pelajaran insyaAllah, dan empat ujian",
+      "qs_doc_kahf_tag": "Iman & Hikmah",
+      "qs_doc_kahf_ch1_title": "Saat Sebuah Gua Menjadi Pelindung di Tengah Rasa Takut",
+      "qs_doc_kahf_ch2_title": "Tidur Tiga Ratus Sembilan Tahun",
+      "qs_doc_kahf_ch3_title": "Sekeping Uang, Satu Bukti & InsyaAllah",
+      "qs_doc_kahf_ch4_title": "Empat Kisah, Empat Ujian",
+      "qs_doc_kahf_ch5_title": "Surah yang Menurunkan Ketenangan",
+      "qs_doc_kahf_ch6_title": "Hati yang Kembali dari Gua"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5472,7 +5553,16 @@
       "qs_doc_saba_ch3_title": "Mesyuarat Ratu dan Hadiah yang Dikembalikan",
       "qs_doc_saba_ch4_title": "Singgahsana, Istana Kaca dan Penyerahan Diri",
       "qs_doc_saba_ch5_title": "Batu-Batu Marib yang Menjadi Saksi",
-      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?"
+      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?",
+      "qs_doc_kahf_title": "Ashabul Kahfi: Gua, Empat Ujian & Iman yang Teguh",
+      "qs_doc_kahf_subtitle": "Perlindungan para pemuda, tidur 309 tahun, pengajaran insyaAllah dan empat ujian",
+      "qs_doc_kahf_tag": "Iman & Hikmah",
+      "qs_doc_kahf_ch1_title": "Apabila Sebuah Gua Menjadi Tempat Berlindung",
+      "qs_doc_kahf_ch2_title": "Tidur Tiga Ratus Sembilan Tahun",
+      "qs_doc_kahf_ch3_title": "Sekeping Wang, Satu Bukti & InsyaAllah",
+      "qs_doc_kahf_ch4_title": "Empat Kisah, Empat Ujian",
+      "qs_doc_kahf_ch5_title": "Surah yang Menurunkan Ketenangan",
+      "qs_doc_kahf_ch6_title": "Hati yang Kembali dari Gua"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -5994,7 +6084,16 @@
       "qs_doc_saba_ch3_title": "شورای ملکه و هدیه بازگردانده‌شده",
       "qs_doc_saba_ch4_title": "تخت، کاخ شیشه‌ای و تسلیم در برابر خدا",
       "qs_doc_saba_ch5_title": "سنگ‌های مأرب که گواهی می‌دهند",
-      "qs_doc_saba_ch6_title": "بندگان سپاسگزار چه کسانی‌اند؟"
+      "qs_doc_saba_ch6_title": "بندگان سپاسگزار چه کسانی‌اند؟",
+      "qs_doc_kahf_title": "اصحاب کهف: غار، چهار آزمون و ایمان استوار",
+      "qs_doc_kahf_subtitle": "پناه گرفتن جوانان، خواب ۳۰۹ ساله، درس ان‌شاءالله و چهار آزمون زندگی",
+      "qs_doc_kahf_tag": "ایمان و حکمت",
+      "qs_doc_kahf_ch1_title": "آنگاه که غاری در میان ترس پناه شد",
+      "qs_doc_kahf_ch2_title": "خواب سیصد و نه ساله",
+      "qs_doc_kahf_ch3_title": "یک سکه، یک نشانه و ان‌شاءالله",
+      "qs_doc_kahf_ch4_title": "چهار داستان، چهار آزمون",
+      "qs_doc_kahf_ch5_title": "سوره‌ای که آرامش فرود می‌آورد",
+      "qs_doc_kahf_ch6_title": "دلی که از غار بازمی‌گردد"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6516,7 +6615,16 @@
       "qs_doc_saba_ch3_title": "Le conseil de la reine et le présent refusé",
       "qs_doc_saba_ch4_title": "Le trône, le palais de verre et la soumission",
       "qs_doc_saba_ch5_title": "Les pierres de Marib qui témoignent",
-      "qs_doc_saba_ch6_title": "Qui sont les serviteurs reconnaissants ?"
+      "qs_doc_saba_ch6_title": "Qui sont les serviteurs reconnaissants ?",
+      "qs_doc_kahf_title": "Ashab al-Kahf : La Caverne, Quatre Épreuves et Foi Ferme",
+      "qs_doc_kahf_subtitle": "Le refuge des jeunes, 309 ans de sommeil, la leçon d’Inch’Allah et quatre épreuves",
+      "qs_doc_kahf_tag": "Foi & Sagesse",
+      "qs_doc_kahf_ch1_title": "Quand une caverne devint refuge face à la peur",
+      "qs_doc_kahf_ch2_title": "Trois cent neuf ans de sommeil",
+      "qs_doc_kahf_ch3_title": "Une pièce, un signe et Inch’Allah",
+      "qs_doc_kahf_ch4_title": "Quatre récits, quatre épreuves",
+      "qs_doc_kahf_ch5_title": "La sourate qui fait descendre la sérénité",
+      "qs_doc_kahf_ch6_title": "Un cœur revenu de la caverne"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -7038,7 +7146,16 @@
       "qs_doc_saba_ch3_title": "Der Rat der Königin und das zurückgewiesene Geschenk",
       "qs_doc_saba_ch4_title": "Der Thron, der Glaspalast und die Hingabe",
       "qs_doc_saba_ch5_title": "Die Steine von Marib, die Zeugnis geben",
-      "qs_doc_saba_ch6_title": "Wer sind die dankbaren Diener?"
+      "qs_doc_saba_ch6_title": "Wer sind die dankbaren Diener?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: Höhle, vier Prüfungen & standhafter Glaube",
+      "qs_doc_kahf_subtitle": "Zuflucht der Jugendlichen, 309 Jahre Schlaf, InschaAllah und vier Prüfungen",
+      "qs_doc_kahf_tag": "Glaube & Weisheit",
+      "qs_doc_kahf_ch1_title": "Als eine Höhle in der Angst zur Zuflucht wurde",
+      "qs_doc_kahf_ch2_title": "Dreihundertneun Jahre Schlaf",
+      "qs_doc_kahf_ch3_title": "Eine Münze, ein Zeichen und InschaAllah",
+      "qs_doc_kahf_ch4_title": "Vier Geschichten, vier Prüfungen",
+      "qs_doc_kahf_ch5_title": "Die Sure, die Ruhe herabsendet",
+      "qs_doc_kahf_ch6_title": "Ein Herz, das aus der Höhle zurückkehrt"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7560,7 +7677,16 @@
       "qs_doc_saba_ch3_title": "El consejo de la reina y el regalo devuelto",
       "qs_doc_saba_ch4_title": "El trono, el palacio de cristal y la sumisión",
       "qs_doc_saba_ch5_title": "Las piedras de Marib que dan testimonio",
-      "qs_doc_saba_ch6_title": "¿Quiénes son los siervos agradecidos?"
+      "qs_doc_saba_ch6_title": "¿Quiénes son los siervos agradecidos?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: La Cueva, Cuatro Pruebas y Fe Firme",
+      "qs_doc_kahf_subtitle": "Refugio de jóvenes, 309 años de sueño, la lección de InshaAllah y cuatro pruebas",
+      "qs_doc_kahf_tag": "Fe y Sabiduría",
+      "qs_doc_kahf_ch1_title": "Cuando una cueva fue refugio en medio del miedo",
+      "qs_doc_kahf_ch2_title": "Trescientos nueve años de sueño",
+      "qs_doc_kahf_ch3_title": "Una moneda, una señal e InshaAllah",
+      "qs_doc_kahf_ch4_title": "Cuatro relatos, cuatro pruebas",
+      "qs_doc_kahf_ch5_title": "La sura que hace descender la serenidad",
+      "qs_doc_kahf_ch6_title": "Un corazón que regresa de la cueva"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8082,7 +8208,16 @@
       "qs_doc_saba_ch3_title": "Совет царицы и возвращённый дар",
       "qs_doc_saba_ch4_title": "Трон, стеклянный дворец и покорность",
       "qs_doc_saba_ch5_title": "Камни Мариба, хранящие свидетельство",
-      "qs_doc_saba_ch6_title": "Кто такие благодарные рабы?"
+      "qs_doc_saba_ch6_title": "Кто такие благодарные рабы?",
+      "qs_doc_kahf_title": "Асхаб аль-Кахф: Пещера, четыре испытания и стойкая вера",
+      "qs_doc_kahf_subtitle": "Убежище юношей, сон 309 лет, урок иншаАллах и четыре испытания",
+      "qs_doc_kahf_tag": "Вера и мудрость",
+      "qs_doc_kahf_ch1_title": "Когда пещера стала убежищем среди страха",
+      "qs_doc_kahf_ch2_title": "Сон длиной в триста девять лет",
+      "qs_doc_kahf_ch3_title": "Одна монета, знамение и иншаАллах",
+      "qs_doc_kahf_ch4_title": "Четыре истории, четыре испытания",
+      "qs_doc_kahf_ch5_title": "Сура, ниспосылающая спокойствие",
+      "qs_doc_kahf_ch6_title": "Сердце, вернувшееся из пещеры"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -8604,7 +8739,16 @@
       "qs_doc_saba_ch3_title": "女王的议事会与被退回的礼物",
       "qs_doc_saba_ch4_title": "宝座、水晶宫殿与归顺",
       "qs_doc_saba_ch5_title": "见证历史的马里卜之石",
-      "qs_doc_saba_ch6_title": "谁才是感恩的仆人？"
+      "qs_doc_saba_ch6_title": "谁才是感恩的仆人？",
+      "qs_doc_kahf_title": "山洞人：洞穴、四重考验与坚定信仰",
+      "qs_doc_kahf_subtitle": "青年的避难所、309年的沉睡、因沙安拉的教导与四重考验",
+      "qs_doc_kahf_tag": "信仰与智慧",
+      "qs_doc_kahf_ch1_title": "当洞穴成为恐惧中的避风港",
+      "qs_doc_kahf_ch2_title": "三百零九年的沉睡",
+      "qs_doc_kahf_ch3_title": "一枚银币、一个迹象与“若真主意欲”",
+      "qs_doc_kahf_ch4_title": "四个故事，四重考验",
+      "qs_doc_kahf_ch5_title": "降下宁静的苏拉",
+      "qs_doc_kahf_ch6_title": "从洞穴归来的心灵"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9126,7 +9270,16 @@
       "qs_doc_saba_ch3_title": "女王の評議会と返された贈り物",
       "qs_doc_saba_ch4_title": "玉座、ガラスの宮殿、そして帰依",
       "qs_doc_saba_ch5_title": "歴史を証言するマリブの石碑",
-      "qs_doc_saba_ch6_title": "感謝するしもべとは誰か"
+      "qs_doc_saba_ch6_title": "感謝するしもべとは誰か",
+      "qs_doc_kahf_title": "洞窟の人々：洞窟、四つの試練と揺るぎない信仰",
+      "qs_doc_kahf_subtitle": "若者たちの避難所、309年の眠り、インシャーアッラーの教えと四つの試練",
+      "qs_doc_kahf_tag": "信仰と知恵",
+      "qs_doc_kahf_ch1_title": "恐れの中で洞窟が隠れ家になったとき",
+      "qs_doc_kahf_ch2_title": "三百九年間の眠り",
+      "qs_doc_kahf_ch3_title": "一枚の硬貨、しるし、そしてインシャーアッラー",
+      "qs_doc_kahf_ch4_title": "四つの物語、四つの試練",
+      "qs_doc_kahf_ch5_title": "静穏をもたらす章",
+      "qs_doc_kahf_ch6_title": "洞窟から戻った心"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -9648,7 +9801,16 @@
       "qs_doc_saba_ch3_title": "여왕의 회의와 돌려보낸 선물",
       "qs_doc_saba_ch4_title": "왕좌, 유리 궁전, 그리고 귀의",
       "qs_doc_saba_ch5_title": "증언하는 마리브의 돌들",
-      "qs_doc_saba_ch6_title": "감사하는 종들은 누구인가?"
+      "qs_doc_saba_ch6_title": "감사하는 종들은 누구인가?",
+      "qs_doc_kahf_title": "동굴의 사람들: 동굴, 네 가지 시험과 굳건한 믿음",
+      "qs_doc_kahf_subtitle": "청년들의 피난처, 309년의 잠, 인샤알라의 교훈과 네 가지 시험",
+      "qs_doc_kahf_tag": "믿음과 지혜",
+      "qs_doc_kahf_ch1_title": "두려움 속에서 동굴이 안식처가 되었을 때",
+      "qs_doc_kahf_ch2_title": "309년 동안의 잠",
+      "qs_doc_kahf_ch3_title": "동전 하나, 징표, 그리고 인샤알라",
+      "qs_doc_kahf_ch4_title": "네 이야기, 네 가지 시험",
+      "qs_doc_kahf_ch5_title": "평온을 내려 주는 수라",
+      "qs_doc_kahf_ch6_title": "동굴에서 돌아온 마음"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10170,7 +10332,16 @@
       "qs_doc_saba_ch3_title": "O conselho da rainha e o presente devolvido",
       "qs_doc_saba_ch4_title": "O trono, o palácio de cristal e a submissão",
       "qs_doc_saba_ch5_title": "As pedras de Marib que dão testemunho",
-      "qs_doc_saba_ch6_title": "Quem são os servos gratos?"
+      "qs_doc_saba_ch6_title": "Quem são os servos gratos?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: A Caverna, Quatro Provas e Fé Firme",
+      "qs_doc_kahf_subtitle": "O refúgio dos jovens, 309 anos de sono, a lição de InshaAllah e quatro provas",
+      "qs_doc_kahf_tag": "Fé e Sabedoria",
+      "qs_doc_kahf_ch1_title": "Quando uma caverna se tornou abrigo em meio ao medo",
+      "qs_doc_kahf_ch2_title": "Trezentos e nove anos de sono",
+      "qs_doc_kahf_ch3_title": "Uma moeda, um sinal e InshaAllah",
+      "qs_doc_kahf_ch4_title": "Quatro histórias, quatro provações",
+      "qs_doc_kahf_ch5_title": "A surata que traz serenidade",
+      "qs_doc_kahf_ch6_title": "Um coração que volta da caverna"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -10692,7 +10863,16 @@
       "qs_doc_saba_ch3_title": "Il consiglio della regina e il dono respinto",
       "qs_doc_saba_ch4_title": "Il trono, il palazzo di vetro e la sottomissione",
       "qs_doc_saba_ch5_title": "Le pietre di Marib che testimoniano",
-      "qs_doc_saba_ch6_title": "Chi sono i servi riconoscenti?"
+      "qs_doc_saba_ch6_title": "Chi sono i servi riconoscenti?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: La Caverna, Quattro Prove e Fede Salda",
+      "qs_doc_kahf_subtitle": "Il rifugio dei giovani, 309 anni di sonno, InshaAllah e quattro prove",
+      "qs_doc_kahf_tag": "Fede e Saggezza",
+      "qs_doc_kahf_ch1_title": "Quando una caverna divenne rifugio nella paura",
+      "qs_doc_kahf_ch2_title": "Trecentonove anni di sonno",
+      "qs_doc_kahf_ch3_title": "Una moneta, un segno e InshaAllah",
+      "qs_doc_kahf_ch4_title": "Quattro storie, quattro prove",
+      "qs_doc_kahf_ch5_title": "La sura che fa scendere la serenità",
+      "qs_doc_kahf_ch6_title": "Un cuore che torna dalla caverna"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11214,7 +11394,16 @@
       "qs_doc_saba_ch3_title": "Rada królowej i odesłany dar",
       "qs_doc_saba_ch4_title": "Tron, szklany pałac i oddanie",
       "qs_doc_saba_ch5_title": "Kamienie Maribu dające świadectwo",
-      "qs_doc_saba_ch6_title": "Kim są wdzięczni słudzy?"
+      "qs_doc_saba_ch6_title": "Kim są wdzięczni słudzy?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: Jaskinia, cztery próby i niezłomna wiara",
+      "qs_doc_kahf_subtitle": "Schronienie młodzieńców, 309 lat snu, lekcja inszaAllah i cztery próby",
+      "qs_doc_kahf_tag": "Wiara i mądrość",
+      "qs_doc_kahf_ch1_title": "Gdy jaskinia stała się schronieniem w strachu",
+      "qs_doc_kahf_ch2_title": "Trzysta dziewięć lat snu",
+      "qs_doc_kahf_ch3_title": "Moneta, znak i inszaAllah",
+      "qs_doc_kahf_ch4_title": "Cztery historie, cztery próby",
+      "qs_doc_kahf_ch5_title": "Sura sprowadzająca spokój",
+      "qs_doc_kahf_ch6_title": "Serce powracające z jaskini"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -11736,7 +11925,16 @@
       "qs_doc_saba_ch3_title": "De raad van de koningin en het teruggezonden geschenk",
       "qs_doc_saba_ch4_title": "De troon, het glazen paleis en overgave",
       "qs_doc_saba_ch5_title": "De stenen van Marib die getuigen",
-      "qs_doc_saba_ch6_title": "Wie zijn de dankbare dienaren?"
+      "qs_doc_saba_ch6_title": "Wie zijn de dankbare dienaren?",
+      "qs_doc_kahf_title": "Ashab al-Kahf: De Grot, Vier Beproevingen & Standvastig Geloof",
+      "qs_doc_kahf_subtitle": "Toevlucht van de jongeren, 309 jaar slaap, insjallah en vier beproevingen",
+      "qs_doc_kahf_tag": "Geloof & Wijsheid",
+      "qs_doc_kahf_ch1_title": "Toen een grot bescherming bood in angst",
+      "qs_doc_kahf_ch2_title": "Driehonderdnegen jaar slaap",
+      "qs_doc_kahf_ch3_title": "Een munt, een teken en insjallah",
+      "qs_doc_kahf_ch4_title": "Vier verhalen, vier beproevingen",
+      "qs_doc_kahf_ch5_title": "De soera die rust doet neerdalen",
+      "qs_doc_kahf_ch6_title": "Een hart dat terugkeert uit de grot"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -12258,7 +12456,16 @@
       "qs_doc_saba_ch3_title": "Baraza la Malkia na Zawadi Iliyorudishwa",
       "qs_doc_saba_ch4_title": "Kiti cha Enzi, Kasri la Kioo na Kujisalimisha",
       "qs_doc_saba_ch5_title": "Mawe ya Marib Yanayotoa Ushahidi",
-      "qs_doc_saba_ch6_title": "Ni Nani Waja Wenye Shukrani?"
+      "qs_doc_saba_ch6_title": "Ni Nani Waja Wenye Shukrani?",
+      "qs_doc_kahf_title": "Watu wa Pango: Pango, Majaribu Manne na Imani Thabiti",
+      "qs_doc_kahf_subtitle": "Kimbilio la vijana, usingizi wa miaka 309, somo la InshaAllah na majaribu manne",
+      "qs_doc_kahf_tag": "Imani na Hekima",
+      "qs_doc_kahf_ch1_title": "Wakati Pango Lilipokuwa Kimbilio Katika Hofu",
+      "qs_doc_kahf_ch2_title": "Usingizi wa Miaka Mia Tatu na Tisa",
+      "qs_doc_kahf_ch3_title": "Sarafu Moja, Ishara na InshaAllah",
+      "qs_doc_kahf_ch4_title": "Hadithi Nne, Majaribu Manne",
+      "qs_doc_kahf_ch5_title": "Sura Inayoteremsha Utulivu",
+      "qs_doc_kahf_ch6_title": "Moyo Unaorudi Kutoka Pangoni"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -12780,7 +12987,16 @@
       "qs_doc_saba_ch3_title": "Golaha Boqoradda iyo Hadiyaddii la Celiyay",
       "qs_doc_saba_ch4_title": "Carshiga, Qasriga Muraayadda iyo Is-dhiibidda",
       "qs_doc_saba_ch5_title": "Dhagaxyada Ma’rib ee Markhaatiga ah",
-      "qs_doc_saba_ch6_title": "Waa Kuma Addoommada Mahadnaqa?"
+      "qs_doc_saba_ch6_title": "Waa Kuma Addoommada Mahadnaqa?",
+      "qs_doc_kahf_title": "Asxaabul Kahfi: Godkii, Afar Imtixaan & Iimaan Sugan",
+      "qs_doc_kahf_subtitle": "Magangalyadii dhalinyarada, hurdo 309 sano ah, casharka InshaAllah iyo afar imtixaan",
+      "qs_doc_kahf_tag": "Iimaan & Xigmad",
+      "qs_doc_kahf_ch1_title": "Markii God uu Noqday Magangalyo Cabsi Dhexdeed",
+      "qs_doc_kahf_ch2_title": "Hurdo Saddex Boqol iyo Sagaal Sano ah",
+      "qs_doc_kahf_ch3_title": "Hal Lacag ah, Calaamad & InshaAllah",
+      "qs_doc_kahf_ch4_title": "Afar Sheeko, Afar Imtixaan",
+      "qs_doc_kahf_ch5_title": "Suuradda Xasilloonida Soo Dejisa",
+      "qs_doc_kahf_ch6_title": "Qalbi Ka Soo Laabtay Godka"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -13302,7 +13518,16 @@
       "qs_doc_saba_ch3_title": "Këshilli i mbretëreshës dhe dhurata e kthyer",
       "qs_doc_saba_ch4_title": "Froni, pallati i qelqit dhe nënshtrimi",
       "qs_doc_saba_ch5_title": "Gurët e Maribit që dëshmojnë",
-      "qs_doc_saba_ch6_title": "Cilët janë robërit mirënjohës?"
+      "qs_doc_saba_ch6_title": "Cilët janë robërit mirënjohës?",
+      "qs_doc_kahf_title": "Ashabul Kehf: Shpella, Katër Sprova dhe Besim i Palëkundur",
+      "qs_doc_kahf_subtitle": "Streha e të rinjve, 309 vite gjumë, mësimi i inshaAllahut dhe katër sprovat",
+      "qs_doc_kahf_tag": "Besim dhe Urtësi",
+      "qs_doc_kahf_ch1_title": "Kur një shpellë u bë strehë mes frikës",
+      "qs_doc_kahf_ch2_title": "Treqind e nëntë vite gjumë",
+      "qs_doc_kahf_ch3_title": "Një monedhë, një shenjë dhe inshaAllah",
+      "qs_doc_kahf_ch4_title": "Katër tregime, katër sprova",
+      "qs_doc_kahf_ch5_title": "Surja që zbret qetësinë",
+      "qs_doc_kahf_ch6_title": "Një zemër që kthehet nga shpella"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -13824,7 +14049,16 @@
       "qs_doc_saba_ch3_title": "Kraljičino vijeće i vraćeni poklon",
       "qs_doc_saba_ch4_title": "Prijesto, staklena palača i predanost",
       "qs_doc_saba_ch5_title": "Kamenje Mariba koje svjedoči",
-      "qs_doc_saba_ch6_title": "Ko su zahvalni robovi?"
+      "qs_doc_saba_ch6_title": "Ko su zahvalni robovi?",
+      "qs_doc_kahf_title": "Ashabul-Kehf: Pećina, četiri iskušenja i čvrsta vjera",
+      "qs_doc_kahf_subtitle": "Utočište mladića, san od 309 godina, pouka inšaAllah i četiri iskušenja",
+      "qs_doc_kahf_tag": "Vjera i mudrost",
+      "qs_doc_kahf_ch1_title": "Kad je pećina postala utočište u strahu",
+      "qs_doc_kahf_ch2_title": "Tristo devet godina sna",
+      "qs_doc_kahf_ch3_title": "Novčić, znak i inšaAllah",
+      "qs_doc_kahf_ch4_title": "Četiri priče, četiri iskušenja",
+      "qs_doc_kahf_ch5_title": "Sura koja spušta smiraj",
+      "qs_doc_kahf_ch6_title": "Srce koje se vraća iz pećine"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -14346,7 +14580,16 @@
       "qs_doc_saba_ch3_title": "அரசியின் ஆலோசனைச் சபையும் திருப்பப்பட்ட பரிசும்",
       "qs_doc_saba_ch4_title": "சிம்மாசனம், கண்ணாடி மாளிகை மற்றும் சரணடைதல்",
       "qs_doc_saba_ch5_title": "சாட்சியம் கூறும் மாரிப் கற்கள்",
-      "qs_doc_saba_ch6_title": "நன்றியுள்ள அடியார்கள் யார்?"
+      "qs_doc_saba_ch6_title": "நன்றியுள்ள அடியார்கள் யார்?",
+      "qs_doc_kahf_title": "அஸ்ஹாபுல் கஹ்ஃப்: குகை, நான்கு சோதனைகள் & உறுதியான ஈமான்",
+      "qs_doc_kahf_subtitle": "இளைஞர்களின் தஞ்சம், 309 ஆண்டுத் தூக்கம், இன்ஷாஅல்லாஹ் பாடம் & நான்கு சோதனைகள்",
+      "qs_doc_kahf_tag": "ஈமான் & ஞானம்",
+      "qs_doc_kahf_ch1_title": "அச்சத்தின் நடுவே ஒரு குகை தஞ்சமானபோது",
+      "qs_doc_kahf_ch2_title": "முந்நூற்று ஒன்பது ஆண்டுகள் தூக்கம்",
+      "qs_doc_kahf_ch3_title": "ஒரு நாணயம், ஒரு சான்று & இன்ஷாஅல்லாஹ்",
+      "qs_doc_kahf_ch4_title": "நான்கு கதைகள், நான்கு சோதனைகள்",
+      "qs_doc_kahf_ch5_title": "அமைதியை இறக்கும் ஸூரா",
+      "qs_doc_kahf_ch6_title": "குகையிலிருந்து திரும்பும் மனம்"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -14868,7 +15111,16 @@
       "qs_doc_saba_ch3_title": "రాణి సలహా సభ మరియు తిప్పి పంపిన కానుక",
       "qs_doc_saba_ch4_title": "సింహాసనం, గాజు భవనం మరియు సమర్పణ",
       "qs_doc_saba_ch5_title": "సాక్ష్యం చెప్పే మారిబ్ శిలలు",
-      "qs_doc_saba_ch6_title": "కృతజ్ఞత గల దాసులు ఎవరు?"
+      "qs_doc_saba_ch6_title": "కృతజ్ఞత గల దాసులు ఎవరు?",
+      "qs_doc_kahf_title": "అస్హాబుల్ కహ్ఫ్: గుహ, నాలుగు పరీక్షలు & స్థిరమైన విశ్వాసం",
+      "qs_doc_kahf_subtitle": "యువకుల ఆశ్రయం, 309 ఏళ్ల నిద్ర, ఇన్షాఅల్లాహ్ పాఠం & నాలుగు పరీక్షలు",
+      "qs_doc_kahf_tag": "విశ్వాసం & విజ్ఞానం",
+      "qs_doc_kahf_ch1_title": "భయం నడుమ ఒక గుహ ఆశ్రయమైనప్పుడు",
+      "qs_doc_kahf_ch2_title": "మూడు వందల తొమ్మిది ఏళ్ల నిద్ర",
+      "qs_doc_kahf_ch3_title": "ఒక నాణెం, ఒక నిదర్శనం & ఇన్షాఅల్లాహ్",
+      "qs_doc_kahf_ch4_title": "నాలుగు కథలు, నాలుగు పరీక్షలు",
+      "qs_doc_kahf_ch5_title": "ప్రశాంతతను దించే సూరా",
+      "qs_doc_kahf_ch6_title": "గుహ నుండి తిరిగి వచ్చిన మనసు"
     }
   }
 }
