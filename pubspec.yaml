@@ -1,7 +1,7 @@
 name: qalbe_salim
 description: "Qalbe Salim - ক্বালবে সালীম | প্রশান্ত হৃদয়ের সঙ্গী (100% Offline, Privacy-First Flagship Islamic App)"
 publish_to: 'none'
-version: 3.4.49+50
+version: 3.4.50+51
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -42,6 +42,9 @@ flutter:
     - assets/images/doc_water_ch4_crisis.jpg
     - assets/images/doc_water_ch5_purity.jpg
     - assets/images/doc_water_ch6_mercy.jpg
+    - assets/images/doc_saba_ch1_gardens.jpg
+    - assets/images/doc_saba_ch2_dam.jpg
+    - assets/images/doc_saba_ch3_gratitude.jpg
     - assets/data/quran_114.json.gz
     - assets/data/quran_wbw.json.gz
     - assets/data/baby_names_560.json.gz

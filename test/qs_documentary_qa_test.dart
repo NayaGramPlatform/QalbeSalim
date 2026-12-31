@@ -6,9 +6,10 @@ import 'package:qalbe_salim/data/qs_documentary_data.dart';
 
 void main() {
   group('QS Documentary Data, Covers & 28-Language QA', () {
-    test('contains Water, Civilization, and Ramadan Science series', () {
-      expect(kQsDocumentaries.length, greaterThanOrEqualTo(3));
+    test('contains Saba, Water, Civilization, and Ramadan Science series', () {
+      expect(kQsDocumentaries.length, greaterThanOrEqualTo(4));
       final ids = kQsDocumentaries.map((s) => s.id).toList();
+      expect(ids, contains('qs_doc_saba'));
       expect(ids, contains('qs_doc_water'));
       expect(ids, contains('qs_doc_civilization'));
       expect(ids, contains('qs_doc_ramadan_science'));
@@ -25,6 +26,30 @@ void main() {
       final ram =
           kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_ramadan_science');
       expect(ram.chapters.length, 4);
+    });
+
+    test('Saba documentary has 3 clean story chapters, covers & Quran/Hadith', () {
+      final saba = kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_saba');
+      expect(saba.chapters.length, 3);
+      expect(saba.coverAssetPath, isNotNull);
+      expect(File(saba.coverAssetPath!).existsSync(), isTrue);
+      for (var i = 0; i < saba.chapters.length; i++) {
+        final ch = saba.chapters[i];
+        expect(ch.number, i + 1);
+        expect(ch.coverAssetPath, isNotNull);
+        expect(File(ch.coverAssetPath!).existsSync(), isTrue);
+        expect(ch.previewBn.trim().isNotEmpty, isTrue);
+        expect(ch.bodyBn.trim().isNotEmpty, isTrue);
+        expect(ch.verses.isNotEmpty, isTrue);
+      }
+      final combinedBn =
+          saba.chapters.map((c) => '${c.previewBn}\n${c.bodyBn}').join('\n');
+      expect(combinedBn.contains('❓'), isFalse);
+      expect(combinedBn.contains('❗'), isFalse);
+      expect(combinedBn.contains('🤍'), isFalse);
+      expect(combinedBn.contains('গল্পরূপ সংস্করণ'), isFalse);
+      expect(combinedBn.contains('গল্পের সংস্করণ'), isFalse);
+      expect(combinedBn.contains('গল্পে গল্পে'), isFalse);
     });
 
     test('Water documentary chapters are clean, sequential, with covers & verses', () {

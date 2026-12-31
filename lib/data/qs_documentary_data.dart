@@ -550,7 +550,149 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
   ),
 ];
 
+const List<QsDocumentaryChapter> _kSabaChapters = [
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch1',
+    number: 1,
+    titleKey: 'qs_doc_saba_ch1_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch1_gardens.jpg',
+    previewBn:
+        'ভাবুন তো, আপনি দাঁড়িয়ে আছেন আরবের দক্ষিণ প্রান্তের এক রুক্ষ প্রান্তরে। পায়ের নিচে তপ্ত বালু, চারপাশে ধূসর পাহাড়, আর মাথার ওপর জ্বলন্ত সূর্য। অথচ সামনে তাকাতেই থমকে গেলেন—যত দূর চোখ যায় সবুজ আর সবুজ! ডানে বাগান, বামেও বাগান। মরুভূমির বুকে এত সবুজ এলো কোথা থেকে?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা খুলছি ইতিহাসের এমন এক পাতা, যেখানে কুরআনের বর্ণনার পাশে ফিসফিস করে কথা বলে প্রাচীন শিলালিপি, প্রত্নতত্ত্ব আর পানি-প্রকৌশল। আজকের গল্প—এক হারানো সমৃদ্ধির সভ্যতা, সাবা।\n\n'
+        'সাবা ছিল প্রাচীন ইয়েমেনের এক শক্তিশালী সভ্যতা, যার প্রাণকেন্দ্র ছিল মারিব। সুগন্ধি দ্রব্যের বাণিজ্যপথ এই অঞ্চলকে সমৃদ্ধ করেছিল। এটি কেবল কোনো লোককথা নয়—পাথরের গায়ে সাবায়ীয় অক্ষরে লেখা আছে রাজা, মন্দির, নির্মাণ ও বাঁধ মেরামতের কথা। যেন পাথরগুলো আজও বলছে, “এখানে একদিন জীবন ছিল।” খ্রিস্টপূর্ব অষ্টম শতাব্দীর আসিরীয় নথিতেও সাবার শাসকদের নাম পাওয়া যায়, আর ২০২৩ সালে ইউনেস্কো মারিবের প্রাচীন সাবা রাজ্যের নিদর্শনগুলোকে বিশ্ব ঐতিহ্যের তালিকাভুক্ত করে।\n\n'
+        'তবে একটি চমৎকার প্রশ্ন থেকে যায়—সাবা কি কোনো ভূখণ্ড, নাকি কোনো নারীর নাম? এক ব্যক্তি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে ঠিক এই প্রশ্নই করেছিলেন। তিনি জানিয়েছিলেন, এটি কোনো ভূখণ্ড নয়, নারীও নয়; বরং একজন পুরুষ, যার বংশধর থেকে দশটি আরব শাখার জন্ম হয়েছে (জামে তিরমিজি, ৩২২২)।\n\n'
+        'মরুভূমিতে দুই বাগান কীভাবে হলো, সেই বিস্ময় লুকিয়ে আছে বর্ষার ঢলে। বছরে নির্দিষ্ট সময়ে পাহাড় থেকে হুড়মুড় করে নেমে আসত ঢল—ওয়াদি আযানা ধরে। সাবার মানুষ সেই পানিকে ভয় পেয়ে বসে থাকেনি; আবার বয়ে যেতেও দেয়নি। আধুনিক কোনো যন্ত্র ছাড়াই তারা গড়ে তুলল মারিবের বিখ্যাত বাঁধ। এটি মূলত সারা বছর পানি জমিয়ে রাখার বাঁধ ছিল না; বরং পাহাড়ি ঢলের পানির স্তর উঁচু করে কপাট আর নালার ভেতর দিয়ে পৌঁছে দিত কৃষিজমিতে। যে ঢল সব ভাসিয়ে নিতে পারত, বুদ্ধি আর পরিশ্রমে তা-ই হয়ে উঠল ফসলের প্রাণ।\n\n'
+        'কুরআন তাদের সেই সমৃদ্ধির কথা জানিয়ে মাত্র একটি জিনিস চেয়েছিল: “তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।” (সূরা সাবা, ৩৪:১৫)। লক্ষ্য করুন, রিজিক ভোগ করতে নিষেধ করা হয়নি—চাওয়া হয়েছিল শুধু শোকর।\n\n'
+        'কিন্তু গল্প এখানে থামেনি। যে পানি একদিন জীবন দিত, কীভাবে সেই পানিই একদিন হয়ে উঠল ধ্বংসের কারণ? চলুন, পরের পর্বে।',
+    previewEn:
+        'Imagine standing in a rugged southern Arabian valley—scorching sand beneath your feet, bare mountains all around. Yet ahead of you, everything turns emerald green: gardens stretching to the right, gardens stretching to the left. How did such abundance bloom in the middle of the desert?',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we step into ancient Marib in Yemen—the heart of the civilization of Saba—where Quranic narrative meets stone inscriptions, archaeology, and water engineering.\n\n'
+        'Saba was no myth. Sabaean inscriptions preserve records of kings, temples, and dam repairs; 8th-century BCE Assyrian records mention Sabaean rulers; and in 2023 UNESCO inscribed the landmarks of ancient Saba in Marib on the World Heritage List. When asked whether Saba was a land or a woman, the Prophet (peace be upon him) clarified that it was a man from whom ten Arab tribes descended (Jami’ at-Tirmidhi 3222).\n\n'
+        'Without modern machinery, the people of Saba built the famed Dam of Marib—not to store water all year, but to raise seasonal mountain floods and divert them through sluices and canals across terraced fields. The Quran describes this blessing with warmth and asks for one thing in return: gratitude (Surah Saba 34:15). Yet prosperity carries a quiet test.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'لَقَدْ كَانَ لِسَبَإٍ فِي مَسْكَنِهِمْ آيَةٌ ۖ جَنَّتَانِ عَن يَمِينٍ وَشِمَالٍ ۖ كُلُوا مِن رِّزْقِ رَبِّكُمْ وَاشْكُرُوا لَهُ ۚ بَلْدَةٌ طَيِّبَةٌ وَرَبٌّ غَفُورٌ',
+        transliterationBn:
+            'লাকাদ কা-না লিসাবাইন ফী মাসকানিহিম আ-ইয়াহ, জান্নাতা-নি আঁই ইয়ামীনিঁও ওয়া শিমা-ল, কুলূ মির রিযিকি রাব্বিকুম ওয়াশকুরূ লাহু, বালদাতুন ত্বাইয়্যিবাতুঁও ওয়া রাব্বুন গাফূর।',
+        meaningBn:
+            'সাবাবাসীদের জন্য তাদের বাসভূমিতে ছিল এক নিদর্শন: দুটি বাগান, ডানে ও বামে। তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।',
+        meaningEn:
+            'There was for Saba in their dwelling place a sign: two gardens on the right and on the left. Eat from the provision of your Lord and be grateful to Him. A good land, and a forgiving Lord.',
+        reference: 'সূরা সাবা ৩৪:১৫',
+        referenceEn: 'Surah Saba 34:15',
+      ),
+      QsQuranVerse(
+        arabic:
+            'لَيْسَ بِأَرْضٍ وَلَا امْرَأَةٍ، وَلَكِنَّهُ رَجُلٌ وَلَدَ عَشَرَةً مِنَ الْعَرَبِ',
+        transliterationBn:
+            'লাইসা বিআরদিঁও ওয়া লামরাআতিন, ওয়া লাকিন্নাহু রাজুলুন ওয়ালাদা আশারাতাম মিনাল আরাব।',
+        meaningBn:
+            'এটি কোনো ভূখণ্ড নয়, নারীও নয়; বরং একজন পুরুষ, যার থেকে দশটি আরব শাখার জন্ম।',
+        meaningEn:
+            'It is not a land nor a woman, rather a man from whom ten branches of the Arabs were born.',
+        reference: 'জামে তিরমিজি ৩২২২ (হাদিসের অংশ — হাসান গরীব)',
+        referenceEn: 'Jami’ at-Tirmidhi 3222 (Hadith — Hasan Gharib)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch2',
+    number: 2,
+    titleKey: 'qs_doc_saba_ch2_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch2_dam.jpg',
+    previewBn:
+        'প্রাচুর্যের একটি নীরব বিপদ আছে। সবকিছু ঠিকঠাক চলতে থাকলে মানুষ ধীরে ধীরে ভাবতে শুরু করে—এসব তো আমারই! আমার বুদ্ধি, আমার বাঁধ, আমার বাগান। ঠিক এই জায়গা থেকেই শুরু হয় সাবা জাতির পতনের গল্প।',
+    bodyBn:
+        'কুরআন বলছে, তারা মুখ ফিরিয়ে নিল। আর তখনই এলো «সাইলুল আরিম»—বাঁধভাঙা প্লাবন। যে গাছের ছায়ায় শিশুরা খেলত, যে ক্ষেত ছিল পুরো রাজ্যের গর্ব, সব বদলে গেল। সেই দুই সবুজ বাগানের জায়গায় রইল কেবল তেতো ফল, ঝাউগাছ আর সামান্য কিছু কুলগাছ (সূরা সাবা, ৩৪:১৬)।\n\n'
+        'মুফাসসিরদের মতে, «আরিম» শব্দের ব্যাখ্যায় একাধিক মত রয়েছে—বাঁধ, প্রবল স্রোত, অথবা একটি উপত্যকার নাম। কিন্তু মূল ঘটনাটি ছিল স্পষ্ট: তাদের জনপদগুলোর মাঝে ভ্রমণ ছিল এতটাই নিরাপদ ও সহজ যে রাতদিন নিশ্চিন্তে পথ চলা যেত। অথচ তারা অকৃতজ্ঞ হয়ে বলল—হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন! এভাবে তারা নিজেদের ওপরই জুলুম করল, আর একসময় ছিন্নভিন্ন হয়ে ছড়িয়ে পড়ল ইতিহাসের পাতায় (সূরা সাবা, ৩৪:১৮–১৯)।\n\n'
+        'এবার ইতিহাস ও প্রকৌশলের দিকে তাকান। মারিবের মতো ঢল-ভিত্তিক বাঁধে পলি জমে, পানির চাপ বাড়ে, আর নিয়মিত রক্ষণাবেক্ষণ থেমে গেলে কাঠামো দুর্বল হয়ে পড়ে। প্রাচীন শিলালিপি থেকে জানা যায়, বাঁধটি একাধিকবার ভেঙেছে এবং আবার মেরামতও হয়েছে—ষষ্ঠ শতাব্দীতে বড় মেরামতের বিবরণও পাওয়া যায়, আর শেষ পর্যন্ত বাঁধটি পরিত্যক্ত হয়।\n\n'
+        'তবে সততার সাথে বলতেই হয়, কুরআনে বর্ণিত প্লাবনটি ঠিক কোন বছরের ভাঙন, তা নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে—তাই আমরা নিশ্চিত না হয়ে কোনো তারিখ বসিয়ে দেব না। বিজ্ঞান বলতে পারে বাঁধ কীভাবে ভাঙে; আর কুরআন আমাদের জানায় তার ভেতরের কারণ: মুখ ফিরিয়ে নেওয়া ও অকৃতজ্ঞতা।',
+    previewEn:
+        'Abundance carries a quiet danger. When everything flourishes, the heart slowly whispers: this is all mine—my intellect, my dam, my gardens. That silent shift marked the turning point of Saba.',
+    bodyEn:
+        'The Quran tells us they turned away, and Allah sent Sailul Arim—the flood of the dam—replacing their two lush gardens with bitter fruit, tamarisk, and a few sparse lote trees (Surah Saba 34:16). Classical scholars interpret the word “Arim” as a dam, a fierce torrent, or a valley. Their journey between thriving towns had once been effortless and safe, yet ingratitude led them to ask for distance and hardship until they were scattered across history (Surah Saba 34:18–19).\n\n'
+        'Engineering explains the physical vulnerability: sediment builds up, water pressure rises, and when maintenance falters, a flood-diversion dam weakens. Inscriptions record multiple breaches and repairs—including major restorations in the 6th century—before the dam was eventually abandoned. Honest scholarship admits we cannot pin the Quranic flood to a single exact year. Science explains how a dam breaks; revelation reveals why hearts turn away.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'فَأَعْرَضُوا فَأَرْسَلْنَا عَلَيْهِمْ سَيْلَ الْعَرِمِ وَبَدَّلْنَاهُم بِجَنَّتَيْهِمْ جَنَّتَيْنِ ذَوَاتَيْ أُكُلٍ خَمْطٍ وَأَثْلٍ وَشَيْءٍ مِّن سِدْرٍ قَلِيلٍ',
+        transliterationBn:
+            'ফাআ’রাদূ ফাআরসালনা ‘আলাইহিম সাইলাল ‘আরিম, ওয়া বাদ্দালনাহুম বিজান্নাতাইহিম জান্নাতাইনি যাওয়াতাই উকুলিন খামত্বিন ওয়া আছলিন ওয়া শাইয়িম মিন সিদরিন ক্বালীল।',
+        meaningBn:
+            'কিন্তু তারা মুখ ফিরিয়ে নিল, ফলে আমি তাদের ওপর পাঠালাম বাঁধভাঙা প্লাবন এবং তাদের দুটি বাগানকে বদলে দিলাম এমন দুটি বাগানে যাতে ছিল বিস্বাদ ফল, ঝাউগাছ আর সামান্য কিছু কুলগাছ।',
+        meaningEn:
+            'But they turned away, so We sent upon them the flood of the dam, and We replaced their two gardens with gardens of bitter fruit, tamarisks, and a few sparse lote trees.',
+        reference: 'সূরা সাবা ৩৪:১৬',
+        referenceEn: 'Surah Saba 34:16',
+      ),
+      QsQuranVerse(
+        arabic:
+            'فَقَالُوا رَبَّنَا بَاعِدْ بَيْنَ أَسْفَارِنَا وَظَلَمُوا أَنفُسَهُمْ فَجَعَلْنَاهُمْ أَحَادِيثَ وَمَزَّقْنَاهُمْ كُلَّ مُمَزَّقٍ',
+        transliterationBn:
+            'ফাক্বালূ রাব্বানা বা‘ইদ বাইনা আসফারিনা ওয়া যালামূ আনফুসাহুম ফাজা‘আলনাহুম আহাদীছা ওয়া মাযযাক্বনাহুম কুল্লা মুমাযযাক্ব।',
+        meaningBn:
+            'তখন তারা বলল, হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন! তারা নিজেদের ওপরই জুলুম করল; ফলে আমি তাদেরকে ইতিহাসের গল্প বানিয়ে দিলাম এবং সম্পূর্ণভাবে ছিন্নভিন্ন করে দিলাম।',
+        meaningEn:
+            'But they said, “Our Lord, lengthen the distance between our journeys,” and wronged themselves, so We made them histories and dispersed them in total dispersion.',
+        reference: 'সূরা সাবা ৩৪:১৯ (প্রথমাংশ)',
+        referenceEn: 'Surah Saba 34:19 (opening)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch3',
+    number: 3,
+    titleKey: 'qs_doc_saba_ch3_title',
+    readMinutes: 3,
+    coverAssetPath: 'assets/images/doc_saba_ch3_gratitude.jpg',
+    previewBn:
+        'এবার ইতিহাসের পাতা থেকে চোখ তুলে নিজের দিকে তাকান। সাবার বাঁধ ছিল ইয়েমেনের মারিবে—কিন্তু আপনার জীবনের ‘দুই বাগান’ আর আপনার ‘বাঁধ’ কোথায়? যে নিয়ামতগুলো আজ আপনি স্বাভাবিকভাবে ধরে নিয়েছেন, সেগুলোর জন্য শেষ কবে মন থেকে বলেছেন—আলহামদুলিল্লাহ?',
+    bodyBn:
+        'আমাদের সবারই নিজের মতো করে দুটি বাগান আছে—হয়তো সুস্থ শরীর আর মায়ের দোয়া, হয়তো ঘরের শান্তি, জ্ঞান, উপার্জন কিংবা দুই বেলার খাবার। আর এই নিয়ামতগুলো ধরে রাখার জন্য আমাদেরও একটি বাঁধ আছে: সেটি হলো শোকর, আল্লাহর আনুগত্য আর বিনয়।\n\n'
+        'বাঁধে ফাটল একদিনে বড় হয় না—এক ওয়াক্ত অবহেলা, একটু অহংকার, একটু অকৃতজ্ঞতা। আর শোকর মানে শুধু মুখে আলহামদুলিল্লাহ বলা নয়; নিয়ামতের যত্ন নেওয়া, অপচয় না করা এবং অন্যের হক পৌঁছে দেওয়াও প্রকৃত শোকর। আমরা পানির মূল্য বুঝি কূপ শুকালে—তাই শুকানোর আগেই মন থেকে কৃতজ্ঞ হওয়া জরুরি।\n\n'
+        'তবে এখানে একটি ভারসাম্যপূর্ণ কথা মনে রাখা খুব গুরুত্বপূর্ণ: কারও ঘরে বন্যা, অসুখ বা বিপদ এলেই তাকে গুনাহগার ভাবা যাবে না। বিপদ বান্দার জন্য পরীক্ষাও হতে পারে। সাবার পরিণতির কারণ আমরা জানি, কারণ আল্লাহ তাআলা নিজেই কুরআনে তা জানিয়ে দিয়েছেন।\n\n'
+        'আজ রাতেই একবার থামুন। নিজের জীবনের তিনটি নিয়ামতের নাম মনে মনে নিন, আর আন্তরিকভাবে বলুন—আলহামদুলিল্লাহ।\n\n'
+        'পরের অনুসন্ধান: এই সাবারই এক রাণীর খবর আনল একটি হুদহুদ পাখি, আর তাঁর কাছে পৌঁছাল এমন একটি চিঠি যার শুরু ছিল «বিসমিল্লাহির রাহমানির রাহিম» দিয়ে। কী করেছিলেন তিনি—যুদ্ধ, নাকি সত্যের কাছে আত্মসমর্পণ? ইনশাআল্লাহ, জানব পরের পর্বে।',
+    previewEn:
+        'Lift your eyes from the pages of history and look at your own life. Saba’s dam stood in Marib—where are your “two gardens” and where is the dam that protects them?',
+    bodyEn:
+        'Each of us tends our own two gardens: sound health, a mother’s prayer, peace at home, knowledge, livelihood, or daily food. Our dam is gratitude, obedience to Allah, and humility. Cracks in a dam rarely appear overnight—they grow through one neglected prayer, a touch of pride, a habit of taking blessings for granted.\n\n'
+        'True shukr goes beyond words: caring for what we are given, avoiding waste, and honoring the rights of others. And remember with humility: never assume someone facing flood or hardship is being punished—hardship can also be a test. Pause tonight, name three blessings in your life, and say Alhamdulillah from the heart.\n\n'
+        'Up next: A hoopoe brings news of a queen ruling Saba, and a letter arrives beginning with “In the name of Allah, the Most Gracious, the Most Merciful” (Surah An-Naml 27:30).',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+        transliterationBn:
+            'ইন্নাহু মিন সুলাইমানা ওয়া ইন্নাহু বিসমিল্লাহির রাহমানির রাহীম।',
+        meaningBn:
+            'নিশ্চয় এটি সুলাইমানের পক্ষ থেকে, এবং নিশ্চয় এটি শুরু হয়েছে—পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে।',
+        meaningEn:
+            'Indeed, it is from Solomon, and indeed, it reads: In the name of Allah, the Entirely Merciful, the Especially Merciful.',
+        reference: 'সূরা আন-নামল ২৭:৩০ (পরবর্তী পর্বের সূত্র)',
+        referenceEn: 'Surah An-Naml 27:30 (Next episode link)',
+      ),
+    ],
+  ),
+];
+
 final List<QsDocumentarySeries> kQsDocumentaries = [
+  QsDocumentarySeries(
+    id: 'qs_doc_saba',
+    titleKey: 'qs_doc_saba_title',
+    subtitleKey: 'qs_doc_saba_subtitle',
+    tagKey: 'qs_doc_saba_tag',
+    gradientStartHex: 0xFF92400E,
+    gradientEndHex: 0xFF047857,
+    coverAssetPath: 'assets/images/doc_saba_ch1_gardens.jpg',
+    chapters: _kSabaChapters,
+  ),
+
   QsDocumentarySeries(
     id: 'qs_doc_water',
     titleKey: 'qs_doc_water_title',
