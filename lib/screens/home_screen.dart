@@ -46,6 +46,7 @@ import 'akhirah_journey_screen.dart';
 import 'akhirah_encyclopedia_screen.dart';
 import 'islamic_knowledge_hub_screen.dart';
 import 'library_screen.dart';
+import 'qs_documentary_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final ValueChanged<int> onJumpTab;
@@ -922,6 +923,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           QalbeNativeBridge.playSound('click');
           Navigator.push(context, MaterialPageRoute(builder: (_) => const IslamicQuizScreen()));
+        },
+      ),
+      QalbeFeatureTile(
+        icon: Icons.auto_stories_rounded,
+        color: QalbePalette.gold,
+        title: QalbeLocaleService.t('qs_doc_title'),
+        subtitle: QalbeLocaleService.t('qs_doc_subtitle'),
+        onTap: () {
+          QalbeNativeBridge.playSound('click');
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const QsDocumentaryScreen()));
         },
       ),
       QalbeFeatureTile(

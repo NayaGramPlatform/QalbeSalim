@@ -769,9 +769,12 @@
       "qs_doc_saba_title": "সাবা: একটি বাঁধ, একটি সভ্যতা ও কৃতজ্ঞতার শিক্ষা",
       "qs_doc_saba_subtitle": "মরুর বুকে দুই সবুজ বাগান, মারিবের বিস্ময়কর বাঁধ এবং কৃতজ্ঞতার চিরন্তন গল্প",
       "qs_doc_saba_tag": "ইতিহাস ও গল্প",
-      "qs_doc_saba_ch1_title": "মরুর বুকে দুই বাগান",
-      "qs_doc_saba_ch2_title": "যে পানি জীবন দিত, তা-ই হলো ধ্বংস",
-      "qs_doc_saba_ch3_title": "আপনার জীবনের ‘দুই বাগান’ ও ‘বাঁধ’"
+      "qs_doc_saba_ch1_title": "যে পানি বাঁচাত, সেই পানিই ভাসিয়ে নিল",
+      "qs_doc_saba_ch2_title": "একটি ছোট পাখি, একটি বড় খবর",
+      "qs_doc_saba_ch3_title": "রাণীর পরামর্শসভা ও ফিরিয়ে দেওয়া উপহার",
+      "qs_doc_saba_ch4_title": "সিংহাসন, কাচের প্রাসাদ ও আত্মসমর্পণ",
+      "qs_doc_saba_ch5_title": "মারিবের পাথর যা সাক্ষ্য দেয়",
+      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1288,9 +1291,12 @@
       "qs_doc_saba_title": "সাবা: একটি বাঁধ, একটি সভ্যতা ও কৃতজ্ঞতার শিক্ষা",
       "qs_doc_saba_subtitle": "মরুর বুকে দুই সবুজ বাগান, মারিবের বিস্ময়কর বাঁধ এবং কৃতজ্ঞতার চিরন্তন গল্প",
       "qs_doc_saba_tag": "ইতিহাস ও গল্প",
-      "qs_doc_saba_ch1_title": "মরুর বুকে দুই বাগান",
-      "qs_doc_saba_ch2_title": "যে পানি জীবন দিত, তা-ই হলো ধ্বংস",
-      "qs_doc_saba_ch3_title": "আপনার জীবনের ‘দুই বাগান’ ও ‘বাঁধ’"
+      "qs_doc_saba_ch1_title": "যে পানি বাঁচাত, সেই পানিই ভাসিয়ে নিল",
+      "qs_doc_saba_ch2_title": "একটি ছোট পাখি, একটি বড় খবর",
+      "qs_doc_saba_ch3_title": "রাণীর পরামর্শসভা ও ফিরিয়ে দেওয়া উপহার",
+      "qs_doc_saba_ch4_title": "সিংহাসন, কাচের প্রাসাদ ও আত্মসমর্পণ",
+      "qs_doc_saba_ch5_title": "মারিবের পাথর যা সাক্ষ্য দেয়",
+      "qs_doc_saba_ch6_title": "কৃতজ্ঞ বান্দা কারা"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1807,9 +1813,12 @@
       "qs_doc_saba_title": "Saba: A Dam, A Civilization & The Lesson of Gratitude",
       "qs_doc_saba_subtitle": "Two lush desert gardens, the ancient Dam of Marib, and a timeless story of gratitude",
       "qs_doc_saba_tag": "History & Story",
-      "qs_doc_saba_ch1_title": "Two Gardens in the Heart of the Desert",
-      "qs_doc_saba_ch2_title": "The Flood That Swept It All Away",
-      "qs_doc_saba_ch3_title": "Your Two Gardens and Your Dam"
+      "qs_doc_saba_ch1_title": "The Water That Saved Them Swept Them Away",
+      "qs_doc_saba_ch2_title": "A Small Bird, A Great Message",
+      "qs_doc_saba_ch3_title": "The Queen’s Council & The Returned Gift",
+      "qs_doc_saba_ch4_title": "The Throne, The Glass Palace & Surrender",
+      "qs_doc_saba_ch5_title": "The Stones of Marib That Bear Witness",
+      "qs_doc_saba_ch6_title": "Who Are the Grateful Servants?"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2326,9 +2335,12 @@
       "qs_doc_saba_title": "سبأ: سد وحضارة ودرس الشكر",
       "qs_doc_saba_subtitle": "جنتان في قلب الصحراء، سد مأرب العظيم، وقصة خالدة عن الشكر",
       "qs_doc_saba_tag": "تاريخ وقصة",
-      "qs_doc_saba_ch1_title": "جنتان في قلب الصحراء",
-      "qs_doc_saba_ch2_title": "الماء الذي كان حياة فأصبح سيلًا",
-      "qs_doc_saba_ch3_title": "أين جنتاك وسدك اليوم؟"
+      "qs_doc_saba_ch1_title": "الماء الذي أنقذهم هو الذي جرفهم",
+      "qs_doc_saba_ch2_title": "طائر صغير وخبر عظيم",
+      "qs_doc_saba_ch3_title": "شورى الملكة والهدية المردودة",
+      "qs_doc_saba_ch4_title": "العرش وقصر الزجاج والاستسلام لله",
+      "qs_doc_saba_ch5_title": "أحجار مأرب التي تشهد",
+      "qs_doc_saba_ch6_title": "من هم العباد الشاكرون؟"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2845,9 +2857,12 @@
       "qs_doc_saba_title": "سبا: ایک بند، ایک تہذیب اور شکر کا سبق",
       "qs_doc_saba_subtitle": "صحرا میں دو سرسبز باغ، مآرب کا تاریخی بند اور شکر گزاری کی لازوال داستان",
       "qs_doc_saba_tag": "تاریخ و کہانی",
-      "qs_doc_saba_ch1_title": "صحرا کے سینے میں دو باغات",
-      "qs_doc_saba_ch2_title": "وہ پانی جو زندگی دیتا تھا، تباہی بن گیا",
-      "qs_doc_saba_ch3_title": "آپ کی زندگی کے دو باغ اور آپ کا بند"
+      "qs_doc_saba_ch1_title": "جو پانی بچاتا تھا، وہی بہا لے گیا",
+      "qs_doc_saba_ch2_title": "ایک چھوٹا پرندہ، ایک بڑی خبر",
+      "qs_doc_saba_ch3_title": "ملکہ کی مجلسِ شوریٰ اور لوٹایا گیا تحفہ",
+      "qs_doc_saba_ch4_title": "تخت، شیشے کا محل اور سرِ تسلیم خم",
+      "qs_doc_saba_ch5_title": "مآرب کے پتھر جو گواہی دیتے ہیں",
+      "qs_doc_saba_ch6_title": "شکر گزار بندے کون ہیں؟"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3364,9 +3379,12 @@
       "qs_doc_saba_title": "Saba: to‘g‘on, sivilizatsiya va shukr sabog‘i",
       "qs_doc_saba_subtitle": "Sahro bag‘ridagi ikki bog‘, qadimgi Ma’rib to‘g‘oni va shukr haqidagi abadiy qissa",
       "qs_doc_saba_tag": "Tarix va qissa",
-      "qs_doc_saba_ch1_title": "Sahro bag‘ridagi ikki bog‘",
-      "qs_doc_saba_ch2_title": "Hayot bergan suvning toshqinga aylanishi",
-      "qs_doc_saba_ch3_title": "Sizning ikki bog‘ingiz va to‘g‘oningiz"
+      "qs_doc_saba_ch1_title": "Saqlab qolgan suv ularni oqizib ketdi",
+      "qs_doc_saba_ch2_title": "Kichik qush va ulkan xabar",
+      "qs_doc_saba_ch3_title": "Malika kengashi va qaytarilgan hadya",
+      "qs_doc_saba_ch4_title": "Taxt, shisha saroy va taslim bo‘lish",
+      "qs_doc_saba_ch5_title": "Guvohlik beruvchi Ma’rib toshlari",
+      "qs_doc_saba_ch6_title": "Shukr qiluvchi bandalar kimlar?"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -3883,9 +3901,12 @@
       "qs_doc_saba_title": "सबा: एक बाँध, एक सभ्यता और शुक्र की सीख",
       "qs_doc_saba_subtitle": "रेगिस्तान में दो हरे बाग, मारिब का ऐतिहासिक बाँध और कृतज्ञता की अमर कहानी",
       "qs_doc_saba_tag": "इतिहास व कहानी",
-      "qs_doc_saba_ch1_title": "रेगिस्तान के सीने में दो बाग",
-      "qs_doc_saba_ch2_title": "वह पानी जो जीवन देता था, बाढ़ बन गया",
-      "qs_doc_saba_ch3_title": "आपके जीवन के दो बाग और आपका बाँध"
+      "qs_doc_saba_ch1_title": "जो पानी बचाता था, वही बहा ले गया",
+      "qs_doc_saba_ch2_title": "एक छोटा पक्षी, एक बड़ी खबर",
+      "qs_doc_saba_ch3_title": "रानी की मंत्रणा सभा और लौटाया गया उपहार",
+      "qs_doc_saba_ch4_title": "सिंहासन, काँच का महल और समर्पण",
+      "qs_doc_saba_ch5_title": "मारिब के पत्थर जो गवाही देते हैं",
+      "qs_doc_saba_ch6_title": "कृतज्ञ बंदे कौन हैं?"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4402,9 +4423,12 @@
       "qs_doc_saba_title": "Sebe: Bir Baraj, Bir Medeniyet ve Şükür Dersi",
       "qs_doc_saba_subtitle": "Çölün ortasında iki yemyeşil bahçe, kadim Marib Barajı ve şükür üzerine ölümsüz bir hikaye",
       "qs_doc_saba_tag": "Tarih ve Hikaye",
-      "qs_doc_saba_ch1_title": "Çölün Kalbinde İki Bahçe",
-      "qs_doc_saba_ch2_title": "Hayat Veren Suyun Sele Dönüşmesi",
-      "qs_doc_saba_ch3_title": "Senin İki Bahçen ve Barajın Nerede?"
+      "qs_doc_saba_ch1_title": "Onları Yaşatan Su, Onları Sürükleyip Götürdü",
+      "qs_doc_saba_ch2_title": "Küçük Bir Kuş, Büyük Bir Haber",
+      "qs_doc_saba_ch3_title": "Kraliçenin Meclisi ve Geri Çevrilen Hediye",
+      "qs_doc_saba_ch4_title": "Taht, Cam Saray ve Teslimiyet",
+      "qs_doc_saba_ch5_title": "Tanıklık Eden Marib Taşları",
+      "qs_doc_saba_ch6_title": "Şükreden Kullar Kimlerdir?"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -4921,9 +4945,12 @@
       "qs_doc_saba_title": "Saba: Bendungan, Peradaban & Pelajaran Syukur",
       "qs_doc_saba_subtitle": "Dua kebun subur di tengah gurun, Bendungan Ma’rib kuno, dan kisah abadi tentang rasa syukur",
       "qs_doc_saba_tag": "Sejarah & Kisah",
-      "qs_doc_saba_ch1_title": "Dua Kebun di Tengah Gurun",
-      "qs_doc_saba_ch2_title": "Air Pemberi Hidup yang Menjadi Banjir",
-      "qs_doc_saba_ch3_title": "Dua Kebun dan Bendungan dalam Hidupmu"
+      "qs_doc_saba_ch1_title": "Air yang Menyelamatkan Justru Menghanyutkan Mereka",
+      "qs_doc_saba_ch2_title": "Burung Kecil dengan Kabar Besar",
+      "qs_doc_saba_ch3_title": "Musyawarah Ratu dan Hadiah yang Dikembalikan",
+      "qs_doc_saba_ch4_title": "Singgasana, Istana Kaca, dan Ketundukan",
+      "qs_doc_saba_ch5_title": "Batu-Batu Marib yang Menjadi Saksi",
+      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5440,9 +5467,12 @@
       "qs_doc_saba_title": "Saba’: Empangan, Tamadun & Pengajaran Syukur",
       "qs_doc_saba_subtitle": "Dua kebun subur di tengah padang pasir, Empangan Ma’rib purba dan kisah abadi tentang kesyukuran",
       "qs_doc_saba_tag": "Sejarah & Kisah",
-      "qs_doc_saba_ch1_title": "Dua Kebun di Tengah Padang Pasir",
-      "qs_doc_saba_ch2_title": "Air Pemberi Hidup yang Menjadi Bah",
-      "qs_doc_saba_ch3_title": "Dua Kebun dan Empangan dalam Hidup Anda"
+      "qs_doc_saba_ch1_title": "Air yang Menyelamatkan Justru Menghanyutkan Mereka",
+      "qs_doc_saba_ch2_title": "Seekor Burung Kecil, Satu Berita Besar",
+      "qs_doc_saba_ch3_title": "Mesyuarat Ratu dan Hadiah yang Dikembalikan",
+      "qs_doc_saba_ch4_title": "Singgahsana, Istana Kaca dan Penyerahan Diri",
+      "qs_doc_saba_ch5_title": "Batu-Batu Marib yang Menjadi Saksi",
+      "qs_doc_saba_ch6_title": "Siapakah Hamba yang Bersyukur?"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -5959,9 +5989,12 @@
       "qs_doc_saba_title": "سبأ: یک سد، یک تمدن و درس شکرگزاری",
       "qs_doc_saba_subtitle": "دو باغ سرسبز در دل بیابان، سد باستانی مأرب و داستان جاودانه شکرگزاری",
       "qs_doc_saba_tag": "تاریخ و داستان",
-      "qs_doc_saba_ch1_title": "دو باغ در قلب بیابان",
-      "qs_doc_saba_ch2_title": "آبی که زندگی می‌بخشید و سیلاب شد",
-      "qs_doc_saba_ch3_title": "دو باغ و سد زندگی شما کجاست؟"
+      "qs_doc_saba_ch1_title": "آبی که نجات می‌داد، آن‌ها را با خود برد",
+      "qs_doc_saba_ch2_title": "پرنده‌ای کوچک و خبری بزرگ",
+      "qs_doc_saba_ch3_title": "شورای ملکه و هدیه بازگردانده‌شده",
+      "qs_doc_saba_ch4_title": "تخت، کاخ شیشه‌ای و تسلیم در برابر خدا",
+      "qs_doc_saba_ch5_title": "سنگ‌های مأرب که گواهی می‌دهند",
+      "qs_doc_saba_ch6_title": "بندگان سپاسگزار چه کسانی‌اند؟"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6478,9 +6511,12 @@
       "qs_doc_saba_title": "Saba : Un barrage, une civilisation et la leçon de gratitude",
       "qs_doc_saba_subtitle": "Deux jardins verdoyants dans le désert, le barrage antique de Ma’rib et une histoire intemporelle de gratitude",
       "qs_doc_saba_tag": "Histoire & Récit",
-      "qs_doc_saba_ch1_title": "Deux jardins au cœur du désert",
-      "qs_doc_saba_ch2_title": "Le flot qui emporta tout",
-      "qs_doc_saba_ch3_title": "Vos deux jardins et votre barrage"
+      "qs_doc_saba_ch1_title": "L’eau qui les sauvait les a emportés",
+      "qs_doc_saba_ch2_title": "Un petit oiseau, une grande nouvelle",
+      "qs_doc_saba_ch3_title": "Le conseil de la reine et le présent refusé",
+      "qs_doc_saba_ch4_title": "Le trône, le palais de verre et la soumission",
+      "qs_doc_saba_ch5_title": "Les pierres de Marib qui témoignent",
+      "qs_doc_saba_ch6_title": "Qui sont les serviteurs reconnaissants ?"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -6997,9 +7033,12 @@
       "qs_doc_saba_title": "Saba: Ein Damm, eine Zivilisation & die Lehre der Dankbarkeit",
       "qs_doc_saba_subtitle": "Zwei üppige Wüstengärten, der antike Damm von Ma’rib und eine zeitlose Geschichte der Dankbarkeit",
       "qs_doc_saba_tag": "Geschichte & Erzählung",
-      "qs_doc_saba_ch1_title": "Zwei Gärten im Herzen der Wüste",
-      "qs_doc_saba_ch2_title": "Die Flut, die alles mitriss",
-      "qs_doc_saba_ch3_title": "Deine zwei Gärten und dein Damm"
+      "qs_doc_saba_ch1_title": "Das Wasser, das sie rettete, riss sie fort",
+      "qs_doc_saba_ch2_title": "Ein kleiner Vogel, eine große Nachricht",
+      "qs_doc_saba_ch3_title": "Der Rat der Königin und das zurückgewiesene Geschenk",
+      "qs_doc_saba_ch4_title": "Der Thron, der Glaspalast und die Hingabe",
+      "qs_doc_saba_ch5_title": "Die Steine von Marib, die Zeugnis geben",
+      "qs_doc_saba_ch6_title": "Wer sind die dankbaren Diener?"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7516,9 +7555,12 @@
       "qs_doc_saba_title": "Saba: Una presa, una civilización y la lección de gratitud",
       "qs_doc_saba_subtitle": "Dos jardines verdes en el desierto, la antigua presa de Marib y un relato eterno sobre la gratitud",
       "qs_doc_saba_tag": "Historia y Relato",
-      "qs_doc_saba_ch1_title": "Dos jardines en el corazón del desierto",
-      "qs_doc_saba_ch2_title": "La inundación que lo arrasó todo",
-      "qs_doc_saba_ch3_title": "Tus dos jardines y tu presa"
+      "qs_doc_saba_ch1_title": "El agua que los salvaba terminó arrastrándolos",
+      "qs_doc_saba_ch2_title": "Un pequeño pájaro y una gran noticia",
+      "qs_doc_saba_ch3_title": "El consejo de la reina y el regalo devuelto",
+      "qs_doc_saba_ch4_title": "El trono, el palacio de cristal y la sumisión",
+      "qs_doc_saba_ch5_title": "Las piedras de Marib que dan testimonio",
+      "qs_doc_saba_ch6_title": "¿Quiénes son los siervos agradecidos?"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8035,9 +8077,12 @@
       "qs_doc_saba_title": "Саба: плотина, цивилизация и урок благодарности",
       "qs_doc_saba_subtitle": "Два цветущих сада в пустыне, древняя плотина Мариб и вечный рассказ о благодарности",
       "qs_doc_saba_tag": "История и рассказ",
-      "qs_doc_saba_ch1_title": "Два сада в сердце пустыни",
-      "qs_doc_saba_ch2_title": "Поток, который унес всё",
-      "qs_doc_saba_ch3_title": "Ваши два сада и ваша плотина"
+      "qs_doc_saba_ch1_title": "Вода, спасавшая их, унесла их прочь",
+      "qs_doc_saba_ch2_title": "Маленькая птица и великая весть",
+      "qs_doc_saba_ch3_title": "Совет царицы и возвращённый дар",
+      "qs_doc_saba_ch4_title": "Трон, стеклянный дворец и покорность",
+      "qs_doc_saba_ch5_title": "Камни Мариба, хранящие свидетельство",
+      "qs_doc_saba_ch6_title": "Кто такие благодарные рабы?"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -8554,9 +8599,12 @@
       "qs_doc_saba_title": "赛伯伊：大坝、文明与感恩的启示",
       "qs_doc_saba_subtitle": "荒漠中的两座绿园、古老的马里卜大坝，以及关于感恩的永恒故事",
       "qs_doc_saba_tag": "历史与故事",
-      "qs_doc_saba_ch1_title": "沙漠深处的两座花园",
-      "qs_doc_saba_ch2_title": "曾经滋养生命的洪水",
-      "qs_doc_saba_ch3_title": "你的两座花园与你的大坝"
+      "qs_doc_saba_ch1_title": "拯救他们的水，最终淹没了他们",
+      "qs_doc_saba_ch2_title": "一只小鸟，一则重大消息",
+      "qs_doc_saba_ch3_title": "女王的议事会与被退回的礼物",
+      "qs_doc_saba_ch4_title": "宝座、水晶宫殿与归顺",
+      "qs_doc_saba_ch5_title": "见证历史的马里卜之石",
+      "qs_doc_saba_ch6_title": "谁才是感恩的仆人？"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9073,9 +9121,12 @@
       "qs_doc_saba_title": "サバ：ダム、文明、そして感謝の教え",
       "qs_doc_saba_subtitle": "砂漠の中の二つの楽園、古代マリブ・ダム、そして感謝をめぐる不朽の物語",
       "qs_doc_saba_tag": "歴史と物語",
-      "qs_doc_saba_ch1_title": "砂漠の真ん中の二つの園",
-      "qs_doc_saba_ch2_title": "すべてを押し流した洪水",
-      "qs_doc_saba_ch3_title": "あなたの二つの園とダム"
+      "qs_doc_saba_ch1_title": "彼らを救った水が、すべてを押し流した",
+      "qs_doc_saba_ch2_title": "小さな鳥が運んだ大きな知らせ",
+      "qs_doc_saba_ch3_title": "女王の評議会と返された贈り物",
+      "qs_doc_saba_ch4_title": "玉座、ガラスの宮殿、そして帰依",
+      "qs_doc_saba_ch5_title": "歴史を証言するマリブの石碑",
+      "qs_doc_saba_ch6_title": "感謝するしもべとは誰か"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -9592,9 +9643,12 @@
       "qs_doc_saba_title": "사바: 댐, 문명 그리고 감사의 교훈",
       "qs_doc_saba_subtitle": "사막 한가운데 두 정원, 고대 마리브 댐, 그리고 감사에 관한 영원한 이야기",
       "qs_doc_saba_tag": "역사와 이야기",
-      "qs_doc_saba_ch1_title": "사막 한가운데 두 정원",
-      "qs_doc_saba_ch2_title": "모든 것을 쓸어간 홍수",
-      "qs_doc_saba_ch3_title": "당신의 두 정원과 당신의 댐"
+      "qs_doc_saba_ch1_title": "그들을 살렸던 물이 그들을 휩쓸어 갔다",
+      "qs_doc_saba_ch2_title": "작은 새가 전해 온 큰 소식",
+      "qs_doc_saba_ch3_title": "여왕의 회의와 돌려보낸 선물",
+      "qs_doc_saba_ch4_title": "왕좌, 유리 궁전, 그리고 귀의",
+      "qs_doc_saba_ch5_title": "증언하는 마리브의 돌들",
+      "qs_doc_saba_ch6_title": "감사하는 종들은 누구인가?"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10111,9 +10165,12 @@
       "qs_doc_saba_title": "Saba: Uma Barragem, Uma Civilização e a Lição da Gratidão",
       "qs_doc_saba_subtitle": "Dois jardins verdejantes no deserto, a antiga Barragem de Marib e uma história eterna de gratidão",
       "qs_doc_saba_tag": "História e Relato",
-      "qs_doc_saba_ch1_title": "Dois Jardins no Coração do Deserto",
-      "qs_doc_saba_ch2_title": "A Inundação Que Levou Tudo",
-      "qs_doc_saba_ch3_title": "Seus Dois Jardins e Sua Barragem"
+      "qs_doc_saba_ch1_title": "A água que os salvava acabou levando tudo",
+      "qs_doc_saba_ch2_title": "Um pequeno pássaro, uma grande notícia",
+      "qs_doc_saba_ch3_title": "O conselho da rainha e o presente devolvido",
+      "qs_doc_saba_ch4_title": "O trono, o palácio de cristal e a submissão",
+      "qs_doc_saba_ch5_title": "As pedras de Marib que dão testemunho",
+      "qs_doc_saba_ch6_title": "Quem são os servos gratos?"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -10630,9 +10687,12 @@
       "qs_doc_saba_title": "Saba: Una Diga, Una Civiltà e la Lezione della Gratitudine",
       "qs_doc_saba_subtitle": "Due giardini nel deserto, l’antica diga di Ma’rib e una storia senza tempo sulla gratitudine",
       "qs_doc_saba_tag": "Storia e Racconto",
-      "qs_doc_saba_ch1_title": "Due giardini nel cuore del deserto",
-      "qs_doc_saba_ch2_title": "L’alluvione che travolse tutto",
-      "qs_doc_saba_ch3_title": "I tuoi due giardini e la tua diga"
+      "qs_doc_saba_ch1_title": "L’acqua che li salvava li trascinò via",
+      "qs_doc_saba_ch2_title": "Un piccolo uccello, una grande notizia",
+      "qs_doc_saba_ch3_title": "Il consiglio della regina e il dono respinto",
+      "qs_doc_saba_ch4_title": "Il trono, il palazzo di vetro e la sottomissione",
+      "qs_doc_saba_ch5_title": "Le pietre di Marib che testimoniano",
+      "qs_doc_saba_ch6_title": "Chi sono i servi riconoscenti?"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11149,9 +11209,12 @@
       "qs_doc_saba_title": "Saba: tama, cywilizacja i lekcja wdzięczności",
       "qs_doc_saba_subtitle": "Dwa zielone ogrody na pustyni, starożytna tama Marib i ponadczasowa opowieść o wdzięczności",
       "qs_doc_saba_tag": "Historia i opowieść",
-      "qs_doc_saba_ch1_title": "Dwa ogrody w sercu pustyni",
-      "qs_doc_saba_ch2_title": "Powódź, która zmiotła wszystko",
-      "qs_doc_saba_ch3_title": "Twoje dwa ogrody i Twoja tama"
+      "qs_doc_saba_ch1_title": "Woda, która ich ratowała, porwała ich ze sobą",
+      "qs_doc_saba_ch2_title": "Mały ptak i wielka wiadomość",
+      "qs_doc_saba_ch3_title": "Rada królowej i odesłany dar",
+      "qs_doc_saba_ch4_title": "Tron, szklany pałac i oddanie",
+      "qs_doc_saba_ch5_title": "Kamienie Maribu dające świadectwo",
+      "qs_doc_saba_ch6_title": "Kim są wdzięczni słudzy?"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -11668,9 +11731,12 @@
       "qs_doc_saba_title": "Saba: een dam, een beschaving en de les van dankbaarheid",
       "qs_doc_saba_subtitle": "Twee groene tuinen in de woestijn, de oude dam van Ma’rib en een tijdloos verhaal over dankbaarheid",
       "qs_doc_saba_tag": "Geschiedenis & Verhaal",
-      "qs_doc_saba_ch1_title": "Twee tuinen in het hart van de woestijn",
-      "qs_doc_saba_ch2_title": "De vloed die alles wegvaagde",
-      "qs_doc_saba_ch3_title": "Jouw twee tuinen en jouw dam"
+      "qs_doc_saba_ch1_title": "Het water dat hen redde, sleurde hen mee",
+      "qs_doc_saba_ch2_title": "Een kleine vogel, een groot bericht",
+      "qs_doc_saba_ch3_title": "De raad van de koningin en het teruggezonden geschenk",
+      "qs_doc_saba_ch4_title": "De troon, het glazen paleis en overgave",
+      "qs_doc_saba_ch5_title": "De stenen van Marib die getuigen",
+      "qs_doc_saba_ch6_title": "Wie zijn de dankbare dienaren?"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -12187,9 +12253,12 @@
       "qs_doc_saba_title": "Saba: Bwawa, Ustaarabu na Somo la Shukrani",
       "qs_doc_saba_subtitle": "Bustani mbili jangwani, bwawa la kale la Ma’rib na simulizi ya milele kuhusu shukrani",
       "qs_doc_saba_tag": "Historia na Simulizi",
-      "qs_doc_saba_ch1_title": "Bustani Mbili Katikati ya Jangwa",
-      "qs_doc_saba_ch2_title": "Mafuriko Yaliyofagia Kila Kitu",
-      "qs_doc_saba_ch3_title": "Bustani Zako Mbili na Bwawa Lako"
+      "qs_doc_saba_ch1_title": "Maji Yaliyowaokoa Ndiyo Yaliyowasomba",
+      "qs_doc_saba_ch2_title": "Ndege Mdogo na Habari Kubwa",
+      "qs_doc_saba_ch3_title": "Baraza la Malkia na Zawadi Iliyorudishwa",
+      "qs_doc_saba_ch4_title": "Kiti cha Enzi, Kasri la Kioo na Kujisalimisha",
+      "qs_doc_saba_ch5_title": "Mawe ya Marib Yanayotoa Ushahidi",
+      "qs_doc_saba_ch6_title": "Ni Nani Waja Wenye Shukrani?"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -12706,9 +12775,12 @@
       "qs_doc_saba_title": "Saba: Biyo-xireen, Xadaarad iyo Casharka Mahadnaqa",
       "qs_doc_saba_subtitle": "Laba beerood oo lamadegaan ku dhex yaal, biyo-xireenkii qadiimiga ahaa ee Ma’rib iyo sheeko mahadnaq ah",
       "qs_doc_saba_tag": "Taariikh & Sheeko",
-      "qs_doc_saba_ch1_title": "Laba Beerood oo Bartamaha Saxaraha ah",
-      "qs_doc_saba_ch2_title": "Daadkii Qaaday Wax Walba",
-      "qs_doc_saba_ch3_title": "Labadaada Beerood iyo Biyo-xireenkaaga"
+      "qs_doc_saba_ch1_title": "Biyihii Badbaadiyay ayaa Qaaday",
+      "qs_doc_saba_ch2_title": "Shimbir Yar iyo War Weyn",
+      "qs_doc_saba_ch3_title": "Golaha Boqoradda iyo Hadiyaddii la Celiyay",
+      "qs_doc_saba_ch4_title": "Carshiga, Qasriga Muraayadda iyo Is-dhiibidda",
+      "qs_doc_saba_ch5_title": "Dhagaxyada Ma’rib ee Markhaatiga ah",
+      "qs_doc_saba_ch6_title": "Waa Kuma Addoommada Mahadnaqa?"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -13225,9 +13297,12 @@
       "qs_doc_saba_title": "Saba: një digë, një qytetërim dhe mësimi i mirënjohjes",
       "qs_doc_saba_subtitle": "Dy kopshte në mes të shkretëtirës, diga e lashtë e Maribit dhe një histori e përjetshme mirënjohjeje",
       "qs_doc_saba_tag": "Histori & Tregim",
-      "qs_doc_saba_ch1_title": "Dy kopshte në zemër të shkretëtirës",
-      "qs_doc_saba_ch2_title": "Përmbytja që mori gjithçka",
-      "qs_doc_saba_ch3_title": "Dy kopshtet e tua dhe diga jote"
+      "qs_doc_saba_ch1_title": "Uji që i shpëtonte, i mori me vete",
+      "qs_doc_saba_ch2_title": "Një zog i vogël dhe një lajm i madh",
+      "qs_doc_saba_ch3_title": "Këshilli i mbretëreshës dhe dhurata e kthyer",
+      "qs_doc_saba_ch4_title": "Froni, pallati i qelqit dhe nënshtrimi",
+      "qs_doc_saba_ch5_title": "Gurët e Maribit që dëshmojnë",
+      "qs_doc_saba_ch6_title": "Cilët janë robërit mirënjohës?"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -13744,9 +13819,12 @@
       "qs_doc_saba_title": "Saba: brana, civilizacija i pouka zahvalnosti",
       "qs_doc_saba_subtitle": "Dva bujna vrta u pustinji, drevna brana Ma’rib i bezvremenska priča o zahvalnosti",
       "qs_doc_saba_tag": "Historija i priča",
-      "qs_doc_saba_ch1_title": "Dva vrta u srcu pustinje",
-      "qs_doc_saba_ch2_title": "Bujica koja je odnijela sve",
-      "qs_doc_saba_ch3_title": "Tvoja dva vrta i tvoja brana"
+      "qs_doc_saba_ch1_title": "Voda koja ih je spašavala, odnijela ih je",
+      "qs_doc_saba_ch2_title": "Mala ptica i velika vijest",
+      "qs_doc_saba_ch3_title": "Kraljičino vijeće i vraćeni poklon",
+      "qs_doc_saba_ch4_title": "Prijesto, staklena palača i predanost",
+      "qs_doc_saba_ch5_title": "Kamenje Mariba koje svjedoči",
+      "qs_doc_saba_ch6_title": "Ko su zahvalni robovi?"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -14263,9 +14341,12 @@
       "qs_doc_saba_title": "ஸபா: ஒரு அணை, ஒரு நாகரிகம் மற்றும் நன்றியின் பாடம்",
       "qs_doc_saba_subtitle": "பாலைவனத்தின் நடுவே இரு பசுமைத் தோட்டங்கள், மாரிப் அணை மற்றும் நன்றி குறித்த அழியா கதை",
       "qs_doc_saba_tag": "வரலாறு & கதை",
-      "qs_doc_saba_ch1_title": "பாலைவனத்தின் இதயத்தில் இரு தோட்டங்கள்",
-      "qs_doc_saba_ch2_title": "அனைத்தையும் அடித்துச் சென்ற வெள்ளம்",
-      "qs_doc_saba_ch3_title": "உங்கள் இரு தோட்டங்களும் உங்கள் அணையும்"
+      "qs_doc_saba_ch1_title": "காப்பாற்றிய நீரே அவர்களை அடித்துச் சென்றது",
+      "qs_doc_saba_ch2_title": "ஒரு சிறிய பறவை, ஒரு பெரிய செய்தி",
+      "qs_doc_saba_ch3_title": "அரசியின் ஆலோசனைச் சபையும் திருப்பப்பட்ட பரிசும்",
+      "qs_doc_saba_ch4_title": "சிம்மாசனம், கண்ணாடி மாளிகை மற்றும் சரணடைதல்",
+      "qs_doc_saba_ch5_title": "சாட்சியம் கூறும் மாரிப் கற்கள்",
+      "qs_doc_saba_ch6_title": "நன்றியுள்ள அடியார்கள் யார்?"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -14782,9 +14863,12 @@
       "qs_doc_saba_title": "సబా: ఒక ఆనకట్ట, ఒక నాగరికత మరియు కృతజ్ఞతా పాఠం",
       "qs_doc_saba_subtitle": "ఎడారి మధ్యలో రెండు పచ్చని తోటలు, మారిబ్ ఆనకట్ట మరియు కృతజ్ఞత గురించిన శాశ్వత కథ",
       "qs_doc_saba_tag": "చరిత్ర & కథ",
-      "qs_doc_saba_ch1_title": "ఎడారి హృదయంలో రెండు తోటలు",
-      "qs_doc_saba_ch2_title": "అన్నింటినీ కొట్టుకుపోయిన వరద",
-      "qs_doc_saba_ch3_title": "మీ రెండు తోటలు మరియు మీ ఆనకట్ట"
+      "qs_doc_saba_ch1_title": "రక్షించిన నీరే వారిని కొట్టుకుపోయింది",
+      "qs_doc_saba_ch2_title": "ఒక చిన్న పక్షి, ఒక పెద్ద వార్త",
+      "qs_doc_saba_ch3_title": "రాణి సలహా సభ మరియు తిప్పి పంపిన కానుక",
+      "qs_doc_saba_ch4_title": "సింహాసనం, గాజు భవనం మరియు సమర్పణ",
+      "qs_doc_saba_ch5_title": "సాక్ష్యం చెప్పే మారిబ్ శిలలు",
+      "qs_doc_saba_ch6_title": "కృతజ్ఞత గల దాసులు ఎవరు?"
     }
   }
 }

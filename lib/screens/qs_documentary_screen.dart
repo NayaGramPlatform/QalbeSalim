@@ -842,13 +842,11 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
-                Text(
+                _buildStyledPreview(
                   isBn ? chapter.previewBn : chapter.previewEn,
-                  style: qalbeBnStyle(
-                    color: inkColor.withValues(alpha: 0.92),
-                    fontSize: 13.8,
-                    height: 1.72,
-                  ),
+                  isDark,
+                  inkColor,
+                  accent,
                 ),
                 AnimatedCrossFade(
                   duration: const Duration(milliseconds: 260),
@@ -860,14 +858,12 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
                   secondChild: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 12),
-                      Text(
+                      const SizedBox(height: 14),
+                      _buildStyledBody(
                         isBn ? chapter.bodyBn : chapter.bodyEn,
-                        style: qalbeBnStyle(
-                          color: inkColor.withValues(alpha: 0.92),
-                          fontSize: 13.8,
-                          height: 1.78,
-                        ),
+                        isDark,
+                        inkColor,
+                        accent,
                       ),
                       if (chapter.verses.isNotEmpty) ...[
                         const SizedBox(height: 16),
@@ -944,6 +940,389 @@ class _QsDocumentaryScreenState extends State<QsDocumentaryScreen> {
         ],
       ),
     );
+  }
+
+  static final RegExp _kInlineHighlightRe = RegExp(
+    r'(«[^»]+»|\((?:সূরা|জামে|সহিহ|সহীহ|Surah|Jami’|Sahih|[০-৯0-9]+[:：][০-৯0-9–\-]+)[^)]*\)|Qalbe Salim)',
+  );
+  static final RegExp _kNumberedLineRe =
+      RegExp(r'^([০-৯0-9]+\.)\s+(.+)$');
+
+  Widget _buildStyledPreview(
+    String text,
+    bool isDark,
+    Color inkColor,
+    Color accent,
+  ) {
+    final blocks = text
+        .split('\n\n')
+        .map((b) => b.trim())
+        .where((b) => b.isNotEmpty)
+        .toList();
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.14 : 0.06),
+        borderRadius: BorderRadius.circular(12),
+        border: Border(
+          left: BorderSide(color: accent, width: 3.5),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < blocks.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            Text.rich(
+              TextSpan(
+                children: _buildRichSpans(
+                  blocks[i],
+                  isDark,
+                  inkColor.withValues(alpha: 0.94),
+                  accent,
+                  fontSize: 13.8,
+                  height: 1.72,
+                  baseWeight: i == 0 ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStyledBody(
+    String text,
+    bool isDark,
+    Color inkColor,
+    Color accent,
+  ) {
+    final paragraphs = text
+        .split('\n\n')
+        .map((b) => b.trim())
+        .where((b) => b.isNotEmpty)
+        .toList();
+    final widgets = <Widget>[];
+    for (var i = 0; i < paragraphs.length; i++) {
+      if (i > 0) widgets.add(const SizedBox(height: 12));
+      final para = paragraphs[i];
+      final lines = para
+          .split('\n')
+          .map((l) => l.trim())
+          .where((l) => l.isNotEmpty)
+          .toList();
+
+      if (lines.length >= 2 && _isSectionHeading(lines.first)) {
+        widgets.add(_buildSectionHeading(lines.first, isDark, accent));
+        widgets.add(const SizedBox(height: 6));
+        final rest = lines.sublist(1);
+        final allNumbered =
+            rest.length >= 2 && rest.every((l) => _kNumberedLineRe.hasMatch(l));
+        if (allNumbered) {
+          for (var j = 0; j < rest.length; j++) {
+            final m = _kNumberedLineRe.firstMatch(rest[j])!;
+            if (j > 0) widgets.add(const SizedBox(height: 6));
+            widgets.add(
+              Padding(
+                padding: const EdgeInsets.only(left: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      m.group(1)!,
+                      style: qalbeBnStyle(
+                        color: accent,
+                        fontSize: 13.8,
+                        fontWeight: FontWeight.w800,
+                        height: 1.65,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text.rich(
+                        TextSpan(
+                          children: _buildRichSpans(
+                            m.group(2)!,
+                            isDark,
+                            inkColor.withValues(alpha: 0.92),
+                            accent,
+                            fontSize: 13.6,
+                            height: 1.68,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+        } else {
+          widgets.add(
+            Text.rich(
+              TextSpan(
+                children: _buildRichSpans(
+                  rest.join('\n'),
+                  isDark,
+                  inkColor.withValues(alpha: 0.92),
+                  accent,
+                  fontSize: 13.8,
+                  height: 1.78,
+                ),
+              ),
+            ),
+          );
+        }
+        continue;
+      }
+
+      final callout = _matchCalloutStyle(para, isDark);
+      if (callout != null) {
+        widgets.add(
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: callout.bgColor,
+              borderRadius: BorderRadius.circular(12),
+              border: Border(
+                left: BorderSide(color: callout.barColor, width: 3.5),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(callout.icon, size: 15, color: callout.labelColor),
+                    const SizedBox(width: 6),
+                    Text(
+                      callout.label,
+                      style: qalbeBnStyle(
+                        color: callout.labelColor,
+                        fontSize: 12.2,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 5),
+                Text.rich(
+                  TextSpan(
+                    children: _buildRichSpans(
+                      callout.content,
+                      isDark,
+                      inkColor.withValues(alpha: 0.93),
+                      callout.barColor,
+                      fontSize: 13.5,
+                      height: 1.72,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        continue;
+      }
+
+      widgets.add(
+        Text.rich(
+          TextSpan(
+            children: _buildRichSpans(
+              para,
+              isDark,
+              inkColor.withValues(alpha: 0.92),
+              accent,
+              fontSize: 13.8,
+              height: 1.78,
+            ),
+          ),
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: widgets,
+    );
+  }
+
+  bool _isSectionHeading(String line) {
+    if (line.isEmpty || line.length > 42) return false;
+    const endMarks = ['।', '.', '?', '!', ':', '”', '"', '»'];
+    for (final m in endMarks) {
+      if (line.endsWith(m)) return false;
+    }
+    return true;
+  }
+
+  Widget _buildSectionHeading(String heading, bool isDark, Color accent) {
+    final color = isDark
+        ? Color.lerp(accent, Colors.white, 0.25) ?? accent
+        : Color.lerp(accent, const Color(0xFF0F172A), 0.16) ?? accent;
+    return Row(
+      children: [
+        Container(
+          width: 4,
+          height: 17,
+          decoration: BoxDecoration(
+            color: accent,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            heading,
+            style: qalbeBnStyle(
+              color: color,
+              fontSize: 14.4,
+              fontWeight: FontWeight.w800,
+              height: 1.32,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  _DocCallout? _matchCalloutStyle(String para, bool isDark) {
+    final rules = <({
+      String prefix,
+      String label,
+      IconData icon,
+      Color barColor,
+    })>[
+      (
+        prefix: 'পরের পর্বে:',
+        label: 'পরের পর্বে',
+        icon: Icons.arrow_circle_right_rounded,
+        barColor: const Color(0xFF0284C7),
+      ),
+      (
+        prefix: 'পরের অনুসন্ধান:',
+        label: 'পরের অনুসন্ধান',
+        icon: Icons.arrow_circle_right_rounded,
+        barColor: const Color(0xFF0284C7),
+      ),
+      (
+        prefix: 'Next episode:',
+        label: 'Next episode',
+        icon: Icons.arrow_circle_right_rounded,
+        barColor: const Color(0xFF0284C7),
+      ),
+      (
+        prefix: 'Up next:',
+        label: 'Up next',
+        icon: Icons.arrow_circle_right_rounded,
+        barColor: const Color(0xFF0284C7),
+      ),
+      (
+        prefix: 'শিক্ষা:',
+        label: 'মূল শিক্ষা',
+        icon: Icons.lightbulb_rounded,
+        barColor: const Color(0xFFD97706),
+      ),
+      (
+        prefix: 'আপনার জন্য প্রশ্ন:',
+        label: 'আপনার জন্য প্রশ্ন',
+        icon: Icons.psychology_alt_rounded,
+        barColor: const Color(0xFF059669),
+      ),
+    ];
+    for (final r in rules) {
+      if (para.startsWith(r.prefix)) {
+        final content = para.substring(r.prefix.length).trim();
+        if (content.isEmpty) return null;
+        return _DocCallout(
+          label: r.label,
+          content: content,
+          icon: r.icon,
+          barColor: r.barColor,
+          labelColor: isDark
+              ? (Color.lerp(r.barColor, Colors.white, 0.32) ?? r.barColor)
+              : r.barColor,
+          bgColor: r.barColor.withValues(alpha: isDark ? 0.16 : 0.08),
+        );
+      }
+    }
+    return null;
+  }
+
+  List<InlineSpan> _buildRichSpans(
+    String text,
+    bool isDark,
+    Color baseColor,
+    Color accent, {
+    required double fontSize,
+    required double height,
+    FontWeight baseWeight = FontWeight.w400,
+  }) {
+    final baseStyle = qalbeBnStyle(
+      color: baseColor,
+      fontSize: fontSize,
+      fontWeight: baseWeight,
+      height: height,
+    );
+    final quoteColor =
+        isDark ? const Color(0xFF6EE7B7) : const Color(0xFF047857);
+    final refColor =
+        isDark ? const Color(0xFF7DD3FC) : const Color(0xFF0369A1);
+    final brandColor =
+        isDark ? const Color(0xFFFCD34D) : const Color(0xFFB45309);
+
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+    for (final m in _kInlineHighlightRe.allMatches(text)) {
+      if (m.start > cursor) {
+        spans.add(TextSpan(text: text.substring(cursor, m.start), style: baseStyle));
+      }
+      final token = m.group(0)!;
+      if (token.startsWith('«')) {
+        spans.add(
+          TextSpan(
+            text: token,
+            style: qalbeBnStyle(
+              color: quoteColor,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w700,
+              height: height,
+            ),
+          ),
+        );
+      } else if (token == 'Qalbe Salim') {
+        spans.add(
+          TextSpan(
+            text: token,
+            style: qalbeBnStyle(
+              color: brandColor,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w700,
+              height: height,
+            ),
+          ),
+        );
+      } else {
+        spans.add(
+          TextSpan(
+            text: token,
+            style: qalbeBnStyle(
+              color: refColor,
+              fontSize: fontSize - 0.6,
+              fontWeight: FontWeight.w600,
+              height: height,
+            ),
+          ),
+        );
+      }
+      cursor = m.end;
+    }
+    if (cursor < text.length) {
+      spans.add(TextSpan(text: text.substring(cursor), style: baseStyle));
+    }
+    return spans;
   }
 
   Widget _buildVerseCard(
@@ -1118,4 +1497,22 @@ class _AnimatedDocumentaryCoverState extends State<_AnimatedDocumentaryCover>
       ),
     );
   }
+}
+
+class _DocCallout {
+  final String label;
+  final String content;
+  final IconData icon;
+  final Color barColor;
+  final Color labelColor;
+  final Color bgColor;
+
+  const _DocCallout({
+    required this.label,
+    required this.content,
+    required this.icon,
+    required this.barColor,
+    required this.labelColor,
+    required this.bgColor,
+  });
 }

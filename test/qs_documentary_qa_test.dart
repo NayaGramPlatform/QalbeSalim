@@ -28,9 +28,9 @@ void main() {
       expect(ram.chapters.length, 4);
     });
 
-    test('Saba documentary has 3 clean story chapters, covers & Quran/Hadith', () {
+    test('Saba documentary has 6 clean story chapters, covers & Quran/Hadith', () {
       final saba = kQsDocumentaries.firstWhere((s) => s.id == 'qs_doc_saba');
-      expect(saba.chapters.length, 3);
+      expect(saba.chapters.length, 6);
       expect(saba.coverAssetPath, isNotNull);
       expect(File(saba.coverAssetPath!).existsSync(), isTrue);
       for (var i = 0; i < saba.chapters.length; i++) {
@@ -50,6 +50,8 @@ void main() {
       expect(combinedBn.contains('গল্পরূপ সংস্করণ'), isFalse);
       expect(combinedBn.contains('গল্পের সংস্করণ'), isFalse);
       expect(combinedBn.contains('গল্পে গল্পে'), isFalse);
+      expect(combinedBn.contains('পর্ব ১:'), isFalse);
+      expect(combinedBn.contains('পর্ব ৬ (শেষ):'), isFalse);
     });
 
     test('Water documentary chapters are clean, sequential, with covers & verses', () {

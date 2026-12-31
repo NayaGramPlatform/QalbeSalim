@@ -558,66 +558,46 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
     readMinutes: 4,
     coverAssetPath: 'assets/images/doc_saba_ch1_gardens.jpg',
     previewBn:
-        'ভাবুন তো, আপনি দাঁড়িয়ে আছেন আরবের দক্ষিণ প্রান্তের এক রুক্ষ প্রান্তরে। পায়ের নিচে তপ্ত বালু, চারপাশে ধূসর পাহাড়, আর মাথার ওপর জ্বলন্ত সূর্য। অথচ সামনে তাকাতেই থমকে গেলেন—যত দূর চোখ যায় সবুজ আর সবুজ! ডানে বাগান, বামেও বাগান। মরুভূমির বুকে এত সবুজ এলো কোথা থেকে?',
+        'আচ্ছা, কখনো কি ভেবে দেখেছেন, আল্লাহ যে নিয়ামতটি আজ আপনাকে সবচেয়ে বেশি দিয়েছেন, অকৃতজ্ঞ হলে সেটিই একদিন আপনার পরীক্ষা হয়ে উঠতে পারে?\n\n'
+        'কল্পনা করুন, আরবের দক্ষিণ প্রান্ত। রুক্ষ পাহাড়, তপ্ত বালু। আর তার মাঝখানে যত দূর চোখ যায় সবুজ আর সবুজ। ডানে বাগান, বামে বাগান। মরুভূমির বুকে এমন দৃশ্য কীভাবে সম্ভব? আর সম্ভবই যদি হলো, তবে সেই সবুজ হারিয়ে গেল কেন?',
     bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা খুলছি ইতিহাসের এমন এক পাতা, যেখানে কুরআনের বর্ণনার পাশে ফিসফিস করে কথা বলে প্রাচীন শিলালিপি, প্রত্নতত্ত্ব আর পানি-প্রকৌশল। আজকের গল্প—এক হারানো সমৃদ্ধির সভ্যতা, সাবা।\n\n'
-        'সাবা ছিল প্রাচীন ইয়েমেনের এক শক্তিশালী সভ্যতা, যার প্রাণকেন্দ্র ছিল মারিব। সুগন্ধি দ্রব্যের বাণিজ্যপথ এই অঞ্চলকে সমৃদ্ধ করেছিল। এটি কেবল কোনো লোককথা নয়—পাথরের গায়ে সাবায়ীয় অক্ষরে লেখা আছে রাজা, মন্দির, নির্মাণ ও বাঁধ মেরামতের কথা। যেন পাথরগুলো আজও বলছে, “এখানে একদিন জীবন ছিল।” খ্রিস্টপূর্ব অষ্টম শতাব্দীর আসিরীয় নথিতেও সাবার শাসকদের নাম পাওয়া যায়, আর ২০২৩ সালে ইউনেস্কো মারিবের প্রাচীন সাবা রাজ্যের নিদর্শনগুলোকে বিশ্ব ঐতিহ্যের তালিকাভুক্ত করে।\n\n'
-        'তবে একটি চমৎকার প্রশ্ন থেকে যায়—সাবা কি কোনো ভূখণ্ড, নাকি কোনো নারীর নাম? এক ব্যক্তি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে ঠিক এই প্রশ্নই করেছিলেন। তিনি জানিয়েছিলেন, এটি কোনো ভূখণ্ড নয়, নারীও নয়; বরং একজন পুরুষ, যার বংশধর থেকে দশটি আরব শাখার জন্ম হয়েছে (জামে তিরমিজি, ৩২২২)।\n\n'
-        'মরুভূমিতে দুই বাগান কীভাবে হলো, সেই বিস্ময় লুকিয়ে আছে বর্ষার ঢলে। বছরে নির্দিষ্ট সময়ে পাহাড় থেকে হুড়মুড় করে নেমে আসত ঢল—ওয়াদি আযানা ধরে। সাবার মানুষ সেই পানিকে ভয় পেয়ে বসে থাকেনি; আবার বয়ে যেতেও দেয়নি। আধুনিক কোনো যন্ত্র ছাড়াই তারা গড়ে তুলল মারিবের বিখ্যাত বাঁধ। এটি মূলত সারা বছর পানি জমিয়ে রাখার বাঁধ ছিল না; বরং পাহাড়ি ঢলের পানির স্তর উঁচু করে কপাট আর নালার ভেতর দিয়ে পৌঁছে দিত কৃষিজমিতে। যে ঢল সব ভাসিয়ে নিতে পারত, বুদ্ধি আর পরিশ্রমে তা-ই হয়ে উঠল ফসলের প্রাণ।\n\n'
-        'কুরআন তাদের সেই সমৃদ্ধির কথা জানিয়ে মাত্র একটি জিনিস চেয়েছিল: “তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।” (সূরা সাবা, ৩৪:১৫)। লক্ষ্য করুন, রিজিক ভোগ করতে নিষেধ করা হয়নি—চাওয়া হয়েছিল শুধু শোকর।\n\n'
-        'কিন্তু গল্প এখানে থামেনি। যে পানি একদিন জীবন দিত, কীভাবে সেই পানিই একদিন হয়ে উঠল ধ্বংসের কারণ? চলুন, পরের পর্বে।',
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা খুলব ইতিহাসের এমন এক পাতা, যেখানে কুরআনের বর্ণনার পাশে কথা বলে প্রাচীন শিলালিপি, প্রত্নতত্ত্ব আর পানি-প্রকৌশল। আজকের গল্প সাবা জাতির।\n\n'
+        'কে ছিল এই সাবা\n'
+        'বন্ধুরা, সাবা ছিল প্রাচীন ইয়েমেনের এক শক্তিশালী সভ্যতা। এর প্রাণকেন্দ্র ছিল মারিব। সুগন্ধি দ্রব্যের বাণিজ্যপথ এই অঞ্চলকে সমৃদ্ধ করেছিল। এটি কেবল লোককথা নয়। সাবায়ীরা পাথরে লিখে রেখে গেছে তাদের রাজা, মন্দির আর নির্মাণকাজের কথা। খ্রিস্টপূর্ব অষ্টম শতাব্দীর আসিরীয় নথিতেও সাবার শাসকদের নাম পাওয়া যায়।\n\n'
+        'মরুভূমিতে বাগান হলো কীভাবে\n'
+        'এখানেই লুকিয়ে আছে বিস্ময়। বছরের নির্দিষ্ট সময়ে পাহাড়ে বৃষ্টি হতো, আর প্রবল ঢল নেমে আসত ওয়াদি আযানা ধরে। সাবার মানুষ সেই পানিকে বয়ে যেতে দেয়নি। তারা গড়ে তুলল মারিবের বিখ্যাত বাঁধ। বাঁধটি পানির স্তর উঁচু করত, তারপর কপাট আর নালার ভেতর দিয়ে সেই পানি পৌঁছে যেত খেতে খেতে। ভাবুন তো, আধুনিক যন্ত্রপাতি ছাড়াই পানিকে এভাবে পথ দেখানো!\n\n'
+        'কুরআন সেই সমৃদ্ধির কথা বলছে: «তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।» (সূরা সাবা, ৩৪:১৫, ভাবানুবাদ, অংশবিশেষ)। লক্ষ্য করুন, আল্লাহ তাদের কাছে কী চাইলেন? কেবল শোকর।\n\n'
+        'যখন মানুষ মুখ ফিরিয়ে নিল\n'
+        'কিন্তু বন্ধুরা, প্রাচুর্যের একটি নীরব বিপদ আছে। মানুষ ধীরে ধীরে ভাবতে শুরু করে, এসব তো আমারই। আমার বুদ্ধি, আমার বাঁধ, আমার বাগান। কুরআন বলছে, তারা মুখ ফিরিয়ে নিল। তখন এলো «সাইলুল আরিম», বাঁধভাঙা প্লাবন। আর সেই দুই বাগানের জায়গায় রইল তেতো ফল, ঝাউ গাছ আর সামান্য কিছু কুল (৩৪:১৬)।\n\n'
+        'তাদের জনপদগুলোর মাঝে ভ্রমণ ছিল সহজ ও নিরাপদ। কিন্তু তারা বলল, হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন। তারা নিজেদের ওপরই জুলুম করল, আর একসময় ছিন্নভিন্ন হয়ে ছড়িয়ে পড়ল (৩৪:১৮–১৯)।\n\n'
+        'প্রত্নতত্ত্ব কী বলে\n'
+        'শিলালিপি থেকে জানা যায়, মারিবের বাঁধ একাধিকবার ভেঙেছে, আবার মেরামতও হয়েছে। ষষ্ঠ শতাব্দীতে বড় মেরামতের বিবরণ পাওয়া যায়। শেষ পর্যন্ত বাঁধটি পরিত্যক্ত হয়। তবে সততার সঙ্গে বলতে হবে, কুরআনে বর্ণিত প্লাবনটি ঠিক কোন বছরের ভাঙন, তা নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। আমরা নিশ্চিত না হয়ে কোনো তারিখ বসিয়ে দেব না।\n\n'
+        'আপনার বাঁধটি কোথায়\n'
+        'বন্ধু, গল্পটি কেবল ইয়েমেনের নয়। আপনারও বাগান আছে। সুস্থ শরীর, মায়ের দোয়া, ঘরের শান্তি, দুই বেলার খাবার। আর আপনারও একটি বাঁধ আছে, যা এই নিয়ামতগুলো ধরে রাখে। সেটি হলো শোকর, আল্লাহর আনুগত্য আর বিনয়। বাঁধে ফাটল একদিনে বড় হয় না। এক ওয়াক্ত অবহেলা, একটু অহংকার, একটু অকৃতজ্ঞতা। তাই আজ রাতেই একবার থামুন, তিনটি নিয়ামতের নাম নিন, আর বলুন—আলহামদুলিল্লাহ।\n\n'
+        'পরের পর্বে: এই সাবারই এক রাণীর কাছে পৌঁছাল একটি চিঠি, যার শুরু «বিসমিল্লাহির রাহমানির রাহিম» দিয়ে। কী করলেন তিনি? যুদ্ধ, নাকি আত্মসমর্পণ? ততক্ষণ ভালো থাকুন। আল্লাহ হাফেজ।',
     previewEn:
-        'Imagine standing in a rugged southern Arabian valley—scorching sand beneath your feet, bare mountains all around. Yet ahead of you, everything turns emerald green: gardens stretching to the right, gardens stretching to the left. How did such abundance bloom in the middle of the desert?',
+        'Have you ever wondered whether the very blessing Allah gives you most generously today could become your test if gratitude fades?\n\n'
+        'Picture the southern edge of Arabia—harsh mountains, burning sand—and right in its heart, green stretching as far as the eye can see. Two lush gardens, on the right and on the left. How did such abundance bloom in a desert, and why did it vanish?',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we step into ancient Marib in Yemen—the heart of the civilization of Saba—where Quranic narrative meets stone inscriptions, archaeology, and water engineering.\n\n'
-        'Saba was no myth. Sabaean inscriptions preserve records of kings, temples, and dam repairs; 8th-century BCE Assyrian records mention Sabaean rulers; and in 2023 UNESCO inscribed the landmarks of ancient Saba in Marib on the World Heritage List. When asked whether Saba was a land or a woman, the Prophet (peace be upon him) clarified that it was a man from whom ten Arab tribes descended (Jami’ at-Tirmidhi 3222).\n\n'
-        'Without modern machinery, the people of Saba built the famed Dam of Marib—not to store water all year, but to raise seasonal mountain floods and divert them through sluices and canals across terraced fields. The Quran describes this blessing with warmth and asks for one thing in return: gratitude (Surah Saba 34:15). Yet prosperity carries a quiet test.',
+        'Assalamu Alaikum. Today in Qalbe Salim, we open a page of history where Quranic narrative meets stone inscriptions, archaeology, and water engineering: the story of Saba.\n\n'
+        'Saba was a powerful ancient civilization in Yemen centered around Marib and enriched by the incense trade routes. Far from myth, Sabaean stone inscriptions record kings, temples, and construction works, and 8th-century BCE Assyrian records name Sabaean rulers.\n\n'
+        'How did gardens thrive in the desert? Seasonal rains rushed down Wadi Adhanah, and the people of Saba built the famed Dam of Marib to raise the floodwater and guide it through sluices and canals across terraced fields—without modern machinery. The Quran describes this blessing warmly and asks for one thing in return: gratitude (Surah Saba 34:15).\n\n'
+        'Yet abundance carries a quiet danger. Hearts begin whispering: this is all mine—my intellect, my dam, my gardens. When they turned away, Sailul Arim—the flood of the dam—arrived, replacing their lush gardens with bitter fruit, tamarisk, and sparse lote trees (34:16). Even their safe, effortless travel gave way to dispersion (34:18–19).\n\n'
+        'Inscriptions show the Dam of Marib broke and was repaired multiple times—including major 6th-century restorations—before being abandoned. Honest scholarship admits we cannot pin the Quranic flood to one exact year. Yet your own life also holds gardens—health, a mother’s prayer, peace at home—protected by a dam called gratitude, obedience, and humility. Pause tonight, name three blessings, and say Alhamdulillah.\n\n'
+        'Next episode: A letter arrives for a queen of Saba beginning with “In the name of Allah, the Most Gracious, the Most Merciful.” War—or surrender?',
     verses: [
       QsQuranVerse(
         arabic:
             'لَقَدْ كَانَ لِسَبَإٍ فِي مَسْكَنِهِمْ آيَةٌ ۖ جَنَّتَانِ عَن يَمِينٍ وَشِمَالٍ ۖ كُلُوا مِن رِّزْقِ رَبِّكُمْ وَاشْكُرُوا لَهُ ۚ بَلْدَةٌ طَيِّبَةٌ وَرَبٌّ غَفُورٌ',
         transliterationBn:
-            'লাকাদ কা-না লিসাবাইন ফী মাসকানিহিম আ-ইয়াহ, জান্নাতা-নি আঁই ইয়ামীনিঁও ওয়া শিমা-ল, কুলূ মির রিযিকি রাব্বিকুম ওয়াশকুরূ লাহু, বালদাতুন ত্বাইয়্যিবাতুঁও ওয়া রাব্বুন গাফূর।',
+            'লাক্বাদ কানা লিসাবা-ইন ফী মাসকানিহিম আয়াতুন; জান্নাতানি ‘আন ইয়ামীনিন ওয়া শিমাল; কুলূ মির রিযক্বি রাব্বিকুম ওয়াশকুরূ লাহু; বালদাতুন ত্বায়্যিবাতুন ওয়া রাব্বুন গাফূর।',
         meaningBn:
-            'সাবাবাসীদের জন্য তাদের বাসভূমিতে ছিল এক নিদর্শন: দুটি বাগান, ডানে ও বামে। তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।',
+            'নিশ্চয় সাবা জাতির জন্য তাদের বাসভূমিতে ছিল একটি নিদর্শন—ডান ও বাম পাশে দুটি বাগান। তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।',
         meaningEn:
             'There was for Saba in their dwelling place a sign: two gardens on the right and on the left. Eat from the provision of your Lord and be grateful to Him. A good land, and a forgiving Lord.',
         reference: 'সূরা সাবা ৩৪:১৫',
         referenceEn: 'Surah Saba 34:15',
       ),
-      QsQuranVerse(
-        arabic:
-            'لَيْسَ بِأَرْضٍ وَلَا امْرَأَةٍ، وَلَكِنَّهُ رَجُلٌ وَلَدَ عَشَرَةً مِنَ الْعَرَبِ',
-        transliterationBn:
-            'লাইসা বিআরদিঁও ওয়া লামরাআতিন, ওয়া লাকিন্নাহু রাজুলুন ওয়ালাদা আশারাতাম মিনাল আরাব।',
-        meaningBn:
-            'এটি কোনো ভূখণ্ড নয়, নারীও নয়; বরং একজন পুরুষ, যার থেকে দশটি আরব শাখার জন্ম।',
-        meaningEn:
-            'It is not a land nor a woman, rather a man from whom ten branches of the Arabs were born.',
-        reference: 'জামে তিরমিজি ৩২২২ (হাদিসের অংশ — হাসান গরীব)',
-        referenceEn: 'Jami’ at-Tirmidhi 3222 (Hadith — Hasan Gharib)',
-      ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_saba_ch2',
-    number: 2,
-    titleKey: 'qs_doc_saba_ch2_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_saba_ch2_dam.jpg',
-    previewBn:
-        'প্রাচুর্যের একটি নীরব বিপদ আছে। সবকিছু ঠিকঠাক চলতে থাকলে মানুষ ধীরে ধীরে ভাবতে শুরু করে—এসব তো আমারই! আমার বুদ্ধি, আমার বাঁধ, আমার বাগান। ঠিক এই জায়গা থেকেই শুরু হয় সাবা জাতির পতনের গল্প।',
-    bodyBn:
-        'কুরআন বলছে, তারা মুখ ফিরিয়ে নিল। আর তখনই এলো «সাইলুল আরিম»—বাঁধভাঙা প্লাবন। যে গাছের ছায়ায় শিশুরা খেলত, যে ক্ষেত ছিল পুরো রাজ্যের গর্ব, সব বদলে গেল। সেই দুই সবুজ বাগানের জায়গায় রইল কেবল তেতো ফল, ঝাউগাছ আর সামান্য কিছু কুলগাছ (সূরা সাবা, ৩৪:১৬)।\n\n'
-        'মুফাসসিরদের মতে, «আরিম» শব্দের ব্যাখ্যায় একাধিক মত রয়েছে—বাঁধ, প্রবল স্রোত, অথবা একটি উপত্যকার নাম। কিন্তু মূল ঘটনাটি ছিল স্পষ্ট: তাদের জনপদগুলোর মাঝে ভ্রমণ ছিল এতটাই নিরাপদ ও সহজ যে রাতদিন নিশ্চিন্তে পথ চলা যেত। অথচ তারা অকৃতজ্ঞ হয়ে বলল—হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন! এভাবে তারা নিজেদের ওপরই জুলুম করল, আর একসময় ছিন্নভিন্ন হয়ে ছড়িয়ে পড়ল ইতিহাসের পাতায় (সূরা সাবা, ৩৪:১৮–১৯)।\n\n'
-        'এবার ইতিহাস ও প্রকৌশলের দিকে তাকান। মারিবের মতো ঢল-ভিত্তিক বাঁধে পলি জমে, পানির চাপ বাড়ে, আর নিয়মিত রক্ষণাবেক্ষণ থেমে গেলে কাঠামো দুর্বল হয়ে পড়ে। প্রাচীন শিলালিপি থেকে জানা যায়, বাঁধটি একাধিকবার ভেঙেছে এবং আবার মেরামতও হয়েছে—ষষ্ঠ শতাব্দীতে বড় মেরামতের বিবরণও পাওয়া যায়, আর শেষ পর্যন্ত বাঁধটি পরিত্যক্ত হয়।\n\n'
-        'তবে সততার সাথে বলতেই হয়, কুরআনে বর্ণিত প্লাবনটি ঠিক কোন বছরের ভাঙন, তা নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে—তাই আমরা নিশ্চিত না হয়ে কোনো তারিখ বসিয়ে দেব না। বিজ্ঞান বলতে পারে বাঁধ কীভাবে ভাঙে; আর কুরআন আমাদের জানায় তার ভেতরের কারণ: মুখ ফিরিয়ে নেওয়া ও অকৃতজ্ঞতা।',
-    previewEn:
-        'Abundance carries a quiet danger. When everything flourishes, the heart slowly whispers: this is all mine—my intellect, my dam, my gardens. That silent shift marked the turning point of Saba.',
-    bodyEn:
-        'The Quran tells us they turned away, and Allah sent Sailul Arim—the flood of the dam—replacing their two lush gardens with bitter fruit, tamarisk, and a few sparse lote trees (Surah Saba 34:16). Classical scholars interpret the word “Arim” as a dam, a fierce torrent, or a valley. Their journey between thriving towns had once been effortless and safe, yet ingratitude led them to ask for distance and hardship until they were scattered across history (Surah Saba 34:18–19).\n\n'
-        'Engineering explains the physical vulnerability: sediment builds up, water pressure rises, and when maintenance falters, a flood-diversion dam weakens. Inscriptions record multiple breaches and repairs—including major restorations in the 6th century—before the dam was eventually abandoned. Honest scholarship admits we cannot pin the Quranic flood to a single exact year. Science explains how a dam breaks; revelation reveals why hearts turn away.',
-    verses: [
       QsQuranVerse(
         arabic:
             'فَأَعْرَضُوا فَأَرْسَلْنَا عَلَيْهِمْ سَيْلَ الْعَرِمِ وَبَدَّلْنَاهُم بِجَنَّتَيْهِمْ جَنَّتَيْنِ ذَوَاتَيْ أُكُلٍ خَمْطٍ وَأَثْلٍ وَشَيْءٍ مِّن سِدْرٍ قَلِيلٍ',
@@ -632,15 +612,71 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
       ),
       QsQuranVerse(
         arabic:
-            'فَقَالُوا رَبَّنَا بَاعِدْ بَيْنَ أَسْفَارِنَا وَظَلَمُوا أَنفُسَهُمْ فَجَعَلْنَاهُمْ أَحَادِيثَ وَمَزَّقْنَاهُمْ كُلَّ مُمَزَّقٍ',
+            'لَيْسَتْ بِأَرْضٍ وَلَا امْرَأَةٍ، وَلَكِنَّهُ رَجُلٌ وَلَدَ عَشَرَةً مِنَ الْعَرَبِ',
         transliterationBn:
-            'ফাক্বালূ রাব্বানা বা‘ইদ বাইনা আসফারিনা ওয়া যালামূ আনফুসাহুম ফাজা‘আলনাহুম আহাদীছা ওয়া মাযযাক্বনাহুম কুল্লা মুমাযযাক্ব।',
+            'লাইসাত বিআরদিন ওয়া লামরাআতিন, ওয়া লাকিন্নাহু রাজুলুন ওয়ালাদা আশারাতাম মিনাল আরাব।',
         meaningBn:
-            'তখন তারা বলল, হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন! তারা নিজেদের ওপরই জুলুম করল; ফলে আমি তাদেরকে ইতিহাসের গল্প বানিয়ে দিলাম এবং সম্পূর্ণভাবে ছিন্নভিন্ন করে দিলাম।',
+            'এটি কোনো ভূখণ্ড নয়, নারীও নয়; বরং একজন পুরুষ, যার থেকে দশটি আরব শাখার জন্ম।',
         meaningEn:
-            'But they said, “Our Lord, lengthen the distance between our journeys,” and wronged themselves, so We made them histories and dispersed them in total dispersion.',
-        reference: 'সূরা সাবা ৩৪:১৯ (প্রথমাংশ)',
-        referenceEn: 'Surah Saba 34:19 (opening)',
+            'It is not a land nor a woman, rather a man from whom ten branches of the Arabs were born.',
+        reference: 'জামে তিরমিজি ৩২২২ (হাদিসের অংশ — হাসান গরীব)',
+        referenceEn: 'Jami’ at-Tirmidhi 3222 (Hadith — Hasan Gharib)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch2',
+    number: 2,
+    titleKey: 'qs_doc_saba_ch2_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch2_hoopoe.jpg',
+    previewBn:
+        'ভাবুন তো, একটি পাখি রাজদরবারে এসে এমন এক খবর দিল, যা একটি পুরো সাম্রাজ্যের ইতিহাস বদলে দিল? আর সেই খবরের শুরুটাই ছিল একটি অনুপস্থিতি দিয়ে।',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা প্রবেশ করব সুলাইমান আলাইহিস সালামের দরবারে, যেখানে সাবার গল্পের সঙ্গে জুড়ে যাচ্ছে আরেকটি অধ্যায়।\n\n'
+        'দরবারে একটি শূন্য আসন\n'
+        'কুরআন জানায়, সুলাইমান আলাইহিস সালাম পাখিদের খোঁজ নিলেন। বললেন, হুদহুদকে দেখছি না কেন? সে কি অনুপস্থিত? (সূরা আন-নামল, ২৭:২০)। লক্ষ্য করুন, একজন নবী ও শাসকের দৃষ্টি কত সূক্ষ্ম। বিশাল সৈন্যদলের ভেতরেও তিনি একটি ক্ষুদ্র প্রাণীর অনুপস্থিতি টের পান। তবে তিনি তাড়াহুড়ো করে শাস্তি ঘোষণা করেননি। বললেন, হয় সে সুস্পষ্ট কারণ দেখাবে, নইলে কঠিন শাস্তি পাবে (২৭:২১)। ন্যায়বিচারের শুরু হয় শোনা দিয়ে।\n\n'
+        'হুদহুদ যা বলল\n'
+        'খানিক পরেই হুদহুদ এসে বলল, আমি এমন কিছু জেনে এসেছি, যা আপনি জানেন না। আমি সাবা থেকে এনেছি নিশ্চিত সংবাদ (২৭:২২)। সে দেখেছে, এক নারী তাদের শাসন করছেন। তাঁকে সবকিছু দেওয়া হয়েছে, আছে এক বিশাল সিংহাসন। কিন্তু সেই জাতি আল্লাহকে ছেড়ে সূর্যকে সিজদা করছে (২৭:২৩–২৪)। পাখিটির কণ্ঠে ছিল বিস্ময়ের চেয়ে বেশি কিছু, ছিল বেদনা। যে তাওহিদ সে জানে, তা থেকে একটি পুরো জাতি বঞ্চিত।\n\n'
+        'যাচাই, তারপর পদক্ষেপ\n'
+        'সুলাইমান আলাইহিস সালাম এক কথায় বিশ্বাসও করলেন না, উড়িয়েও দিলেন না। বললেন, আমরা দেখব, তুমি সত্য বলছ, নাকি মিথ্যাবাদীদের একজন (২৭:২৭)। আজকের দিনে প্রতিটি খবর আমাদের হাতে হাতে ঘোরে। এই আয়াত আমাদের শেখায়, খবর যত চমকপ্রদই হোক, আগে যাচাই। (সূরা আল-হুজুরাত ৪৯:৬-এর শিক্ষাও এটিই।)\n\n'
+        'তারপর তিনি একটি চিঠি দিলেন। হুদহুদকে বললেন, এটি নিয়ে যাও, তাদের কাছে ফেলে দাও, তারপর একটু সরে গিয়ে দেখো তারা কী উত্তর দেয় (২৭:২৮)।\n\n'
+        'সেই চিঠির প্রথম লাইন\n'
+        'সাবার রাণী চিঠি পেয়ে দরবারে বললেন, আমার কাছে একটি সম্মানিত চিঠি এসেছে: «এটি সুলাইমানের পক্ষ থেকে, আর এটি শুরু হয়েছে পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে» (সূরা আন-নামল, ২৭:৩০)। একজন প্রবল ক্ষমতাধর শাসকের চিঠি, অথচ শুরুতে হুমকি নেই, আছে আল্লাহর রহমতের নাম। কুরআনে সূরা তাওবা ছাড়া প্রতিটি সূরার শুরুতেই «বিসমিল্লাহ» আছে। আর সূরা আন-নামলে এটি আরেকবার এসেছে এই চিঠির মধ্যে।\n\n'
+        'আপনার জন্য প্রশ্ন: আপনি আজ কত কাজ শুরু করেছেন «বিসমিল্লাহ» বলে? একটি ছোট শব্দ, কিন্তু এটি মনে করিয়ে দেয়, এই কাজের চাবি আমার হাতে নয়।\n\n'
+        'পরের পর্বে: চিঠি পড়ে রাণী কী করলেন? যুদ্ধ? আপসের পথ? আর সুলাইমান আলাইহিস সালামের কাছে যখন উপহার গেল, তিনি কী বললেন? আল্লাহ হাফেজ।',
+    previewEn:
+        'Imagine a small bird arriving at a royal court with news that reshapes the fate of an empire—and the story beginning with an empty spot in the ranks.',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we enter the court of Prophet Sulaiman (peace be upon him), where another remarkable chapter joins the story of Saba.\n\n'
+        'Surah An-Naml (27:20–21) tells us Sulaiman inspected the birds and noticed the hoopoe was missing. Even within a vast army, his leadership missed nothing—yet he did not rush to punish before hearing a clear reason. Justice begins with listening.\n\n'
+        'The hoopoe soon returned with certain news from Saba: a woman ruling a prosperous kingdom with a magnificent throne, yet a nation prostrating to the sun instead of Allah (27:22–24). Rather than reacting impulsively, Sulaiman answered: we shall see whether you spoke the truth or lied (27:27)—a timeless lesson in verifying news before acting, echoed in Surah Al-Hujurat (49:6).\n\n'
+        'He sent a letter with the hoopoe, and when the Queen read it before her council, its opening carried mercy rather than mere intimidation: “Indeed, it is from Solomon, and it begins: In the name of Allah, the Most Gracious, the Most Merciful” (27:30). How many tasks did you begin today with “Bismillah”—reminding yourself the key is in Allah’s hands?\n\n'
+        'Next episode: How did the Queen respond—and what did Sulaiman say when royal gifts arrived?',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+        transliterationBn:
+            'ইন্নাহূ মিন সুলাইমানা ওয়া ইন্নাহূ বিসমিল্লাহির রাহমানির রাহিম।',
+        meaningBn:
+            'এটি সুলাইমানের পক্ষ থেকে, আর এটি শুরু হয়েছে পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে।',
+        meaningEn:
+            'Indeed, it is from Solomon, and indeed, it reads: In the name of Allah, the Entirely Merciful, the Especially Merciful.',
+        reference: 'সূরা আন-নামল ২৭:৩০',
+        referenceEn: 'Surah An-Naml 27:30',
+      ),
+      QsQuranVerse(
+        arabic:
+            'يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا',
+        transliterationBn:
+            'ইয়া আইয়্যুহাল্লাযীনা আমানূ ইন জা-আকুম ফাসিক্বুম বিনাবা-ইন ফাতাবাইয়্যানূ।',
+        meaningBn:
+            'হে মুমিনগণ, যদি কোনো ফাসিক তোমাদের কাছে কোনো সংবাদ নিয়ে আসে, তবে তা যাচাই করে নাও।',
+        meaningEn:
+            'O you who believe, if a wicked person comes to you with news, verify it clearly.',
+        reference: 'সূরা আল-হুজুরাত ৪৯:৬ (প্রথমাংশ)',
+        referenceEn: 'Surah Al-Hujurat 49:6 (opening)',
       ),
     ],
   ),
@@ -649,33 +685,234 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
     number: 3,
     titleKey: 'qs_doc_saba_ch3_title',
     readMinutes: 3,
-    coverAssetPath: 'assets/images/doc_saba_ch3_gratitude.jpg',
+    coverAssetPath: 'assets/images/doc_saba_ch3_council.jpg',
     previewBn:
-        'এবার ইতিহাসের পাতা থেকে চোখ তুলে নিজের দিকে তাকান। সাবার বাঁধ ছিল ইয়েমেনের মারিবে—কিন্তু আপনার জীবনের ‘দুই বাগান’ আর আপনার ‘বাঁধ’ কোথায়? যে নিয়ামতগুলো আজ আপনি স্বাভাবিকভাবে ধরে নিয়েছেন, সেগুলোর জন্য শেষ কবে মন থেকে বলেছেন—আলহামদুলিল্লাহ?',
+        'আপনার হাতে যদি এমন এক শক্তিশালী শাসকের চিঠি আসে, আপনি কী করবেন? সবাই যখন যুদ্ধের কথা বলছে, তখন একজন নারী কেন বেছে নিলেন ভিন্ন পথ?',
     bodyBn:
-        'আমাদের সবারই নিজের মতো করে দুটি বাগান আছে—হয়তো সুস্থ শরীর আর মায়ের দোয়া, হয়তো ঘরের শান্তি, জ্ঞান, উপার্জন কিংবা দুই বেলার খাবার। আর এই নিয়ামতগুলো ধরে রাখার জন্য আমাদেরও একটি বাঁধ আছে: সেটি হলো শোকর, আল্লাহর আনুগত্য আর বিনয়।\n\n'
-        'বাঁধে ফাটল একদিনে বড় হয় না—এক ওয়াক্ত অবহেলা, একটু অহংকার, একটু অকৃতজ্ঞতা। আর শোকর মানে শুধু মুখে আলহামদুলিল্লাহ বলা নয়; নিয়ামতের যত্ন নেওয়া, অপচয় না করা এবং অন্যের হক পৌঁছে দেওয়াও প্রকৃত শোকর। আমরা পানির মূল্য বুঝি কূপ শুকালে—তাই শুকানোর আগেই মন থেকে কৃতজ্ঞ হওয়া জরুরি।\n\n'
-        'তবে এখানে একটি ভারসাম্যপূর্ণ কথা মনে রাখা খুব গুরুত্বপূর্ণ: কারও ঘরে বন্যা, অসুখ বা বিপদ এলেই তাকে গুনাহগার ভাবা যাবে না। বিপদ বান্দার জন্য পরীক্ষাও হতে পারে। সাবার পরিণতির কারণ আমরা জানি, কারণ আল্লাহ তাআলা নিজেই কুরআনে তা জানিয়ে দিয়েছেন।\n\n'
-        'আজ রাতেই একবার থামুন। নিজের জীবনের তিনটি নিয়ামতের নাম মনে মনে নিন, আর আন্তরিকভাবে বলুন—আলহামদুলিল্লাহ।\n\n'
-        'পরের অনুসন্ধান: এই সাবারই এক রাণীর খবর আনল একটি হুদহুদ পাখি, আর তাঁর কাছে পৌঁছাল এমন একটি চিঠি যার শুরু ছিল «বিসমিল্লাহির রাহমানির রাহিম» দিয়ে। কী করেছিলেন তিনি—যুদ্ধ, নাকি সত্যের কাছে আত্মসমর্পণ? ইনশাআল্লাহ, জানব পরের পর্বে।',
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা দেখব, সাবার রাণীর প্রজ্ঞা আর সুলাইমান আলাইহিস সালামের অবিচলতা।\n\n'
+        'পরামর্শ সভা\n'
+        'চিঠি পড়ে রাণী একাই সিদ্ধান্ত নিলেন না। তিনি বললেন, হে আমার পারিষদবর্গ, আমার বিষয়ে তোমরা পরামর্শ দাও। তোমাদের উপস্থিতি ছাড়া আমি কোনো সিদ্ধান্ত নিই না (সূরা আন-নামল, ২৭:৩২)। এখানে আমরা একটি পরামর্শভিত্তিক নেতৃত্বের চিত্র দেখি। কুরআনের অন্যত্রও মুমিনদের গুণ হিসেবে বলা হয়েছে, তাদের কাজ হয় পরস্পর পরামর্শে (সূরা আশ-শূরা, ৪২:৩৮)। পারিষদরা বলল, আমরা শক্তিশালী, যুদ্ধে দক্ষ। তবে সিদ্ধান্ত আপনার, ভেবে দেখুন কী আদেশ করবেন (২৭:৩৩)।\n\n'
+        'রাণীর দূরদর্শিতা\n'
+        'রাণী বললেন, রাজারা যখন কোনো জনপদে প্রবেশ করে, তখন তা বিপর্যস্ত করে দেয় এবং সম্মানিত অধিবাসীদের অপদস্থ করে (২৭:৩৪)। তিনি যুদ্ধের পরিণতি দেখতে পেলেন। জয়ী হলেও ক্ষতি হয় সাধারণ মানুষের। তাই তিনি বললেন, আমি তাঁর কাছে উপহার পাঠাব, তারপর দেখব দূতেরা কী নিয়ে ফিরে আসে (২৭:৩৫)। কুরআন তাঁর সিদ্ধান্তের সমালোচনা করেনি। বরং তাঁর বিচক্ষণতা বর্ণনা করেছে।\n\n'
+        'উপহার ও প্রত্যাখ্যান\n'
+        'দূত যখন উপহার নিয়ে সুলাইমান আলাইহিস সালামের কাছে পৌঁছাল, তিনি বললেন, তোমরা কি আমাকে সম্পদ দিয়ে সাহায্য করতে চাও? আল্লাহ আমাকে যা দিয়েছেন, তা তোমাদের দেওয়া সবকিছুর চেয়ে উত্তম। বরং তোমরাই নিজেদের উপহার নিয়ে আনন্দিত থাকো (২৭:৩৬)। নবী সম্পদ দিয়ে কেনা যান না। তাঁর দাওয়াত পণ্য নয়। তিনি আরও বললেন, ফিরে যাও। আমরা এমন সৈন্য নিয়ে আসব, যাদের মোকাবিলা তারা করতে পারবে না (২৭:৩৭)। এটি ছিল স্পষ্ট বার্তা, কিন্তু রাণীর আগেই আসার সুযোগও খোলা রাখা হয়েছিল।\n\n'
+        'ইতিহাসের প্রশ্ন\n'
+        'আপনি হয়তো শুনেছেন, রাণীর নাম বিলকিস। তবে কুরআন বা সহিহ হাদিসে তাঁর নাম নেই। এই নাম এসেছে পরবর্তী কিছু তাফসির ও ঐতিহাসিক বর্ণনায়, যেগুলোর ভিত্তি নিয়ে আলেমদের মধ্যে আলোচনা আছে। তাই আমরা কেবল «সাবার রাণী» বলছি। আবার প্রত্নতত্ত্বে সাবার শাসকদের অনেক শিলালিপি থাকলেও এই রাণী ও সুলাইমান আলাইহিস সালামের সাক্ষাতের সরাসরি কোনো শিলালিপি আমরা নিশ্চিতভাবে পাইনি। কেউ কেউ বাইবেলের বর্ণনার সঙ্গে সময় মেলাতে চান। এটি অনুমান, নিশ্চিত প্রমাণ নয়।\n\n'
+        'শিক্ষা: পরামর্শ নিন। রাগের মাথায় সিদ্ধান্ত নেবেন না। আর যে সত্য আপনি জেনেছেন, তা কোনো উপহারের বিনিময়ে ছেড়ে দেবেন না।\n\n'
+        'পরের পর্বে: রাণী নিজে এলেন। আর তাঁর আসার আগেই এক অবিশ্বাস্য ঘটনা ঘটল—সিংহাসনটি পৌঁছে গেল চোখের পলকে। আল্লাহ হাফেজ।',
     previewEn:
-        'Lift your eyes from the pages of history and look at your own life. Saba’s dam stood in Marib—where are your “two gardens” and where is the dam that protects them?',
+        'If a powerful ruler’s letter landed in your hands, what would you do? When everyone around you speaks of strength and war, why did a queen choose a wiser path?',
     bodyEn:
-        'Each of us tends our own two gardens: sound health, a mother’s prayer, peace at home, knowledge, livelihood, or daily food. Our dam is gratitude, obedience to Allah, and humility. Cracks in a dam rarely appear overnight—they grow through one neglected prayer, a touch of pride, a habit of taking blessings for granted.\n\n'
-        'True shukr goes beyond words: caring for what we are given, avoiding waste, and honoring the rights of others. And remember with humility: never assume someone facing flood or hardship is being punished—hardship can also be a test. Pause tonight, name three blessings in your life, and say Alhamdulillah from the heart.\n\n'
-        'Up next: A hoopoe brings news of a queen ruling Saba, and a letter arrives beginning with “In the name of Allah, the Most Gracious, the Most Merciful” (Surah An-Naml 27:30).',
+        'Assalamu Alaikum. Today in Qalbe Salim, we reflect on the wisdom of the Queen of Saba and the unshakable integrity of Prophet Sulaiman (peace be upon him).\n\n'
+        'Rather than deciding alone, the Queen gathered her council and asked for counsel (Surah An-Naml 27:32)—mirroring a quality the Quran praises in believers: conducting affairs through mutual consultation (Surah Ash-Shura 42:38). Her advisors boasted of military strength, yet she foresaw the human cost of war and chose to test intentions with a diplomatic gift first (27:34–35).\n\n'
+        'When the gifts reached Sulaiman, he refused them firmly: “What Allah has given me is better than what He has given you; rather, you rejoice in your gift” (27:36). A prophet cannot be bought, and the message of truth is not merchandise. He sent a clear warning while leaving the door open for peace (27:37).\n\n'
+        'Historical honesty matters here: the name “Bilqis” does not appear in the Quran or authentic Hadith, so we simply call her the Queen of Saba. Likewise, archaeology has not yet uncovered a direct inscription naming her meeting with Sulaiman—remaining careful where evidence is silent. Take counsel, stay calm, and never trade known truth for worldly gifts.\n\n'
+        'Next episode: The Queen journeys in person—and before she arrives, her throne crosses the horizon in the blink of an eye.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ',
+        transliterationBn: 'ওয়া আমরুহুম শূরা বাইনাহুম।',
+        meaningBn: 'এবং তাদের কাজকর্ম পরস্পরের পরামর্শের মাধ্যমে সম্পন্ন হয়।',
+        meaningEn: 'And whose affair is determined by consultation among themselves.',
+        reference: 'সূরা আশ-শূরা ৪২:৩৮ (অংশবিশেষ)',
+        referenceEn: 'Surah Ash-Shura 42:38 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'فَمَا آتَانِيَ اللَّهُ خَيْرٌ مِّمَّا آتَاكُم بَلْ أَنتُم بِهَدِيَّتِكُمْ تَفْرَحُونَ',
+        transliterationBn:
+            'ফামা আতানিয়াল্লাহু খাইরুম মিম্মা আতাকুম, বাল আনতুম বিহাদিয়্যাতিকুম তাফরাহূন।',
+        meaningBn:
+            'আল্লাহ আমাকে যা দিয়েছেন, তা তোমাদের দেওয়া সবকিছুর চেয়ে উত্তম। বরং তোমরাই নিজেদের উপহার নিয়ে আনন্দিত থাকো।',
+        meaningEn:
+            'What Allah has given me is better than what He has given you. Rather, it is you who rejoice in your gift.',
+        reference: 'সূরা আন-নামল ২৭:৩৬ (অংশবিশেষ)',
+        referenceEn: 'Surah An-Naml 27:36 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch4',
+    number: 4,
+    titleKey: 'qs_doc_saba_ch4_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch4_palace.jpg',
+    previewBn:
+        'একটি নারী রাজপ্রাসাদে প্রবেশ করলেন, মেঝে দেখে ভাবলেন পানির জলাশয়। তিনি কাপড় তুলে নিলেন। আর ঠিক সেই এক মুহূর্তে বদলে গেল তাঁর জীবনের গল্প। কীভাবে?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সাবার গল্পের সবচেয়ে বিস্ময়কর মুহূর্ত।\n\n'
+        'সিংহাসন যেভাবে এলো\n'
+        'সুলাইমান আলাইহিস সালাম তাঁর সভাসদদের বললেন, তারা আত্মসমর্পণ করে আসার আগে কে আমার কাছে তাঁর সিংহাসন নিয়ে আসবে? (সূরা আন-নামল, ২৭:৩৮)। এক শক্তিশালী জিন বলল, আপনি আপনার জায়গা থেকে ওঠার আগেই আমি তা এনে দেব (২৭:৩৯)। কিন্তু তখন কিতাবের জ্ঞানসম্পন্ন একজন বলল, আপনার চোখের পলক ফেলার আগেই আমি তা এনে দেব (২৭:৪০)। এই ব্যক্তি কে ছিলেন, তা কুরআনে নির্দিষ্ট করা নেই। মুফাসসিরদের মধ্যে এ নিয়ে একাধিক মত আছে। আর এটি কীভাবে ঘটল, তা আমরা কল্পনা করে বর্ণনা করব না। কেবল এটুকু বলি, আল্লাহর ইচ্ছায় তা ঘটল।\n\n'
+        'সুলাইমানের প্রতিক্রিয়া\n'
+        'সিংহাসন সামনে দেখে তিনি গর্ব করেননি। বললেন: «এটি আমার রবের অনুগ্রহ, তিনি আমাকে পরীক্ষা করছেন, আমি কৃতজ্ঞ হই, না অকৃতজ্ঞ» (সূরা আন-নামল, ২৭:৪০)। চোখের সামনে এমন ক্ষমতার প্রকাশ, তবু ভাবনাটি ছিল পরীক্ষার। সাবার কাহিনিতে অকৃতজ্ঞ জাতির পাশে এই কৃতজ্ঞ বান্দার ছবিটি রাখুন।\n\n'
+        'কাচের মেঝে\n'
+        'রাণী আসার পর তাঁকে বলা হলো, প্রাসাদে প্রবেশ করুন। তিনি মেঝেকে পানির জলাশয় ভেবে পায়ের কাপড় তুললেন। সুলাইমান আলাইহিস সালাম বললেন, এটি তো কাচে বাঁধানো প্রাসাদ (২৭:৪৪)। অনেক মুফাসসির বলেছেন, এটি ছিল এমন এক ঘটনা, যা তাঁকে বুঝিয়ে দিল, বাহ্যিক দৃষ্টিতে যা দেখা যায়, সত্য কখনো তার বেশি হতে পারে। তিনি যে শক্তিকে দেখে বিস্মিত, তা মানুষের হাতে গড়া নয়। এটি একটি ব্যাখ্যা, আয়াতে কারণ স্পষ্ট বলা নেই।\n\n'
+        'আত্মসমর্পণের মুহূর্ত\n'
+        'রাণী বললেন: «হে আমার রব, আমি নিজের ওপর জুলুম করেছি। আমি সুলাইমানের সঙ্গে সমগ্র জগতের রব আল্লাহর কাছে আত্মসমর্পণ করলাম» (সূরা আন-নামল, ২৭:৪৪)। লক্ষ্য করুন, তিনি সুলাইমানের কাছে নয়, আল্লাহর কাছে আত্মসমর্পণ করলেন। আর ভুল স্বীকার করলেন নিজের মুখে।\n\n'
+        'আপনার জন্য প্রশ্ন: ভুল বুঝতে পেরেও কতবার আমরা অহংকারে থেমে যাই? আজ কোন বিষয়ে আপনার বলা দরকার, «আমি ভুল করেছি»?\n\n'
+        'পরের পর্বে: এবার ফিরে যাই মারিবে, সাবা জাতির সেই বাঁধের কাছে। প্রত্নতত্ত্ব, শিলালিপি আর বাণিজ্যপথের সাক্ষ্য কী বলে? আল্লাহ হাফেজ।',
+    previewEn:
+        'A queen stepped into a palace, saw the floor gleaming like deep water, and gathered her robe. In that single instant, the entire direction of her life changed.',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we arrive at the most astonishing moment in the story of Saba.\n\n'
+        'Before the Queen arrived, Sulaiman asked who could bring her throne (Surah An-Naml 27:38). A powerful jinn offered to bring it before he rose from his seat, while one possessing knowledge of the Scripture offered to bring it within the blink of an eye (27:39–40). The Quran does not name this person or detail the mechanism; we simply affirm it happened by Allah’s will.\n\n'
+        'Seeing the throne appear, Sulaiman felt no pride—only accountability: “This is from the favor of my Lord to test me whether I will be grateful or ungrateful” (27:40). Place that portrait of a grateful servant beside an ungrateful nation.\n\n'
+        'When the Queen entered the palace, she mistook its smooth glass courtyard for water. Told it was glass, she realized truth can run deeper than appearances—and surrendered not to Sulaiman, but directly to Allah: “My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds” (27:44). How often does pride stop us from saying “I was wrong”?\n\n'
+        'Next episode: We return to Marib to hear what ancient stone inscriptions, trade routes, and engineering tell us.',
     verses: [
       QsQuranVerse(
         arabic:
-            'إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+            'هَٰذَا مِن فَضْلِ رَبِّي لِيَبْلُوَنِي أَأَشْكُرُ أَمْ أَكْفُرُ',
         transliterationBn:
-            'ইন্নাহু মিন সুলাইমানা ওয়া ইন্নাহু বিসমিল্লাহির রাহমানির রাহীম।',
+            'হাযা মিন ফাদলি রাব্বি, লিইয়াবলুওয়ানি আআশকুরু আম আকফুর।',
         meaningBn:
-            'নিশ্চয় এটি সুলাইমানের পক্ষ থেকে, এবং নিশ্চয় এটি শুরু হয়েছে—পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে।',
+            'এটি আমার রবের অনুগ্রহ, তিনি আমাকে পরীক্ষা করছেন, আমি কৃতজ্ঞ হই, না অকৃতজ্ঞ।',
         meaningEn:
-            'Indeed, it is from Solomon, and indeed, it reads: In the name of Allah, the Entirely Merciful, the Especially Merciful.',
-        reference: 'সূরা আন-নামল ২৭:৩০ (পরবর্তী পর্বের সূত্র)',
-        referenceEn: 'Surah An-Naml 27:30 (Next episode link)',
+            'This is from the favor of my Lord to test me whether I will be grateful or ungrateful.',
+        reference: 'সূরা আন-নামল ২৭:৪০ (আয়াতের অংশ)',
+        referenceEn: 'Surah An-Naml 27:40 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'رَبِّ إِنِّي ظَلَمْتُ نَفْسِي وَأَسْلَمْتُ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ الْعَالَمِينَ',
+        transliterationBn:
+            'রাব্বি ইন্নি যালামতু নাফসি ওয়া আসলামতু মাআ সুলাইমানা লিল্লাহি রাব্বিল আলামিন।',
+        meaningBn:
+            'হে আমার রব, আমি নিজের ওপর জুলুম করেছি। আমি সুলাইমানের সঙ্গে সমগ্র জগতের রব আল্লাহর কাছে আত্মসমর্পণ করলাম।',
+        meaningEn:
+            'My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds.',
+        reference: 'সূরা আন-নামল ২৭:৪৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah An-Naml 27:44 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch5',
+    number: 5,
+    titleKey: 'qs_doc_saba_ch5_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch2_dam.jpg',
+    previewBn:
+        'আপনি যদি আজ ইয়েমেনের মারিবে দাঁড়ান, কী দেখবেন? ধুলোমাখা প্রান্তরে দাঁড়িয়ে থাকা বিশাল পাথরের কাঠামো, আর তার গায়ে খোদাই করা এমন লেখা, যা ১৫০০ বছরেরও বেশি পুরোনো। সেই পাথর আমাদের কী বলে?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুনব পাথরের ভাষা।\n\n'
+        'সুগন্ধির পথ\n'
+        'প্রাচীন আরবের দক্ষিণাঞ্চলে জন্মাত লোবান ও গন্ধরস, যা মন্দির, চিকিৎসা ও আভিজাত্যের জন্য দূর দূর দেশে চাহিদা পেত। এই পণ্য বহন করে যেত কাফেলা, আর সেই পথ ধরেই গড়ে উঠেছিল সাবার সম্পদ। ইতিহাসবিদেরা একে «ধূপের পথ» নামে ডাকেন। কুরআন সেই নিরাপদ যাত্রার কথা বলে: «আমি তাদের ও যে জনপদগুলোকে বরকত দিয়েছিলাম, তাদের মাঝে দৃশ্যমান বহু জনপদ স্থাপন করেছিলাম এবং সেগুলোর মধ্যে ভ্রমণ নির্ধারণ করেছিলাম। বলেছিলাম, তোমরা এগুলোর মধ্যে নিরাপদে ভ্রমণ করো, রাত ও দিনে» (সূরা সাবা, ৩৪:১৮, ভাবানুবাদ)।\n\n'
+        'মারিবের বাঁধ\n'
+        'মারিবের বাঁধ নির্মাণ ও মেরামতের ইতিহাস কয়েক শতাব্দীজুড়ে বিস্তৃত। গবেষকদের একটি অংশের মতে এর সূচনা খ্রিস্টপূর্ব প্রথম সহস্রাব্দে। এই বাঁধ দিয়ে ঢলের পানি নিয়ন্ত্রণ করে বিশাল এলাকায় সেচ দেওয়া হতো। সময়কাল নিয়ে গবেষকদের মধ্যে মতভেদ রয়েছে। ষষ্ঠ শতাব্দীর একটি সাবায়ী শিলালিপি আছে, যা সাধারণত আবরাহার নামে পরিচিত। এতে বাঁধ ভাঙা ও মেরামতের কথা লেখা। আধুনিক গবেষকেরা এটিকে বাঁধ ভাঙনের লিখিত প্রমাণের মধ্যে অন্যতম মনে করেন। তাই বলা যায়, কুরআন যে ভাঙনের কথা বলে, তার ঐতিহাসিক পটভূমি ইয়েমেনের এই বাঁধের সঙ্গে মিলিয়ে দেখা হয়। তবে শিলালিপির কোন ভাঙনটি কুরআনের বর্ণিত ঘটনা, তা আমরা নিশ্চিত করে বলতে পারি না। এই বিষয়ে ভিন্নমত রয়েছে।\n\n'
+        'ভাঙনের পর\n'
+        'বাঁধ ভাঙার পর সেচ ব্যবস্থা ভেঙে পড়ল। কৃষি ধ্বংস হলো। মানুষ ছড়িয়ে পড়ল নানা দিকে। আরবি ভাষায় এ থেকেই একটি প্রবাদের জন্ম বলা হয়, «সাবার মানুষের মতো ছিন্নভিন্ন হওয়া»। কুরআনও বলছে: «অতঃপর আমি তাদের কাহিনিতে পরিণত করলাম এবং তাদের সম্পূর্ণরূপে ছিন্নভিন্ন করে দিলাম» (সূরা সাবা, ৩৪:১৯)। «আহাদিস» মানে গল্প। একদিন যারা ইতিহাস গড়ছিল, তারা হয়ে গেল ইতিহাসের গল্প।\n\n'
+        'বিজ্ঞান কী বলে\n'
+        'আধুনিক প্রকৌশল বলে, যে অবকাঠামো নিয়মিত রক্ষণাবেক্ষণ হয় না, তা এক সময় ধসে পড়তে পারে। অনেক গবেষক মনে করেন, মারিবের পতনের পেছনে বাঁধের পলি জমা, রক্ষণাবেক্ষণের ঘাটতি, বাণিজ্যপথের পরিবর্তন ও রাজনৈতিক অস্থিরতার মিশ্র ভূমিকা থাকতে পারে। এতে কুরআনের বর্ণনা অসত্য হয়ে যায় না। বিশ্বাসীর দৃষ্টিতে প্রাকৃতিক কারণ আল্লাহর নির্ধারিত ব্যবস্থারই অংশ। আর কুরআন এখানে মূল কারণ হিসেবে দেখিয়েছে অকৃতজ্ঞতা।\n\n'
+        'শিক্ষা: প্রযুক্তি, সম্পদ, বুদ্ধি সবই নিয়ামত। কিন্তু এগুলো যখন আল্লাহকে ভুলিয়ে দেয়, তখন নিয়ামতই হয়ে ওঠে পরীক্ষা।\n\n'
+        'পরের পর্বে: সমাপনী পর্বে আমরা সব কাহিনি এক সুতোয় গাঁথব, আর নিজেদের জিজ্ঞেস করব—আমাদের বাঁধ কি এখনো শক্ত? আল্লাহ হাফেজ।',
+    previewEn:
+        'Stand in Marib, Yemen today, and you see massive stone ruins etched with inscriptions over 1,500 years old rising from dusty plains. What do those stones tell us?',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we listen to the voice of ancient stone.\n\n'
+        'Frankincense and myrrh from southern Arabia moved along the famed Incense Route, enriching Saba and connecting visible towns with safe travel by night and day (Surah Saba 34:18). Over centuries—beginning, many researchers suggest, in the first millennium BCE—the Dam of Marib controlled seasonal floods for vast irrigation.\n\n'
+        'A 6th-century Sabaean inscription commonly associated with Abrahah documents breach and repair of the dam, standing among key written testimonies of its history. Yet honest scholarship avoids forcing certainty about which specific inscribed breach corresponds to the Quranic flood. After the final failure, irrigation collapsed and people dispersed—becoming a proverb in Arabic: “scattered like the people of Saba.” The Quran calls them “ahadith”—tales told after those who once made history (34:19).\n\n'
+        'Modern engineering notes sediment buildup, neglected maintenance, shifting trade routes, and instability—physical causes that sit within Allah’s order rather than contradicting revelation. Revelation highlights the deeper root: ingratitude.\n\n'
+        'Next episode: Our closing reflection—is our own dam still strong?',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'وَجَعَلْنَا بَيْنَهُمْ وَبَيْنَ الْقُرَى الَّتِي بَارَكْنَا فِيهَا قُرًى ظَاهِرَةً وَقَدَّرْنَا فِيهَا السَّيْرَ ۖ سِيرُوا فِيهَا لَيَالِيَ وَأَيَّامًا آمِنِينَ',
+        transliterationBn:
+            'ওয়া জা‘আলনা বাইনাহুম ওয়া বাইনাল ক্বুরাল্লাতী বারাকনা ফীহা ক্বুরান যাহিরাতান ওয়া ক্বাদ্দারনা ফীহাস সাইর; সীরূ ফীহা লায়ালিয়া ওয়া আইয়্যামান আমিনীন।',
+        meaningBn:
+            'আমি তাদের ও যে জনপদগুলোকে বরকত দিয়েছিলাম, তাদের মাঝে দৃশ্যমান বহু জনপদ স্থাপন করেছিলাম এবং সেগুলোর মধ্যে ভ্রমণ নির্ধারণ করেছিলাম। বলেছিলাম, তোমরা এগুলোর মধ্যে নিরাপদে ভ্রমণ করো, রাত ও দিনে।',
+        meaningEn:
+            'And We placed between them and the cities which We had blessed many visible cities and determined between them the journey, saying: Travel between them by night and day in safety.',
+        reference: 'সূরা সাবা ৩৪:১৮',
+        referenceEn: 'Surah Saba 34:18',
+      ),
+      QsQuranVerse(
+        arabic: 'فَجَعَلْنَاهُمْ أَحَادِيثَ وَمَزَّقْنَاهُمْ كُلَّ مُمَزَّقٍ',
+        transliterationBn:
+            'ফাজাআলনাহুম আহাদিসা ওয়া মাযযাকনাহুম কুল্লা মুমাযযাক।',
+        meaningBn:
+            'অতঃপর আমি তাদের কাহিনিতে পরিণত করলাম এবং তাদের সম্পূর্ণরূপে ছিন্নভিন্ন করে দিলাম।',
+        meaningEn:
+            'So We made them histories and dispersed them in total dispersion.',
+        reference: 'সূরা সাবা ৩৪:১৯ (আয়াতের অংশ)',
+        referenceEn: 'Surah Saba 34:19 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_saba_ch6',
+    number: 6,
+    titleKey: 'qs_doc_saba_ch6_title',
+    readMinutes: 4,
+    coverAssetPath: 'assets/images/doc_saba_ch3_gratitude.jpg',
+    previewBn:
+        'আল্লাহ কুরআনে এমন একটি কথা বলেছেন, যা পড়ে আমাদের থেমে যাওয়া উচিত: আমার বান্দাদের মধ্যে কৃতজ্ঞ খুব কমই। আপনি কি সেই অল্প মানুষের একজন?',
+    bodyBn:
+        'আসসালামু আলাইকুম। Qalbe Salim-এর এই সিরিজের শেষ পর্বে আমরা নিজেদের মুখোমুখি হব, ইনশাআল্লাহ।\n\n'
+        'ছয় পর্বের গল্প এক নজরে\n'
+        'আমরা দেখলাম দুই বাগানের জনপদ, যারা শোকর ভুলে গিয়েছিল। দেখলাম হুদহুদের খবর, চিঠি, রাণীর প্রজ্ঞা আর কাচের প্রাসাদের মুহূর্ত। আর শেষে দেখলাম মারিবের পাথর, যা আজও নীরবে সাক্ষ্য দেয়। এই গল্পে এক দিকে আছে অকৃতজ্ঞ জাতি, অন্য দিকে আছে কৃতজ্ঞ নবী ও আত্মসমর্পিত এক রাণী।\n\n'
+        'কুরআনের সতর্কবাণী\n'
+        '«আমার বান্দাদের মধ্যে কৃতজ্ঞ অল্পই» (সূরা সাবা, ৩৪:১৩)। এই কথাটি এসেছে দাউদ আলাইহিস সালামের পরিবারকে উদ্দেশ্য করে বলা আয়াতে, যেখানে কৃতজ্ঞতার সঙ্গে আমল করতে বলা হয়েছে। কৃতজ্ঞতা কেবল মুখের কথা নয়।\n\n'
+        'কৃতজ্ঞতার প্রতিশ্রুতি\n'
+        '«যদি তোমরা কৃতজ্ঞ হও, তবে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব» (সূরা ইবরাহিম, ১৪:৭)। এই আয়াতের পরবর্তী অংশে অকৃতজ্ঞতার ব্যাপারে কঠোর সতর্কবাণীও আছে। আশা ও ভয়, দুটোই একসঙ্গে।\n\n'
+        'নবীদের দোয়া\n'
+        'সুলাইমান আলাইহিস সালামের একটি দোয়া সূরা আন-নামলে এসেছে: «হে আমার রব, আমাকে সামর্থ্য দিন, যেন আমি আপনার সেই নিয়ামতের শোকর করতে পারি, যা আপনি আমাকে ও আমার পিতামাতাকে দিয়েছেন» (সূরা আন-নামল, ২৭:১৯)। শোকরের ক্ষমতাও আল্লাহর দান, তাই নবী সেটিও চেয়েছেন।\n\n'
+        'আত্মসমালোচনার পাঁচ প্রশ্ন\n'
+        '১. আমার জীবনের কোন নিয়ামতটিকে আমি স্বাভাবিক ধরে নিয়েছি?\n'
+        '২. কোন «বাঁধ» রক্ষণাবেক্ষণ ছাড়াই ফেলে রেখেছি—সালাত, কুরআন, পরিবারের হক?\n'
+        '৩. সাফল্য পেলে আমার মুখে কী আসে—«আমার বুদ্ধি», নাকি «আমার রবের অনুগ্রহ»?\n'
+        '৪. কার কাছে আমি ক্ষমা চাইতে দেরি করছি?\n'
+        '৫. আজ কাকে একটি নিয়ামত ভাগ করে দিতে পারি?\n\n'
+        'আজকের আমল\n'
+        'তিনটি নিয়ামত লিখুন, সূরা আন-নামলের ১৯ নম্বর আয়াতের দোয়াটি অর্থসহ পড়ুন, আর একজনের জন্য কিছু দান বা সেবার নিয়ত করুন।\n\n'
+        'শেষ কথা\n'
+        'সাবার জনপদ ফিরে আসেনি। কিন্তু আপনার সামনে এখনো সময় আছে। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের শোকরগুজার বান্দাদের অন্তর্ভুক্ত করুন, আমাদের নিয়ামতকে আপনার সন্তুষ্টির পথে ব্যবহারের তাওফিক দিন, আর আমাদের ভুলগুলো ক্ষমা করুন। আমিন। আল্লাহ হাফেজ।',
+    previewEn:
+        'Allah shares a line in the Quran that should stop us in our tracks: “Few of My servants are grateful.” Are you among those few?',
+    bodyEn:
+        'Assalamu Alaikum. In the final episode of this Qalbe Salim series, we turn the mirror toward our own hearts.\n\n'
+        'Across six episodes we witnessed a thriving land that forgot gratitude, a hoopoe’s verified report, a queen’s wise council, a glass courtyard of surrender, and stones in Marib still speaking across centuries. On one side stands an ungrateful nation; on the other, grateful prophets and a humble queen.\n\n'
+        'Surah Saba (34:13) reminds us gratitude is action, not only speech. Surah Ibrahim (14:7) pairs promise with warning: “If you are grateful, I will surely increase you.” And Prophet Sulaiman himself asked Allah for the very ability to be grateful (Surah An-Naml 27:19).\n\n'
+        'Five questions for reflection: Which blessing have I taken for granted? Which dam—prayer, Quran, family duty—have I left unmaintained? When success arrives, do I credit myself or my Lord? Whom have I delayed asking forgiveness? With whom can I share a blessing today?\n\n'
+        'Saba did not return—yet you still have time. Never despair of Allah’s mercy (Surah Az-Zumar 39:53). O Allah, count us among the grateful, help us use our blessings in Your obedience, and forgive our shortcomings. Ameen.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'وَقَلِيلٌ مِّنْ عِبَادِيَ الشَّكُورُ',
+        transliterationBn: 'ওয়া কালিলুম মিন ইবাদিয়াশ শাকুর।',
+        meaningBn: 'আমার বান্দাদের মধ্যে কৃতজ্ঞ অল্পই।',
+        meaningEn: 'And few of My servants are grateful.',
+        reference: 'সূরা সাবা ৩৪:১৩ (আয়াতের অংশ)',
+        referenceEn: 'Surah Saba 34:13 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ',
+        transliterationBn: 'লাইন শাকারতুম লাআযিদান্নাকুম।',
+        meaningBn:
+            'যদি তোমরা কৃতজ্ঞ হও, তবে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব।',
+        meaningEn: 'If you are grateful, I will surely increase you.',
+        reference: 'সূরা ইবরাহিম ১৪:৭ (আয়াতের অংশ)',
+        referenceEn: 'Surah Ibrahim 14:7 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic:
+            'رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ',
+        transliterationBn:
+            'রাব্বি আউযি‘নি আন আশকুরা নি‘মাতাকাল্লাতি আন‘আমতা আলাইয়া ওয়া আলা ওয়ালিদাইয়া।',
+        meaningBn:
+            'হে আমার রব, আমাকে সামর্থ্য দিন, যেন আমি আপনার সেই নিয়ামতের শোকর করতে পারি, যা আপনি আমাকে ও আমার পিতামাতাকে দিয়েছেন।',
+        meaningEn:
+            'My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents.',
+        reference: 'সূরা আন-নামল ২৭:১৯ (আয়াতের অংশ)',
+        referenceEn: 'Surah An-Naml 27:19 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',
+        transliterationBn: 'লা তাক্বনাতূ মির রাহমাতিল্লাহ।',
+        meaningBn: 'আল্লাহর রহমত থেকে নিরাশ হয়ো না।',
+        meaningEn: 'Do not despair of the mercy of Allah.',
+        reference: 'সূরা আয-যুমার ৩৯:৫৩ (আয়াতের অংশ)',
+        referenceEn: 'Surah Az-Zumar 39:53 (excerpt)',
       ),
     ],
   ),
