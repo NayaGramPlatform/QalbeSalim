@@ -253,22 +253,40 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
     id: 'qs_water_ch1',
     number: 1,
     titleKey: 'qs_doc_water_ch1_title',
-    readMinutes: 4,
+    readMinutes: 8,
     coverAssetPath: 'assets/images/doc_water_ch1_life.jpg',
     previewBn:
         'আজকের Qalbe Salim-এর গবেষণায় আমরা আলোচনা করব—পানি আসলে কেবল তৃষ্ণা মেটানোর সাধারণ কোনো উপাদান নয়, বরং কীভাবে এটি জীবন, ভূগোল, ইতিহাস ও নৈতিক দায়িত্বের সাথে জড়িয়ে আছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের Qalbe Salim-এর গবেষণায় জানতে পারবেন—নদী ও মরুভূমির ছায়ায় সভ্যতা কীভাবে গড়ে ওঠে, আর আজকের জল-সংকট আমাদের কোন সতর্কবার্তা দিচ্ছে।',
     bodyBn:
-        'কখনো কি ভেবেছেন, যে এক গ্লাস স্বচ্ছ পানি আপনি মুহূর্তেই পান করে ফেলেন, তা আকাশ, পাহাড়, মাটি ও শতাব্দীর চক্র পেরিয়ে ঠিক কীভাবে আপনার হাতে এসে পৌঁছায়? আমরা প্রায়ই পানির উপস্থিতিকে স্বাভাবিক ধরে নিই, কিন্তু যখন খরা নামে বা নদীর বুক শুকিয়ে যায়, তখনই বোঝা যায়—পানি আসলে কোনো ভোগ্যপণ্য নয়, এটি এক আমানত।\n\n'
-        'কুরআনের সূরা আল-আম্বিয়া-এর ৩০ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি পানি থেকে প্রতিটি জীবন্ত জিনিস সৃষ্টি করেছেন। আর সূরা আল-ফুরকান-এর ৫৪ নম্বর আয়াতে মানুষ ও বংশধারার সৃষ্টিতে পানির শৃঙ্খলা ও কুদরতের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো কেবল প্রাকৃতিক বিবরণ নয়; বরং জীবনের উৎস নিয়ে বিনয়ী হওয়ার আহ্বান।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির অপচয় রোধ, কূপ বা জলাধারের অধিকার এবং পিপাসার্ত প্রাণীর প্রতি দয়ার কথা স্পষ্টভাবে এসেছে। তবে পানির ইতিহাস বা প্রাচীন সভ্যতার পতন নিয়ে আলোচনা করার সময় সতর্ক থাকা জরুরি; যেমন কোনো একটি প্রাচীন সেচব্যবস্থার ধ্বংস বা নদীপথ পরিবর্তনের একক কারণ নিয়ে প্রত্নতাত্ত্বিক ও ঐতিহাসিকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, দীর্ঘমেয়াদি খরা ও জলবায়ু পরিবর্তনই মূল আঘাত হেনেছিল; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, অতিরিক্ত ভূগর্ভস্থ উত্তোলন, লবণাক্ততা, যুদ্ধ ও দুর্বল ব্যবস্থাপনা একসাথে কাজ করেছে।\n\n'
-        'আজকের Qalbe Salim-এর এই প্রথম ধাপে আমরা দেখব, কেন পানির শৃঙ্খলা বোঝা মানেই প্রকৃতির সীমানা ও নিজেদের জবাবদিহিকে চিনে নেওয়া।\n\n'
-        'পরের অংশে আমরা কুরআনের আয়াত, সহিহ হাদিস ও তাফসিরের আলোকে পানির এই নিদর্শন আরও গভীরে দেখব।',
+        'কখনো কি ভেবেছেন, যে এক গ্লাস স্বচ্ছ পানি আপনি মুহূর্তেই পান করে ফেলেন, তা আকাশ, পাহাড়, মাটি ও শতাব্দীর চক্র পেরিয়ে ঠিক কীভাবে আপনার হাতে এসে পৌঁছায়? আমরা প্রায়ই পানির উপস্থিতিকে স্বাভাবিক ধরে নিই, কিন্তু যখন খরা নামে বা নদীর বুক শুকিয়ে যায়, তখনই বোঝা যায়—পানি আসলে কোনো ভোগ্যপণ্য নয়, এটি এক আমানত।\n'
+        '\n'
+        'কুরআনের সূরা আল-আম্বিয়া-এর ৩০ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি পানি থেকে প্রতিটি জীবন্ত জিনিস সৃষ্টি করেছেন। আর সূরা আল-ফুরকান-এর ৫৪ নম্বর আয়াতে মানুষ ও বংশধারার সৃষ্টিতে পানির শৃঙ্খলা ও কুদরতের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো কেবল প্রাকৃতিক বিবরণ নয়; বরং জীবনের উৎস নিয়ে বিনয়ী হওয়ার আহ্বান।\n'
+        '\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির অপচয় রোধ, কূপ বা জলাধারের অধিকার এবং পিপাসার্ত প্রাণীর প্রতি দয়ার কথা স্পষ্টভাবে এসেছে। তবে পানির ইতিহাস বা প্রাচীন সভ্যতার পতন নিয়ে আলোচনা করার সময় সতর্ক থাকা জরুরি; যেমন কোনো একটি প্রাচীন সেচব্যবস্থার ধ্বংস বা নদীপথ পরিবর্তনের একক কারণ নিয়ে প্রত্নতাত্ত্বিক ও ঐতিহাসিকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, দীর্ঘমেয়াদি খরা ও জলবায়ু পরিবর্তনই মূল আঘাত হেনেছিল; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, অতিরিক্ত ভূগর্ভস্থ উত্তোলন, লবণাক্ততা, যুদ্ধ ও দুর্বল ব্যবস্থাপনা একসাথে কাজ করেছে।\n'
+        '\n'
+        'আজকের Qalbe Salim-এর এই প্রথম ধাপে আমরা দেখব, কেন পানির শৃঙ্খলা বোঝা মানেই প্রকৃতির সীমানা ও নিজেদের জবাবদিহিকে চিনে নেওয়া।\n'
+        '\n'
+        'ওহীর দৃষ্টিতে পানির নিদর্শন\n'
+        'কুরআনের সূরা আল-ওয়াকিয়াহ-এর ৬৮ থেকে ৭০ নম্বর আয়াতে আল্লাহ তাআলা প্রশ্ন তুলেছেন—তোমরা যে পানি পান করো, তা কি তোমরা মেঘ থেকে নামিয়ে আনো, নাকি তিনিই তা বর্ষণ করেন? একইভাবে সূরা আল-মুলক-এর ৩০ নম্বর আয়াতে বলা হয়েছে, যদি তোমাদের পানি ভূগর্ভের গভীরে চলে যায়, তবে কে তোমাদের জন্য বহমান ঝরনাধারা এনে দেবে? সূরা হুদ-এর ৭ নম্বর আয়াতে আরশের ওপর পানির অবস্থানের কথা এবং সূরা আন-নাহল-এর ১০ নম্বর আয়াতে আকাশ থেকে নেমে আসা পানির বহুমুখী উপকারের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো মানুষকে মনে করিয়ে দেয় যে, পানির প্রবাহ কোনো স্বয়ংক্রিয় অধিকার নয়; এটি স্রষ্টার দান ও অনুগ্রহ।\n'
+        '\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির সংরক্ষণ ও ন্যায্য বণ্টনের শিক্ষা অত্যন্ত স্পষ্ট। প্রবহমান নদীর তীরে অজু করলেও অপচয় না করার নির্দেশ, পিপাসার্ত কুকুরকে পানি পান করানোর মাধ্যমে ক্ষমার সুসংবাদ এবং উদ্বৃত্ত পানি অন্যকে দিতে বাধা না দেওয়ার সতর্কতা—এসবই ইসলামি নৈতিকতায় পানিকে সামাজিক আমানত হিসেবে প্রতিষ্ঠিত করেছে। তবে পানির ফজিলত নিয়ে সমাজে প্রচলিত সব বর্ণনা সমান মানের নয়; যেমন নির্দিষ্ট কোনো কূপ বা ঝরনার অলৌকিক উৎপত্তি নিয়ে অনেক লোককাহিনি বা দুর্বল রেওয়ায়েত প্রচলিত রয়েছে, যেগুলোর সনদ ও ঐতিহাসিক ভিত্তি নিয়ে মুহাদ্দিসদের মধ্যে সতর্কতা রয়েছে।\n'
+        '\n'
+        'তাফসিরের ঐতিহ্যে দেখা যায়, মুফাসসিররা পানির মাধ্যমে একদিকে যেমন দুনিয়ার জীবন ও কৃষির বাস্তবতা বুঝিয়েছেন, অন্যদিকে কিয়ামতের আগে ওহী বা স্মরণের মাধ্যমে অন্তরকে সজীব করার রূপকও তুলে ধরেছেন। তবে গায়েবি বা অদৃশ্য বিষয়ের ব্যাখ্যায় কুরআন ও সহিহ হাদিসের সীমা ছাড়িয়ে যাওয়া দায়িত্বশীল নয়।',
     previewEn:
         'In this Qalbe Salim research series, we explore how water is far more than something to quench thirst—it shapes life, geography, history, and moral responsibility. Read on to see how civilizations rose along rivers and oases, and what today’s water crisis warns us about.',
     bodyEn:
-        'We rarely pause to trace how a single glass of clear water passes through sky, mountain, soil, and centuries before reaching our hands. Only during drought or when a riverbed dries up do we realize that water is not merely a commodity—it is a sacred trust.\n\n'
-        'In Surah Al-Anbiya (21:30), Allah reminds humanity that He made every living thing from water, while Surah Al-Furqan (25:54) reflects on the order and wisdom of creation from water. Authentic hadiths in Sahih al-Bukhari and Sahih Muslim emphasize preventing waste, honoring water rights, and showing mercy to thirsty creatures. Historically, scholars note that ancient irrigation collapses were rarely caused by a single factor; drought, salinity, over-extraction, conflict, and weak governance often worked together.\n\n'
-        'In the next chapter, we examine the discipline and ethics of water through Quranic verses, authentic hadiths, and classical tafsir.',
+        'We rarely pause to trace how a single glass of clear water passes through sky, mountain, soil, and centuries before reaching our hands. Only during drought or when a riverbed dries up do we realize that water is not merely a commodity—it is a sacred trust.\n'
+        '\n'
+        'In Surah Al-Anbiya (21:30), Allah reminds humanity that He made every living thing from water, while Surah Al-Furqan (25:54) reflects on the order and wisdom of creation from water. Authentic hadiths in Sahih al-Bukhari and Sahih Muslim emphasize preventing waste, honoring water rights, and showing mercy to thirsty creatures. Historically, scholars note that ancient irrigation collapses were rarely caused by a single factor; drought, salinity, over-extraction, conflict, and weak governance often worked together.\n'
+        '\n'
+        'In the next chapter, we examine the discipline and ethics of water through Quranic verses, authentic hadiths, and classical tafsir.\n'
+        '\n'
+        'Water in Revelation\n'
+        'Surah Al-Waqi’ah (56:68–70) asks whether humans send rain from the clouds or whether Allah does—reminding us He could make it bitter if He willed. Surah Al-Mulk (67:30) asks who could restore flowing water if it sank deep underground. Surah Hud (11:7) and Surah An-Nahl (16:10) deepen this reflection on divine grace.\n'
+        '\n'
+        'Authentic prophetic teachings warn against wasting water even beside a flowing river, praise mercy shown to thirsty animals, and forbid withholding surplus water from others. At the same time, scholars advise verifying popular folklore about specific wells or springs against authentic chains of transmission, and keeping reflections on unseen matters strictly within the Quran and Sahih Sunnah.\n'
+        '\n'
+        'Next, we examine the water cycle, geography, and archaeological debates surrounding ancient irrigation systems.',
     verses: [
       QsQuranVerse(
         arabic: 'وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ',
@@ -293,28 +311,6 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
         reference: 'সূরা আল-ফুরকান ২৫:৫৪',
         referenceEn: 'Surah Al-Furqan 25:54',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_water_ch2',
-    number: 2,
-    titleKey: 'qs_doc_water_ch2_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_water_ch2_rain.jpg',
-    previewBn:
-        'আজকের Qalbe Salim-এর গবেষণার দ্বিতীয় অংশে আমরা দেখব, কীভাবে ওহীর বর্ণনায় পানি কেবল জীববিজ্ঞানের একটি উপাদান নয়, বরং মানুষের কৃতজ্ঞতা, রিজিক ও পরীক্ষার এক সূক্ষ্ম মানদণ্ড। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—কুরআনের আয়াত, সহিহ হাদিসের সতর্কতা এবং প্রাচীন মুফাসসিরদের ব্যাখ্যা কীভাবে আমাদের প্রকৃতির সামনে দায়িত্বশীল করে তোলে।',
-    bodyBn:
-        'কুরআনের সূরা আল-ওয়াকিয়াহ-এর ৬৮ থেকে ৭০ নম্বর আয়াতে আল্লাহ তাআলা প্রশ্ন তুলেছেন—তোমরা যে পানি পান করো, তা কি তোমরা মেঘ থেকে নামিয়ে আনো, নাকি তিনিই তা বর্ষণ করেন? একইভাবে সূরা আল-মুলক-এর ৩০ নম্বর আয়াতে বলা হয়েছে, যদি তোমাদের পানি ভূগর্ভের গভীরে চলে যায়, তবে কে তোমাদের জন্য বহমান ঝরনাধারা এনে দেবে? সূরা হুদ-এর ৭ নম্বর আয়াতে আরশের ওপর পানির অবস্থানের কথা এবং সূরা আন-নাহল-এর ১০ নম্বর আয়াতে আকাশ থেকে নেমে আসা পানির বহুমুখী উপকারের কথা স্মরণ করিয়ে দেওয়া হয়েছে। এই আয়াতগুলো মানুষকে মনে করিয়ে দেয় যে, পানির প্রবাহ কোনো স্বয়ংক্রিয় অধিকার নয়; এটি স্রষ্টার দান ও অনুগ্রহ।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পানির সংরক্ষণ ও ন্যায্য বণ্টনের শিক্ষা অত্যন্ত স্পষ্ট। প্রবহমান নদীর তীরে অজু করলেও অপচয় না করার নির্দেশ, পিপাসার্ত কুকুরকে পানি পান করানোর মাধ্যমে ক্ষমার সুসংবাদ এবং উদ্বৃত্ত পানি অন্যকে দিতে বাধা না দেওয়ার সতর্কতা—এসবই ইসলামি নৈতিকতায় পানিকে সামাজিক আমানত হিসেবে প্রতিষ্ঠিত করেছে। তবে পানির ফজিলত নিয়ে সমাজে প্রচলিত সব বর্ণনা সমান মানের নয়; যেমন নির্দিষ্ট কোনো কূপ বা ঝরনার অলৌকিক উৎপত্তি নিয়ে অনেক লোককাহিনি বা দুর্বল রেওয়ায়েত প্রচলিত রয়েছে, যেগুলোর সনদ ও ঐতিহাসিক ভিত্তি নিয়ে মুহাদ্দিসদের মধ্যে সতর্কতা রয়েছে।\n\n'
-        'তাফসিরের ঐতিহ্যে দেখা যায়, মুফাসসিররা পানির মাধ্যমে একদিকে যেমন দুনিয়ার জীবন ও কৃষির বাস্তবতা বুঝিয়েছেন, অন্যদিকে কিয়ামতের আগে ওহী বা স্মরণের মাধ্যমে অন্তরকে সজীব করার রূপকও তুলে ধরেছেন। তবে গায়েবি বা অদৃশ্য বিষয়ের ব্যাখ্যায় কুরআন ও সহিহ হাদিসের সীমা ছাড়িয়ে যাওয়া দায়িত্বশীল নয়।\n\n'
-        'পরের অংশে আমরা জলচক্র, ভূগোল ও প্রাচীন সেচব্যবস্থার প্রত্নতাত্ত্বিক বিতর্ক নিয়ে আলোচনা করব।',
-    previewEn:
-        'In the second part, we reflect on how revelation portrays water not only as a biological necessity, but as a measure of gratitude, provision, and human responsibility before nature.',
-    bodyEn:
-        'Surah Al-Waqi’ah (56:68–70) asks whether humans send rain from the clouds or whether Allah does—reminding us He could make it bitter if He willed. Surah Al-Mulk (67:30) asks who could restore flowing water if it sank deep underground. Surah Hud (11:7) and Surah An-Nahl (16:10) deepen this reflection on divine grace.\n\n'
-        'Authentic prophetic teachings warn against wasting water even beside a flowing river, praise mercy shown to thirsty animals, and forbid withholding surplus water from others. At the same time, scholars advise verifying popular folklore about specific wells or springs against authentic chains of transmission, and keeping reflections on unseen matters strictly within the Quran and Sahih Sunnah.\n\n'
-        'Next, we examine the water cycle, geography, and archaeological debates surrounding ancient irrigation systems.',
-    verses: [
       QsQuranVerse(
         arabic:
             'أَفَرَأَيْتُمُ الْمَاءَ الَّذِي تَشْرَبُونَ ۝ أَأَنتُمْ أَنزَلْتُمُوهُ مِنَ الْمُزْنِ أَمْ نَحْنُ الْمُنزِلُونَ ۝ لَوْ نَشَاءُ جَعَلْنَاهُ أُجَاجًا فَلَوْلَا تَشْكُرُونَ',
@@ -366,24 +362,37 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_water_ch3',
-    number: 3,
-    titleKey: 'qs_doc_water_ch3_title',
-    readMinutes: 4,
+    id: 'qs_water_ch2',
+    number: 2,
+    titleKey: 'qs_doc_water_ch2_title',
+    readMinutes: 8,
     coverAssetPath: 'assets/images/doc_water_ch3_cycle.jpg',
     previewBn:
-        'আজকের Qalbe Salim-এর গবেষণার তৃতীয় অংশে আমরা দেখব, কীভাবে মেঘ, পাহাড়, নদী ও ভূগর্ভের স্তর পেরিয়ে পানি পৃথিবীকে সচল রাখে, আর কীভাবে প্রাচীন সেচব্যবস্থার ধ্বংসাবশেষ আমাদের ইতিহাসের সবচেয়ে কঠিন প্রশ্নগুলোর সামনে দাঁড় করায়। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—জলচক্রের শৃঙ্খলা, নদীকেন্দ্রিক সভ্যতার উত্থান এবং প্রত্নতাত্ত্বিক প্রমাণের সীমাবদ্ধতা কীভাবে একসাথে কাজ করে।',
+        'কুরআনের সূরা আয-যুমার-এর ২১ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি আকাশ থেকে পানি বর্ষণ করেন, তারপর তা জমিনের ঝরনাধারায় প্রবাহিত করেন, আর তার মাধ্যমে নানা রঙের ফসল উৎপন্ন করেন। সূরা আল-হিজর-এর ২২ নম্বর আয়াতে বায়ু ও বর্ষণের ব্যবস্থার কথা এসেছে। এই আয়াতগুলোকে আধুনিক হাইড্রোলজির কোনো পাঠ্যবইয়ের সমতুল্য হিসেবে না দেখে বরং সৃষ্টির ধারাবাহিকতা ও সূক্ষ্ম ভারসাম্যের নিদর্শন হিসেবে বোঝাই অধিকতর দায়িত্বশীল।',
     bodyBn:
-        'কুরআনের সূরা আয-যুমার-এর ২১ নম্বর আয়াতে আল্লাহ তাআলা জানিয়েছেন যে, তিনি আকাশ থেকে পানি বর্ষণ করেন, তারপর তা জমিনের ঝরনাধারায় প্রবাহিত করেন, আর তার মাধ্যমে নানা রঙের ফসল উৎপন্ন করেন। সূরা আল-হিজর-এর ২২ নম্বর আয়াতে বায়ু ও বর্ষণের ব্যবস্থার কথা এসেছে। এই আয়াতগুলোকে আধুনিক হাইড্রোলজির কোনো পাঠ্যবইয়ের সমতুল্য হিসেবে না দেখে বরং সৃষ্টির ধারাবাহিকতা ও সূক্ষ্ম ভারসাম্যের নিদর্শন হিসেবে বোঝাই অধিকতর দায়িত্বশীল।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে ভূমি, জলাধার ও কৃষিকাজের অধিকারের ক্ষেত্রে ন্যায়বিচার ও ক্ষতির প্রতিরোধের নীতি এসেছে। ইতিহাসের দিকে তাকালে মেসোপটেমিয়া, নীলনদ, সিন্ধু ও প্রাচীন আরবের খাল-ব্যবস্থা দেখায় যে, পানি নিয়ন্ত্রণের দক্ষতা ছাড়া নগর সভ্যতা টিকে থাকতে পারেনি। তবে প্রাচীন সেচব্যবস্থার পতন ও মরুভূমিকরণের কারণ নিয়ে গবেষকদের মধ্যে বিতর্ক আছে। কিছু গবেষক দাবি করেন, মাটির লবণাক্ততা বৃদ্ধি ও খালের পলি জমে যাওয়াই কৃষিধ্বংসের প্রধান কারণ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, দীর্ঘমেয়াদি আঞ্চলিক জলবায়ু পরিবর্তন, যুদ্ধ, প্রশাসনিক ভাঙন এবং ভূমি ব্যবহারের অনিয়ম মিলেই চূড়ান্ত সংকট তৈরি করেছিল।\n\n'
-        'প্রত্নতাত্ত্বিক অনুসন্ধানে আরেকটি বড় সীমাবদ্ধতা হলো সংরক্ষণের অসমতা: প্রাচীন বাঁধ বা কূপের ধ্বংসাবশেষ টিকে থাকলেও, সেগুলোর দৈনন্দিন বণ্টন-আইন বা সামাজিক বিরোধের সব নথি আজ আর পাওয়া যায় না। তাই একটি শুকনো খালের রেখা দেখে পুরো সভ্যতার ইতিহাস চূড়ান্ত করা যায় না।\n\n'
-        'পরের অংশে আমরা আধুনিক জল-সংকট, দূষণ ও ভূগর্ভস্থ সম্পদের নৈতিক বাস্তবতা নিয়ে আলোচনা করব।',
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে ভূমি, জলাধার ও কৃষিকাজের অধিকারের ক্ষেত্রে ন্যায়বিচার ও ক্ষতির প্রতিরোধের নীতি এসেছে। ইতিহাসের দিকে তাকালে মেসোপটেমিয়া, নীলনদ, সিন্ধু ও প্রাচীন আরবের খাল-ব্যবস্থা দেখায় যে, পানি নিয়ন্ত্রণের দক্ষতা ছাড়া নগর সভ্যতা টিকে থাকতে পারেনি। তবে প্রাচীন সেচব্যবস্থার পতন ও মরুভূমিকরণের কারণ নিয়ে গবেষকদের মধ্যে বিতর্ক আছে। কিছু গবেষক দাবি করেন, মাটির লবণাক্ততা বৃদ্ধি ও খালের পলি জমে যাওয়াই কৃষিধ্বংসের প্রধান কারণ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, দীর্ঘমেয়াদি আঞ্চলিক জলবায়ু পরিবর্তন, যুদ্ধ, প্রশাসনিক ভাঙন এবং ভূমি ব্যবহারের অনিয়ম মিলেই চূড়ান্ত সংকট তৈরি করেছিল।\n'
+        '\n'
+        'প্রত্নতাত্ত্বিক অনুসন্ধানে আরেকটি বড় সীমাবদ্ধতা হলো সংরক্ষণের অসমতা: প্রাচীন বাঁধ বা কূপের ধ্বংসাবশেষ টিকে থাকলেও, সেগুলোর দৈনন্দিন বণ্টন-আইন বা সামাজিক বিরোধের সব নথি আজ আর পাওয়া যায় না। তাই একটি শুকনো খালের রেখা দেখে পুরো সভ্যতার ইতিহাস চূড়ান্ত করা যায় না।\n'
+        '\n'
+        'জল-সংকট ও নৈতিক বাস্তবতা\n'
+        'কুরআনের সূরা আর-রূম-এর ৪১ নম্বর আয়াতে আল্লাহ তাআলা স্পষ্ট করে দিয়েছেন যে, মানুষের নিজেদের কৃতকর্মের কারণে স্থলে ও জলে বিপর্যয় ছড়িয়ে পড়ে, যাতে তিনি তাদের কিছু কাজের স্বাদ আস্বাদন করাতে পারেন—সম্ভবত তারা ফিরে আসবে। সূরা আল-বাকারা-এর ৬০ নম্বর আয়াতে পানির বণ্টনে সীমালঙ্ঘন না করার ইঙ্গিতও আমাদের মনে করিয়ে দেয় যে, প্রাকৃতিক সম্পদ ভোগের সাথে সংযম ও ন্যায়বিচার অঙ্গাঙ্গীভাবে জড়িত।\n'
+        '\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে জলাধার দূষিত করা, অন্যের ক্ষতি করা এবং জনস্বার্থের বিরুদ্ধে কাজ করার বিরুদ্ধে কঠোর নীতিগত অবস্থান রয়েছে। তবে আধুনিক জল-সংকটের সমাধান ও দায়বদ্ধতা নিয়ে নীতি-বিশ্লেষক ও গবেষকদের মধ্যে ভিন্নমত আছে। কিছু গবেষক দাবি করেন, বাজারভিত্তিক মূল্য নির্ধারণ ও উন্নত প্রযুক্তির ব্যবহারই পানির অপচয় কমানোর সবচেয়ে কার্যকর পথ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রযুক্তি বা বাণিজ্যিক সমাধান যথেষ্ট নয়, বরং স্থানীয় জনগোষ্ঠীর অংশগ্রহণ, দূষণ নিয়ন্ত্রণ আইন, ন্যায্য বণ্টন এবং দীর্ঘমেয়াদি পরিবেশগত সংরক্ষণ ছাড়া সংকট গভীরতর হতে পারে।\n'
+        '\n'
+        'নদী অববাহিকার বাস্তবতায় আরেকটি জটিল দিক হলো উজান ও ভাটির ভারসাম্যহীনতা। যখন কোনো নদীর প্রবাহে অতিরিক্ত হস্তক্ষেপ হয় বা শিল্পবর্জ্য মিশে যায়, তখন তার প্রভাব কেবল দূরের মানচিত্রে নয়—স্থানীয় কৃষক, জেলে ও সাধারণ মানুষের জীবিকা ও স্বাস্থ্যে সরাসরি পড়ে।',
     previewEn:
-        'In part three, we trace how clouds, mountains, rivers, and underground springs keep the Earth alive—and why archaeological ruins of ancient canals raise sobering historical questions.',
+        'Surah Az-Zumar (39:21) describes rain flowing into underground springs and producing crops of varied colors, while Surah Al-Hijr (15:22) speaks of fertilizing winds and rain beyond human hoarding. Scholars wisely read these verses as signs of cosmic order and balance rather than modern hydrology textbooks.',
     bodyEn:
-        'Surah Az-Zumar (39:21) describes rain flowing into underground springs and producing crops of varied colors, while Surah Al-Hijr (15:22) speaks of fertilizing winds and rain beyond human hoarding. Scholars wisely read these verses as signs of cosmic order and balance rather than modern hydrology textbooks.\n\n'
-        'From Mesopotamia and the Nile to the Indus and ancient Arabian channels, urban civilizations depended on water stewardship. Yet historians debate why ancient irrigation networks failed—balancing salinity and siltation against regional climate shifts, conflict, and administrative decay. Incomplete archaeological records remind us to stay humble before history.\n\n'
-        'Next, we turn to the modern water crisis, pollution, and the ethics of shared groundwater.',
+        'From Mesopotamia and the Nile to the Indus and ancient Arabian channels, urban civilizations depended on water stewardship. Yet historians debate why ancient irrigation networks failed—balancing salinity and siltation against regional climate shifts, conflict, and administrative decay. Incomplete archaeological records remind us to stay humble before history.\n'
+        '\n'
+        'Next, we turn to the modern water crisis, pollution, and the ethics of shared groundwater.\n'
+        '\n'
+        'The Water Crisis & Moral Duty\n'
+        'Surah Ar-Rum (30:41) warns that corruption spreads across land and sea because of human hands, inviting reflection and return. Surah Al-Baqarah (2:60) reminds communities to partake from divine provision without spreading abuse on the earth.\n'
+        '\n'
+        'Prophetic ethics forbid polluting shared water or harming public well-being. Today, policy thinkers debate whether pricing and technology alone can solve scarcity; mainstream consensus stresses combining innovation with community participation, pollution laws, fair distribution across upstream and downstream basins, and long-term ecological protection.\n'
+        '\n'
+        'Next, we reflect on sociology, ritual purity, and the symbolic ethics of water.',
     verses: [
       QsQuranVerse(
         arabic:
@@ -409,28 +418,6 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
         reference: 'সূরা আল-হিজর ১৫:২২',
         referenceEn: 'Surah Al-Hijr 15:22',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_water_ch4',
-    number: 4,
-    titleKey: 'qs_doc_water_ch4_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_water_ch4_crisis.jpg',
-    previewBn:
-        'আজকের Qalbe Salim-এর গবেষণার চতুর্থ অংশে আমরা দেখব, কীভাবে আধুনিক শিল্পায়ন, নগরায়ন ও অপরিকল্পিত উত্তোলন একসময় «অফুরন্ত» মনে হওয়া পানির উৎসকে আজ ভঙ্গুর করে তুলেছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—নদী-দূষণ, ভূগর্ভস্থ পানির স্তর নেমে যাওয়া এবং আন্তঃসীমান্ত জলের রাজনীতি কীভাবে আমাদের নৈতিক সাহস ও আমানতদারিতাকে পরীক্ষা করছে।',
-    bodyBn:
-        'কুরআনের সূরা আর-রূম-এর ৪১ নম্বর আয়াতে আল্লাহ তাআলা স্পষ্ট করে দিয়েছেন যে, মানুষের নিজেদের কৃতকর্মের কারণে স্থলে ও জলে বিপর্যয় ছড়িয়ে পড়ে, যাতে তিনি তাদের কিছু কাজের স্বাদ আস্বাদন করাতে পারেন—সম্ভবত তারা ফিরে আসবে। সূরা আল-বাকারা-এর ৬০ নম্বর আয়াতে পানির বণ্টনে সীমালঙ্ঘন না করার ইঙ্গিতও আমাদের মনে করিয়ে দেয় যে, প্রাকৃতিক সম্পদ ভোগের সাথে সংযম ও ন্যায়বিচার অঙ্গাঙ্গীভাবে জড়িত।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে জলাধার দূষিত করা, অন্যের ক্ষতি করা এবং জনস্বার্থের বিরুদ্ধে কাজ করার বিরুদ্ধে কঠোর নীতিগত অবস্থান রয়েছে। তবে আধুনিক জল-সংকটের সমাধান ও দায়বদ্ধতা নিয়ে নীতি-বিশ্লেষক ও গবেষকদের মধ্যে ভিন্নমত আছে। কিছু গবেষক দাবি করেন, বাজারভিত্তিক মূল্য নির্ধারণ ও উন্নত প্রযুক্তির ব্যবহারই পানির অপচয় কমানোর সবচেয়ে কার্যকর পথ; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রযুক্তি বা বাণিজ্যিক সমাধান যথেষ্ট নয়, বরং স্থানীয় জনগোষ্ঠীর অংশগ্রহণ, দূষণ নিয়ন্ত্রণ আইন, ন্যায্য বণ্টন এবং দীর্ঘমেয়াদি পরিবেশগত সংরক্ষণ ছাড়া সংকট গভীরতর হতে পারে।\n\n'
-        'নদী অববাহিকার বাস্তবতায় আরেকটি জটিল দিক হলো উজান ও ভাটির ভারসাম্যহীনতা। যখন কোনো নদীর প্রবাহে অতিরিক্ত হস্তক্ষেপ হয় বা শিল্পবর্জ্য মিশে যায়, তখন তার প্রভাব কেবল দূরের মানচিত্রে নয়—স্থানীয় কৃষক, জেলে ও সাধারণ মানুষের জীবিকা ও স্বাস্থ্যে সরাসরি পড়ে।\n\n'
-        'পরের অংশে আমরা সমাজবিজ্ঞান, পবিত্রতা ও পানির প্রতীকী নৈতিকতা নিয়ে আলোচনা করব।',
-    previewEn:
-        'In part four, we confront how industrialization, rapid urban growth, and unchecked extraction have made once-abundant water sources fragile—testing our fairness and stewardship.',
-    bodyEn:
-        'Surah Ar-Rum (30:41) warns that corruption spreads across land and sea because of human hands, inviting reflection and return. Surah Al-Baqarah (2:60) reminds communities to partake from divine provision without spreading abuse on the earth.\n\n'
-        'Prophetic ethics forbid polluting shared water or harming public well-being. Today, policy thinkers debate whether pricing and technology alone can solve scarcity; mainstream consensus stresses combining innovation with community participation, pollution laws, fair distribution across upstream and downstream basins, and long-term ecological protection.\n\n'
-        'Next, we reflect on sociology, ritual purity, and the symbolic ethics of water.',
-    verses: [
       QsQuranVerse(
         arabic:
             'ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ لِيُذِيقَهُم بَعْضَ الَّذِي عَمِلُوا لَعَلَّهُمْ يَرْجِعُونَ',
@@ -458,24 +445,37 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_water_ch5',
-    number: 5,
-    titleKey: 'qs_doc_water_ch5_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_water_ch5_purity.jpg',
+    id: 'qs_water_ch3',
+    number: 3,
+    titleKey: 'qs_doc_water_ch3_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_water_ch6_mercy.jpg',
     previewBn:
-        'আজকের Qalbe Salim-এর গবেষণার পঞ্চম অংশে আমরা দেখব, কীভাবে মানুষের সমাজে পানি কেবল শরীরের তৃষ্ণা নয়, বরং পবিত্রতা, আতিথেয়তা ও নৈতিক শৃঙ্খলার এক গভীর সাংস্কৃতিক ভাষা হয়ে উঠেছে। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানে জানতে পারবেন—অজু ও শুদ্ধতার চেতনা কীভাবে দৈনন্দিন আচরণে শৃঙ্খলা আনে, আর কেন পবিত্রতার প্রতীক ব্যবহার করেও সমাজে অন্যায় থেকে যাওয়া এক বড় স্ববিরোধ।',
+        'কুরআনের সূরা আল-মায়িদাহ-এর ৬ নম্বর আয়াতে পবিত্রতা ও অজুর বিধানের কথা এসেছে, আর সূরা আল-ফুরকান-এর ৪৮ নম্বর আয়াতে আল্লাহ তাআলা আকাশ থেকে বিশুদ্ধ পানি বর্ষণের কথা উল্লেখ করেছেন—যাতে তিনি মৃত জমিনকে সজীব করতে পারেন এবং তাঁর সৃষ্ট বহু জীবজন্তু ও মানুষকে তা পান করাতে পারেন। এই আয়াতগুলো আমাদের মনে করিয়ে দেয় যে, পবিত্রতার অনুশীলন কেবল বাহ্যিক পরিচ্ছন্নতার মধ্যে সীমাবদ্ধ নয়; তা মানুষের দায়িত্ববোধ ও কৃতজ্ঞতার সাথে যুক্ত।',
     bodyBn:
-        'কুরআনের সূরা আল-মায়িদাহ-এর ৬ নম্বর আয়াতে পবিত্রতা ও অজুর বিধানের কথা এসেছে, আর সূরা আল-ফুরকান-এর ৪৮ নম্বর আয়াতে আল্লাহ তাআলা আকাশ থেকে বিশুদ্ধ পানি বর্ষণের কথা উল্লেখ করেছেন—যাতে তিনি মৃত জমিনকে সজীব করতে পারেন এবং তাঁর সৃষ্ট বহু জীবজন্তু ও মানুষকে তা পান করাতে পারেন। এই আয়াতগুলো আমাদের মনে করিয়ে দেয় যে, পবিত্রতার অনুশীলন কেবল বাহ্যিক পরিচ্ছন্নতার মধ্যে সীমাবদ্ধ নয়; তা মানুষের দায়িত্ববোধ ও কৃতজ্ঞতার সাথে যুক্ত।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পবিত্রতা, আমানতদারিতা ও প্রতিবেশীর অধিকারের কথা স্পষ্টভাবে এসেছে। তবে ইতিহাস ও সমাজবিজ্ঞানে পবিত্র জলাধার বা ধর্মীয় প্রতীকী ব্যবহারের প্রভাব নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, পবিত্রতার ধারণা সমাজে পরিচ্ছন্নতা ও সামষ্টিক সংযম গড়ে তুলতে শক্তিশালী ভূমিকা রাখে; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রতীকী বা আনুষ্ঠানিক পবিত্রতা অনেক সময় দূষণ রোধ, স্যানিটেশন বা ন্যায্য বণ্টনের নিশ্চয়তা দেয় না, যদি না তার সাথে কার্যকর প্রাতিষ্ঠানিক নীতি ও নাগরিক সচেতনতা যুক্ত থাকে।\n\n'
-        'সমসাময়িক সমাজে আরেকটি বাস্তবতা হলো অসমতা: একদিকে নিরাপদ পানির সংকটে থাকা জনগোষ্ঠী দৈনন্দিন স্বাস্থ্যঝুঁকিতে পড়ে, অন্যদিকে বিলাসিতা ও অসচেতনতায় বিপুল পরিমাণ পানি নষ্ট হয়। যখন সমাজের নৈতিক ভারসাম্য নষ্ট হয়, তখন পবিত্রতার সবচেয়ে সহজ উপাদানটিও বঞ্চনার চিহ্নে পরিণত হয়।\n\n'
-        'পরের অংশে আমরা আত্মসমালোচনা, Qalbe Salim-এর চূড়ান্ত শিক্ষা এবং আল্লাহর রহমতের আশা নিয়ে এই সিরিজের সমাপ্তি টানব।',
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে পবিত্রতা, আমানতদারিতা ও প্রতিবেশীর অধিকারের কথা স্পষ্টভাবে এসেছে। তবে ইতিহাস ও সমাজবিজ্ঞানে পবিত্র জলাধার বা ধর্মীয় প্রতীকী ব্যবহারের প্রভাব নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। কিছু গবেষক দাবি করেন, পবিত্রতার ধারণা সমাজে পরিচ্ছন্নতা ও সামষ্টিক সংযম গড়ে তুলতে শক্তিশালী ভূমিকা রাখে; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, কেবল প্রতীকী বা আনুষ্ঠানিক পবিত্রতা অনেক সময় দূষণ রোধ, স্যানিটেশন বা ন্যায্য বণ্টনের নিশ্চয়তা দেয় না, যদি না তার সাথে কার্যকর প্রাতিষ্ঠানিক নীতি ও নাগরিক সচেতনতা যুক্ত থাকে।\n'
+        '\n'
+        'সমসাময়িক সমাজে আরেকটি বাস্তবতা হলো অসমতা: একদিকে নিরাপদ পানির সংকটে থাকা জনগোষ্ঠী দৈনন্দিন স্বাস্থ্যঝুঁকিতে পড়ে, অন্যদিকে বিলাসিতা ও অসচেতনতায় বিপুল পরিমাণ পানি নষ্ট হয়। যখন সমাজের নৈতিক ভারসাম্য নষ্ট হয়, তখন পবিত্রতার সবচেয়ে সহজ উপাদানটিও বঞ্চনার চিহ্নে পরিণত হয়।\n'
+        '\n'
+        'সমাপ্তি ও ক্বালবে সালীমের শিক্ষা\n'
+        'কুরআনের সূরা আশ-শুআরা-এর ৮৮ ও ৮৯ নম্বর আয়াতে আল্লাহ তাআলা সেই দিনের কথা স্মরণ করিয়ে দিয়েছেন, যেদিন ধন-সম্পদ বা সন্তান-সন্ততি কোনো কাজে আসবে না—কাজে আসবে কেবল «ক্বালবে সালিম», অর্থাৎ সুস্থ ও প্রশান্ত অন্তর। আর সূরা আয-যুমার-এর ৫৩ নম্বর আয়াতে হতাশার বদলে আশার দরজা খুলে দিয়ে বলা হয়েছে, আল্লাহর রহমত থেকে নিরাশ হয়ো না; তিনি সব গুনাহ ক্ষমা করতে পারেন।\n'
+        '\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে তাওবা, ইস্তিগফার ও আমলের ধারাবাহিকতার যে শিক্ষা এসেছে, তা কোনো নিখুঁত মানুষের দাবি নয়—বরং ভুল স্বীকার করে রবের দিকে ফিরে আসার মানবিক পথ। গায়েবি বিষয় বা আখিরাতের দৃশ্য নিয়ে কল্পনানির্ভর বর্ণনা থেকে আমাদের অবশ্যই দূরে থাকতে হবে; কেবল কুরআন ও সহিহ হাদিসের সীমার ভেতরেই থাকতে হবে। একইভাবে, পরিবেশগত ও নৈতিক সংকট মোকাবিলার ধরন নিয়ে চিন্তাবিদদের মধ্যে ভিন্নমত রয়েছে: কিছু গবেষক দাবি করেন, ব্যক্তিগত আত্মশুদ্ধি ও সংযমই মূল ভিত্তি; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, ন্যায্য শাসন, প্রাতিষ্ঠানিক সংস্কার ও সমষ্টিগত জবাবদিহি ছাড়া কেবল একক অনুশোচনা দীর্ঘস্থায়ী সমাধান দিতে পারে না।\n'
+        '\n'
+        'সবশেষে আমাদের বিনয়ের সাথে স্বীকার করতেই হবে—আমাদের গবেষণা অসম্পূর্ণ, আমাদের জানা সীমিত, আর ইতিহাসের প্রতিটি অধ্যায়েই মানুষ ভুল করেছে। তাই Qalbe Salim-এর এই প্রয়াস কোনো চূড়ান্ত রায় নয়; বরং সত্য, বিনয় ও আমানতের পথে হাঁটার এক দায়িত্বশীল চেষ্টা।\n'
+        '\n'
+        'হে আল্লাহ, আমাদের অপচয়, অবহেলা ও ভুলত্রুটি ক্ষমা করুন, আমাদের জ্ঞানকে অহংকারমুক্ত ও কল্যাণকর করুন, এবং আমাদের অন্তরকে ক্বালবে সালিম হিসেবে কবুল করুন। আমিন।',
     previewEn:
-        'In part five, we explore how water evolved into a deep cultural language of purity, hospitality, and moral discipline—and why symbolism must be paired with justice and sanitation.',
+        'Surah Al-Ma’idah (5:6) establishes ritual purification (wudu), and Surah Al-Furqan (25:48–49) honors pure rainwater that revives barren land for people and livestock alike. Purity is never merely external; it connects directly to responsibility and gratitude.',
     bodyEn:
-        'Surah Al-Ma’idah (5:6) establishes ritual purification (wudu), and Surah Al-Furqan (25:48–49) honors pure rainwater that revives barren land for people and livestock alike. Purity is never merely external; it connects directly to responsibility and gratitude.\n\n'
-        'Sociologists note that sacred concepts of purity can inspire restraint, yet symbolism alone cannot stop pollution or inequality without civic responsibility and fair public infrastructure. When communities waste water in excess while others face health risks from unsafe supply, the simplest emblem of purity becomes a mirror of imbalance.\n\n'
-        'In the final chapter, we turn inward toward self-reflection, Qalbe Salim, and hope in Allah’s mercy.',
+        'Sociologists note that sacred concepts of purity can inspire restraint, yet symbolism alone cannot stop pollution or inequality without civic responsibility and fair public infrastructure. When communities waste water in excess while others face health risks from unsafe supply, the simplest emblem of purity becomes a mirror of imbalance.\n'
+        '\n'
+        'In the final chapter, we turn inward toward self-reflection, Qalbe Salim, and hope in Allah’s mercy.\n'
+        '\n'
+        'Closing Reflection & Prayer\n'
+        'Surah Ash-Shu’ara (26:88–89) reminds us of the Day when neither wealth nor children will benefit anyone—only coming to Allah with a sound heart (Qalbe Salim). Surah Az-Zumar (39:53) opens the door of mercy and forbids despair.\n'
+        '\n'
+        'Personal repentance and institutional accountability belong together. Acknowledging the limits of our knowledge with humility, we pray: O Allah, forgive our waste and neglect, make our knowledge free from arrogance and beneficial to others, and grant us a sound heart. Ameen.',
     verses: [
       QsQuranVerse(
         arabic:
@@ -501,27 +501,6 @@ const List<QsDocumentaryChapter> _kWaterChapters = [
         reference: 'সূরা আল-ফুরকান ২৫:৪৮–৪৯',
         referenceEn: 'Surah Al-Furqan 25:48–49',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_water_ch6',
-    number: 6,
-    titleKey: 'qs_doc_water_ch6_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_water_ch6_mercy.jpg',
-    previewBn:
-        'আজকের Qalbe Salim-এর গবেষণার ষষ্ঠ ও সর্বশেষ অংশে আমরা পানি, জীবন ও সভ্যতার এই দীর্ঘ যাত্রার সারমর্ম খুঁজব—যেখানে নদী, মেঘ, বাঁধ ও ইতিহাসের পাতা পেরিয়ে সবচেয়ে জরুরি হয়ে ওঠে নিজের অন্তরের হিসাব নেওয়া। আপনি যদি এখন Qalbe Salim অ্যাপের ভেতরে বসে এই শেষ পর্বটি পড়ছেন, তবে আজকের অনুসন্ধানের শেষে একটি শান্ত কিন্তু দৃঢ় সত্য আপনার সামনে আসবে: প্রকৃতিকে বাঁচানোর আগে আমাদের নিজেদের ভেতরের লোভ, অহংকার ও গাফিলতিকে চিনতে হবে।',
-    bodyBn:
-        'কুরআনের সূরা আশ-শুআরা-এর ৮৮ ও ৮৯ নম্বর আয়াতে আল্লাহ তাআলা সেই দিনের কথা স্মরণ করিয়ে দিয়েছেন, যেদিন ধন-সম্পদ বা সন্তান-সন্ততি কোনো কাজে আসবে না—কাজে আসবে কেবল «ক্বালবে সালিম», অর্থাৎ সুস্থ ও প্রশান্ত অন্তর। আর সূরা আয-যুমার-এর ৫৩ নম্বর আয়াতে হতাশার বদলে আশার দরজা খুলে দিয়ে বলা হয়েছে, আল্লাহর রহমত থেকে নিরাশ হয়ো না; তিনি সব গুনাহ ক্ষমা করতে পারেন।\n\n'
-        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিসগুলোতে তাওবা, ইস্তিগফার ও আমলের ধারাবাহিকতার যে শিক্ষা এসেছে, তা কোনো নিখুঁত মানুষের দাবি নয়—বরং ভুল স্বীকার করে রবের দিকে ফিরে আসার মানবিক পথ। গায়েবি বিষয় বা আখিরাতের দৃশ্য নিয়ে কল্পনানির্ভর বর্ণনা থেকে আমাদের অবশ্যই দূরে থাকতে হবে; কেবল কুরআন ও সহিহ হাদিসের সীমার ভেতরেই থাকতে হবে। একইভাবে, পরিবেশগত ও নৈতিক সংকট মোকাবিলার ধরন নিয়ে চিন্তাবিদদের মধ্যে ভিন্নমত রয়েছে: কিছু গবেষক দাবি করেন, ব্যক্তিগত আত্মশুদ্ধি ও সংযমই মূল ভিত্তি; আবার এই বিষয়ে ভিন্নমত রয়েছে—মূলধারার একাডেমিক মতামত অনুযায়ী, ন্যায্য শাসন, প্রাতিষ্ঠানিক সংস্কার ও সমষ্টিগত জবাবদিহি ছাড়া কেবল একক অনুশোচনা দীর্ঘস্থায়ী সমাধান দিতে পারে না।\n\n'
-        'সবশেষে আমাদের বিনয়ের সাথে স্বীকার করতেই হবে—আমাদের গবেষণা অসম্পূর্ণ, আমাদের জানা সীমিত, আর ইতিহাসের প্রতিটি অধ্যায়েই মানুষ ভুল করেছে। তাই Qalbe Salim-এর এই প্রয়াস কোনো চূড়ান্ত রায় নয়; বরং সত্য, বিনয় ও আমানতের পথে হাঁটার এক দায়িত্বশীল চেষ্টা।\n\n'
-        'হে আল্লাহ, আমাদের অপচয়, অবহেলা ও ভুলত্রুটি ক্ষমা করুন, আমাদের জ্ঞানকে অহংকারমুক্ত ও কল্যাণকর করুন, এবং আমাদের অন্তরকে ক্বালবে সালিম হিসেবে কবুল করুন। আমিন।',
-    previewEn:
-        'In the final chapter, we gather the meaning of this journey: before saving rivers and ecosystems, we must confront greed, arrogance, and negligence within our own hearts.',
-    bodyEn:
-        'Surah Ash-Shu’ara (26:88–89) reminds us of the Day when neither wealth nor children will benefit anyone—only coming to Allah with a sound heart (Qalbe Salim). Surah Az-Zumar (39:53) opens the door of mercy and forbids despair.\n\n'
-        'Personal repentance and institutional accountability belong together. Acknowledging the limits of our knowledge with humility, we pray: O Allah, forgive our waste and neglect, make our knowledge free from arrogance and beneficial to others, and grant us a sound heart. Ameen.',
-    verses: [
       QsQuranVerse(
         arabic:
             'يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ',
@@ -555,36 +534,71 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
     id: 'qs_saba_ch1',
     number: 1,
     titleKey: 'qs_doc_saba_ch1_title',
-    readMinutes: 4,
+    readMinutes: 8,
     coverAssetPath: 'assets/images/doc_saba_ch1_gardens.jpg',
     previewBn:
-        'আচ্ছা, কখনো কি ভেবে দেখেছেন, আল্লাহ যে নিয়ামতটি আজ আপনাকে সবচেয়ে বেশি দিয়েছেন, অকৃতজ্ঞ হলে সেটিই একদিন আপনার পরীক্ষা হয়ে উঠতে পারে?\n\n'
+        'আচ্ছা, কখনো কি ভেবে দেখেছেন, আল্লাহ যে নিয়ামতটি আজ আপনাকে সবচেয়ে বেশি দিয়েছেন, অকৃতজ্ঞ হলে সেটিই একদিন আপনার পরীক্ষা হয়ে উঠতে পারে?\n'
+        '\n'
         'কল্পনা করুন, আরবের দক্ষিণ প্রান্ত। রুক্ষ পাহাড়, তপ্ত বালু। আর তার মাঝখানে যত দূর চোখ যায় সবুজ আর সবুজ। ডানে বাগান, বামে বাগান। মরুভূমির বুকে এমন দৃশ্য কীভাবে সম্ভব? আর সম্ভবই যদি হলো, তবে সেই সবুজ হারিয়ে গেল কেন?',
     bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা খুলব ইতিহাসের এমন এক পাতা, যেখানে কুরআনের বর্ণনার পাশে কথা বলে প্রাচীন শিলালিপি, প্রত্নতত্ত্ব আর পানি-প্রকৌশল। আজকের গল্প সাবা জাতির।\n\n'
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা খুলব ইতিহাসের এমন এক পাতা, যেখানে কুরআনের বর্ণনার পাশে কথা বলে প্রাচীন শিলালিপি, প্রত্নতত্ত্ব আর পানি-প্রকৌশল। আজকের গল্প সাবা জাতির।\n'
+        '\n'
         'কে ছিল এই সাবা\n'
-        'বন্ধুরা, সাবা ছিল প্রাচীন ইয়েমেনের এক শক্তিশালী সভ্যতা। এর প্রাণকেন্দ্র ছিল মারিব। সুগন্ধি দ্রব্যের বাণিজ্যপথ এই অঞ্চলকে সমৃদ্ধ করেছিল। এটি কেবল লোককথা নয়। সাবায়ীরা পাথরে লিখে রেখে গেছে তাদের রাজা, মন্দির আর নির্মাণকাজের কথা। খ্রিস্টপূর্ব অষ্টম শতাব্দীর আসিরীয় নথিতেও সাবার শাসকদের নাম পাওয়া যায়।\n\n'
+        'বন্ধুরা, সাবা ছিল প্রাচীন ইয়েমেনের এক শক্তিশালী সভ্যতা। এর প্রাণকেন্দ্র ছিল মারিব। সুগন্ধি দ্রব্যের বাণিজ্যপথ এই অঞ্চলকে সমৃদ্ধ করেছিল। এটি কেবল লোককথা নয়। সাবায়ীরা পাথরে লিখে রেখে গেছে তাদের রাজা, মন্দির আর নির্মাণকাজের কথা। খ্রিস্টপূর্ব অষ্টম শতাব্দীর আসিরীয় নথিতেও সাবার শাসকদের নাম পাওয়া যায়।\n'
+        '\n'
         'মরুভূমিতে বাগান হলো কীভাবে\n'
-        'এখানেই লুকিয়ে আছে বিস্ময়। বছরের নির্দিষ্ট সময়ে পাহাড়ে বৃষ্টি হতো, আর প্রবল ঢল নেমে আসত ওয়াদি আযানা ধরে। সাবার মানুষ সেই পানিকে বয়ে যেতে দেয়নি। তারা গড়ে তুলল মারিবের বিখ্যাত বাঁধ। বাঁধটি পানির স্তর উঁচু করত, তারপর কপাট আর নালার ভেতর দিয়ে সেই পানি পৌঁছে যেত খেতে খেতে। ভাবুন তো, আধুনিক যন্ত্রপাতি ছাড়াই পানিকে এভাবে পথ দেখানো!\n\n'
-        'কুরআন সেই সমৃদ্ধির কথা বলছে: «তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।» (সূরা সাবা, ৩৪:১৫, ভাবানুবাদ, অংশবিশেষ)। লক্ষ্য করুন, আল্লাহ তাদের কাছে কী চাইলেন? কেবল শোকর।\n\n'
+        'এখানেই লুকিয়ে আছে বিস্ময়। বছরের নির্দিষ্ট সময়ে পাহাড়ে বৃষ্টি হতো, আর প্রবল ঢল নেমে আসত ওয়াদি আযানা ধরে। সাবার মানুষ সেই পানিকে বয়ে যেতে দেয়নি। তারা গড়ে তুলল মারিবের বিখ্যাত বাঁধ। বাঁধটি পানির স্তর উঁচু করত, তারপর কপাট আর নালার ভেতর দিয়ে সেই পানি পৌঁছে যেত খেতে খেতে। ভাবুন তো, আধুনিক যন্ত্রপাতি ছাড়াই পানিকে এভাবে পথ দেখানো!\n'
+        '\n'
+        'কুরআন সেই সমৃদ্ধির কথা বলছে: «তোমাদের রবের দেওয়া রিজিক খাও এবং তাঁর শোকর করো। উত্তম নগরী, আর ক্ষমাশীল রব।» (সূরা সাবা, ৩৪:১৫, ভাবানুবাদ, অংশবিশেষ)। লক্ষ্য করুন, আল্লাহ তাদের কাছে কী চাইলেন? কেবল শোকর।\n'
+        '\n'
         'যখন মানুষ মুখ ফিরিয়ে নিল\n'
-        'কিন্তু বন্ধুরা, প্রাচুর্যের একটি নীরব বিপদ আছে। মানুষ ধীরে ধীরে ভাবতে শুরু করে, এসব তো আমারই। আমার বুদ্ধি, আমার বাঁধ, আমার বাগান। কুরআন বলছে, তারা মুখ ফিরিয়ে নিল। তখন এলো «সাইলুল আরিম», বাঁধভাঙা প্লাবন। আর সেই দুই বাগানের জায়গায় রইল তেতো ফল, ঝাউ গাছ আর সামান্য কিছু কুল (৩৪:১৬)।\n\n'
-        'তাদের জনপদগুলোর মাঝে ভ্রমণ ছিল সহজ ও নিরাপদ। কিন্তু তারা বলল, হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন। তারা নিজেদের ওপরই জুলুম করল, আর একসময় ছিন্নভিন্ন হয়ে ছড়িয়ে পড়ল (৩৪:১৮–১৯)।\n\n'
+        'কিন্তু বন্ধুরা, প্রাচুর্যের একটি নীরব বিপদ আছে। মানুষ ধীরে ধীরে ভাবতে শুরু করে, এসব তো আমারই। আমার বুদ্ধি, আমার বাঁধ, আমার বাগান। কুরআন বলছে, তারা মুখ ফিরিয়ে নিল। তখন এলো «সাইলুল আরিম», বাঁধভাঙা প্লাবন। আর সেই দুই বাগানের জায়গায় রইল তেতো ফল, ঝাউ গাছ আর সামান্য কিছু কুল (৩৪:১৬)।\n'
+        '\n'
+        'তাদের জনপদগুলোর মাঝে ভ্রমণ ছিল সহজ ও নিরাপদ। কিন্তু তারা বলল, হে আমাদের রব, আমাদের সফরের দূরত্ব বাড়িয়ে দিন। তারা নিজেদের ওপরই জুলুম করল, আর একসময় ছিন্নভিন্ন হয়ে ছড়িয়ে পড়ল (৩৪:১৮–১৯)।\n'
+        '\n'
         'প্রত্নতত্ত্ব কী বলে\n'
-        'শিলালিপি থেকে জানা যায়, মারিবের বাঁধ একাধিকবার ভেঙেছে, আবার মেরামতও হয়েছে। ষষ্ঠ শতাব্দীতে বড় মেরামতের বিবরণ পাওয়া যায়। শেষ পর্যন্ত বাঁধটি পরিত্যক্ত হয়। তবে সততার সঙ্গে বলতে হবে, কুরআনে বর্ণিত প্লাবনটি ঠিক কোন বছরের ভাঙন, তা নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। আমরা নিশ্চিত না হয়ে কোনো তারিখ বসিয়ে দেব না।\n\n'
+        'শিলালিপি থেকে জানা যায়, মারিবের বাঁধ একাধিকবার ভেঙেছে, আবার মেরামতও হয়েছে। ষষ্ঠ শতাব্দীতে বড় মেরামতের বিবরণ পাওয়া যায়। শেষ পর্যন্ত বাঁধটি পরিত্যক্ত হয়। তবে সততার সঙ্গে বলতে হবে, কুরআনে বর্ণিত প্লাবনটি ঠিক কোন বছরের ভাঙন, তা নিয়ে গবেষকদের মধ্যে ভিন্নমত রয়েছে। আমরা নিশ্চিত না হয়ে কোনো তারিখ বসিয়ে দেব না।\n'
+        '\n'
         'আপনার বাঁধটি কোথায়\n'
-        'বন্ধু, গল্পটি কেবল ইয়েমেনের নয়। আপনারও বাগান আছে। সুস্থ শরীর, মায়ের দোয়া, ঘরের শান্তি, দুই বেলার খাবার। আর আপনারও একটি বাঁধ আছে, যা এই নিয়ামতগুলো ধরে রাখে। সেটি হলো শোকর, আল্লাহর আনুগত্য আর বিনয়। বাঁধে ফাটল একদিনে বড় হয় না। এক ওয়াক্ত অবহেলা, একটু অহংকার, একটু অকৃতজ্ঞতা। তাই আজ রাতেই একবার থামুন, তিনটি নিয়ামতের নাম নিন, আর বলুন—আলহামদুলিল্লাহ।\n\n'
-        'পরের পর্বে: এই সাবারই এক রাণীর কাছে পৌঁছাল একটি চিঠি, যার শুরু «বিসমিল্লাহির রাহমানির রাহিম» দিয়ে। কী করলেন তিনি? যুদ্ধ, নাকি আত্মসমর্পণ? ততক্ষণ ভালো থাকুন। আল্লাহ হাফেজ।',
+        'বন্ধু, গল্পটি কেবল ইয়েমেনের নয়। আপনারও বাগান আছে। সুস্থ শরীর, মায়ের দোয়া, ঘরের শান্তি, দুই বেলার খাবার। আর আপনারও একটি বাঁধ আছে, যা এই নিয়ামতগুলো ধরে রাখে। সেটি হলো শোকর, আল্লাহর আনুগত্য আর বিনয়। বাঁধে ফাটল একদিনে বড় হয় না। এক ওয়াক্ত অবহেলা, একটু অহংকার, একটু অকৃতজ্ঞতা। তাই আজ রাতেই একবার থামুন, তিনটি নিয়ামতের নাম নিন, আর বলুন—আলহামদুলিল্লাহ।\n'
+        '\n'
+        'একটি ছোট পাখি, একটি বড় খবর\n'
+        'দরবারে একটি শূন্য আসন\n'
+        'কুরআন জানায়, সুলাইমান আলাইহিস সালাম পাখিদের খোঁজ নিলেন। বললেন, হুদহুদকে দেখছি না কেন? সে কি অনুপস্থিত? (সূরা আন-নামল, ২৭:২০)। লক্ষ্য করুন, একজন নবী ও শাসকের দৃষ্টি কত সূক্ষ্ম। বিশাল সৈন্যদলের ভেতরেও তিনি একটি ক্ষুদ্র প্রাণীর অনুপস্থিতি টের পান। তবে তিনি তাড়াহুড়ো করে শাস্তি ঘোষণা করেননি। বললেন, হয় সে সুস্পষ্ট কারণ দেখাবে, নইলে কঠিন শাস্তি পাবে (২৭:২১)। ন্যায়বিচারের শুরু হয় শোনা দিয়ে।\n'
+        '\n'
+        'হুদহুদ যা বলল\n'
+        'খানিক পরেই হুদহুদ এসে বলল, আমি এমন কিছু জেনে এসেছি, যা আপনি জানেন না। আমি সাবা থেকে এনেছি নিশ্চিত সংবাদ (২৭:২২)। সে দেখেছে, এক নারী তাদের শাসন করছেন। তাঁকে সবকিছু দেওয়া হয়েছে, আছে এক বিশাল সিংহাসন। কিন্তু সেই জাতি আল্লাহকে ছেড়ে সূর্যকে সিজদা করছে (২৭:২৩–২৪)। পাখিটির কণ্ঠে ছিল বিস্ময়ের চেয়ে বেশি কিছু, ছিল বেদনা। যে তাওহিদ সে জানে, তা থেকে একটি পুরো জাতি বঞ্চিত।\n'
+        '\n'
+        'যাচাই, তারপর পদক্ষেপ\n'
+        'সুলাইমান আলাইহিস সালাম এক কথায় বিশ্বাসও করলেন না, উড়িয়েও দিলেন না। বললেন, আমরা দেখব, তুমি সত্য বলছ, নাকি মিথ্যাবাদীদের একজন (২৭:২৭)। আজকের দিনে প্রতিটি খবর আমাদের হাতে হাতে ঘোরে। এই আয়াত আমাদের শেখায়, খবর যত চমকপ্রদই হোক, আগে যাচাই। (সূরা আল-হুজুরাত ৪৯:৬-এর শিক্ষাও এটিই।)\n'
+        '\n'
+        'তারপর তিনি একটি চিঠি দিলেন। হুদহুদকে বললেন, এটি নিয়ে যাও, তাদের কাছে ফেলে দাও, তারপর একটু সরে গিয়ে দেখো তারা কী উত্তর দেয় (২৭:২৮)।\n'
+        '\n'
+        'সেই চিঠির প্রথম লাইন\n'
+        'সাবার রাণী চিঠি পেয়ে দরবারে বললেন, আমার কাছে একটি সম্মানিত চিঠি এসেছে: «এটি সুলাইমানের পক্ষ থেকে, আর এটি শুরু হয়েছে পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে» (সূরা আন-নামল, ২৭:৩০)। একজন প্রবল ক্ষমতাধর শাসকের চিঠি, অথচ শুরুতে হুমকি নেই, আছে আল্লাহর রহমতের নাম। কুরআনে সূরা তাওবা ছাড়া প্রতিটি সূরার শুরুতেই «বিসমিল্লাহ» আছে। আর সূরা আন-নামলে এটি আরেকবার এসেছে এই চিঠির মধ্যে।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: আপনি আজ কত কাজ শুরু করেছেন «বিসমিল্লাহ» বলে? একটি ছোট শব্দ, কিন্তু এটি মনে করিয়ে দেয়, এই কাজের চাবি আমার হাতে নয়।',
     previewEn:
-        'Have you ever wondered whether the very blessing Allah gives you most generously today could become your test if gratitude fades?\n\n'
+        'Have you ever wondered whether the very blessing Allah gives you most generously today could become your test if gratitude fades?\n'
+        '\n'
         'Picture the southern edge of Arabia—harsh mountains, burning sand—and right in its heart, green stretching as far as the eye can see. Two lush gardens, on the right and on the left. How did such abundance bloom in a desert, and why did it vanish?',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we open a page of history where Quranic narrative meets stone inscriptions, archaeology, and water engineering: the story of Saba.\n\n'
-        'Saba was a powerful ancient civilization in Yemen centered around Marib and enriched by the incense trade routes. Far from myth, Sabaean stone inscriptions record kings, temples, and construction works, and 8th-century BCE Assyrian records name Sabaean rulers.\n\n'
-        'How did gardens thrive in the desert? Seasonal rains rushed down Wadi Adhanah, and the people of Saba built the famed Dam of Marib to raise the floodwater and guide it through sluices and canals across terraced fields—without modern machinery. The Quran describes this blessing warmly and asks for one thing in return: gratitude (Surah Saba 34:15).\n\n'
-        'Yet abundance carries a quiet danger. Hearts begin whispering: this is all mine—my intellect, my dam, my gardens. When they turned away, Sailul Arim—the flood of the dam—arrived, replacing their lush gardens with bitter fruit, tamarisk, and sparse lote trees (34:16). Even their safe, effortless travel gave way to dispersion (34:18–19).\n\n'
-        'Inscriptions show the Dam of Marib broke and was repaired multiple times—including major 6th-century restorations—before being abandoned. Honest scholarship admits we cannot pin the Quranic flood to one exact year. Yet your own life also holds gardens—health, a mother’s prayer, peace at home—protected by a dam called gratitude, obedience, and humility. Pause tonight, name three blessings, and say Alhamdulillah.\n\n'
-        'Next episode: A letter arrives for a queen of Saba beginning with “In the name of Allah, the Most Gracious, the Most Merciful.” War—or surrender?',
+        'Assalamu Alaikum. Today in Qalbe Salim, we open a page of history where Quranic narrative meets stone inscriptions, archaeology, and water engineering: the story of Saba.\n'
+        '\n'
+        'Saba was a powerful ancient civilization in Yemen centered around Marib and enriched by the incense trade routes. Far from myth, Sabaean stone inscriptions record kings, temples, and construction works, and 8th-century BCE Assyrian records name Sabaean rulers.\n'
+        '\n'
+        'How did gardens thrive in the desert? Seasonal rains rushed down Wadi Adhanah, and the people of Saba built the famed Dam of Marib to raise the floodwater and guide it through sluices and canals across terraced fields—without modern machinery. The Quran describes this blessing warmly and asks for one thing in return: gratitude (Surah Saba 34:15).\n'
+        '\n'
+        'Yet abundance carries a quiet danger. Hearts begin whispering: this is all mine—my intellect, my dam, my gardens. When they turned away, Sailul Arim—the flood of the dam—arrived, replacing their lush gardens with bitter fruit, tamarisk, and sparse lote trees (34:16). Even their safe, effortless travel gave way to dispersion (34:18–19).\n'
+        '\n'
+        'Inscriptions show the Dam of Marib broke and was repaired multiple times—including major 6th-century restorations—before being abandoned. Honest scholarship admits we cannot pin the Quranic flood to one exact year. Yet your own life also holds gardens—health, a mother’s prayer, peace at home—protected by a dam called gratitude, obedience, and humility. Pause tonight, name three blessings, and say Alhamdulillah.\n'
+        '\n'
+        'A Small Bird, A Great Message\n'
+        'Surah An-Naml (27:20–21) tells us Sulaiman inspected the birds and noticed the hoopoe was missing. Even within a vast army, his leadership missed nothing—yet he did not rush to punish before hearing a clear reason. Justice begins with listening.\n'
+        '\n'
+        'The hoopoe soon returned with certain news from Saba: a woman ruling a prosperous kingdom with a magnificent throne, yet a nation prostrating to the sun instead of Allah (27:22–24). Rather than reacting impulsively, Sulaiman answered: we shall see whether you spoke the truth or lied (27:27)—a timeless lesson in verifying news before acting, echoed in Surah Al-Hujurat (49:6).\n'
+        '\n'
+        'He sent a letter with the hoopoe, and when the Queen read it before her council, its opening carried mercy rather than mere intimidation: “Indeed, it is from Solomon, and it begins: In the name of Allah, the Most Gracious, the Most Merciful” (27:30). How many tasks did you begin today with “Bismillah”—reminding yourself the key is in Allah’s hands?',
     verses: [
       QsQuranVerse(
         arabic:
@@ -622,38 +636,6 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
         reference: 'জামে তিরমিজি ৩২২২ (হাদিসের অংশ — হাসান গরীব)',
         referenceEn: 'Jami’ at-Tirmidhi 3222 (Hadith — Hasan Gharib)',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_saba_ch2',
-    number: 2,
-    titleKey: 'qs_doc_saba_ch2_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_saba_ch2_hoopoe.jpg',
-    previewBn:
-        'ভাবুন তো, একটি পাখি রাজদরবারে এসে এমন এক খবর দিল, যা একটি পুরো সাম্রাজ্যের ইতিহাস বদলে দিল? আর সেই খবরের শুরুটাই ছিল একটি অনুপস্থিতি দিয়ে।',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা প্রবেশ করব সুলাইমান আলাইহিস সালামের দরবারে, যেখানে সাবার গল্পের সঙ্গে জুড়ে যাচ্ছে আরেকটি অধ্যায়।\n\n'
-        'দরবারে একটি শূন্য আসন\n'
-        'কুরআন জানায়, সুলাইমান আলাইহিস সালাম পাখিদের খোঁজ নিলেন। বললেন, হুদহুদকে দেখছি না কেন? সে কি অনুপস্থিত? (সূরা আন-নামল, ২৭:২০)। লক্ষ্য করুন, একজন নবী ও শাসকের দৃষ্টি কত সূক্ষ্ম। বিশাল সৈন্যদলের ভেতরেও তিনি একটি ক্ষুদ্র প্রাণীর অনুপস্থিতি টের পান। তবে তিনি তাড়াহুড়ো করে শাস্তি ঘোষণা করেননি। বললেন, হয় সে সুস্পষ্ট কারণ দেখাবে, নইলে কঠিন শাস্তি পাবে (২৭:২১)। ন্যায়বিচারের শুরু হয় শোনা দিয়ে।\n\n'
-        'হুদহুদ যা বলল\n'
-        'খানিক পরেই হুদহুদ এসে বলল, আমি এমন কিছু জেনে এসেছি, যা আপনি জানেন না। আমি সাবা থেকে এনেছি নিশ্চিত সংবাদ (২৭:২২)। সে দেখেছে, এক নারী তাদের শাসন করছেন। তাঁকে সবকিছু দেওয়া হয়েছে, আছে এক বিশাল সিংহাসন। কিন্তু সেই জাতি আল্লাহকে ছেড়ে সূর্যকে সিজদা করছে (২৭:২৩–২৪)। পাখিটির কণ্ঠে ছিল বিস্ময়ের চেয়ে বেশি কিছু, ছিল বেদনা। যে তাওহিদ সে জানে, তা থেকে একটি পুরো জাতি বঞ্চিত।\n\n'
-        'যাচাই, তারপর পদক্ষেপ\n'
-        'সুলাইমান আলাইহিস সালাম এক কথায় বিশ্বাসও করলেন না, উড়িয়েও দিলেন না। বললেন, আমরা দেখব, তুমি সত্য বলছ, নাকি মিথ্যাবাদীদের একজন (২৭:২৭)। আজকের দিনে প্রতিটি খবর আমাদের হাতে হাতে ঘোরে। এই আয়াত আমাদের শেখায়, খবর যত চমকপ্রদই হোক, আগে যাচাই। (সূরা আল-হুজুরাত ৪৯:৬-এর শিক্ষাও এটিই।)\n\n'
-        'তারপর তিনি একটি চিঠি দিলেন। হুদহুদকে বললেন, এটি নিয়ে যাও, তাদের কাছে ফেলে দাও, তারপর একটু সরে গিয়ে দেখো তারা কী উত্তর দেয় (২৭:২৮)।\n\n'
-        'সেই চিঠির প্রথম লাইন\n'
-        'সাবার রাণী চিঠি পেয়ে দরবারে বললেন, আমার কাছে একটি সম্মানিত চিঠি এসেছে: «এটি সুলাইমানের পক্ষ থেকে, আর এটি শুরু হয়েছে পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে» (সূরা আন-নামল, ২৭:৩০)। একজন প্রবল ক্ষমতাধর শাসকের চিঠি, অথচ শুরুতে হুমকি নেই, আছে আল্লাহর রহমতের নাম। কুরআনে সূরা তাওবা ছাড়া প্রতিটি সূরার শুরুতেই «বিসমিল্লাহ» আছে। আর সূরা আন-নামলে এটি আরেকবার এসেছে এই চিঠির মধ্যে।\n\n'
-        'আপনার জন্য প্রশ্ন: আপনি আজ কত কাজ শুরু করেছেন «বিসমিল্লাহ» বলে? একটি ছোট শব্দ, কিন্তু এটি মনে করিয়ে দেয়, এই কাজের চাবি আমার হাতে নয়।\n\n'
-        'পরের পর্বে: চিঠি পড়ে রাণী কী করলেন? যুদ্ধ? আপসের পথ? আর সুলাইমান আলাইহিস সালামের কাছে যখন উপহার গেল, তিনি কী বললেন? আল্লাহ হাফেজ।',
-    previewEn:
-        'Imagine a small bird arriving at a royal court with news that reshapes the fate of an empire—and the story beginning with an empty spot in the ranks.',
-    bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we enter the court of Prophet Sulaiman (peace be upon him), where another remarkable chapter joins the story of Saba.\n\n'
-        'Surah An-Naml (27:20–21) tells us Sulaiman inspected the birds and noticed the hoopoe was missing. Even within a vast army, his leadership missed nothing—yet he did not rush to punish before hearing a clear reason. Justice begins with listening.\n\n'
-        'The hoopoe soon returned with certain news from Saba: a woman ruling a prosperous kingdom with a magnificent throne, yet a nation prostrating to the sun instead of Allah (27:22–24). Rather than reacting impulsively, Sulaiman answered: we shall see whether you spoke the truth or lied (27:27)—a timeless lesson in verifying news before acting, echoed in Surah Al-Hujurat (49:6).\n\n'
-        'He sent a letter with the hoopoe, and when the Queen read it before her council, its opening carried mercy rather than mere intimidation: “Indeed, it is from Solomon, and it begins: In the name of Allah, the Most Gracious, the Most Merciful” (27:30). How many tasks did you begin today with “Bismillah”—reminding yourself the key is in Allah’s hands?\n\n'
-        'Next episode: How did the Queen respond—and what did Sulaiman say when royal gifts arrived?',
-    verses: [
       QsQuranVerse(
         arabic:
             'إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -681,33 +663,53 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_saba_ch3',
-    number: 3,
-    titleKey: 'qs_doc_saba_ch3_title',
-    readMinutes: 3,
-    coverAssetPath: 'assets/images/doc_saba_ch3_council.jpg',
+    id: 'qs_saba_ch2',
+    number: 2,
+    titleKey: 'qs_doc_saba_ch2_title',
+    readMinutes: 7,
+    coverAssetPath: 'assets/images/doc_saba_ch4_palace.jpg',
     previewBn:
-        'আপনার হাতে যদি এমন এক শক্তিশালী শাসকের চিঠি আসে, আপনি কী করবেন? সবাই যখন যুদ্ধের কথা বলছে, তখন একজন নারী কেন বেছে নিলেন ভিন্ন পথ?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা দেখব, সাবার রাণীর প্রজ্ঞা আর সুলাইমান আলাইহিস সালামের অবিচলতা।\n\n'
         'পরামর্শ সভা\n'
-        'চিঠি পড়ে রাণী একাই সিদ্ধান্ত নিলেন না। তিনি বললেন, হে আমার পারিষদবর্গ, আমার বিষয়ে তোমরা পরামর্শ দাও। তোমাদের উপস্থিতি ছাড়া আমি কোনো সিদ্ধান্ত নিই না (সূরা আন-নামল, ২৭:৩২)। এখানে আমরা একটি পরামর্শভিত্তিক নেতৃত্বের চিত্র দেখি। কুরআনের অন্যত্রও মুমিনদের গুণ হিসেবে বলা হয়েছে, তাদের কাজ হয় পরস্পর পরামর্শে (সূরা আশ-শূরা, ৪২:৩৮)। পারিষদরা বলল, আমরা শক্তিশালী, যুদ্ধে দক্ষ। তবে সিদ্ধান্ত আপনার, ভেবে দেখুন কী আদেশ করবেন (২৭:৩৩)।\n\n'
+        'চিঠি পড়ে রাণী একাই সিদ্ধান্ত নিলেন না। তিনি বললেন, হে আমার পারিষদবর্গ, আমার বিষয়ে তোমরা পরামর্শ দাও। তোমাদের উপস্থিতি ছাড়া আমি কোনো সিদ্ধান্ত নিই না (সূরা আন-নামল, ২৭:৩২)। এখানে আমরা একটি পরামর্শভিত্তিক নেতৃত্বের চিত্র দেখি। কুরআনের অন্যত্রও মুমিনদের গুণ হিসেবে বলা হয়েছে, তাদের কাজ হয় পরস্পর পরামর্শে (সূরা আশ-শূরা, ৪২:৩৮)। পারিষদরা বলল, আমরা শক্তিশালী, যুদ্ধে দক্ষ। তবে সিদ্ধান্ত আপনার, ভেবে দেখুন কী আদেশ করবেন (২৭:৩৩)।',
+    bodyBn:
         'রাণীর দূরদর্শিতা\n'
-        'রাণী বললেন, রাজারা যখন কোনো জনপদে প্রবেশ করে, তখন তা বিপর্যস্ত করে দেয় এবং সম্মানিত অধিবাসীদের অপদস্থ করে (২৭:৩৪)। তিনি যুদ্ধের পরিণতি দেখতে পেলেন। জয়ী হলেও ক্ষতি হয় সাধারণ মানুষের। তাই তিনি বললেন, আমি তাঁর কাছে উপহার পাঠাব, তারপর দেখব দূতেরা কী নিয়ে ফিরে আসে (২৭:৩৫)। কুরআন তাঁর সিদ্ধান্তের সমালোচনা করেনি। বরং তাঁর বিচক্ষণতা বর্ণনা করেছে।\n\n'
+        'রাণী বললেন, রাজারা যখন কোনো জনপদে প্রবেশ করে, তখন তা বিপর্যস্ত করে দেয় এবং সম্মানিত অধিবাসীদের অপদস্থ করে (২৭:৩৪)। তিনি যুদ্ধের পরিণতি দেখতে পেলেন। জয়ী হলেও ক্ষতি হয় সাধারণ মানুষের। তাই তিনি বললেন, আমি তাঁর কাছে উপহার পাঠাব, তারপর দেখব দূতেরা কী নিয়ে ফিরে আসে (২৭:৩৫)। কুরআন তাঁর সিদ্ধান্তের সমালোচনা করেনি। বরং তাঁর বিচক্ষণতা বর্ণনা করেছে।\n'
+        '\n'
         'উপহার ও প্রত্যাখ্যান\n'
-        'দূত যখন উপহার নিয়ে সুলাইমান আলাইহিস সালামের কাছে পৌঁছাল, তিনি বললেন, তোমরা কি আমাকে সম্পদ দিয়ে সাহায্য করতে চাও? আল্লাহ আমাকে যা দিয়েছেন, তা তোমাদের দেওয়া সবকিছুর চেয়ে উত্তম। বরং তোমরাই নিজেদের উপহার নিয়ে আনন্দিত থাকো (২৭:৩৬)। নবী সম্পদ দিয়ে কেনা যান না। তাঁর দাওয়াত পণ্য নয়। তিনি আরও বললেন, ফিরে যাও। আমরা এমন সৈন্য নিয়ে আসব, যাদের মোকাবিলা তারা করতে পারবে না (২৭:৩৭)। এটি ছিল স্পষ্ট বার্তা, কিন্তু রাণীর আগেই আসার সুযোগও খোলা রাখা হয়েছিল।\n\n'
+        'দূত যখন উপহার নিয়ে সুলাইমান আলাইহিস সালামের কাছে পৌঁছাল, তিনি বললেন, তোমরা কি আমাকে সম্পদ দিয়ে সাহায্য করতে চাও? আল্লাহ আমাকে যা দিয়েছেন, তা তোমাদের দেওয়া সবকিছুর চেয়ে উত্তম। বরং তোমরাই নিজেদের উপহার নিয়ে আনন্দিত থাকো (২৭:৩৬)। নবী সম্পদ দিয়ে কেনা যান না। তাঁর দাওয়াত পণ্য নয়। তিনি আরও বললেন, ফিরে যাও। আমরা এমন সৈন্য নিয়ে আসব, যাদের মোকাবিলা তারা করতে পারবে না (২৭:৩৭)। এটি ছিল স্পষ্ট বার্তা, কিন্তু রাণীর আগেই আসার সুযোগও খোলা রাখা হয়েছিল।\n'
+        '\n'
         'ইতিহাসের প্রশ্ন\n'
-        'আপনি হয়তো শুনেছেন, রাণীর নাম বিলকিস। তবে কুরআন বা সহিহ হাদিসে তাঁর নাম নেই। এই নাম এসেছে পরবর্তী কিছু তাফসির ও ঐতিহাসিক বর্ণনায়, যেগুলোর ভিত্তি নিয়ে আলেমদের মধ্যে আলোচনা আছে। তাই আমরা কেবল «সাবার রাণী» বলছি। আবার প্রত্নতত্ত্বে সাবার শাসকদের অনেক শিলালিপি থাকলেও এই রাণী ও সুলাইমান আলাইহিস সালামের সাক্ষাতের সরাসরি কোনো শিলালিপি আমরা নিশ্চিতভাবে পাইনি। কেউ কেউ বাইবেলের বর্ণনার সঙ্গে সময় মেলাতে চান। এটি অনুমান, নিশ্চিত প্রমাণ নয়।\n\n'
-        'শিক্ষা: পরামর্শ নিন। রাগের মাথায় সিদ্ধান্ত নেবেন না। আর যে সত্য আপনি জেনেছেন, তা কোনো উপহারের বিনিময়ে ছেড়ে দেবেন না।\n\n'
-        'পরের পর্বে: রাণী নিজে এলেন। আর তাঁর আসার আগেই এক অবিশ্বাস্য ঘটনা ঘটল—সিংহাসনটি পৌঁছে গেল চোখের পলকে। আল্লাহ হাফেজ।',
+        'আপনি হয়তো শুনেছেন, রাণীর নাম বিলকিস। তবে কুরআন বা সহিহ হাদিসে তাঁর নাম নেই। এই নাম এসেছে পরবর্তী কিছু তাফসির ও ঐতিহাসিক বর্ণনায়, যেগুলোর ভিত্তি নিয়ে আলেমদের মধ্যে আলোচনা আছে। তাই আমরা কেবল «সাবার রাণী» বলছি। আবার প্রত্নতত্ত্বে সাবার শাসকদের অনেক শিলালিপি থাকলেও এই রাণী ও সুলাইমান আলাইহিস সালামের সাক্ষাতের সরাসরি কোনো শিলালিপি আমরা নিশ্চিতভাবে পাইনি। কেউ কেউ বাইবেলের বর্ণনার সঙ্গে সময় মেলাতে চান। এটি অনুমান, নিশ্চিত প্রমাণ নয়।\n'
+        '\n'
+        'শিক্ষা: পরামর্শ নিন। রাগের মাথায় সিদ্ধান্ত নেবেন না। আর যে সত্য আপনি জেনেছেন, তা কোনো উপহারের বিনিময়ে ছেড়ে দেবেন না।\n'
+        '\n'
+        'সিংহাসন, কাচের প্রাসাদ ও আত্মসমর্পণ\n'
+        'সিংহাসন যেভাবে এলো\n'
+        'সুলাইমান আলাইহিস সালাম তাঁর সভাসদদের বললেন, তারা আত্মসমর্পণ করে আসার আগে কে আমার কাছে তাঁর সিংহাসন নিয়ে আসবে? (সূরা আন-নামল, ২৭:৩৮)। এক শক্তিশালী জিন বলল, আপনি আপনার জায়গা থেকে ওঠার আগেই আমি তা এনে দেব (২৭:৩৯)। কিন্তু তখন কিতাবের জ্ঞানসম্পন্ন একজন বলল, আপনার চোখের পলক ফেলার আগেই আমি তা এনে দেব (২৭:৪০)। এই ব্যক্তি কে ছিলেন, তা কুরআনে নির্দিষ্ট করা নেই। মুফাসসিরদের মধ্যে এ নিয়ে একাধিক মত আছে। আর এটি কীভাবে ঘটল, তা আমরা কল্পনা করে বর্ণনা করব না। কেবল এটুকু বলি, আল্লাহর ইচ্ছায় তা ঘটল।\n'
+        '\n'
+        'সুলাইমানের প্রতিক্রিয়া\n'
+        'সিংহাসন সামনে দেখে তিনি গর্ব করেননি। বললেন: «এটি আমার রবের অনুগ্রহ, তিনি আমাকে পরীক্ষা করছেন, আমি কৃতজ্ঞ হই, না অকৃতজ্ঞ» (সূরা আন-নামল, ২৭:৪০)। চোখের সামনে এমন ক্ষমতার প্রকাশ, তবু ভাবনাটি ছিল পরীক্ষার। সাবার কাহিনিতে অকৃতজ্ঞ জাতির পাশে এই কৃতজ্ঞ বান্দার ছবিটি রাখুন।\n'
+        '\n'
+        'কাচের মেঝে\n'
+        'রাণী আসার পর তাঁকে বলা হলো, প্রাসাদে প্রবেশ করুন। তিনি মেঝেকে পানির জলাশয় ভেবে পায়ের কাপড় তুললেন। সুলাইমান আলাইহিস সালাম বললেন, এটি তো কাচে বাঁধানো প্রাসাদ (২৭:৪৪)। অনেক মুফাসসির বলেছেন, এটি ছিল এমন এক ঘটনা, যা তাঁকে বুঝিয়ে দিল, বাহ্যিক দৃষ্টিতে যা দেখা যায়, সত্য কখনো তার বেশি হতে পারে। তিনি যে শক্তিকে দেখে বিস্মিত, তা মানুষের হাতে গড়া নয়। এটি একটি ব্যাখ্যা, আয়াতে কারণ স্পষ্ট বলা নেই।\n'
+        '\n'
+        'আত্মসমর্পণের মুহূর্ত\n'
+        'রাণী বললেন: «হে আমার রব, আমি নিজের ওপর জুলুম করেছি। আমি সুলাইমানের সঙ্গে সমগ্র জগতের রব আল্লাহর কাছে আত্মসমর্পণ করলাম» (সূরা আন-নামল, ২৭:৪৪)। লক্ষ্য করুন, তিনি সুলাইমানের কাছে নয়, আল্লাহর কাছে আত্মসমর্পণ করলেন। আর ভুল স্বীকার করলেন নিজের মুখে।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: ভুল বুঝতে পেরেও কতবার আমরা অহংকারে থেমে যাই? আজ কোন বিষয়ে আপনার বলা দরকার, «আমি ভুল করেছি»?',
     previewEn:
-        'If a powerful ruler’s letter landed in your hands, what would you do? When everyone around you speaks of strength and war, why did a queen choose a wiser path?',
+        'Rather than deciding alone, the Queen gathered her council and asked for counsel (Surah An-Naml 27:32)—mirroring a quality the Quran praises in believers: conducting affairs through mutual consultation (Surah Ash-Shura 42:38). Her advisors boasted of military strength, yet she foresaw the human cost of war and chose to test intentions with a diplomatic gift first (27:34–35).',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we reflect on the wisdom of the Queen of Saba and the unshakable integrity of Prophet Sulaiman (peace be upon him).\n\n'
-        'Rather than deciding alone, the Queen gathered her council and asked for counsel (Surah An-Naml 27:32)—mirroring a quality the Quran praises in believers: conducting affairs through mutual consultation (Surah Ash-Shura 42:38). Her advisors boasted of military strength, yet she foresaw the human cost of war and chose to test intentions with a diplomatic gift first (27:34–35).\n\n'
-        'When the gifts reached Sulaiman, he refused them firmly: “What Allah has given me is better than what He has given you; rather, you rejoice in your gift” (27:36). A prophet cannot be bought, and the message of truth is not merchandise. He sent a clear warning while leaving the door open for peace (27:37).\n\n'
-        'Historical honesty matters here: the name “Bilqis” does not appear in the Quran or authentic Hadith, so we simply call her the Queen of Saba. Likewise, archaeology has not yet uncovered a direct inscription naming her meeting with Sulaiman—remaining careful where evidence is silent. Take counsel, stay calm, and never trade known truth for worldly gifts.\n\n'
-        'Next episode: The Queen journeys in person—and before she arrives, her throne crosses the horizon in the blink of an eye.',
+        'When the gifts reached Sulaiman, he refused them firmly: “What Allah has given me is better than what He has given you; rather, you rejoice in your gift” (27:36). A prophet cannot be bought, and the message of truth is not merchandise. He sent a clear warning while leaving the door open for peace (27:37).\n'
+        '\n'
+        'Historical honesty matters here: the name “Bilqis” does not appear in the Quran or authentic Hadith, so we simply call her the Queen of Saba. Likewise, archaeology has not yet uncovered a direct inscription naming her meeting with Sulaiman—remaining careful where evidence is silent. Take counsel, stay calm, and never trade known truth for worldly gifts.\n'
+        '\n'
+        'The Throne, Glass Palace & Surrender\n'
+        'Before the Queen arrived, Sulaiman asked who could bring her throne (Surah An-Naml 27:38). A powerful jinn offered to bring it before he rose from his seat, while one possessing knowledge of the Scripture offered to bring it within the blink of an eye (27:39–40). The Quran does not name this person or detail the mechanism; we simply affirm it happened by Allah’s will.\n'
+        '\n'
+        'Seeing the throne appear, Sulaiman felt no pride—only accountability: “This is from the favor of my Lord to test me whether I will be grateful or ungrateful” (27:40). Place that portrait of a grateful servant beside an ungrateful nation.\n'
+        '\n'
+        'When the Queen entered the palace, she mistook its smooth glass courtyard for water. Told it was glass, she realized truth can run deeper than appearances—and surrendered not to Sulaiman, but directly to Allah: “My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds” (27:44). How often does pride stop us from saying “I was wrong”?',
     verses: [
       QsQuranVerse(
         arabic: 'وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ',
@@ -729,37 +731,6 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
         reference: 'সূরা আন-নামল ২৭:৩৬ (অংশবিশেষ)',
         referenceEn: 'Surah An-Naml 27:36 (excerpt)',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_saba_ch4',
-    number: 4,
-    titleKey: 'qs_doc_saba_ch4_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_saba_ch4_palace.jpg',
-    previewBn:
-        'একটি নারী রাজপ্রাসাদে প্রবেশ করলেন, মেঝে দেখে ভাবলেন পানির জলাশয়। তিনি কাপড় তুলে নিলেন। আর ঠিক সেই এক মুহূর্তে বদলে গেল তাঁর জীবনের গল্প। কীভাবে?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সাবার গল্পের সবচেয়ে বিস্ময়কর মুহূর্ত।\n\n'
-        'সিংহাসন যেভাবে এলো\n'
-        'সুলাইমান আলাইহিস সালাম তাঁর সভাসদদের বললেন, তারা আত্মসমর্পণ করে আসার আগে কে আমার কাছে তাঁর সিংহাসন নিয়ে আসবে? (সূরা আন-নামল, ২৭:৩৮)। এক শক্তিশালী জিন বলল, আপনি আপনার জায়গা থেকে ওঠার আগেই আমি তা এনে দেব (২৭:৩৯)। কিন্তু তখন কিতাবের জ্ঞানসম্পন্ন একজন বলল, আপনার চোখের পলক ফেলার আগেই আমি তা এনে দেব (২৭:৪০)। এই ব্যক্তি কে ছিলেন, তা কুরআনে নির্দিষ্ট করা নেই। মুফাসসিরদের মধ্যে এ নিয়ে একাধিক মত আছে। আর এটি কীভাবে ঘটল, তা আমরা কল্পনা করে বর্ণনা করব না। কেবল এটুকু বলি, আল্লাহর ইচ্ছায় তা ঘটল।\n\n'
-        'সুলাইমানের প্রতিক্রিয়া\n'
-        'সিংহাসন সামনে দেখে তিনি গর্ব করেননি। বললেন: «এটি আমার রবের অনুগ্রহ, তিনি আমাকে পরীক্ষা করছেন, আমি কৃতজ্ঞ হই, না অকৃতজ্ঞ» (সূরা আন-নামল, ২৭:৪০)। চোখের সামনে এমন ক্ষমতার প্রকাশ, তবু ভাবনাটি ছিল পরীক্ষার। সাবার কাহিনিতে অকৃতজ্ঞ জাতির পাশে এই কৃতজ্ঞ বান্দার ছবিটি রাখুন।\n\n'
-        'কাচের মেঝে\n'
-        'রাণী আসার পর তাঁকে বলা হলো, প্রাসাদে প্রবেশ করুন। তিনি মেঝেকে পানির জলাশয় ভেবে পায়ের কাপড় তুললেন। সুলাইমান আলাইহিস সালাম বললেন, এটি তো কাচে বাঁধানো প্রাসাদ (২৭:৪৪)। অনেক মুফাসসির বলেছেন, এটি ছিল এমন এক ঘটনা, যা তাঁকে বুঝিয়ে দিল, বাহ্যিক দৃষ্টিতে যা দেখা যায়, সত্য কখনো তার বেশি হতে পারে। তিনি যে শক্তিকে দেখে বিস্মিত, তা মানুষের হাতে গড়া নয়। এটি একটি ব্যাখ্যা, আয়াতে কারণ স্পষ্ট বলা নেই।\n\n'
-        'আত্মসমর্পণের মুহূর্ত\n'
-        'রাণী বললেন: «হে আমার রব, আমি নিজের ওপর জুলুম করেছি। আমি সুলাইমানের সঙ্গে সমগ্র জগতের রব আল্লাহর কাছে আত্মসমর্পণ করলাম» (সূরা আন-নামল, ২৭:৪৪)। লক্ষ্য করুন, তিনি সুলাইমানের কাছে নয়, আল্লাহর কাছে আত্মসমর্পণ করলেন। আর ভুল স্বীকার করলেন নিজের মুখে।\n\n'
-        'আপনার জন্য প্রশ্ন: ভুল বুঝতে পেরেও কতবার আমরা অহংকারে থেমে যাই? আজ কোন বিষয়ে আপনার বলা দরকার, «আমি ভুল করেছি»?\n\n'
-        'পরের পর্বে: এবার ফিরে যাই মারিবে, সাবা জাতির সেই বাঁধের কাছে। প্রত্নতত্ত্ব, শিলালিপি আর বাণিজ্যপথের সাক্ষ্য কী বলে? আল্লাহ হাফেজ।',
-    previewEn:
-        'A queen stepped into a palace, saw the floor gleaming like deep water, and gathered her robe. In that single instant, the entire direction of her life changed.',
-    bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we arrive at the most astonishing moment in the story of Saba.\n\n'
-        'Before the Queen arrived, Sulaiman asked who could bring her throne (Surah An-Naml 27:38). A powerful jinn offered to bring it before he rose from his seat, while one possessing knowledge of the Scripture offered to bring it within the blink of an eye (27:39–40). The Quran does not name this person or detail the mechanism; we simply affirm it happened by Allah’s will.\n\n'
-        'Seeing the throne appear, Sulaiman felt no pride—only accountability: “This is from the favor of my Lord to test me whether I will be grateful or ungrateful” (27:40). Place that portrait of a grateful servant beside an ungrateful nation.\n\n'
-        'When the Queen entered the palace, she mistook its smooth glass courtyard for water. Told it was glass, she realized truth can run deeper than appearances—and surrendered not to Sulaiman, but directly to Allah: “My Lord, indeed I have wronged myself, and I submit with Solomon to Allah, Lord of the worlds” (27:44). How often does pride stop us from saying “I was wrong”?\n\n'
-        'Next episode: We return to Marib to hear what ancient stone inscriptions, trade routes, and engineering tell us.',
-    verses: [
       QsQuranVerse(
         arabic:
             'هَٰذَا مِن فَضْلِ رَبِّي لِيَبْلُوَنِي أَأَشْكُرُ أَمْ أَكْفُرُ',
@@ -787,33 +758,66 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_saba_ch5',
-    number: 5,
-    titleKey: 'qs_doc_saba_ch5_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_saba_ch2_dam.jpg',
+    id: 'qs_saba_ch3',
+    number: 3,
+    titleKey: 'qs_doc_saba_ch3_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_saba_ch3_gratitude.jpg',
     previewBn:
-        'আপনি যদি আজ ইয়েমেনের মারিবে দাঁড়ান, কী দেখবেন? ধুলোমাখা প্রান্তরে দাঁড়িয়ে থাকা বিশাল পাথরের কাঠামো, আর তার গায়ে খোদাই করা এমন লেখা, যা ১৫০০ বছরেরও বেশি পুরোনো। সেই পাথর আমাদের কী বলে?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুনব পাথরের ভাষা।\n\n'
         'সুগন্ধির পথ\n'
-        'প্রাচীন আরবের দক্ষিণাঞ্চলে জন্মাত লোবান ও গন্ধরস, যা মন্দির, চিকিৎসা ও আভিজাত্যের জন্য দূর দূর দেশে চাহিদা পেত। এই পণ্য বহন করে যেত কাফেলা, আর সেই পথ ধরেই গড়ে উঠেছিল সাবার সম্পদ। ইতিহাসবিদেরা একে «ধূপের পথ» নামে ডাকেন। কুরআন সেই নিরাপদ যাত্রার কথা বলে: «আমি তাদের ও যে জনপদগুলোকে বরকত দিয়েছিলাম, তাদের মাঝে দৃশ্যমান বহু জনপদ স্থাপন করেছিলাম এবং সেগুলোর মধ্যে ভ্রমণ নির্ধারণ করেছিলাম। বলেছিলাম, তোমরা এগুলোর মধ্যে নিরাপদে ভ্রমণ করো, রাত ও দিনে» (সূরা সাবা, ৩৪:১৮, ভাবানুবাদ)।\n\n'
+        'প্রাচীন আরবের দক্ষিণাঞ্চলে জন্মাত লোবান ও গন্ধরস, যা মন্দির, চিকিৎসা ও আভিজাত্যের জন্য দূর দূর দেশে চাহিদা পেত। এই পণ্য বহন করে যেত কাফেলা, আর সেই পথ ধরেই গড়ে উঠেছিল সাবার সম্পদ। ইতিহাসবিদেরা একে «ধূপের পথ» নামে ডাকেন। কুরআন সেই নিরাপদ যাত্রার কথা বলে: «আমি তাদের ও যে জনপদগুলোকে বরকত দিয়েছিলাম, তাদের মাঝে দৃশ্যমান বহু জনপদ স্থাপন করেছিলাম এবং সেগুলোর মধ্যে ভ্রমণ নির্ধারণ করেছিলাম। বলেছিলাম, তোমরা এগুলোর মধ্যে নিরাপদে ভ্রমণ করো, রাত ও দিনে» (সূরা সাবা, ৩৪:১৮, ভাবানুবাদ)।',
+    bodyBn:
         'মারিবের বাঁধ\n'
-        'মারিবের বাঁধ নির্মাণ ও মেরামতের ইতিহাস কয়েক শতাব্দীজুড়ে বিস্তৃত। গবেষকদের একটি অংশের মতে এর সূচনা খ্রিস্টপূর্ব প্রথম সহস্রাব্দে। এই বাঁধ দিয়ে ঢলের পানি নিয়ন্ত্রণ করে বিশাল এলাকায় সেচ দেওয়া হতো। সময়কাল নিয়ে গবেষকদের মধ্যে মতভেদ রয়েছে। ষষ্ঠ শতাব্দীর একটি সাবায়ী শিলালিপি আছে, যা সাধারণত আবরাহার নামে পরিচিত। এতে বাঁধ ভাঙা ও মেরামতের কথা লেখা। আধুনিক গবেষকেরা এটিকে বাঁধ ভাঙনের লিখিত প্রমাণের মধ্যে অন্যতম মনে করেন। তাই বলা যায়, কুরআন যে ভাঙনের কথা বলে, তার ঐতিহাসিক পটভূমি ইয়েমেনের এই বাঁধের সঙ্গে মিলিয়ে দেখা হয়। তবে শিলালিপির কোন ভাঙনটি কুরআনের বর্ণিত ঘটনা, তা আমরা নিশ্চিত করে বলতে পারি না। এই বিষয়ে ভিন্নমত রয়েছে।\n\n'
+        'মারিবের বাঁধ নির্মাণ ও মেরামতের ইতিহাস কয়েক শতাব্দীজুড়ে বিস্তৃত। গবেষকদের একটি অংশের মতে এর সূচনা খ্রিস্টপূর্ব প্রথম সহস্রাব্দে। এই বাঁধ দিয়ে ঢলের পানি নিয়ন্ত্রণ করে বিশাল এলাকায় সেচ দেওয়া হতো। সময়কাল নিয়ে গবেষকদের মধ্যে মতভেদ রয়েছে। ষষ্ঠ শতাব্দীর একটি সাবায়ী শিলালিপি আছে, যা সাধারণত আবরাহার নামে পরিচিত। এতে বাঁধ ভাঙা ও মেরামতের কথা লেখা। আধুনিক গবেষকেরা এটিকে বাঁধ ভাঙনের লিখিত প্রমাণের মধ্যে অন্যতম মনে করেন। তাই বলা যায়, কুরআন যে ভাঙনের কথা বলে, তার ঐতিহাসিক পটভূমি ইয়েমেনের এই বাঁধের সঙ্গে মিলিয়ে দেখা হয়। তবে শিলালিপির কোন ভাঙনটি কুরআনের বর্ণিত ঘটনা, তা আমরা নিশ্চিত করে বলতে পারি না। এই বিষয়ে ভিন্নমত রয়েছে।\n'
+        '\n'
         'ভাঙনের পর\n'
-        'বাঁধ ভাঙার পর সেচ ব্যবস্থা ভেঙে পড়ল। কৃষি ধ্বংস হলো। মানুষ ছড়িয়ে পড়ল নানা দিকে। আরবি ভাষায় এ থেকেই একটি প্রবাদের জন্ম বলা হয়, «সাবার মানুষের মতো ছিন্নভিন্ন হওয়া»। কুরআনও বলছে: «অতঃপর আমি তাদের কাহিনিতে পরিণত করলাম এবং তাদের সম্পূর্ণরূপে ছিন্নভিন্ন করে দিলাম» (সূরা সাবা, ৩৪:১৯)। «আহাদিস» মানে গল্প। একদিন যারা ইতিহাস গড়ছিল, তারা হয়ে গেল ইতিহাসের গল্প।\n\n'
+        'বাঁধ ভাঙার পর সেচ ব্যবস্থা ভেঙে পড়ল। কৃষি ধ্বংস হলো। মানুষ ছড়িয়ে পড়ল নানা দিকে। আরবি ভাষায় এ থেকেই একটি প্রবাদের জন্ম বলা হয়, «সাবার মানুষের মতো ছিন্নভিন্ন হওয়া»। কুরআনও বলছে: «অতঃপর আমি তাদের কাহিনিতে পরিণত করলাম এবং তাদের সম্পূর্ণরূপে ছিন্নভিন্ন করে দিলাম» (সূরা সাবা, ৩৪:১৯)। «আহাদিস» মানে গল্প। একদিন যারা ইতিহাস গড়ছিল, তারা হয়ে গেল ইতিহাসের গল্প।\n'
+        '\n'
         'বিজ্ঞান কী বলে\n'
-        'আধুনিক প্রকৌশল বলে, যে অবকাঠামো নিয়মিত রক্ষণাবেক্ষণ হয় না, তা এক সময় ধসে পড়তে পারে। অনেক গবেষক মনে করেন, মারিবের পতনের পেছনে বাঁধের পলি জমা, রক্ষণাবেক্ষণের ঘাটতি, বাণিজ্যপথের পরিবর্তন ও রাজনৈতিক অস্থিরতার মিশ্র ভূমিকা থাকতে পারে। এতে কুরআনের বর্ণনা অসত্য হয়ে যায় না। বিশ্বাসীর দৃষ্টিতে প্রাকৃতিক কারণ আল্লাহর নির্ধারিত ব্যবস্থারই অংশ। আর কুরআন এখানে মূল কারণ হিসেবে দেখিয়েছে অকৃতজ্ঞতা।\n\n'
-        'শিক্ষা: প্রযুক্তি, সম্পদ, বুদ্ধি সবই নিয়ামত। কিন্তু এগুলো যখন আল্লাহকে ভুলিয়ে দেয়, তখন নিয়ামতই হয়ে ওঠে পরীক্ষা।\n\n'
-        'পরের পর্বে: সমাপনী পর্বে আমরা সব কাহিনি এক সুতোয় গাঁথব, আর নিজেদের জিজ্ঞেস করব—আমাদের বাঁধ কি এখনো শক্ত? আল্লাহ হাফেজ।',
+        'আধুনিক প্রকৌশল বলে, যে অবকাঠামো নিয়মিত রক্ষণাবেক্ষণ হয় না, তা এক সময় ধসে পড়তে পারে। অনেক গবেষক মনে করেন, মারিবের পতনের পেছনে বাঁধের পলি জমা, রক্ষণাবেক্ষণের ঘাটতি, বাণিজ্যপথের পরিবর্তন ও রাজনৈতিক অস্থিরতার মিশ্র ভূমিকা থাকতে পারে। এতে কুরআনের বর্ণনা অসত্য হয়ে যায় না। বিশ্বাসীর দৃষ্টিতে প্রাকৃতিক কারণ আল্লাহর নির্ধারিত ব্যবস্থারই অংশ। আর কুরআন এখানে মূল কারণ হিসেবে দেখিয়েছে অকৃতজ্ঞতা।\n'
+        '\n'
+        'শিক্ষা: প্রযুক্তি, সম্পদ, বুদ্ধি সবই নিয়ামত। কিন্তু এগুলো যখন আল্লাহকে ভুলিয়ে দেয়, তখন নিয়ামতই হয়ে ওঠে পরীক্ষা।\n'
+        '\n'
+        'কৃতজ্ঞ বান্দা কারা ও শেষ দোয়া\n'
+        'ছয় পর্বের গল্প এক নজরে\n'
+        'আমরা দেখলাম দুই বাগানের জনপদ, যারা শোকর ভুলে গিয়েছিল। দেখলাম হুদহুদের খবর, চিঠি, রাণীর প্রজ্ঞা আর কাচের প্রাসাদের মুহূর্ত। আর শেষে দেখলাম মারিবের পাথর, যা আজও নীরবে সাক্ষ্য দেয়। এই গল্পে এক দিকে আছে অকৃতজ্ঞ জাতি, অন্য দিকে আছে কৃতজ্ঞ নবী ও আত্মসমর্পিত এক রাণী।\n'
+        '\n'
+        'কুরআনের সতর্কবাণী\n'
+        '«আমার বান্দাদের মধ্যে কৃতজ্ঞ অল্পই» (সূরা সাবা, ৩৪:১৩)। এই কথাটি এসেছে দাউদ আলাইহিস সালামের পরিবারকে উদ্দেশ্য করে বলা আয়াতে, যেখানে কৃতজ্ঞতার সঙ্গে আমল করতে বলা হয়েছে। কৃতজ্ঞতা কেবল মুখের কথা নয়।\n'
+        '\n'
+        'কৃতজ্ঞতার প্রতিশ্রুতি\n'
+        '«যদি তোমরা কৃতজ্ঞ হও, তবে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব» (সূরা ইবরাহিম, ১৪:৭)। এই আয়াতের পরবর্তী অংশে অকৃতজ্ঞতার ব্যাপারে কঠোর সতর্কবাণীও আছে। আশা ও ভয়, দুটোই একসঙ্গে।\n'
+        '\n'
+        'নবীদের দোয়া\n'
+        'সুলাইমান আলাইহিস সালামের একটি দোয়া সূরা আন-নামলে এসেছে: «হে আমার রব, আমাকে সামর্থ্য দিন, যেন আমি আপনার সেই নিয়ামতের শোকর করতে পারি, যা আপনি আমাকে ও আমার পিতামাতাকে দিয়েছেন» (সূরা আন-নামল, ২৭:১৯)। শোকরের ক্ষমতাও আল্লাহর দান, তাই নবী সেটিও চেয়েছেন।\n'
+        '\n'
+        'আত্মসমালোচনার পাঁচ প্রশ্ন\n'
+        '১. আমার জীবনের কোন নিয়ামতটিকে আমি স্বাভাবিক ধরে নিয়েছি?\n'
+        '২. কোন «বাঁধ» রক্ষণাবেক্ষণ ছাড়াই ফেলে রেখেছি—সালাত, কুরআন, পরিবারের হক?\n'
+        '৩. সাফল্য পেলে আমার মুখে কী আসে—«আমার বুদ্ধি», নাকি «আমার রবের অনুগ্রহ»?\n'
+        '৪. কার কাছে আমি ক্ষমা চাইতে দেরি করছি?\n'
+        '৫. আজ কাকে একটি নিয়ামত ভাগ করে দিতে পারি?\n'
+        '\n'
+        'আজকের আমল\n'
+        'তিনটি নিয়ামত লিখুন, সূরা আন-নামলের ১৯ নম্বর আয়াতের দোয়াটি অর্থসহ পড়ুন, আর একজনের জন্য কিছু দান বা সেবার নিয়ত করুন।\n'
+        '\n'
+        'শেষ কথা\n'
+        'সাবার জনপদ ফিরে আসেনি। কিন্তু আপনার সামনে এখনো সময় আছে। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের শোকরগুজার বান্দাদের অন্তর্ভুক্ত করুন, আমাদের নিয়ামতকে আপনার সন্তুষ্টির পথে ব্যবহারের তাওফিক দিন, আর আমাদের ভুলগুলো ক্ষমা করুন। আমিন। আল্লাহ হাফেজ।',
     previewEn:
-        'Stand in Marib, Yemen today, and you see massive stone ruins etched with inscriptions over 1,500 years old rising from dusty plains. What do those stones tell us?',
+        'Frankincense and myrrh from southern Arabia moved along the famed Incense Route, enriching Saba and connecting visible towns with safe travel by night and day (Surah Saba 34:18). Over centuries—beginning, many researchers suggest, in the first millennium BCE—the Dam of Marib controlled seasonal floods for vast irrigation.',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we listen to the voice of ancient stone.\n\n'
-        'Frankincense and myrrh from southern Arabia moved along the famed Incense Route, enriching Saba and connecting visible towns with safe travel by night and day (Surah Saba 34:18). Over centuries—beginning, many researchers suggest, in the first millennium BCE—the Dam of Marib controlled seasonal floods for vast irrigation.\n\n'
-        'A 6th-century Sabaean inscription commonly associated with Abrahah documents breach and repair of the dam, standing among key written testimonies of its history. Yet honest scholarship avoids forcing certainty about which specific inscribed breach corresponds to the Quranic flood. After the final failure, irrigation collapsed and people dispersed—becoming a proverb in Arabic: “scattered like the people of Saba.” The Quran calls them “ahadith”—tales told after those who once made history (34:19).\n\n'
-        'Modern engineering notes sediment buildup, neglected maintenance, shifting trade routes, and instability—physical causes that sit within Allah’s order rather than contradicting revelation. Revelation highlights the deeper root: ingratitude.\n\n'
-        'Next episode: Our closing reflection—is our own dam still strong?',
+        'A 6th-century Sabaean inscription commonly associated with Abrahah documents breach and repair of the dam, standing among key written testimonies of its history. Yet honest scholarship avoids forcing certainty about which specific inscribed breach corresponds to the Quranic flood. After the final failure, irrigation collapsed and people dispersed—becoming a proverb in Arabic: “scattered like the people of Saba.” The Quran calls them “ahadith”—tales told after those who once made history (34:19).\n'
+        '\n'
+        'Modern engineering notes sediment buildup, neglected maintenance, shifting trade routes, and instability—physical causes that sit within Allah’s order rather than contradicting revelation. Revelation highlights the deeper root: ingratitude.\n'
+        '\n'
+        'Who Are the Grateful Servants?\n'
+        'Across six episodes we witnessed a thriving land that forgot gratitude, a hoopoe’s verified report, a queen’s wise council, a glass courtyard of surrender, and stones in Marib still speaking across centuries. On one side stands an ungrateful nation; on the other, grateful prophets and a humble queen.\n'
+        '\n'
+        'Surah Saba (34:13) reminds us gratitude is action, not only speech. Surah Ibrahim (14:7) pairs promise with warning: “If you are grateful, I will surely increase you.” And Prophet Sulaiman himself asked Allah for the very ability to be grateful (Surah An-Naml 27:19).\n'
+        '\n'
+        'Five questions for reflection: Which blessing have I taken for granted? Which dam—prayer, Quran, family duty—have I left unmaintained? When success arrives, do I credit myself or my Lord? Whom have I delayed asking forgiveness? With whom can I share a blessing today?\n'
+        '\n'
+        'Saba did not return—yet you still have time. Never despair of Allah’s mercy (Surah Az-Zumar 39:53). O Allah, count us among the grateful, help us use our blessings in Your obedience, and forgive our shortcomings. Ameen.',
     verses: [
       QsQuranVerse(
         arabic:
@@ -838,45 +842,6 @@ const List<QsDocumentaryChapter> _kSabaChapters = [
         reference: 'সূরা সাবা ৩৪:১৯ (আয়াতের অংশ)',
         referenceEn: 'Surah Saba 34:19 (excerpt)',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_saba_ch6',
-    number: 6,
-    titleKey: 'qs_doc_saba_ch6_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_saba_ch3_gratitude.jpg',
-    previewBn:
-        'আল্লাহ কুরআনে এমন একটি কথা বলেছেন, যা পড়ে আমাদের থেমে যাওয়া উচিত: আমার বান্দাদের মধ্যে কৃতজ্ঞ খুব কমই। আপনি কি সেই অল্প মানুষের একজন?',
-    bodyBn:
-        'আসসালামু আলাইকুম। Qalbe Salim-এর এই সিরিজের শেষ পর্বে আমরা নিজেদের মুখোমুখি হব, ইনশাআল্লাহ।\n\n'
-        'ছয় পর্বের গল্প এক নজরে\n'
-        'আমরা দেখলাম দুই বাগানের জনপদ, যারা শোকর ভুলে গিয়েছিল। দেখলাম হুদহুদের খবর, চিঠি, রাণীর প্রজ্ঞা আর কাচের প্রাসাদের মুহূর্ত। আর শেষে দেখলাম মারিবের পাথর, যা আজও নীরবে সাক্ষ্য দেয়। এই গল্পে এক দিকে আছে অকৃতজ্ঞ জাতি, অন্য দিকে আছে কৃতজ্ঞ নবী ও আত্মসমর্পিত এক রাণী।\n\n'
-        'কুরআনের সতর্কবাণী\n'
-        '«আমার বান্দাদের মধ্যে কৃতজ্ঞ অল্পই» (সূরা সাবা, ৩৪:১৩)। এই কথাটি এসেছে দাউদ আলাইহিস সালামের পরিবারকে উদ্দেশ্য করে বলা আয়াতে, যেখানে কৃতজ্ঞতার সঙ্গে আমল করতে বলা হয়েছে। কৃতজ্ঞতা কেবল মুখের কথা নয়।\n\n'
-        'কৃতজ্ঞতার প্রতিশ্রুতি\n'
-        '«যদি তোমরা কৃতজ্ঞ হও, তবে আমি অবশ্যই তোমাদের আরও বাড়িয়ে দেব» (সূরা ইবরাহিম, ১৪:৭)। এই আয়াতের পরবর্তী অংশে অকৃতজ্ঞতার ব্যাপারে কঠোর সতর্কবাণীও আছে। আশা ও ভয়, দুটোই একসঙ্গে।\n\n'
-        'নবীদের দোয়া\n'
-        'সুলাইমান আলাইহিস সালামের একটি দোয়া সূরা আন-নামলে এসেছে: «হে আমার রব, আমাকে সামর্থ্য দিন, যেন আমি আপনার সেই নিয়ামতের শোকর করতে পারি, যা আপনি আমাকে ও আমার পিতামাতাকে দিয়েছেন» (সূরা আন-নামল, ২৭:১৯)। শোকরের ক্ষমতাও আল্লাহর দান, তাই নবী সেটিও চেয়েছেন।\n\n'
-        'আত্মসমালোচনার পাঁচ প্রশ্ন\n'
-        '১. আমার জীবনের কোন নিয়ামতটিকে আমি স্বাভাবিক ধরে নিয়েছি?\n'
-        '২. কোন «বাঁধ» রক্ষণাবেক্ষণ ছাড়াই ফেলে রেখেছি—সালাত, কুরআন, পরিবারের হক?\n'
-        '৩. সাফল্য পেলে আমার মুখে কী আসে—«আমার বুদ্ধি», নাকি «আমার রবের অনুগ্রহ»?\n'
-        '৪. কার কাছে আমি ক্ষমা চাইতে দেরি করছি?\n'
-        '৫. আজ কাকে একটি নিয়ামত ভাগ করে দিতে পারি?\n\n'
-        'আজকের আমল\n'
-        'তিনটি নিয়ামত লিখুন, সূরা আন-নামলের ১৯ নম্বর আয়াতের দোয়াটি অর্থসহ পড়ুন, আর একজনের জন্য কিছু দান বা সেবার নিয়ত করুন।\n\n'
-        'শেষ কথা\n'
-        'সাবার জনপদ ফিরে আসেনি। কিন্তু আপনার সামনে এখনো সময় আছে। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের শোকরগুজার বান্দাদের অন্তর্ভুক্ত করুন, আমাদের নিয়ামতকে আপনার সন্তুষ্টির পথে ব্যবহারের তাওফিক দিন, আর আমাদের ভুলগুলো ক্ষমা করুন। আমিন। আল্লাহ হাফেজ।',
-    previewEn:
-        'Allah shares a line in the Quran that should stop us in our tracks: “Few of My servants are grateful.” Are you among those few?',
-    bodyEn:
-        'Assalamu Alaikum. In the final episode of this Qalbe Salim series, we turn the mirror toward our own hearts.\n\n'
-        'Across six episodes we witnessed a thriving land that forgot gratitude, a hoopoe’s verified report, a queen’s wise council, a glass courtyard of surrender, and stones in Marib still speaking across centuries. On one side stands an ungrateful nation; on the other, grateful prophets and a humble queen.\n\n'
-        'Surah Saba (34:13) reminds us gratitude is action, not only speech. Surah Ibrahim (14:7) pairs promise with warning: “If you are grateful, I will surely increase you.” And Prophet Sulaiman himself asked Allah for the very ability to be grateful (Surah An-Naml 27:19).\n\n'
-        'Five questions for reflection: Which blessing have I taken for granted? Which dam—prayer, Quran, family duty—have I left unmaintained? When success arrives, do I credit myself or my Lord? Whom have I delayed asking forgiveness? With whom can I share a blessing today?\n\n'
-        'Saba did not return—yet you still have time. Never despair of Allah’s mercy (Surah Az-Zumar 39:53). O Allah, count us among the grateful, help us use our blessings in Your obedience, and forgive our shortcomings. Ameen.',
-    verses: [
       QsQuranVerse(
         arabic: 'وَقَلِيلٌ مِّنْ عِبَادِيَ الشَّكُورُ',
         transliterationBn: 'ওয়া কালিলুম মিন ইবাদিয়াশ শাকুর।',
@@ -923,43 +888,78 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
     id: 'qs_kahf_ch1',
     number: 1,
     titleKey: 'qs_doc_kahf_ch1_title',
-    readMinutes: 5,
+    readMinutes: 9,
     coverAssetPath: 'assets/images/doc_kahf_ch1_cave.jpg',
     previewBn:
         'কল্পনা করুন, আপনার চারপাশের সবাই এমন এক পথে হাঁটছে, যে পথকে আপনি ভুল জানেন। প্রতিবাদ করলে বিপদ, চুপ থাকলে বিবেক কাঁদে। আপনি কী করবেন? এমন সময়ে একদল তরুণ বেছে নিল এক অদ্ভুত আশ্রয়: একটি পাহাড়ি গুহা। আর সেখান থেকেই শুরু হলো কুরআনের অন্যতম বিস্ময়কর কাহিনি।',
     bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুরু করছি আসহাবুল কাহফের গল্প, যেখানে মিলবে কুরআন, হাদিস, ইতিহাস আর আধুনিক বিজ্ঞানের ভাবনা।\n\n'
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুরু করছি আসহাবুল কাহফের গল্প, যেখানে মিলবে কুরআন, হাদিস, ইতিহাস আর আধুনিক বিজ্ঞানের ভাবনা।\n'
+        '\n'
         'গল্পের সূচনা\n'
-        'সূরা আল-কাহফ শুরু হয়েছে আল্লাহর প্রশংসা দিয়ে। এরপর কুরআন বলছে, গুহা ও রাকিমের অধিবাসীরা কি আমার নিদর্শনের মধ্যে কেবলই বিস্ময়কর কিছু ছিল? (সূরা আল-কাহফ, ১৮:৯)। «রাকিম» শব্দের ব্যাখ্যায় মুফাসসিরদের একাধিক মত আছে। কেউ বলেছেন, এটি পাহাড় বা উপত্যকার নাম। কেউ বলেছেন, এটি একটি লিখিত ফলক, যাতে তাদের কথা লেখা ছিল। কোনো একটি মতকে আমরা চূড়ান্ত বলছি না।\n\n'
+        'সূরা আল-কাহফ শুরু হয়েছে আল্লাহর প্রশংসা দিয়ে। এরপর কুরআন বলছে, গুহা ও রাকিমের অধিবাসীরা কি আমার নিদর্শনের মধ্যে কেবলই বিস্ময়কর কিছু ছিল? (সূরা আল-কাহফ, ১৮:৯)। «রাকিম» শব্দের ব্যাখ্যায় মুফাসসিরদের একাধিক মত আছে। কেউ বলেছেন, এটি পাহাড় বা উপত্যকার নাম। কেউ বলেছেন, এটি একটি লিখিত ফলক, যাতে তাদের কথা লেখা ছিল। কোনো একটি মতকে আমরা চূড়ান্ত বলছি না।\n'
+        '\n'
         'তরুণদের দোয়া\n'
-        'কুরআন তাদের আশ্রয় নেওয়ার মুহূর্ত বর্ণনা করেছে: «যখন সেই যুবকেরা গুহায় আশ্রয় নিল, তখন বলল, হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দান করুন এবং আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)। লক্ষ্য করুন, তারা ঢাল-তলোয়ার চায়নি, শক্তি বা নিরাপত্তার গ্যারান্টিও চায়নি। তারা চেয়েছে রহমত আর সঠিক পথ। আপনার মন যখন অস্থির, এই দোয়াটি নিজের ভাষায়ও বলতে পারেন: «হে আল্লাহ, আমার ওপর আপনার রহমত দিন, আর আমার জন্য সঠিক পথ সহজ করে দিন»।\n\n'
+        'কুরআন তাদের আশ্রয় নেওয়ার মুহূর্ত বর্ণনা করেছে: «যখন সেই যুবকেরা গুহায় আশ্রয় নিল, তখন বলল, হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দান করুন এবং আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)। লক্ষ্য করুন, তারা ঢাল-তলোয়ার চায়নি, শক্তি বা নিরাপত্তার গ্যারান্টিও চায়নি। তারা চেয়েছে রহমত আর সঠিক পথ। আপনার মন যখন অস্থির, এই দোয়াটি নিজের ভাষায়ও বলতে পারেন: «হে আল্লাহ, আমার ওপর আপনার রহমত দিন, আর আমার জন্য সঠিক পথ সহজ করে দিন»।\n'
+        '\n'
         'অন্তর দৃঢ় করে দেওয়া\n'
-        'পরের আয়াতগুলোতে আল্লাহ জানাচ্ছেন, এরা ছিল কয়েকজন যুবক, যারা তাদের রবের প্রতি ঈমান এনেছিল, আর আল্লাহ তাদের হিদায়াত বাড়িয়ে দিয়েছিলেন (১৮:১৩)। তারপর বলা হলো: «আর আমি তাদের অন্তরকে দৃঢ় করে দিলাম» (সূরা আল-কাহফ, ১৮:১৪)। এই «রাবত» শব্দের অর্থ বেঁধে দেওয়া, স্থির করে দেওয়া। যেন ভয়ে কাঁপতে থাকা হৃদয়ে আল্লাহ এক ধরনের স্থিরতা নামিয়ে দিলেন। এটি আমাদের শেখায়, অন্তরের দৃঢ়তা মানুষের একার চেষ্টায় আসে না। সেটিও আল্লাহর দান, আর তা চাওয়া যায়।\n\n'
+        'পরের আয়াতগুলোতে আল্লাহ জানাচ্ছেন, এরা ছিল কয়েকজন যুবক, যারা তাদের রবের প্রতি ঈমান এনেছিল, আর আল্লাহ তাদের হিদায়াত বাড়িয়ে দিয়েছিলেন (১৮:১৩)। তারপর বলা হলো: «আর আমি তাদের অন্তরকে দৃঢ় করে দিলাম» (সূরা আল-কাহফ, ১৮:১৪)। এই «রাবত» শব্দের অর্থ বেঁধে দেওয়া, স্থির করে দেওয়া। যেন ভয়ে কাঁপতে থাকা হৃদয়ে আল্লাহ এক ধরনের স্থিরতা নামিয়ে দিলেন। এটি আমাদের শেখায়, অন্তরের দৃঢ়তা মানুষের একার চেষ্টায় আসে না। সেটিও আল্লাহর দান, আর তা চাওয়া যায়।\n'
+        '\n'
         'ইতিহাস কী বলে\n'
         'এই গল্পের সঙ্গে মিলে যায় এমন একটি কাহিনি পুরোনো খ্রিস্টান সূত্রে পাওয়া যায়, যা «ইফিসাসের সাত নিদ্রিত» নামে পরিচিত। ষষ্ঠ শতাব্দীর সিরীয় লেখক ইয়াকুব সারুগি এই কাহিনি লিখেছেন বলে জানা যায়। তবে এখানে সতর্কতা দরকার:\n'
         '১. কুরআন গুহার স্থান, নগরীর নাম বা যুবকদের সংখ্যা নির্দিষ্ট করেনি। সূরা কাহফের ২২ নম্বর আয়াতে সংখ্যা নিয়ে মানুষের নানা অনুমানের কথা এসেছে, আর বলা হয়েছে, আমার রবই তাদের সংখ্যা ভালো জানেন।\n'
         '২. ইফিসাস, জর্ডানের আম্মানের কাছের একটি গুহা, তুরস্ক ও অন্যান্য স্থান নিয়ে বিভিন্ন দাবি আছে। কোনোটিকেই নিশ্চিতভাবে কুরআনের বর্ণিত গুহা বলার মতো চূড়ান্ত প্রমাণ নেই।\n'
-        '৩. তাই আমরা বলব, কিছু গবেষক এই কাহিনির সঙ্গে ইফিসাসের ঐতিহ্যের মিল দেখেন, আবার এই বিষয়ে ভিন্নমতও রয়েছে। কুরআনের উদ্দেশ্য স্থান-কালের তথ্য দেওয়া নয়। উদ্দেশ্য শিক্ষা।\n\n'
+        '৩. তাই আমরা বলব, কিছু গবেষক এই কাহিনির সঙ্গে ইফিসাসের ঐতিহ্যের মিল দেখেন, আবার এই বিষয়ে ভিন্নমতও রয়েছে। কুরআনের উদ্দেশ্য স্থান-কালের তথ্য দেওয়া নয়। উদ্দেশ্য শিক্ষা।\n'
+        '\n'
         'সূরা কাহফের ফজিলত\n'
-        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে এসেছে, যে ব্যক্তি সূরা আল-কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। এই গল্পটি তাই কেবল অতীতের কাহিনি নয়। এটি ফিতনার যুগে ঈমান রক্ষার প্রশিক্ষণ।\n\n'
+        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে এসেছে, যে ব্যক্তি সূরা আল-কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। এই গল্পটি তাই কেবল অতীতের কাহিনি নয়। এটি ফিতনার যুগে ঈমান রক্ষার প্রশিক্ষণ।\n'
+        '\n'
         'আজকের ফিতনা\n'
         'আজকের তরুণ কোনো রাজার ভয়ে গুহায় যায় না। কিন্তু তাকে ঘিরে আছে আরও সূক্ষ্ম চাপ: সঙ্গীদের হাসি, অনলাইন জগতের হিংস্রতা, মানুষকে খুশি করার প্রতিযোগিতা, ভবিষ্যতের অনিশ্চয়তা। এমন সময় কিছু বাস্তব পথ আছে:\n'
         '১. ভালো সঙ্গী খুঁজুন। গুহার তরুণেরা একা ছিল না, তারা একসঙ্গে আশ্রয় নিয়েছিল।\n'
         '২. সবার সামনে সবকিছু প্রমাণ করার চাপ থেকে নিজেকে মুক্ত করুন।\n'
-        '৩. নিয়মিত দোয়া করুন, বিশেষ করে সিদ্ধান্ত নেওয়ার আগে।\n\n'
-        'আপনার জন্য প্রশ্ন: এই বছর কোন বিষয়টি আপনার মনে সবচেয়ে বেশি ভয় ঢুকিয়েছে? সেই ভয় কি আপনি আল্লাহর কাছে সুনির্দিষ্টভাবে বলেছেন? কখনো কখনো ভয়কে নাম দিয়ে দোয়ার ভাষায় বলতে পারলেই ভার কিছুটা হালকা হয়।\n\n'
+        '৩. নিয়মিত দোয়া করুন, বিশেষ করে সিদ্ধান্ত নেওয়ার আগে।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: এই বছর কোন বিষয়টি আপনার মনে সবচেয়ে বেশি ভয় ঢুকিয়েছে? সেই ভয় কি আপনি আল্লাহর কাছে সুনির্দিষ্টভাবে বলেছেন? কখনো কখনো ভয়কে নাম দিয়ে দোয়ার ভাষায় বলতে পারলেই ভার কিছুটা হালকা হয়।\n'
+        '\n'
         'আজকের আমল\n'
-        'আজ রাতে দুই রাকাত নফল নামাজ পড়ুন। তারপর ১৮:১০ আয়াতের দোয়াটি অর্থসহ তিনবার পড়ুন। আর কাছের একজন বিশ্বস্ত মানুষকে ফোন করে বলুন, আমার মনটা ভালো নেই।\n\n'
-        'পরের পর্বে: তারা গুহায় ঢুকে ঘুমিয়ে পড়ল। আর সেই ঘুম গিয়ে ঠেকল বহু বছরে। কত বছর? আর এই দীর্ঘ ঘুম নিয়ে আধুনিক বিজ্ঞান কী বলে? আল্লাহ হাফেজ।',
+        'আজ রাতে দুই রাকাত নফল নামাজ পড়ুন। তারপর ১৮:১০ আয়াতের দোয়াটি অর্থসহ তিনবার পড়ুন। আর কাছের একজন বিশ্বস্ত মানুষকে ফোন করে বলুন, আমার মনটা ভালো নেই।\n'
+        '\n'
+        'তিনশো নয় বছরের ঘুম\n'
+        'গুহায় ঘুম\n'
+        'কুরআন বলছে, আমি গুহায় বহু বছর ধরে তাদের কানের ওপর ঘুমের পর্দা ফেলে দিলাম (সূরা আল-কাহফ, ১৮:১১)। তারপর আমি তাদের জাগিয়ে তুললাম, দেখার জন্য, দুই দলের মধ্যে কারা তাদের অবস্থানকাল ভালো হিসাব রাখে (১৮:১২)।\n'
+        '\n'
+        'কত বছর\n'
+        'কুরআনের ভাষায়: «তারা তাদের গুহায় তিনশো বছর অবস্থান করেছিল, আর তার সঙ্গে আরও নয় বছর যোগ করেছে» (সূরা আল-কাহফ, ১৮:২৫)। কিছু মুফাসসির বলেছেন, তিনশো সৌর বছর চান্দ্র বছরের হিসাবে প্রায় তিনশো নয় বছরের কাছাকাছি হয়। এটি একটি ব্যাখ্যা। অন্যরা আয়াতের বক্তব্যকে সরাসরি আল্লাহর জানানো সংখ্যা হিসেবে নিয়েছেন। আমরা কোনো ব্যাখ্যাকে একমাত্র সঠিক বলছি না। আর পরের আয়াতে বলা হয়েছে, আল্লাহই ভালো জানেন তারা কত সময় ছিল (১৮:২৬)।\n'
+        '\n'
+        'ঘুমের মধ্যে যত্ন\n'
+        'আয়াতে আরও বলা হয়েছে, আমি তাদের ডান ও বাম দিকে পাশ ফিরিয়ে দিতাম (১৮:১৮)। আর তাদের কুকুরটি গুহার মুখে সামনের দুই পা প্রসারিত করে ছিল। কিছু আধুনিক লেখক বলেন, দীর্ঘ সময় একই ভঙ্গিতে শুয়ে থাকলে শরীরে চাপজনিত ক্ষত তৈরি হতে পারে, তাই পাশ ফেরানোর উল্লেখ চিকিৎসার দিক থেকেও চিন্তার খোরাক। এটি একটি পর্যবেক্ষণ। আয়াতের নিশ্চিত বৈজ্ঞানিক প্রমাণ হিসেবে এটি দাবি করা ঠিক নয়।\n'
+        '\n'
+        'ঘুমের বিজ্ঞান\n'
+        'আধুনিক গবেষণায় দেখা গেছে, ঘুমের সময় মস্তিষ্ক স্মৃতি গুছিয়ে রাখে ও অপ্রয়োজনীয় তথ্য সাফ করে। শীতঘুমে যাওয়া কিছু প্রাণী মাসের পর মাস কম শক্তিতে বেঁচে থাকে। কিন্তু এসবের কোনোটিই মানুষের শত শত বছরের ঘুম ব্যাখ্যা করতে পারে না। এই ঘটনা আল্লাহর কুদরতের নিদর্শন, বিজ্ঞানের নিয়মের হিসাবের বাইরে। তাই আমরা বিজ্ঞানকে ব্যাখ্যার জন্য ডাকছি না, কেবল ঘুম ও জীবনের রহস্য বুঝতে ব্যবহার করছি।\n'
+        '\n'
+        'জেগে ওঠা\n'
+        'যখন তারা জাগল, একজন জিজ্ঞেস করল, তোমরা কতক্ষণ ছিলে? কেউ বলল, একদিন বা দিনের কিছু অংশ। আরেকজন বলল, তোমাদের রবই ভালো জানেন (১৮:১৯)। এই উত্তরটি শিখে রাখুন: «আল্লাহই ভালো জানেন»। যেটুকু জানি না, সেটুকু স্বীকার করাই জ্ঞানের শুরু।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: আজ কোন বিষয়ে আপনি সবকিছু জেনে ফেলেছেন ভেবে অহংকার করছেন, আর কোন বিষয়ে «আমি জানি না» বলা দরকার?',
     previewEn:
         'Imagine everyone around you walking down a path you know is wrong. Speaking out feels dangerous; staying silent breaks your conscience. What would you do? Facing that moment, a small group of youths sought shelter in a mountain cave—beginning one of the Quran’s most extraordinary stories.',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we begin the story of Ashabul Kahf—the Companions of the Cave—where Quranic guidance meets Hadith, history, and modern reflection.\n\n'
-        'Surah Al-Kahf opens with praise of Allah and asks whether the Companions of the Cave and Ar-Raqim were merely a wonder among His signs (18:9). Classical scholars differ on “Ar-Raqim”—some say a mountain or valley, others an inscribed tablet—so we leave that open honestly.\n\n'
-        'When the youths stepped into the cave, they asked neither for weapons nor guarantees of safety. They prayed: “Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance” (18:10). Allah increased them in guidance and strengthened—literally bound steady—their trembling hearts (18:13–14). Steadfastness too is a gift from Allah.\n\n'
-        'Historical note: A parallel tradition known as the Seven Sleepers of Ephesus appears in early Christian sources, including Jacob of Serugh in the 6th century. Yet the Quran intentionally omits the cave’s exact location, city, and exact count of youths (18:22). Sites near Ephesus, Amman, and Turkey are proposed without decisive proof—because the Quran’s aim is moral wisdom, not geography.\n\n'
-        'Sahih Muslim (809) teaches that memorizing the first ten verses of Surah Al-Kahf protects against the trial of Dajjal. Today’s pressures are quieter—social comparison, harsh online spaces, fear of the future—so keep righteous company, release the need to prove yourself to everyone, and turn fear into specific prayer.\n\n'
-        'Next episode: Inside the cave, they fell asleep—and woke up centuries later. How long did they sleep, and what can modern science say?',
+        'Assalamu Alaikum. Today in Qalbe Salim, we begin the story of Ashabul Kahf—the Companions of the Cave—where Quranic guidance meets Hadith, history, and modern reflection.\n'
+        '\n'
+        'Surah Al-Kahf opens with praise of Allah and asks whether the Companions of the Cave and Ar-Raqim were merely a wonder among His signs (18:9). Classical scholars differ on “Ar-Raqim”—some say a mountain or valley, others an inscribed tablet—so we leave that open honestly.\n'
+        '\n'
+        'When the youths stepped into the cave, they asked neither for weapons nor guarantees of safety. They prayed: “Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance” (18:10). Allah increased them in guidance and strengthened—literally bound steady—their trembling hearts (18:13–14). Steadfastness too is a gift from Allah.\n'
+        '\n'
+        'Historical note: A parallel tradition known as the Seven Sleepers of Ephesus appears in early Christian sources, including Jacob of Serugh in the 6th century. Yet the Quran intentionally omits the cave’s exact location, city, and exact count of youths (18:22). Sites near Ephesus, Amman, and Turkey are proposed without decisive proof—because the Quran’s aim is moral wisdom, not geography.\n'
+        '\n'
+        'Sahih Muslim (809) teaches that memorizing the first ten verses of Surah Al-Kahf protects against the trial of Dajjal. Today’s pressures are quieter—social comparison, harsh online spaces, fear of the future—so keep righteous company, release the need to prove yourself to everyone, and turn fear into specific prayer.\n'
+        '\n'
+        'Three Hundred and Nine Years of Sleep\n'
+        'Surah Al-Kahf (18:11–12) recounts that Allah sealed their hearing in sleep inside the cave for years before raising them up. Verse 25 states they remained in their cave three hundred years and added nine. Some commentators note that 300 solar years closely match 309 lunar years, while others take the phrasing simply as Allah’s direct decree—and the very next verse reminds us Allah knows best how long they stayed (18:26).\n'
+        '\n'
+        'Verse 18 adds a tender detail: Allah turned them to the right and to the left while their dog stretched its forelegs at the entrance. Modern writers sometimes note that turning prevents pressure sores during prolonged rest—an interesting reflection, though not a scientific “proof” of the miracle.\n'
+        '\n'
+        'Modern sleep research and hibernation help us marvel at biology, yet nothing in nature explains a human sleep spanning centuries. This was a direct sign of Allah’s power. When they awoke guessing “a day or part of a day,” the wisest answer remained: “Your Lord knows best” (18:19). Recognizing what we do not know is the beginning of real wisdom.',
     verses: [
       QsQuranVerse(
         arabic:
@@ -981,39 +981,6 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
         reference: 'সূরা আল-কাহফ ১৮:১৪ (আয়াতের অংশ)',
         referenceEn: 'Surah Al-Kahf 18:14 (excerpt)',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_kahf_ch2',
-    number: 2,
-    titleKey: 'qs_doc_kahf_ch2_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_kahf_ch2_sleep.jpg',
-    previewBn:
-        'আপনি ঘুমিয়ে পড়লেন, আর জেগে উঠে দেখলেন পৃথিবী বদলে গেছে। যে শহরে আপনি ঘুমিয়েছিলেন, সেখানে চেনা কেউ নেই। চেনা মুদ্রা চলে না। কেমন লাগবে সেই মুহূর্ত?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আসহাবুল কাহফের দীর্ঘ ঘুমের কথা।\n\n'
-        'গুহায় ঘুম\n'
-        'কুরআন বলছে, আমি গুহায় বহু বছর ধরে তাদের কানের ওপর ঘুমের পর্দা ফেলে দিলাম (সূরা আল-কাহফ, ১৮:১১)। তারপর আমি তাদের জাগিয়ে তুললাম, দেখার জন্য, দুই দলের মধ্যে কারা তাদের অবস্থানকাল ভালো হিসাব রাখে (১৮:১২)।\n\n'
-        'কত বছর\n'
-        'কুরআনের ভাষায়: «তারা তাদের গুহায় তিনশো বছর অবস্থান করেছিল, আর তার সঙ্গে আরও নয় বছর যোগ করেছে» (সূরা আল-কাহফ, ১৮:২৫)। কিছু মুফাসসির বলেছেন, তিনশো সৌর বছর চান্দ্র বছরের হিসাবে প্রায় তিনশো নয় বছরের কাছাকাছি হয়। এটি একটি ব্যাখ্যা। অন্যরা আয়াতের বক্তব্যকে সরাসরি আল্লাহর জানানো সংখ্যা হিসেবে নিয়েছেন। আমরা কোনো ব্যাখ্যাকে একমাত্র সঠিক বলছি না। আর পরের আয়াতে বলা হয়েছে, আল্লাহই ভালো জানেন তারা কত সময় ছিল (১৮:২৬)।\n\n'
-        'ঘুমের মধ্যে যত্ন\n'
-        'আয়াতে আরও বলা হয়েছে, আমি তাদের ডান ও বাম দিকে পাশ ফিরিয়ে দিতাম (১৮:১৮)। আর তাদের কুকুরটি গুহার মুখে সামনের দুই পা প্রসারিত করে ছিল। কিছু আধুনিক লেখক বলেন, দীর্ঘ সময় একই ভঙ্গিতে শুয়ে থাকলে শরীরে চাপজনিত ক্ষত তৈরি হতে পারে, তাই পাশ ফেরানোর উল্লেখ চিকিৎসার দিক থেকেও চিন্তার খোরাক। এটি একটি পর্যবেক্ষণ। আয়াতের নিশ্চিত বৈজ্ঞানিক প্রমাণ হিসেবে এটি দাবি করা ঠিক নয়।\n\n'
-        'ঘুমের বিজ্ঞান\n'
-        'আধুনিক গবেষণায় দেখা গেছে, ঘুমের সময় মস্তিষ্ক স্মৃতি গুছিয়ে রাখে ও অপ্রয়োজনীয় তথ্য সাফ করে। শীতঘুমে যাওয়া কিছু প্রাণী মাসের পর মাস কম শক্তিতে বেঁচে থাকে। কিন্তু এসবের কোনোটিই মানুষের শত শত বছরের ঘুম ব্যাখ্যা করতে পারে না। এই ঘটনা আল্লাহর কুদরতের নিদর্শন, বিজ্ঞানের নিয়মের হিসাবের বাইরে। তাই আমরা বিজ্ঞানকে ব্যাখ্যার জন্য ডাকছি না, কেবল ঘুম ও জীবনের রহস্য বুঝতে ব্যবহার করছি।\n\n'
-        'জেগে ওঠা\n'
-        'যখন তারা জাগল, একজন জিজ্ঞেস করল, তোমরা কতক্ষণ ছিলে? কেউ বলল, একদিন বা দিনের কিছু অংশ। আরেকজন বলল, তোমাদের রবই ভালো জানেন (১৮:১৯)। এই উত্তরটি শিখে রাখুন: «আল্লাহই ভালো জানেন»। যেটুকু জানি না, সেটুকু স্বীকার করাই জ্ঞানের শুরু।\n\n'
-        'আপনার জন্য প্রশ্ন: আজ কোন বিষয়ে আপনি সবকিছু জেনে ফেলেছেন ভেবে অহংকার করছেন, আর কোন বিষয়ে «আমি জানি না» বলা দরকার?\n\n'
-        'পরের পর্বে: তারা শহরে একজনকে পাঠাল খাবার কিনতে। কিন্তু তার হাতের মুদ্রা বদলে দিল পুরো গল্প। আল্লাহ হাফেজ।',
-    previewEn:
-        'Imagine falling asleep and waking to find the entire world transformed—nobody recognizes you, and the coins in your pocket belong to a vanished century.',
-    bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we reflect on the miraculous centuries-long sleep of Ashabul Kahf.\n\n'
-        'Surah Al-Kahf (18:11–12) recounts that Allah sealed their hearing in sleep inside the cave for years before raising them up. Verse 25 states they remained in their cave three hundred years and added nine. Some commentators note that 300 solar years closely match 309 lunar years, while others take the phrasing simply as Allah’s direct decree—and the very next verse reminds us Allah knows best how long they stayed (18:26).\n\n'
-        'Verse 18 adds a tender detail: Allah turned them to the right and to the left while their dog stretched its forelegs at the entrance. Modern writers sometimes note that turning prevents pressure sores during prolonged rest—an interesting reflection, though not a scientific “proof” of the miracle.\n\n'
-        'Modern sleep research and hibernation help us marvel at biology, yet nothing in nature explains a human sleep spanning centuries. This was a direct sign of Allah’s power. When they awoke guessing “a day or part of a day,” the wisest answer remained: “Your Lord knows best” (18:19). Recognizing what we do not know is the beginning of real wisdom.\n\n'
-        'Next episode: One youth goes into town to buy food—and a single ancient silver coin changes everything.',
-    verses: [
       QsQuranVerse(
         arabic:
             'وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا',
@@ -1037,33 +1004,59 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_kahf_ch3',
-    number: 3,
-    titleKey: 'qs_doc_kahf_ch3_title',
-    readMinutes: 4,
+    id: 'qs_kahf_ch2',
+    number: 2,
+    titleKey: 'qs_doc_kahf_ch2_title',
+    readMinutes: 8,
     coverAssetPath: 'assets/images/doc_kahf_ch3_coin.jpg',
     previewBn:
-        'একটি পুরোনো মুদ্রা কীভাবে একটি পুরো শহরকে থমকে দিতে পারে? আর সেই ঘটনার ভেতর থেকে আমরা কোন শব্দটি শিখি, যা প্রতিটি পরিকল্পনার সঙ্গে বলতে হয়?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সেই পুরোনো রৌপ্যমুদ্রা আর «ইনশাআল্লাহ»-র অমর শিক্ষা।\n\n'
         'শহরে একজন\n'
-        'জেগে ওঠার পর তারা বলল, তোমাদের একজন এই রৌপ্যমুদ্রা নিয়ে শহরে যাক। সে দেখুক কোন খাবার সবচেয়ে পবিত্র ও ভালো। সে যেন সতর্ক থাকে, আর কাউকে তোমাদের খবর না জানায় (সূরা আল-কাহফ, ১৮:১৯)। তাদের ভয় ছিল, ধরা পড়লে আগের অত্যাচারী শাসকের লোকেরা তাদের পাথর মেরে হত্যা করবে বা জোর করে ধর্ম থেকে ফিরিয়ে নেবে (১৮:২০)। তারা জানত না, শহর এখন বদলে গেছে। শাসনব্যবস্থা বদলেছে, মানুষ বদলেছে।\n\n'
+        'জেগে ওঠার পর তারা বলল, তোমাদের একজন এই রৌপ্যমুদ্রা নিয়ে শহরে যাক। সে দেখুক কোন খাবার সবচেয়ে পবিত্র ও ভালো। সে যেন সতর্ক থাকে, আর কাউকে তোমাদের খবর না জানায় (সূরা আল-কাহফ, ১৮:১৯)। তাদের ভয় ছিল, ধরা পড়লে আগের অত্যাচারী শাসকের লোকেরা তাদের পাথর মেরে হত্যা করবে বা জোর করে ধর্ম থেকে ফিরিয়ে নেবে (১৮:২০)। তারা জানত না, শহর এখন বদলে গেছে। শাসনব্যবস্থা বদলেছে, মানুষ বদলেছে।',
+    bodyBn:
         'প্রমাণ হয়ে যাওয়া\n'
-        'আল্লাহ বলছেন, এভাবেই আমি তাদের সন্ধান জানিয়ে দিলাম, যাতে মানুষ জানতে পারে: «যেন তারা জানতে পারে, আল্লাহর ওয়াদা সত্য, আর কিয়ামতে কোনো সন্দেহ নেই» (সূরা আল-কাহফ, ১৮:২১)। মৃত্যুর মতো ঘুম থেকে জেগে ওঠা মানুষ ছিল পুনরুত্থানের একটি ছোট নিদর্শন। যিনি তাদের জাগাতে পারেন, তিনি সবাইকে জাগাতে সক্ষম।\n\n'
+        'আল্লাহ বলছেন, এভাবেই আমি তাদের সন্ধান জানিয়ে দিলাম, যাতে মানুষ জানতে পারে: «যেন তারা জানতে পারে, আল্লাহর ওয়াদা সত্য, আর কিয়ামতে কোনো সন্দেহ নেই» (সূরা আল-কাহফ, ১৮:২১)। মৃত্যুর মতো ঘুম থেকে জেগে ওঠা মানুষ ছিল পুনরুত্থানের একটি ছোট নিদর্শন। যিনি তাদের জাগাতে পারেন, তিনি সবাইকে জাগাতে সক্ষম।\n'
+        '\n'
         'তর্ক ও সংখ্যা\n'
-        'এরপর লোকেরা তাদের নিয়ে মতভেদ করল। কেউ বলল, তাদের ওপর স্মৃতিস্তম্ভ গড়ো। যারা প্রভাবশালী ছিল, তারা বলল, আমরা তাদের ওপর মসজিদ বানাব (১৮:২১)। সংখ্যা নিয়েও আলোচনা হলো। কেউ বলল তিন, কেউ পাঁচ, কেউ সাত (১৮:২২)। কুরআন কোনোটিকে নির্দিষ্ট করেনি। বরং বলেছে, এ নিয়ে স্পষ্ট প্রমাণ ছাড়া তর্ক করো না, আর এদের ব্যাপারে অজ্ঞদের কাছে জিজ্ঞাসাও করো না। কিছু বিষয় জানার দরকার নেই। এই শিক্ষাটি আজকের সোশ্যাল মিডিয়ার তর্কের যুগে বিশেষ কাজের।\n\n'
+        'এরপর লোকেরা তাদের নিয়ে মতভেদ করল। কেউ বলল, তাদের ওপর স্মৃতিস্তম্ভ গড়ো। যারা প্রভাবশালী ছিল, তারা বলল, আমরা তাদের ওপর মসজিদ বানাব (১৮:২১)। সংখ্যা নিয়েও আলোচনা হলো। কেউ বলল তিন, কেউ পাঁচ, কেউ সাত (১৮:২২)। কুরআন কোনোটিকে নির্দিষ্ট করেনি। বরং বলেছে, এ নিয়ে স্পষ্ট প্রমাণ ছাড়া তর্ক করো না, আর এদের ব্যাপারে অজ্ঞদের কাছে জিজ্ঞাসাও করো না। কিছু বিষয় জানার দরকার নেই। এই শিক্ষাটি আজকের সোশ্যাল মিডিয়ার তর্কের যুগে বিশেষ কাজের।\n'
+        '\n'
         'ইনশাআল্লাহর শিক্ষা\n'
-        'এই গল্পের মাঝখানেই আল্লাহ একটি নির্দেশ দিয়েছেন: «কোনো কিছু সম্পর্কে কখনো বলো না, আমি আগামীকাল তা করব, আল্লাহ ইচ্ছা করলে ছাড়া» (সূরা আল-কাহফ, ১৮:২৩–২৪)। এটি পরিকল্পনা বন্ধ করার নির্দেশ নয়। বরং পরিকল্পনা করে ফলাফল আল্লাহর ওপর ছেড়ে দেওয়ার প্রশিক্ষণ। নতুন বছরের শুরুতে এর চেয়ে প্রাসঙ্গিক শিক্ষা কম আছে।\n\n'
-        'আপনার জন্য প্রশ্ন: নতুন বছরে আপনার তিনটি লক্ষ্য কী কী? সেগুলো লিখুন, আর প্রতিটির শেষে লিখুন, «ইনশাআল্লাহ»। তারপর আজই প্রথম ছোট পদক্ষেপটি নিন।\n\n'
-        'পরের পর্বে: সূরা কাহফে আরও তিনটি গল্প আছে—দুই বাগানের মালিক, মূসা ও খিযির, আর যুলকারনাইন। কেন এই চারটি গল্প একসঙ্গে? আল্লাহ হাফেজ।',
+        'এই গল্পের মাঝখানেই আল্লাহ একটি নির্দেশ দিয়েছেন: «কোনো কিছু সম্পর্কে কখনো বলো না, আমি আগামীকাল তা করব, আল্লাহ ইচ্ছা করলে ছাড়া» (সূরা আল-কাহফ, ১৮:২৩–২৪)। এটি পরিকল্পনা বন্ধ করার নির্দেশ নয়। বরং পরিকল্পনা করে ফলাফল আল্লাহর ওপর ছেড়ে দেওয়ার প্রশিক্ষণ। নতুন বছরের শুরুতে এর চেয়ে প্রাসঙ্গিক শিক্ষা কম আছে।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: নতুন বছরে আপনার তিনটি লক্ষ্য কী কী? সেগুলো লিখুন, আর প্রতিটির শেষে লিখুন, «ইনশাআল্লাহ»। তারপর আজই প্রথম ছোট পদক্ষেপটি নিন।\n'
+        '\n'
+        'চার গল্প, চার পরীক্ষা\n'
+        'একটি সতর্কতা\n'
+        'অনেক আলেম সূরা কাহফের চারটি কাহিনিকে চারটি ফিতনার আলোকে ব্যাখ্যা করেছেন: ঈমানের ফিতনা, সম্পদের ফিতনা, জ্ঞানের ফিতনা ও ক্ষমতার ফিতনা। এটি একটি জনপ্রিয় ও গ্রহণযোগ্য উপলব্ধি। তবে আয়াতে সরাসরি এভাবে বিভাজন করা হয়নি।\n'
+        '\n'
+        '১. ঈমানের পরীক্ষা: গুহার যুবকেরা\n'
+        'এ সম্পর্কে আমরা আগের পর্বগুলোতে পড়েছি। ঈমান বাঁচাতে তারা সবকিছু ছেড়ে গুহায় গেল।\n'
+        '\n'
+        '২. সম্পদের পরীক্ষা: দুই বাগানের মালিক\n'
+        'কুরআন (১৮:৩২–৪৪) এক ব্যক্তির কথা বলে, যাকে দুটি আঙুর বাগান দেওয়া হয়েছিল। সে তার সঙ্গীকে বলল, আমি সম্পদে ও জনবলে তোমার চেয়ে বেশি। সে ভাবল, এই সমৃদ্ধি কখনো শেষ হবে না। তার সঙ্গী তাকে মনে করিয়ে দিল: «তুমি যখন তোমার বাগানে প্রবেশ করেছিলে, তখন কেন বলোনি, আল্লাহ যা চেয়েছেন তা-ই হয়েছে, আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই?» (সূরা আল-কাহফ, ১৮:৩৯)। পরে সেই বাগান ধ্বংস হয়ে গেল, আর সে আফসোসে হাত কচলাতে লাগল। সাবার গল্পের কথা মনে পড়ছে না? সেখানেও দুই বাগান, আর অকৃতজ্ঞতার পরিণতি।\n'
+        '\n'
+        '৩. জ্ঞানের পরীক্ষা: মূসা ও খিযির\n'
+        'মূসা আলাইহিস সালাম একজন বিশেষ জ্ঞানী ব্যক্তির সঙ্গে যাত্রা করলেন (১৮:৬০–৮২)। যা তিনি বুঝতে পারেননি, তা-ই তাঁকে ধৈর্য ধরতে শেখাল। শিক্ষা: জ্ঞান যত বড়ই হোক, আল্লাহর জ্ঞান তার ঊর্ধ্বে। আর কিছু ঘটনার প্রজ্ঞা আমরা পরে বুঝি। পরীক্ষার ফল হাতে না আসা পর্যন্ত অনেক সময় আমরা বুঝি না, আল্লাহ কেন কোনো দরজা বন্ধ করেছিলেন।\n'
+        '\n'
+        '৪. ক্ষমতার পরীক্ষা: যুলকারনাইন\n'
+        'তিনি পূর্ব ও পশ্চিমে ক্ষমতা পেলেন, কিন্তু অহংকার করেননি। প্রাচীর গড়ার পর বললেন, এটি আমার রবের অনুগ্রহ (১৮:৯৮)। তাঁর পরিচয় নিয়ে ইতিহাসবিদ ও মুফাসসিরদের মধ্যে ভিন্নমত রয়েছে, আর কোনো নির্দিষ্ট ব্যক্তির নাম নিশ্চিত করার মতো চূড়ান্ত প্রমাণ নেই।\n'
+        '\n'
+        'জীবনে চারটি পরীক্ষা\n'
+        'বিশ্বাস, সম্পদ, জ্ঞান ও ক্ষমতা। আপনার জীবনে এখন কোনটি সবচেয়ে বড়? একজন ছাত্রের জন্য জ্ঞানের পরীক্ষা সবচেয়ে কাছের: ফলাফলের জন্য অস্থির হয়েও সততা ও ধৈর্য ধরে রাখা।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: কোন নিয়ামত পেলে আমি নিজেকে অন্যের চেয়ে বড় ভাবি? আজ থেকে প্রতিটি অর্জনের পর বলুন, «মা শা আল্লাহ, লা কুওয়াতা ইল্লা বিল্লাহ»।',
     previewEn:
-        'How can a single old coin bring an entire city to a standstill—and what timeless phrase from this very story belongs beside every plan we make for tomorrow?',
+        'When they awoke, they sent one companion into the city with a silver coin to bring pure food while staying cautious (18:19–20). They did not realize generations had passed. In revealing them, Allah made them a living reminder: “that they might know the promise of Allah is true and that there is no doubt about the Hour” (18:21).',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we witness an ancient silver coin—and the enduring lesson of saying “InshaAllah.”\n\n'
-        'When they awoke, they sent one companion into the city with a silver coin to bring pure food while staying cautious (18:19–20). They did not realize generations had passed. In revealing them, Allah made them a living reminder: “that they might know the promise of Allah is true and that there is no doubt about the Hour” (18:21).\n\n'
-        'Soon people argued over what monument to build and debated whether the youths were three, five, or seven (18:21–22). The Quran steers hearts away from endless speculation without evidence—a vital lesson in an age of nonstop online debate.\n\n'
-        'Right beside this narrative comes Allah’s direct instruction: “Never say of anything, ‘Indeed, I will do that tomorrow,’ except adding: ‘If Allah wills’” (18:23–24). Saying “InshaAllah” does not discourage planning; it anchors every plan in humility before Allah. Write down three goals for the new year, place “InshaAllah” beside each, and take one small step today.\n\n'
-        'Next episode: Three more stories stand inside Surah Al-Kahf—why are all four woven together?',
+        'Soon people argued over what monument to build and debated whether the youths were three, five, or seven (18:21–22). The Quran steers hearts away from endless speculation without evidence—a vital lesson in an age of nonstop online debate.\n'
+        '\n'
+        'Right beside this narrative comes Allah’s direct instruction: “Never say of anything, ‘Indeed, I will do that tomorrow,’ except adding: ‘If Allah wills’” (18:23–24). Saying “InshaAllah” does not discourage planning; it anchors every plan in humility before Allah. Write down three goals for the new year, place “InshaAllah” beside each, and take one small step today.\n'
+        '\n'
+        'Four Stories, Four Trials\n'
+        'First, the test of faith: the youths of the cave left everything behind to protect belief. Second, the test of wealth: the owner of two lush gardens grew proud and was reminded to say “MashaAllah, la quwwata illa billah”—what Allah willed has happened; there is no power except through Allah (18:39). Just like Saba, forgetting gratitude brought loss.\n'
+        '\n'
+        'Third, the test of knowledge: Prophet Musa (peace be upon him) traveled with Al-Khidr (18:60–82), learning patience when wisdom unfolds slowly—often we only understand why a door closed much later. Fourth, the test of power: Dhul-Qarnayn ruled east and west yet stayed humble, crediting his Lord after building the barrier (18:98); his exact historical identity remains debated among scholars.\n'
+        '\n'
+        'Which of these four tests stands closest to your life right now? After every blessing or achievement, whisper “MashaAllah, la quwwata illa billah.”',
     verses: [
       QsQuranVerse(
         arabic:
@@ -1089,41 +1082,6 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
         reference: 'সূরা আল-কাহফ ১৮:২৩–২৪ (আয়াতের অংশ)',
         referenceEn: 'Surah Al-Kahf 18:23–24 (excerpt)',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_kahf_ch4',
-    number: 4,
-    titleKey: 'qs_doc_kahf_ch4_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_kahf_ch4_trials.jpg',
-    previewBn:
-        'একটি সূরায় চারটি আলাদা কাহিনি। এগুলো কি কাকতালীয়ভাবে একসঙ্গে বসেছে? নাকি এর ভেতরে লুকিয়ে আছে জীবনের চারটি বড় পরীক্ষার মানচিত্র?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ দেখব, কীভাবে সূরা আল-কাহফের চারটি কাহিনি আমাদের জীবনের চারটি বড় পরীক্ষার পথ দেখায়।\n\n'
-        'একটি সতর্কতা\n'
-        'অনেক আলেম সূরা কাহফের চারটি কাহিনিকে চারটি ফিতনার আলোকে ব্যাখ্যা করেছেন: ঈমানের ফিতনা, সম্পদের ফিতনা, জ্ঞানের ফিতনা ও ক্ষমতার ফিতনা। এটি একটি জনপ্রিয় ও গ্রহণযোগ্য উপলব্ধি। তবে আয়াতে সরাসরি এভাবে বিভাজন করা হয়নি।\n\n'
-        '১. ঈমানের পরীক্ষা: গুহার যুবকেরা\n'
-        'এ সম্পর্কে আমরা আগের পর্বগুলোতে পড়েছি। ঈমান বাঁচাতে তারা সবকিছু ছেড়ে গুহায় গেল।\n\n'
-        '২. সম্পদের পরীক্ষা: দুই বাগানের মালিক\n'
-        'কুরআন (১৮:৩২–৪৪) এক ব্যক্তির কথা বলে, যাকে দুটি আঙুর বাগান দেওয়া হয়েছিল। সে তার সঙ্গীকে বলল, আমি সম্পদে ও জনবলে তোমার চেয়ে বেশি। সে ভাবল, এই সমৃদ্ধি কখনো শেষ হবে না। তার সঙ্গী তাকে মনে করিয়ে দিল: «তুমি যখন তোমার বাগানে প্রবেশ করেছিলে, তখন কেন বলোনি, আল্লাহ যা চেয়েছেন তা-ই হয়েছে, আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই?» (সূরা আল-কাহফ, ১৮:৩৯)। পরে সেই বাগান ধ্বংস হয়ে গেল, আর সে আফসোসে হাত কচলাতে লাগল। সাবার গল্পের কথা মনে পড়ছে না? সেখানেও দুই বাগান, আর অকৃতজ্ঞতার পরিণতি।\n\n'
-        '৩. জ্ঞানের পরীক্ষা: মূসা ও খিযির\n'
-        'মূসা আলাইহিস সালাম একজন বিশেষ জ্ঞানী ব্যক্তির সঙ্গে যাত্রা করলেন (১৮:৬০–৮২)। যা তিনি বুঝতে পারেননি, তা-ই তাঁকে ধৈর্য ধরতে শেখাল। শিক্ষা: জ্ঞান যত বড়ই হোক, আল্লাহর জ্ঞান তার ঊর্ধ্বে। আর কিছু ঘটনার প্রজ্ঞা আমরা পরে বুঝি। পরীক্ষার ফল হাতে না আসা পর্যন্ত অনেক সময় আমরা বুঝি না, আল্লাহ কেন কোনো দরজা বন্ধ করেছিলেন।\n\n'
-        '৪. ক্ষমতার পরীক্ষা: যুলকারনাইন\n'
-        'তিনি পূর্ব ও পশ্চিমে ক্ষমতা পেলেন, কিন্তু অহংকার করেননি। প্রাচীর গড়ার পর বললেন, এটি আমার রবের অনুগ্রহ (১৮:৯৮)। তাঁর পরিচয় নিয়ে ইতিহাসবিদ ও মুফাসসিরদের মধ্যে ভিন্নমত রয়েছে, আর কোনো নির্দিষ্ট ব্যক্তির নাম নিশ্চিত করার মতো চূড়ান্ত প্রমাণ নেই।\n\n'
-        'জীবনে চারটি পরীক্ষা\n'
-        'বিশ্বাস, সম্পদ, জ্ঞান ও ক্ষমতা। আপনার জীবনে এখন কোনটি সবচেয়ে বড়? একজন ছাত্রের জন্য জ্ঞানের পরীক্ষা সবচেয়ে কাছের: ফলাফলের জন্য অস্থির হয়েও সততা ও ধৈর্য ধরে রাখা।\n\n'
-        'আপনার জন্য প্রশ্ন: কোন নিয়ামত পেলে আমি নিজেকে অন্যের চেয়ে বড় ভাবি? আজ থেকে প্রতিটি অর্জনের পর বলুন, «মা শা আল্লাহ, লা কুওয়াতা ইল্লা বিল্লাহ»।\n\n'
-        'পরের পর্বে: এই সূরার ফজিলত, সহিহ হাদিসের সূত্র, আর সেই «সাকিনা»-র গল্প, যা নেমে এসেছিল কুরআন পাঠের সময়। আল্লাহ হাফেজ।',
-    previewEn:
-        'Four distinct stories appear in a single Surah. Is their pairing a coincidence—or a quiet map of the four greatest trials every human heart encounters?',
-    bodyEn:
-        'Assalamu Alaikum. Many scholars thoughtfully read Surah Al-Kahf’s four stories through the lens of four tests—faith, wealth, knowledge, and power (while noting the Surah itself does not state this division explicitly).\n\n'
-        'First, the test of faith: the youths of the cave left everything behind to protect belief. Second, the test of wealth: the owner of two lush gardens grew proud and was reminded to say “MashaAllah, la quwwata illa billah”—what Allah willed has happened; there is no power except through Allah (18:39). Just like Saba, forgetting gratitude brought loss.\n\n'
-        'Third, the test of knowledge: Prophet Musa (peace be upon him) traveled with Al-Khidr (18:60–82), learning patience when wisdom unfolds slowly—often we only understand why a door closed much later. Fourth, the test of power: Dhul-Qarnayn ruled east and west yet stayed humble, crediting his Lord after building the barrier (18:98); his exact historical identity remains debated among scholars.\n\n'
-        'Which of these four tests stands closest to your life right now? After every blessing or achievement, whisper “MashaAllah, la quwwata illa billah.”\n\n'
-        'Next episode: The virtues of Surah Al-Kahf from authentic Hadith—and the story of Sakinah descending as the Quran was recited.',
-    verses: [
       QsQuranVerse(
         arabic:
             'وَلَوْلَا إِذْ دَخَلْتَ جَنَّتَكَ قُلْتَ مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ',
@@ -1147,35 +1105,59 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
     ],
   ),
   QsDocumentaryChapter(
-    id: 'qs_kahf_ch5',
-    number: 5,
-    titleKey: 'qs_doc_kahf_ch5_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_kahf_ch5_sakinah.jpg',
+    id: 'qs_kahf_ch3',
+    number: 3,
+    titleKey: 'qs_doc_kahf_ch3_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_kahf_ch6_return.jpg',
     previewBn:
-        'কুরআনের আয়াত পাঠ করার সময় আকাশ থেকে কিছু নেমে এসেছিল, যা ঘোড়াও টের পেয়ে ভয়ে লাফিয়ে উঠেছিল। সেটি কী ছিল?',
-    bodyBn:
-        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ সূরা কাহফের ফজিলতের কথা, সহিহ সূত্রসহ।\n\n'
         'সাকিনার ঘটনা\n'
-        'বারা ইবনে আযিব রাদিয়াল্লাহু আনহু বর্ণনা করেছেন, এক ব্যক্তি সূরা আল-কাহফ পড়ছিলেন। তাঁর পাশে একটি ঘোড়া দুটি রশিতে বাঁধা ছিল। হঠাৎ একটি মেঘ তাঁকে ঢেকে ফেলল এবং কাছে আসতে লাগল, আর ঘোড়াটি লাফিয়ে উঠতে লাগল। সকালে তিনি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে ঘটনা বললেন। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন, এটি ছিল «সাকিনা» বা প্রশান্তি, যা কুরআন পাঠের কারণে নেমে এসেছিল। (সহিহ বুখারি: ৫০১১, সহিহ মুসলিম: ৭৯৫)। বর্ণনায় এই সাকিনা কেমন ছিল, তার আকার বা স্বরূপ আমরা কল্পনা করব না। শুধু জানি, কুরআন পাঠ হৃদয়ে প্রশান্তি নামিয়ে আনে।\n\n'
+        'বারা ইবনে আযিব রাদিয়াল্লাহু আনহু বর্ণনা করেছেন, এক ব্যক্তি সূরা আল-কাহফ পড়ছিলেন। তাঁর পাশে একটি ঘোড়া দুটি রশিতে বাঁধা ছিল। হঠাৎ একটি মেঘ তাঁকে ঢেকে ফেলল এবং কাছে আসতে লাগল, আর ঘোড়াটি লাফিয়ে উঠতে লাগল। সকালে তিনি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে ঘটনা বললেন। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন, এটি ছিল «সাকিনা» বা প্রশান্তি, যা কুরআন পাঠের কারণে নেমে এসেছিল। (সহিহ বুখারি: ৫০১১, সহিহ মুসলিম: ৭৯৫)। বর্ণনায় এই সাকিনা কেমন ছিল, তার আকার বা স্বরূপ আমরা কল্পনা করব না। শুধু জানি, কুরআন পাঠ হৃদয়ে প্রশান্তি নামিয়ে আনে।',
+    bodyBn:
         'প্রথম দশ আয়াত\n'
-        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে আছে, যে ব্যক্তি সূরা কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। আরেকটি বর্ণনায় শেষ দশ আয়াতের কথা এসেছে। মুহাদ্দিসদের মধ্যে বর্ণনাগুলোর শব্দ নিয়ে সামান্য ভিন্নতা আছে, তাই মুখস্থ করার সময় আলেমের কাছ থেকে যাচাই করে নিন।\n\n'
+        'সহিহ মুসলিমের ৮০৯ নম্বর হাদিসে আছে, যে ব্যক্তি সূরা কাহফের প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের ফিতনা থেকে রক্ষা করা হবে। আরেকটি বর্ণনায় শেষ দশ আয়াতের কথা এসেছে। মুহাদ্দিসদের মধ্যে বর্ণনাগুলোর শব্দ নিয়ে সামান্য ভিন্নতা আছে, তাই মুখস্থ করার সময় আলেমের কাছ থেকে যাচাই করে নিন।\n'
+        '\n'
         'জুমার দিনে সূরা কাহফ\n'
-        'জুমার দিনে সূরা কাহফ পাঠের ফজিলত নিয়ে একাধিক বর্ণনা আছে। কিছু মুহাদ্দিস এগুলোকে সহিহ বা হাসান বলেছেন, আবার কেউ কেউ কিছু বর্ণনার সনদ নিয়ে আপত্তি করেছেন। তাই কোনো নির্দিষ্ট প্রতিদানের পরিমাণ আমরা এখানে নিশ্চিত করে উল্লেখ করছি না। আমলটি বহু আলেমের কাছে মুস্তাহাব, আপনি আপনার বিশ্বস্ত আলেমের কাছ থেকে সূত্র যাচাই করে নিন।\n\n'
+        'জুমার দিনে সূরা কাহফ পাঠের ফজিলত নিয়ে একাধিক বর্ণনা আছে। কিছু মুহাদ্দিস এগুলোকে সহিহ বা হাসান বলেছেন, আবার কেউ কেউ কিছু বর্ণনার সনদ নিয়ে আপত্তি করেছেন। তাই কোনো নির্দিষ্ট প্রতিদানের পরিমাণ আমরা এখানে নিশ্চিত করে উল্লেখ করছি না। আমলটি বহু আলেমের কাছে মুস্তাহাব, আপনি আপনার বিশ্বস্ত আলেমের কাছ থেকে সূত্র যাচাই করে নিন।\n'
+        '\n'
         'সূরার শেষ আয়াত\n'
-        'সূরাটির শেষ আয়াত যেন পুরো সূরার সারাংশ: «যে তার রবের সাক্ষাৎ কামনা করে, সে যেন সৎকর্ম করে এবং তার রবের ইবাদতে কাউকে শরিক না করে» (সূরা আল-কাহফ, ১৮:১১০)। দুটি শর্ত: সৎকর্ম আর ইখলাস।\n\n'
-        'আপনার জন্য প্রশ্ন: আমার সৎকর্মগুলো কি কেবল আল্লাহর জন্য, নাকি মানুষের প্রশংসার জন্য? পড়ার টেবিলে যে কষ্ট করছেন, তাও যদি আল্লাহকে খুশি করার নিয়তে হয়, সেটিও ইবাদত।\n\n'
+        'সূরাটির শেষ আয়াত যেন পুরো সূরার সারাংশ: «যে তার রবের সাক্ষাৎ কামনা করে, সে যেন সৎকর্ম করে এবং তার রবের ইবাদতে কাউকে শরিক না করে» (সূরা আল-কাহফ, ১৮:১১০)। দুটি শর্ত: সৎকর্ম আর ইখলাস।\n'
+        '\n'
+        'আপনার জন্য প্রশ্ন: আমার সৎকর্মগুলো কি কেবল আল্লাহর জন্য, নাকি মানুষের প্রশংসার জন্য? পড়ার টেবিলে যে কষ্ট করছেন, তাও যদি আল্লাহকে খুশি করার নিয়তে হয়, সেটিও ইবাদত।\n'
+        '\n'
         'আজকের আমল\n'
-        'আজ সূরা কাহফের প্রথম কয়েকটি আয়াত অর্থসহ পড়ুন। ভয় লাগলে পড়ার আগে বলুন, «আউযুবিল্লাহ», আর পড়ার পর কয়েক মিনিট চুপ করে বসে থাকুন।\n\n'
-        'পরের পর্বে: সমাপনী পর্বে আমরা পুরো সূরার শিক্ষা এক সুতোয় গাঁথব। আল্লাহ হাফেজ।',
+        'আজ সূরা কাহফের প্রথম কয়েকটি আয়াত অর্থসহ পড়ুন। ভয় লাগলে পড়ার আগে বলুন, «আউযুবিল্লাহ», আর পড়ার পর কয়েক মিনিট চুপ করে বসে থাকুন।\n'
+        '\n'
+        'গুহা থেকে ফিরে আসা মন ও শেষ দোয়া\n'
+        'ছয় পর্বের সারকথা\n'
+        'আমরা দেখলাম, তরুণেরা ঈমান বাঁচাতে গুহায় গেল, রহমত ও সঠিক পথ চাইল, আল্লাহ তাদের অন্তর দৃঢ় করে দিলেন। দীর্ঘ ঘুম থেকে জাগিয়ে তিনি পুনরুত্থানের নিদর্শন রাখলেন। তারপর চার গল্পে চার পরীক্ষার কথা শুনলাম, আর শিখলাম প্রতিটি পরিকল্পনার সঙ্গে «ইনশাআল্লাহ» বলা।\n'
+        '\n'
+        'যে দোয়ায় আস্থা\n'
+        'যে দোয়াটি এই সিরিজের কেন্দ্র: «হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দিন, আর আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)।\n'
+        '\n'
+        'পড়া ও পরীক্ষার দোয়া\n'
+        'মূসা আলাইহিস সালাম যখন বড় দায়িত্বের সামনে দাঁড়িয়েছিলেন, তিনি এই দোয়া করেছিলেন: «হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, আমার জিহ্বার জড়তা খুলে দিন, যেন তারা আমার কথা বোঝে» (সূরা ত্বহা, ২০:২৫–২৮)। আর শেখার জন্য এই দোয়া: «হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন» (সূরা ত্বহা, ২০:১১৪)।\n'
+        '\n'
+        'আত্মসমালোচনার প্রশ্ন\n'
+        '১. আমি কি চিন্তা করতে করতে আজকের কাজটি ফেলে রাখছি?\n'
+        '২. ফলাফলের ভয়ে কি আমি দোয়া ও চেষ্টা, দুটোই কমিয়ে দিচ্ছি?\n'
+        '৩. আমার মনে কার কাছে ক্ষমা চাওয়া বা কাকে ক্ষমা করা বাকি?\n'
+        '\n'
+        'শেষ কথা\n'
+        'গুহার যুবকদের ক্ষমতা ছিল না, সংখ্যা ছিল না, নিরাপত্তা ছিল না। ছিল একটি দোয়া আর আল্লাহর ওপর ভরসা। আর আল্লাহ বললেন, আমি তাদের অন্তর দৃঢ় করে দিয়েছিলাম। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের অন্তরকে দৃঢ় করুন, ভয়কে প্রশান্তিতে বদলে দিন, আমাদের কাজ সহজ করুন, আর সঠিক পথে অবিচল রাখুন। আমিন। আল্লাহ হাফেজ।',
     previewEn:
-        'As someone recited the Quran in the quiet night, something descended from the sky so noticeably that even a tethered horse startled. What was it?',
+        'Al-Bara ibn Azib (may Allah be pleased with him) reported that a man was reciting Surah Al-Kahf when a cloud descended near him and his horse began leaping. In the morning, the Prophet (peace be upon him) explained: that was Sakinah—tranquility—that descended because of the Quran (Sahih al-Bukhari 5011, Sahih Muslim 795).',
     bodyEn:
-        'Assalamu Alaikum. Today in Qalbe Salim, we explore the virtues of Surah Al-Kahf through authentic Hadith references.\n\n'
-        'Al-Bara ibn Azib (may Allah be pleased with him) reported that a man was reciting Surah Al-Kahf when a cloud descended near him and his horse began leaping. In the morning, the Prophet (peace be upon him) explained: that was Sakinah—tranquility—that descended because of the Quran (Sahih al-Bukhari 5011, Sahih Muslim 795).\n\n'
-        'Sahih Muslim (809) also teaches that memorizing the first ten verses protects from the trial of Dajjal (with slight wording variations mentioning the last ten in another narration). Regarding reciting Surah Al-Kahf on Fridays, scholars differ on grading certain narrations, though many consider the practice recommended—so we state it with balanced honesty.\n\n'
-        'The Surah closes with its entire essence: “Whoever hopes for the meeting with his Lord—let him do righteous work and associate none in the worship of his Lord” (18:110). Two conditions: sincere deeds and pure devotion.\n\n'
-        'Next episode: Our closing reflection—bringing a calm, anchored heart out of the cave and into a new day.',
+        'Sahih Muslim (809) also teaches that memorizing the first ten verses protects from the trial of Dajjal (with slight wording variations mentioning the last ten in another narration). Regarding reciting Surah Al-Kahf on Fridays, scholars differ on grading certain narrations, though many consider the practice recommended—so we state it with balanced honesty.\n'
+        '\n'
+        'The Surah closes with its entire essence: “Whoever hopes for the meeting with his Lord—let him do righteous work and associate none in the worship of his Lord” (18:110). Two conditions: sincere deeds and pure devotion.\n'
+        '\n'
+        'A Heart Returning & Closing Prayer\n'
+        'Across six episodes we saw young believers ask for mercy and guidance, watched Allah make their hearts firm, learned humility through saying “Allah knows best” and “InshaAllah,” and mapped the four great tests of faith, wealth, knowledge, and power.\n'
+        '\n'
+        'Hold close the central prayer of the cave (18:10), alongside Prophet Musa’s prayer for ease and clarity (20:25–28) and the brief prayer for knowledge (20:114). Ask yourself honestly: Is worry making me delay today’s work? Is fear weakening both my prayer and effort? Whom do I need to forgive or seek forgiveness from?\n'
+        '\n'
+        'The youths had no army or guarantee—only a sincere prayer and trust in Allah. Never despair of His mercy (39:53). O Allah, make our hearts firm, turn our fear into peace, ease our affairs, and keep us steadfast on the straight path. Ameen.',
     verses: [
       QsQuranVerse(
         arabic:
@@ -1189,38 +1171,6 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
         reference: 'সূরা আল-কাহফ ১৮:১১০',
         referenceEn: 'Surah Al-Kahf 18:110',
       ),
-    ],
-  ),
-  QsDocumentaryChapter(
-    id: 'qs_kahf_ch6',
-    number: 6,
-    titleKey: 'qs_doc_kahf_ch6_title',
-    readMinutes: 4,
-    coverAssetPath: 'assets/images/doc_kahf_ch6_return.jpg',
-    previewBn:
-        'গুহার যুবকেরা বের হয়ে এসে দেখেছিল, পৃথিবী বদলে গেছে। কিন্তু তাদের রব বদলাননি। আপনার জীবনের বছর বদলাবে, সময় বদলাবে, কিন্তু যিনি আপনাকে দেখছেন, তিনি একই থাকবেন। এই সত্যটি কি আপনার ভয়কে একটু হালকা করে?',
-    bodyBn:
-        'আসসালামু আলাইকুম। এটি Qalbe Salim-এর আসহাবুল কাহফ সিরিজের শেষ পর্ব, ইনশাআল্লাহ।\n\n'
-        'ছয় পর্বের সারকথা\n'
-        'আমরা দেখলাম, তরুণেরা ঈমান বাঁচাতে গুহায় গেল, রহমত ও সঠিক পথ চাইল, আল্লাহ তাদের অন্তর দৃঢ় করে দিলেন। দীর্ঘ ঘুম থেকে জাগিয়ে তিনি পুনরুত্থানের নিদর্শন রাখলেন। তারপর চার গল্পে চার পরীক্ষার কথা শুনলাম, আর শিখলাম প্রতিটি পরিকল্পনার সঙ্গে «ইনশাআল্লাহ» বলা।\n\n'
-        'যে দোয়ায় আস্থা\n'
-        'যে দোয়াটি এই সিরিজের কেন্দ্র: «হে আমাদের রব, আপনার পক্ষ থেকে আমাদের রহমত দিন, আর আমাদের কাজে সঠিক পথ সহজ করে দিন» (সূরা আল-কাহফ, ১৮:১০)।\n\n'
-        'পড়া ও পরীক্ষার দোয়া\n'
-        'মূসা আলাইহিস সালাম যখন বড় দায়িত্বের সামনে দাঁড়িয়েছিলেন, তিনি এই দোয়া করেছিলেন: «হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, আমার জিহ্বার জড়তা খুলে দিন, যেন তারা আমার কথা বোঝে» (সূরা ত্বহা, ২০:২৫–২৮)। আর শেখার জন্য এই দোয়া: «হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন» (সূরা ত্বহা, ২০:১১৪)।\n\n'
-        'আত্মসমালোচনার প্রশ্ন\n'
-        '১. আমি কি চিন্তা করতে করতে আজকের কাজটি ফেলে রাখছি?\n'
-        '২. ফলাফলের ভয়ে কি আমি দোয়া ও চেষ্টা, দুটোই কমিয়ে দিচ্ছি?\n'
-        '৩. আমার মনে কার কাছে ক্ষমা চাওয়া বা কাকে ক্ষমা করা বাকি?\n\n'
-        'শেষ কথা\n'
-        'গুহার যুবকদের ক্ষমতা ছিল না, সংখ্যা ছিল না, নিরাপত্তা ছিল না। ছিল একটি দোয়া আর আল্লাহর ওপর ভরসা। আর আল্লাহ বললেন, আমি তাদের অন্তর দৃঢ় করে দিয়েছিলাম। আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আমাদের অন্তরকে দৃঢ় করুন, ভয়কে প্রশান্তিতে বদলে দিন, আমাদের কাজ সহজ করুন, আর সঠিক পথে অবিচল রাখুন। আমিন। আল্লাহ হাফেজ।',
-    previewEn:
-        'When the youths stepped out of the cave, the world had changed—yet their Lord had not changed. Years will turn and seasons shift, yet the One watching over you remains the same.',
-    bodyEn:
-        'Assalamu Alaikum. Welcome to the closing episode of Qalbe Salim’s Ashabul Kahf series.\n\n'
-        'Across six episodes we saw young believers ask for mercy and guidance, watched Allah make their hearts firm, learned humility through saying “Allah knows best” and “InshaAllah,” and mapped the four great tests of faith, wealth, knowledge, and power.\n\n'
-        'Hold close the central prayer of the cave (18:10), alongside Prophet Musa’s prayer for ease and clarity (20:25–28) and the brief prayer for knowledge (20:114). Ask yourself honestly: Is worry making me delay today’s work? Is fear weakening both my prayer and effort? Whom do I need to forgive or seek forgiveness from?\n\n'
-        'The youths had no army or guarantee—only a sincere prayer and trust in Allah. Never despair of His mercy (39:53). O Allah, make our hearts firm, turn our fear into peace, ease our affairs, and keep us steadfast on the straight path. Ameen.',
-    verses: [
       QsQuranVerse(
         arabic:
             'رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
@@ -1265,7 +1215,220 @@ const List<QsDocumentaryChapter> _kKahfChapters = [
   ),
 ];
 
+const List<QsDocumentaryChapter> _kAyyubChapters = [
+  QsDocumentaryChapter(
+    id: 'qs_ayyub_ch1',
+    number: 1,
+    titleKey: 'qs_doc_ayyub_ch1_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_ayyub_ch1_patience.jpg',
+    previewBn:
+        'কল্পনা করুন, আপনার সুস্থতা, সম্পদ, সবকিছু ধীরে ধীরে সরে যাচ্ছে। যাদের ওপর ভরসা করতেন, তারা দূরে সরে যাচ্ছে। আর আপনি তখনও আল্লাহর দিকে মুখ ফিরিয়ে আছেন, অভিযোগ নয়, দোয়া নিয়ে। এমন একজন মানুষের কথা কুরআন আমাদের শুনিয়েছে, যাঁর নাম ধৈর্যের প্রতীক হয়ে আছে।',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুরু করছি নবী আইয়ুব আলাইহিস সালামের গল্প, যেখানে মিলবে কুরআন, সহিহ হাদিস, ইতিহাস আর আধুনিক মনোবিজ্ঞানের ভাবনা।\n\n'
+        'কুরআনে আইয়ুব আলাইহিস সালাম\n'
+        'কুরআনে তাঁর নাম এসেছে চারটি স্থানে: সূরা আন-নিসা ৪:১৬৩, আল-আনআম ৬:৮৪, আল-আম্বিয়া ২১:৮৩–৮৪ এবং সাদ ৩৮:৪১–৪৪। প্রথম দুটিতে তাঁকে অন্য নবীদের সঙ্গে ওহিপ্রাপ্ত নবী হিসেবে উল্লেখ করা হয়েছে। শেষ দুটিতে আছে তাঁর পরীক্ষা ও দোয়ার কথা। সবচেয়ে গুরুত্বপূর্ণ কথা হলো, কুরআন তাঁর পরীক্ষার বিস্তারিত বিবরণ দেয়নি। কী রোগ, কতদিন, কোথায়—এসব কুরআনে নেই। আমরা তাই কোনো অনুমানকে নিশ্চিত তথ্য বলব না।\n\n'
+        'ধৈর্যের সনদ\n'
+        'যে বিষয়টি কুরআন স্পষ্ট করেছে, তা হলো আল্লাহর সাক্ষ্য: «আমি তাঁকে ধৈর্যশীল পেয়েছি। তিনি কতই না উত্তম বান্দা, নিশ্চয়ই তিনি আল্লাহর অভিমুখী» (সূরা সাদ, ৩৮:৪৪)। লক্ষ্য করুন, আল্লাহ বলেছেন «ওয়াজাদনাহু»—আমি পেয়েছি। পরীক্ষায় তিনি যেমন ছিলেন, আল্লাহ তা-ই সাক্ষ্য দিলেন।\n\n'
+        'পরীক্ষার আগে সম্মান\n'
+        'আইয়ুব আলাইহিস সালামের জীবনে এই পরীক্ষা কোনো লাঞ্ছনা ছিল না। কুরআন তাঁকে «নি‘মাল আবদ» বলে সম্মানিত করেছে। অর্থাৎ কষ্টে থাকা মানেই আল্লাহর অসন্তুষ্টি নয়। যদি আপনার মনে হয়ে থাকে, «আমি কেন এতটা চাপে», এই গল্প সেই প্রশ্নের এক সুন্দর উত্তর দেয়।\n\n'
+        'আপনার জন্য প্রশ্ন: গত এক বছরে কোন কষ্টটি আপনাকে সবচেয়ে বেশি ভেঙে দিয়েছিল? সেই সময় আপনার মুখে প্রথমে কী এসেছিল: অভিযোগ, নাকি দোয়া? আজ উত্তরটি কাউকে বলতে হবে না, শুধু নিজের কাছে সৎ থাকুন।\n\n'
+        'নবীদের পরীক্ষা\n'
+        'সুনান তিরমিজি ও সুনান ইবনে মাজাহর বর্ণনায় এসেছে, নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে জিজ্ঞেস করা হলো, কোন মানুষ সবচেয়ে কঠিন পরীক্ষায় পড়ে? তিনি বললেন, নবীগণ, তারপর তাদের পরের মর্যাদার মানুষেরা। মানুষকে তার দ্বীনদারির অনুপাতে পরীক্ষা করা হয় (তিরমিজি: ২৩৯৮, ইবনে মাজাহ: ৪০২৩)। ইমাম তিরমিজি হাদিসটিকে হাসান সহিহ বলেছেন। এর অর্থ এই নয় যে, যে কষ্টে আছে সে নিশ্চয় আল্লাহর প্রিয়, বা সুখে থাকা মানুষ আল্লাহর অপ্রিয়। এর অর্থ, কষ্ট আল্লাহর অপছন্দের নিশ্চিত প্রমাণ নয়।\n\n'
+        'কুরআন আইয়ুবের কষ্ট সম্পর্কে কী বলেছে\n'
+        'সূরা সাদে তাঁর কথা এসেছে এভাবে: «শয়তান আমাকে কষ্ট ও যন্ত্রণা পৌঁছিয়েছে» (সূরা সাদ, ৩৮:৪১)। এই আয়াতের ব্যাখ্যায় মুফাসসিরদের একাধিক মত আছে। কেউ বলেছেন, রোগের সময় শয়তান তাঁর মনে হতাশার কুমন্ত্রণা দিত, আর সেই কষ্টের কথাই তিনি বলেছেন। অন্যরা অন্যভাবে বুঝিয়েছেন। কোনো একটি মতকে আমরা চূড়ান্ত বলছি না।\n\n'
+        'ইসরাঈলি বর্ণনা নিয়ে সতর্কতা\n'
+        'আপনি হয়তো শুনেছেন, তাঁর শরীরে কৃমি পড়েছিল, বহু বছর অসুস্থ ছিলেন, স্ত্রীর অমুক নাম ছিল ইত্যাদি। এসব বিবরণের অধিকাংশই এসেছে ইসরাঈলি সূত্র থেকে, যার নির্ভরযোগ্য ভিত্তি নেই। ইবনে কাসিরসহ অনেক আলেম এ ব্যাপারে সতর্ক করেছেন, আর নবীর শানে অশোভন বর্ণনা গ্রহণ করতে নিষেধ করেছেন। আমরা কেবল ততটুকু বলব, যতটুকু কুরআন ও সহিহ বর্ণনায় আছে।\n\n'
+        'কষ্টের তিনটি অর্থ\n'
+        '১. পাপ মোচন: সহিহ বুখারি ও মুসলিমের হাদিসে আছে, মুমিনের ওপর যে কষ্ট, ক্লান্তি বা দুশ্চিন্তা আসে, এমনকি একটি কাঁটা ফুটলেও, আল্লাহ তার বিনিময়ে গুনাহ মাফ করেন (বুখারি: ৫৬৪১, মুসলিম: ২৫৭৩)।\n'
+        '২. মর্যাদা বৃদ্ধি: কিছু কষ্ট আল্লাহর কাছে মর্যাদা বাড়ানোর উপলক্ষ হয়।\n'
+        '৩. নিজেকে চেনা: কষ্টে বোঝা যায় আমরা কার ওপর ভরসা করি।\n\n'
+        'এই তিনটি ব্যাখ্যা পরীক্ষার অর্থ বুঝতে সাহায্য করে, কিন্তু প্রতিটি নির্দিষ্ট কষ্টের পেছনের প্রজ্ঞা আমরা জানি না। সেটি আল্লাহই জানেন। আজ আপনি কোন কষ্টকে «শাস্তি» ভেবে নিজেকে দোষ দিচ্ছেন? সেটি কি সত্যিই শাস্তি, নাকি পরীক্ষা?',
+    previewEn:
+        'Imagine losing health, wealth, and comfort step by step—yet turning toward Allah not with bitter complaint, but with quiet prayer. The Quran preserves such a soul as a timeless symbol of patience: Prophet Ayyub (peace be upon him).',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we begin the complete story of Prophet Ayyub (peace be upon him), uniting Quranic truth, authentic Hadith, history, and modern psychological reflection.\n\n'
+        'Ayyub appears four times in the Quran (4:163, 6:84, 21:83–84, and 38:41–44). Notably, the Quran does not specify his illness, its exact duration, or location—so we refuse to turn speculation into fact. What Allah makes crystal clear is His testimony: “Indeed, We found him patient, an excellent servant. Indeed, he was one repeatedly turning back [to Allah]” (38:44). Hardship never automatically signals Allah’s displeasure.\n\n'
+        'Authentic Hadith reports that the Prophets are tested most severely, then those closest in faith (Jami’ at-Tirmidhi 2398, Ibn Majah 4023—Hasan Sahih). In Surah Sad (38:41), Ayyub says Satan touched him with hardship and pain; commentators offer differing readings, and we state that honestly. We also avoid unverified Israelite narrations (Isra’iliyyat) regarding worms or graphic bodily details, following scholars like Ibn Kathir.\n\n'
+        'Authentic Hadith reminds us hardship can expiate sins (Sahih al-Bukhari 5641, Sahih Muslim 2573), elevate spiritual rank, and reveal whom our heart relies upon. Ask yourself gently: which struggle have you been blaming yourself for as a punishment, when it may actually be a test?',
+    verses: [
+      QsQuranVerse(
+        arabic: 'إِنَّا وَجَدْنَاهُ صَابِرًا ۚ نِّعْمَ الْعَبْدُ ۖ إِنَّهُ أَوَّابٌ',
+        transliterationBn: 'ইন্না ওয়াজাদনাহু সাবিরা, নি‘মাল আবদ, ইন্নাহূ আওওয়াব।',
+        meaningBn:
+            'আমি তাঁকে ধৈর্যশীল পেয়েছি। তিনি কতই না উত্তম বান্দা, নিশ্চয়ই তিনি আল্লাহর অভিমুখী।',
+        meaningEn:
+            'Indeed, We found him patient, an excellent servant. Indeed, he was one repeatedly turning back [to Allah].',
+        reference: 'সূরা সাদ ৩৮:৪৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Sad 38:44 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'أَنِّي مَسَّنِيَ الشَّيْطَانُ بِنُصْبٍ وَعَذَابٍ',
+        transliterationBn: 'আন্নি মাস্সানিয়াশ শাইতানু বিনুসবিওঁ ওয়া আযাব।',
+        meaningBn: 'শয়তান আমাকে কষ্ট ও যন্ত্রণা পৌঁছিয়েছে।',
+        meaningEn: 'Indeed, Satan has touched me with hardship and torment.',
+        reference: 'সূরা সাদ ৩৮:৪১ (আয়াতের অংশ)',
+        referenceEn: 'Surah Sad 38:41 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_ayyub_ch2',
+    number: 2,
+    titleKey: 'qs_doc_ayyub_ch2_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_ayyub_ch2_spring.jpg',
+    previewBn:
+        'সূরা আল-আম্বিয়ায় আইয়ুব আলাইহিস সালামের সেই দোয়াটি আমাদের শেখায়—নিজের দুর্বলতা আর কষ্ট সরল ভাষায় আল্লাহর সামনে তুলে ধরাই কখনো সবচেয়ে বড় চাওয়া।',
+    bodyBn:
+        'দোয়ার আদব\n'
+        'কুরআনের ভাষায়: «আর আইয়ুব, যখন সে তার রবকে ডেকে বলল, আমাকে কষ্ট স্পর্শ করেছে, আর আপনি দয়ালুদের মধ্যে সর্বশ্রেষ্ঠ দয়ালু» (সূরা আল-আম্বিয়া, ২১:৮৩)। এই দোয়ার সৌন্দর্য লক্ষ্য করুন:\n'
+        '১. তিনি আল্লাহকে ডেকেছেন «নাদা» শব্দে, অর্থাৎ আন্তরিকভাবে।\n'
+        '২. নিজের অবস্থা সরল ভাষায় জানিয়েছেন: আমাকে কষ্ট স্পর্শ করেছে।\n'
+        '৩. দাবি করেননি, বলেননি «আমাকে এখনই সারিয়ে দিন»।\n'
+        '৪. আল্লাহর নামের উসিলা দিয়েছেন: আপনি আরহামুর রাহিমিন।\n\n'
+        'তিনি সুস্থতার প্রার্থনা সরাসরি উচ্চারণও করেননি। কেবল অবস্থা জানিয়েছেন আর আল্লাহর রহমতের ওপর ভরসা রেখেছেন। অনেক আলেম এখান থেকে শেখেন, দোয়ায় কখনো নিজের দুর্বলতা প্রকাশই সবচেয়ে বড় চাওয়া।\n\n'
+        'অভিযোগ ও ফরিয়াদ\n'
+        'আল্লাহর কাছে নিজের কষ্টের কথা বলা ধৈর্যের বিরোধী নয়। ইয়াকুব আলাইহিস সালামও বলেছিলেন, আমি আমার দুঃখ ও বেদনা কেবল আল্লাহর কাছেই নিবেদন করছি (সূরা ইউসুফ, ১২:৮৬)। ধৈর্যের বিরোধী হলো আল্লাহর সিদ্ধান্ত নিয়ে অসন্তোষ প্রকাশ করা, আর মানুষের কাছে বারবার আফসোস করে আল্লাহর রহমত থেকে মুখ ফেরানো।\n\n'
+        'অন্তরের কাছাকাছি একটি সরল দোয়া\n'
+        'আজ আপনি নিজের ভাষায় বলতে পারেন: «হে আল্লাহ, আমার মন অস্থির, আমার ভয় বেশি, আর আপনি আরহামুর রাহিমিন। আমাকে সাহায্য করুন»। এটি আপনার মুখের দোয়া হলেও আইয়ুব আলাইহিস সালামের ভঙ্গিতে। আজ রাতে সিজদায় নিজের ভাষায় আল্লাহকে আপনার আসল কষ্টটি খুলে বলুন।\n\n'
+        'দোয়ার জবাব\n'
+        'কুরআন বলছে, আমি তার ডাকে সাড়া দিলাম, তার কষ্ট দূর করলাম, আর তাকে তার পরিবার দিলাম এবং তাদের সঙ্গে তাদের মতো আরও, আমার পক্ষ থেকে রহমত ও ইবাদতকারীদের জন্য উপদেশ হিসেবে (সূরা আল-আম্বিয়া, ২১:৮৪)। সূরা সাদে আরও বিস্তারিত এসেছে: «তোমার পা দিয়ে আঘাত করো। এটি শীতল গোসলের পানি ও পানীয়» (সূরা সাদ, ৩৮:৪২)। কুরআন বলছে, আল্লাহর নির্দেশ এল এবং একটি উপায় দেওয়া হলো। কীভাবে তা কাজ করল, তার বিস্তারিত বর্ণনা কুরআনে নেই। এখানে আমরা কল্পনা করব না।\n\n'
+        'সোনালি পঙ্গপালের হাদিস\n'
+        'সহিহ বুখারির ২৭৯ নম্বর হাদিসে আছে, নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন, আইয়ুব আলাইহিস সালাম একবার গোসল করছিলেন, তখন তাঁর ওপর সোনালি রঙের পঙ্গপাল পড়তে লাগল। তিনি সেগুলো কাপড়ে জড়ো করতে লাগলেন। তাঁর রব তাঁকে ডেকে বললেন, হে আইয়ুব, তুমি যা দেখছ, তা থেকে কি আমি তোমাকে অমুখাপেক্ষী করিনি? তিনি বললেন, অবশ্যই, হে আমার রব, কিন্তু আমি আপনার বরকত থেকে অমুখাপেক্ষী নই। এই বর্ণনায় শিক্ষা, নিয়ামত পাওয়ার পরও আল্লাহর অনুগ্রহ চাওয়ার বিনয়।\n\n'
+        'পরিবার ফিরে পাওয়া\n'
+        'আল্লাহ তাঁকে পরিবার দিলেন এবং তাদের সঙ্গে তাদের মতো আরও (৩৮:৪৩)। মুফাসসিরদের মধ্যে এই বাক্যের ব্যাখ্যা নিয়ে মতভেদ আছে, যেমন, আগের সন্তানদের ফেরত দেওয়া হয়েছে কি না, নাকি তাদের মতো নতুন সন্তান দেওয়া হয়েছে। আমরা কোনোটিকে নিশ্চিত বলব না।\n\n'
+        'শপথ ও দয়া\n'
+        'পরের আয়াতে আল্লাহ বললেন: «তুমি হাতে এক মুঠো ঘাস নাও, তা দিয়ে আঘাত করো, আর শপথ ভঙ্গ করো না» (সূরা সাদ, ৩৮:৪৪)। অনেক মুফাসসির বলেন, কষ্টের সময় তিনি কারও ওপর রাগ করে কসম খেয়েছিলেন যে আঘাত করবেন। আল্লাহ তাঁর জন্য একটি সহজ পথ খুলে দিলেন, যেন কসমও পূর্ণ হয়, আবার কারও ক্ষতিও না হয়। এই ব্যাখ্যার বিস্তারিত বর্ণনা নিয়ে আলেমদের মধ্যে ভিন্নমত আছে, তাই আমরা শুধু মূল শিক্ষাটি নিচ্ছি: আল্লাহ বান্দাকে কঠিন অবস্থা থেকে বের হওয়ার পথ দেন।\n\n'
+        'আপনার কোন দোয়ার জবাব আপনি পেয়েছেন, কিন্তু খেয়াল করেননি? আজ তিনটি ছোট নিয়ামত লিখুন।',
+    previewEn:
+        'In Surah Al-Anbiya, Prophet Ayyub’s prayer teaches a breathtaking etiquette of dua: placing your weakness plainly before Allah and trusting His mercy.',
+    bodyEn:
+        '“Indeed, adversity has touched me, and You are the Most Merciful of the merciful” (21:83). Notice four graces in this prayer: calling Allah sincerely, stating his pain simply, making no impatient demand, and leaning upon Allah’s mercy. Sharing grief with Allah never contradicts patience—even Prophet Yaqub said he complained of his sorrow only to Allah (12:86).\n\n'
+        'Allah answered by removing his affliction, restoring his family and doubling them in mercy (21:84), and commanding him: “Strike with your foot; this is a cool spring for bathing and drink” (38:42). In Sahih al-Bukhari (279), the Prophet (peace be upon him) shared the moving moment when golden locusts rained down upon Ayyub as he bathed; asked if he had not been made independent of them, he humbly answered: “Indeed, my Lord, yet I am never independent of Your blessing.”\n\n'
+        'Surah Sad (38:44) also shows Allah opening a merciful exit regarding an oath—reminding every anxious heart that Allah always creates a gentle way out of hardship. Pause and list three quiet blessings today that may already be answered prayers.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ',
+        transliterationBn:
+            'ওয়া আইয়ুবা ইয নাদা রাব্বাহূ আন্নি মাস্সানিয়াদ দুররু ওয়া আনতা আরহামুর রাহিমিন।',
+        meaningBn:
+            'আর আইয়ুব, যখন সে তার রবকে ডেকে বলল, আমাকে কষ্ট স্পর্শ করেছে, আর আপনি দয়ালুদের মধ্যে সর্বশ্রেষ্ঠ দয়ালু।',
+        meaningEn:
+            'And [mention] Job, when he called to his Lord, “Indeed, adversity has touched me, and You are the Most Merciful of the merciful.”',
+        reference: 'সূরা আল-আম্বিয়া ২১:৮৩',
+        referenceEn: 'Surah Al-Anbiya 21:83',
+      ),
+      QsQuranVerse(
+        arabic: 'ارْكُضْ بِرِجْلِكَ ۖ هَٰذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ',
+        transliterationBn:
+            'উরকুদ বিরিজলিকা, হাযা মুগতাসালুন বারিদুওঁ ওয়া শারাব।',
+        meaningBn: 'তোমার পা দিয়ে আঘাত করো। এটি শীতল গোসলের পানি ও পানীয়।',
+        meaningEn:
+            '[It was said], “Strike [the ground] with your foot; this is a [spring for] a cool bath and drink.”',
+        reference: 'সূরা সাদ ৩৮:৪২',
+        referenceEn: 'Surah Sad 38:42',
+      ),
+      QsQuranVerse(
+        arabic: 'وَخُذْ بِيَدِكَ ضِغْثًا فَاضْرِب بِّهِ وَلَا تَحْنَثْ',
+        transliterationBn:
+            'ওয়া খুয বিইয়াদিকা দিগসান ফাদরিব বিহী ওয়া লা তাহনাস।',
+        meaningBn:
+            'তুমি হাতে এক মুঠো ঘাস নাও, তা দিয়ে আঘাত করো, আর শপথ ভঙ্গ করো না।',
+        meaningEn:
+            'And take in your hand a bunch [of grass] and strike with it and do not break your oath.',
+        reference: 'সূরা সাদ ৩৮:৪৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Sad 38:44 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_ayyub_ch3',
+    number: 3,
+    titleKey: 'qs_doc_ayyub_ch3_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_ayyub_ch3_ease.jpg',
+    previewBn:
+        'ইতিহাস, আধুনিক মনোবিজ্ঞান ও চিকিৎসার আলোকে আইয়ুব আলাইহিস সালামের ধৈর্যের গল্প আমাদের জন্য রেখে গেছে এক জীবন্ত সান্ত্বনা: কষ্টের সঙ্গেই স্বস্তি থাকে।',
+    bodyBn:
+        'ইতিহাস ও প্রত্নতত্ত্ব\n'
+        'আইয়ুব আলাইহিস সালাম কোথায় ছিলেন, কোন যুগে ছিলেন, তা নিয়ে ঐতিহাসিক ঐতিহ্যে একাধিক মত আছে। কিছু বর্ণনা তাঁকে সিরিয়া অঞ্চলের হাওরান বা আশপাশের এলাকার সঙ্গে যুক্ত করে। বাইবেলের «ইয়োব»-এর গ্রন্থও এক ধরনের সাদৃশ্যপূর্ণ কাহিনি বলে, তবে বাইবেলের ও কুরআনের বর্ণনার মধ্যে পার্থক্য আছে। বর্তমানে এমন কোনো প্রত্নতাত্ত্বিক প্রমাণ নেই, যা সরাসরি আইয়ুব আলাইহিস সালামের অবস্থান বা সময় নিশ্চিত করে। আর বিভিন্ন স্থানে তাঁর নামে যে কূপ বা স্মৃতিস্থান দেখানো হয়, সেগুলোর ঐতিহাসিক ভিত্তি নিয়ে মতভেদ আছে। তাই আমরা বলব: এই বিষয়ে ভিন্নমত রয়েছে, আর প্রমাণ না থাকায় সংযম দরকার।\n\n'
+        'মনোবিজ্ঞান কী বলে\n'
+        'আধুনিক মনোবিজ্ঞানের গবেষণায় ধৈর্য ও সহনশীলতার ওপর অনেক কাজ হয়েছে:\n'
+        '১. স্থিতিস্থাপকতা (Resilience): কঠিন সময়ে মানুষ কীভাবে সামলে ওঠে, তার ওপর গবেষণা দেখায়, সামাজিক সহায়তা, অর্থবোধ খোঁজা ও ধর্মীয় বা আধ্যাত্মিক চর্চা অনেকের ক্ষেত্রে সহায়ক হয়।\n'
+        '২. কষ্টের পর বৃদ্ধি (Post-traumatic growth): কিছু গবেষক দেখিয়েছেন, কঠিন অভিজ্ঞতার পর অনেক মানুষ জীবনের মূল্য, সম্পর্ক ও নিজের শক্তি নতুন করে চিনতে পারে। তবে এটি সবার ক্ষেত্রে ঘটে না, আর কষ্ট নিজে ভালো কিছু নয়।\n'
+        '৩. কৃতজ্ঞতার চর্চা: কিছু গবেষণায় দেখা গেছে, নিয়মিত কৃতজ্ঞতা লিখে রাখলে মানসিক সুস্থতা কিছুটা ভালো হতে পারে।\n\n'
+        'এগুলো কুরআনের আয়াতের «প্রমাণ» নয়। এগুলো শুধু দেখায়, নবীদের শেখানো ধৈর্য, দোয়া ও কৃতজ্ঞতার অনেক দিক মানুষের মনের জন্য সত্যিই উপকারী।\n\n'
+        'চিকিৎসা ও তাওয়াক্কুল\n'
+        'সহিহ বুখারির ৫৬৭৮ নম্বর হাদিসে আছে, আল্লাহ এমন কোনো রোগ নাজিল করেননি, যার ওষুধও নাজিল করেননি। তাই ধৈর্যের অর্থ চিকিৎসা ছেড়ে দেওয়া নয়। আপনার বা আপনার পরিচিত কারও যদি দীর্ঘ সময় ধরে মানসিক অস্থিরতা, ঘুমের সমস্যা বা হতাশা থাকে, তবে দোয়ার পাশাপাশি চিকিৎসকের সাহায্য নেওয়া আইয়ুব আলাইহিস সালামের শিক্ষারই পরিপূরক।\n\n'
+        'কঠিনের সঙ্গে সহজ\n'
+        'কুরআন বলেছে: «নিশ্চয়ই কষ্টের সঙ্গে স্বস্তি আছে, নিশ্চয়ই কষ্টের সঙ্গে স্বস্তি আছে» (সূরা আশ-শারহ, ৯৪:৫–৬)। লক্ষ্য করুন, «মাআ», অর্থাৎ সঙ্গে। কষ্টের পরে নয় কেবল, কষ্টের সঙ্গেই স্বস্তি রয়েছে। আপনার বর্তমান কঠিন সময়ে কোন «স্বস্তি»-টি এখনই আপনার হাতে আছে: একজন প্রিয় মানুষ, একটি সুস্থ দিন, একটি পড়ার সুযোগ?\n\n'
+        'পাঁচটি শিক্ষা\n'
+        '১. কষ্ট মানেই আল্লাহর অসন্তুষ্টি নয়।\n'
+        '২. নিজের কষ্ট আল্লাহকে সরল ভাষায় বলুন।\n'
+        '৩. কঠিন সময়ে চিকিৎসা, পরামর্শ ও সাহায্য নেওয়া ধৈর্যের বিরোধী নয়।\n'
+        '৪. আল্লাহর ভাণ্ডারে প্রতিদান আছে, এমন পথে যা আমরা কল্পনাও করি না।\n'
+        '৫. নিয়ামত পেলেও আল্লাহর বরকত চাইতে ভুলবেন না।\n\n'
+        'আত্মসমালোচনা\n'
+        '১. আমি কি কষ্টে আল্লাহর কাছ থেকে দূরে সরে যাচ্ছি, নাকি কাছে আসছি?\n'
+        '২. আমি কি অন্যের কষ্ট দেখে তার পাশে দাঁড়াচ্ছি?\n'
+        '৩. কোন ছোট নিয়ামতকে আমি বড় করে দেখছি না?\n\n'
+        'পরীক্ষা ও পড়ার জন্য দোয়া\n'
+        '«হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন এবং আমার কাজ সহজ করে দিন» (সূরা ত্বহা, ২০:২৫–২৬)।\n\n'
+        'আজকের আমল\n'
+        'আজ রাতে দুই রাকাত নফল পড়ুন। সিজদায় আইয়ুব আলাইহিস সালামের দোয়াটি (২১:৮৩) অর্থ বুঝে পড়ুন। তারপর একজন প্রিয় মানুষকে একটি দয়ার বার্তা পাঠান।\n\n'
+        'শেষ দোয়া\n'
+        'আল্লাহ বলেছেন, তাঁর রহমত থেকে নিরাশ হয়ো না (সূরা আয-যুমার, ৩৯:৫৩)। হে আল্লাহ, আপনি আরহামুর রাহিমিন। আমাদের কষ্টগুলো আপনি জানেন, আমাদের ভয়, দুশ্চিন্তা ও অস্থিরতা আপনি দেখছেন। আমাদের অন্তরে ধৈর্য দিন, আমাদের কাজ সহজ করুন, আমাদের পরীক্ষায় সফলতা দিন, আমাদের পরিবারকে সুস্থ ও নিরাপদ রাখুন। আমাদের শোকরগুজার বান্দা বানান এবং আপনার সন্তুষ্টির পথে অবিচল রাখুন। আমাদের ভুলগুলো ক্ষমা করুন, আর আমাদের শেষ পরিণতি উত্তম করুন। আমিন, ইয়া রাব্বাল আলামিন।',
+    previewEn:
+        'Seen through history, psychology, and Prophetic mercy, Prophet Ayyub’s story leaves a living comfort for anxious hearts: ease walks right alongside hardship.',
+    bodyEn:
+        'Historical traditions link Ayyub to regions like Hawran in Syria, yet no confirmed archaeological artifact pins his exact date or resting place—reminding us to speak carefully where evidence is silent.\n\n'
+        'Modern psychology studies resilience, post-traumatic growth, and gratitude journaling—not as “proofs” of revelation, simply showing how Prophetic habits of patience, community support, prayer, and gratitude genuinely nourish the human mind. Authentic Hadith (Sahih al-Bukhari 5678) also affirms Allah sent a cure for every illness, meaning seeking medical or mental-health care complements patience and tawakkul.\n\n'
+        'And remember the Quran’s promise: “Indeed, with hardship comes ease” (94:5–6)—not merely after hardship, but right alongside it. Five enduring lessons: hardship does not mean divine anger; speak your pain honestly to Allah; accept care and counsel; trust Allah’s unseen recompense; and keep asking for His blessing even in abundance.\n\n'
+        'Closing prayer: O Allah, Most Merciful of the merciful, You know our pain, fear, and restlessness. Grant us patience, expand our chests and ease our tasks (20:25–26), grant us success in our exams, keep our families safe, forgive our errors, and keep us steadfast on what pleases You. Ameen, Ya Rabbal ‘Alameen.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+        transliterationBn: 'ফাইন্না মাআল উসরি ইউসরা, ইন্না মাআল উসরি ইউসরা।',
+        meaningBn:
+            'নিশ্চয়ই কষ্টের সঙ্গে স্বস্তি আছে, নিশ্চয়ই কষ্টের সঙ্গে স্বস্তি আছে।',
+        meaningEn: 'For indeed, with hardship [will be] ease. Indeed, with hardship [will be] ease.',
+        reference: 'সূরা আশ-শারহ ৯৪:৫–৬',
+        referenceEn: 'Surah Ash-Sharh 94:5–6',
+      ),
+      QsQuranVerse(
+        arabic: 'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي',
+        transliterationBn: 'রাব্বিশরাহ লী সাদরী, ওয়া ইয়াসসির লী আমরী।',
+        meaningBn:
+            'হে আমার রব, আমার বক্ষ প্রশস্ত করে দিন এবং আমার কাজ সহজ করে দিন।',
+        meaningEn: 'My Lord, expand for me my breast and ease for me my task.',
+        reference: 'সূরা ত্বহা ২০:২৫–২৬',
+        referenceEn: 'Surah Ta-Ha 20:25–26',
+      ),
+      QsQuranVerse(
+        arabic: 'لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',
+        transliterationBn: 'লা তাক্বনাতূ মির রাহমাতিল্লাহ।',
+        meaningBn: 'আল্লাহর রহমত থেকে নিরাশ হয়ো না।',
+        meaningEn: 'Do not despair of the mercy of Allah.',
+        reference: 'সূরা আয-যুমার ৩৯:৫৩ (আয়াতের অংশ)',
+        referenceEn: 'Surah Az-Zumar 39:53 (excerpt)',
+      ),
+    ],
+  ),
+];
+
 final List<QsDocumentarySeries> kQsDocumentaries = [
+  QsDocumentarySeries(
+    id: 'qs_doc_ayyub',
+    titleKey: 'qs_doc_ayyub_title',
+    subtitleKey: 'qs_doc_ayyub_subtitle',
+    tagKey: 'qs_doc_ayyub_tag',
+    gradientStartHex: 0xFF0F766E,
+    gradientEndHex: 0xFF0369A1,
+    coverAssetPath: 'assets/images/doc_ayyub_ch1_patience.jpg',
+    chapters: _kAyyubChapters,
+  ),
   QsDocumentarySeries(
     id: 'qs_doc_kahf',
     titleKey: 'qs_doc_kahf_title',
