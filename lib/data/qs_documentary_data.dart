@@ -1418,7 +1418,201 @@ const List<QsDocumentaryChapter> _kAyyubChapters = [
   ),
 ];
 
+const List<QsDocumentaryChapter> _kHijrChapters = [
+  QsDocumentaryChapter(
+    id: 'qs_hijr_ch1',
+    number: 1,
+    titleKey: 'qs_doc_hijr_ch1_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_hijr_ch1_sandstone.jpg',
+    previewBn:
+        'মরুভূমির বুকে দাঁড়িয়ে আছে বিশাল সব পাথরের কাঠামো। নিখুঁত খোদাইয়ে কাটা দরজা, সুউচ্চ সম্মুখভাগ। দেখলে মনে হয়, যাঁরা এগুলো গড়েছেন, তাঁরা নিজেদের কতই না নিরাপদ ভেবেছিলেন। কুরআন এমন এক জাতির কথা বলে, যারা পাহাড় কেটে ঘর বানাত, অথচ সেই ঘরও তাদের রক্ষা করতে পারল না। কারা ছিল তারা?',
+    bodyBn:
+        'আসসালামু আলাইকুম। আজ Qalbe Salim-এ আমরা শুরু করছি আসহাবুল হিজর ও সামুদ জাতির গল্প, যেখানে মিলবে কুরআন, সহিহ হাদিস, প্রত্নতত্ত্ব আর ভূবিজ্ঞানের আলোচনা।\n\n'
+        'কুরআনের ডাক\n'
+        'সূরা আল-হিজরে আল্লাহ বলছেন: «আর অবশ্যই হিজরবাসীরা রাসূলদের মিথ্যা বলেছিল» (সূরা আল-হিজর, ১৫:৮০)। এর পরের আয়াতগুলোতে বলা হয়েছে, আমি তাদের নিদর্শন দিয়েছিলাম, তবু তারা মুখ ফিরিয়ে নিয়েছিল (১৫:৮১)। আর তারা পাহাড় খোদাই করে নিরাপদ ঘর বানাত (১৫:৮২)। এই সামান্য কয়েক আয়াতেই আমরা তিনটি বিষয় দেখি: অহংকার, অস্বীকার ও অতিরিক্ত নিরাপত্তাবোধ।\n\n'
+        'সামুদ কারা\n'
+        'কুরআনের অনেক সূরায় সামুদ জাতির উল্লেখ আছে, যেমন আল-আরাফ (৭:৭৩–৭৯), হুদ (১১:৬১–৬৮), আশ-শুআরা (২৬:১৪১–১৫৯), আন-নামল (২৭:৪৫–৫৩), আল-কামার (৫৪:২৩–৩১) ও আশ-শামস (৯১:১১–১৫)। তাদের নবী ছিলেন সালিহ আলাইহিস সালাম। আল্লাহ বলেছেন, তিনি তাদেরই ভাই ছিলেন (৭:৭৩), তারা তাঁকে ভালোভাবে চিনত। সামুদ জাতিকে আদ জাতির পরে স্থান দেওয়া হয়েছে (৭:৭৪)। আদ ও সামুদের সময়কাল নিয়ে ইতিহাসবিদদের মধ্যে মতভেদ রয়েছে। কুরআন সুনির্দিষ্ট তারিখ দেয়নি।\n\n'
+        'পাহাড়ে ঘর\n'
+        'সূরা আল-আরাফে সালিহ আলাইহিস সালামের ভাষায় আল্লাহর অনুগ্রহ স্মরণ করানো হয়েছে: «তোমরা সমভূমিতে প্রাসাদ বানাও, আর পাহাড় কেটে ঘর নির্মাণ করো» (সূরা আল-আরাফ, ৭:৭৪)। লক্ষ্য করুন, আল্লাহ তাদের দক্ষতাকে অস্বীকার করেননি। এগুলোকে নিয়ামত বলে স্মরণ করিয়েছেন। সমস্যাটি ছিল শিল্পে নয়, শোকরের অভাবে।\n\n'
+        'আপনার জন্য প্রশ্ন: আপনার কোন দক্ষতা বা সাফল্য নিয়ে আপনি একটু বেশি নিরাপদ অনুভব করেন, যেন এটিই সবকিছু রক্ষা করবে?\n\n'
+        'সালিহ আলাইহিস সালামের দাওয়াত\n'
+        'কুরআন বলে, তিনি তাঁর জাতিকে বললেন, হে আমার জাতি, আল্লাহর ইবাদত করো, তোমাদের জন্য তিনি ছাড়া আর কোনো ইলাহ নেই (সূরা আল-আরাফ, ৭:৭৩)। এর সঙ্গে ছিল সরল একটি আবেদন: আল্লাহকে ভয় করো এবং আমার আনুগত্য করো। আমি এর জন্য তোমাদের কাছে কোনো প্রতিদান চাই না (সূরা আশ-শুআরা, ২৬:১৪২–১৪৫)। তিনি সম্পদ বা ক্ষমতা চাননি, কেবল সত্যের দাওয়াত দিয়েছিলেন।\n\n'
+        'নিদর্শন: উটনী\n'
+        'জাতি নিদর্শন চাইলে তিনি বললেন, এটি আল্লাহর উটনী, তোমাদের জন্য নিদর্শন (সূরা আল-আরাফ, ৭:৭৩)। কুরআনে এটি বারবার «নাকাতুল্লাহ» বা আল্লাহর উটনী হিসেবে উল্লেখ আছে। এটি কীভাবে এলো, তার বিস্তারিত বর্ণনা কুরআনে নেই। অনেক তাফসিরে পাহাড় থেকে উটনী বের হওয়ার গল্প আছে, যার সূত্র নিয়ে মুহাদ্দিসদের মধ্যে আলোচনা আছে। আমরা এখানে শুধু কুরআনের উল্লেখটুকু বলব: এটি ছিল একটি সুস্পষ্ট নিদর্শন।\n\n'
+        'পানির ভাগ\n'
+        'সূরা আশ-শুআরায় আছে: «সে বলল, এটি একটি উটনী। এর জন্য নির্দিষ্ট দিনে পানি পানের অধিকার, আর তোমাদের জন্য নির্দিষ্ট দিনে পানি পানের অধিকার» (সূরা আশ-শুআরা, ২৬:১৫৫)। এটি একটি বিস্ময়কর নীতি: সীমিত পানির উৎস, আর সবার জন্য ন্যায্য বণ্টন। আজকের পরিভাষায় এটি জল-অধিকারের আলোচনা।\n\n'
+        'কিছুই নিষিদ্ধ ছিল না, শুধু ভাগ\n'
+        'তাদের বলা হয়েছিল, একে কষ্ট দিয়ো না, নইলে কঠিন শাস্তি তোমাদের গ্রাস করবে (৭:৭৩)। আল্লাহর জমিতে খেতে দাও, আর একে মন্দভাবে স্পর্শ করো না। পরীক্ষাটি ছিল সহজ: ন্যায্য ভাগাভাগি মেনে নেওয়া। কিন্তু অহংকার সহজ জিনিসকেও কঠিন করে ফেলে। আপনি কি আজ কারও ন্যায্য অধিকার, সময়, সম্মান বা ক্ষমা দিতে দেরি করছেন?',
+    previewEn:
+        'Towering stone facades stand carved into the desert cliffs. Whoever sculpted them must have felt untouchable—yet the Quran tells of a people who carved homes in mountains that could not protect them. Who were they?',
+    bodyEn:
+        'Assalamu Alaikum. Today in Qalbe Salim, we explore the story of Ashabul Hijr and the people of Thamud—bringing together the Quran, authentic Hadith, archaeology, and geology.\n\n'
+        'Surah Al-Hijr (15:80–82) recalls that the companions of Al-Hijr rejected the messengers, turned away from clear signs, and carved dwellings out of mountains thinking themselves secure. Thamud appears across multiple Surahs (7:73–79, 11:61–68, 26:141–159, 27:45–53, 54:23–31, 91:11–15). Their prophet, Salih (peace be upon him), was one of their own—asking no reward, only worship of Allah and gratitude. Notice Allah did not fault their craftsmanship in building palaces and rock homes (7:74); the flaw lay in arrogance and ingratitude.\n\n'
+        'When they asked for a sign, Allah sent the she-camel (“Naqatullah”). We stick faithfully to what the Quran confirms without asserting disputed extra details. The test was remarkably fair: shared turns at limited desert water (26:155)—an early moral principle of equitable water rights. Pride turns even simple fairness into resentment.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'وَلَقَدْ كَذَّبَ أَصْحَابُ الْحِجْرِ الْمُرْسَلِينَ',
+        transliterationBn: 'ওয়া লাকাদ কাযযাবা আসহাবুল হিজরিল মুরসালিন।',
+        meaningBn: 'আর অবশ্যই হিজরবাসীরা রাসূলদের মিথ্যা বলেছিল।',
+        meaningEn: 'And certainly did the companions of Al-Hijr deny the messengers.',
+        reference: 'সূরা আল-হিজর ১৫:৮০',
+        referenceEn: 'Surah Al-Hijr 15:80',
+      ),
+      QsQuranVerse(
+        arabic: 'وَتَتَّخِذُونَ مِن سُهُولِهَا قُصُورًا وَتَنْحِتُونَ الْجِبَالَ بُيُوتًا',
+        transliterationBn:
+            'ওয়া তাত্তাখিযূনা মিন সুহূলিহা কুসূরাওঁ ওয়া তানহিতূনাল জিবালা বুইউতা।',
+        meaningBn: 'তোমরা সমভূমিতে প্রাসাদ বানাও, আর পাহাড় কেটে ঘর নির্মাণ করো।',
+        meaningEn:
+            'And you take for yourselves palaces from its plains and carve from the mountains, homes.',
+        reference: 'সূরা আল-আরাফ ৭:৭৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-A’raf 7:74 (excerpt)',
+      ),
+      QsQuranVerse(
+        arabic: 'قَالَ هَٰذِهِ نَاقَةٌ لَّهَا شِرْبٌ وَلَكُمْ شِرْبُ يَوْمٍ مَّعْلُومٍ',
+        transliterationBn:
+            'কালা হাযিহী নাকাতুল লাহা শিরবুওঁ ওয়া লাকুম শিরবু ইয়াওমিম মা‘লূম।',
+        meaningBn:
+            'সে বলল, এটি একটি উটনী। এর জন্য নির্দিষ্ট দিনে পানি পানের অধিকার, আর তোমাদের জন্য নির্দিষ্ট দিনে পানি পানের অধিকার।',
+        meaningEn:
+            'He said, “This is a she-camel. For her is a [time of] drink, and for you is a [time of] drink on a known day.”',
+        reference: 'সূরা আশ-শুআরা ২৬:১৫৫',
+        referenceEn: 'Surah Ash-Shu’ara 26:155',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_hijr_ch2',
+    number: 2,
+    titleKey: 'qs_doc_hijr_ch2_title',
+    readMinutes: 8,
+    coverAssetPath: 'assets/images/doc_hijr_ch2_oasis.jpg',
+    previewBn:
+        'শহরের নয়জন দলপতি গোপনে শপথ করেছিল সালিহ আলাইহিস সালাম ও তাঁর পরিবারের বিরুদ্ধে। আর অন্যদিকে প্রত্নতত্ত্ব ও সহিহ হাদিস আজ আল-হিজর সম্পর্কে কী সাক্ষ্য দেয়?',
+    bodyBn:
+        'শহরের নয়জন\n'
+        'সূরা আন-নামলে বলা হয়েছে: «আর সেই শহরে নয়জন দলপতি ছিল, যারা পৃথিবীতে বিপর্যয় সৃষ্টি করত এবং সংস্কার করত না» (সূরা আন-নামল, ২৭:৪৮)। তারা পরস্পর শপথ করল, আমরা রাতের বেলা সালিহ ও তাঁর পরিবারের ওপর আক্রমণ করব (২৭:৪৯)। এরপর তারা তাঁর অভিভাবককে বলবে, আমরা তাঁর পরিবারের হত্যার সময় উপস্থিত ছিলাম না। কুরআন বলছে, তারা চক্রান্ত করল, আমিও চক্রান্ত করলাম, অথচ তারা টের পেল না (২৭:৫০)।\n\n'
+        'উটনী হত্যা ও তিন দিনের অবকাশ\n'
+        'সূরা আশ-শামসে সংক্ষেপে বলা হয়েছে, তাদের সবচেয়ে হতভাগ্য লোকটি উঠে দাঁড়াল (৯১:১২)। তারা উটনীকে কেটে ফেলল। আর সালিহ আলাইহিস সালাম তাদের বললেন, তোমরা নিজেদের ঘরে আর তিন দিন ভোগ করে নাও। এটি এমন এক প্রতিশ্রুতি, যা মিথ্যা হবে না (সূরা হুদ, ১১:৬৫)। লক্ষ্য করুন, আল্লাহ তিন দিনের সুযোগ দিয়েছেন। তাওবার দরজা শেষ মুহূর্ত পর্যন্ত খোলা ছিল।\n\n'
+        'শাস্তি ও শেষ কথা\n'
+        'শাস্তি সম্পর্কে কুরআনে কয়েকটি শব্দ এসেছে: «রাজফাহ» বা কম্পন (৭:৭৮), «সাইহা» বা বিকট আওয়াজ (১১:৬৭, ১৫:৮৩), আর «তাগিয়া» বা সীমালঙ্ঘনকারী আঘাত (৬৯:৫)। ফলে তারা নিজ নিজ ঘরে নিষ্প্রাণ হয়ে পড়ে রইল। এসব শব্দ একই ঘটনার বিভিন্ন দিক বর্ণনা করে কি না, তা নিয়ে মুফাসসিরদের ব্যাখ্যা আছে। আমরা কোনো বৈজ্ঞানিক নাম বসিয়ে দেব না, যা কুরআন নিজে বলেনি। সালিহ আলাইহিস সালাম চলে যাওয়ার আগে বললেন: «আমি তো তোমাদের কাছে আমার রবের বার্তা পৌঁছে দিয়েছি এবং তোমাদের কল্যাণ কামনা করেছি, কিন্তু তোমরা কল্যাণকামীদের পছন্দ করো না» (সূরা আল-আরাফ, ৭:৭৯)।\n\n'
+        'আপনার জন্য প্রশ্ন: যে মানুষটি আপনাকে সত্য কথা বলে, আপনি কি তাকে বিরক্তির চোখে দেখেন? আজ একজন উপদেশদাতার কথা ভাবুন, যাঁকে আপনি এড়িয়ে চলছেন।\n\n'
+        'আল-হিজর বা হেগরা: প্রত্নতত্ত্বের সাক্ষ্য\n'
+        'সৌদি আরবের আল-উলার কাছে অবস্থিত আল-হিজর, যা পশ্চিমা সূত্রে হেগরা নামে পরিচিত, ২০০৮ সালে ইউনেস্কোর বিশ্ব ঐতিহ্য তালিকায় স্থান পায়। এটি সৌদি আরবের প্রথম বিশ্ব ঐতিহ্যস্থল। সেখানে পাথর কেটে বানানো বহু সমাধি আছে, যার সংখ্যা প্রায় ১০০-র বেশি বলে গণনা করা হয়। এগুলো সাধারণত নাবাতীয় সভ্যতার সঙ্গে সম্পর্কিত। সমাধির কিছু শিলালিপিতে তারিখ পাওয়া যায়, যা খ্রিস্টপূর্ব প্রথম শতাব্দী থেকে খ্রিস্টীয় প্রথম শতাব্দীর মধ্যে পড়ে।\n\n'
+        'এসব সমাধি কি সামুদ জাতির ঘর? সৎভাবে বলতে গেলে, এ বিষয়ে ভিন্নমত রয়েছে:\n'
+        '১. প্রত্নতাত্ত্বিকদের মূলধারার মত হলো, এই দৃশ্যমান সমাধিগুলো নাবাতীয় যুগের, অর্থাৎ অনেক পরের।\n'
+        '২. কিছু গবেষক বলেন, হিজর অঞ্চলে সামুদের বসতি ছিল, কিন্তু এখন দৃশ্যমান স্থাপনা তাদের নিজের নির্মাণ নয়।\n'
+        '৩. কিছু লেখক নাবাতীয় স্থাপত্যকে কুরআনের বর্ণনার সঙ্গে মেলাতে চান। এর সপক্ষে চূড়ান্ত প্রমাণ নেই।\n'
+        '৪. সামুদ নামের উল্লেখ আরও পুরোনো সূত্রেও আছে। আসিরীয় সম্রাট দ্বিতীয় সারগনের লিপিতে (খ্রিস্টপূর্ব ৮ম শতাব্দী) «তামুদ» নামের একটি আরব গোষ্ঠীর উল্লেখ পাওয়া যায় বলে গবেষকেরা বলেন। গ্রিক ও রোমান লেখকেরাও «তামুদাই»-এর কথা লিখেছেন। এগুলো কুরআনের সামুদের সঙ্গে হুবহু এক কি না, তা নিয়ে আলোচনা আছে।\n'
+        '৫. «সামুদি» লিপি বলে যে শিলালিপিগুলো পরিচিত, তা আধুনিক গবেষকদের দেওয়া একটি শ্রেণিগত নাম। সব লিপি কুরআনে বর্ণিত সামুদ জাতির লেখা, এমন কথা বলার সুযোগ নেই।\n\n'
+        'তাই সতর্ক ভাষায় বলা যায়: প্রত্নতত্ত্ব সামুদ নামের একটি আরব জনগোষ্ঠীর অস্তিত্ব সমর্থন করে, কিন্তু কুরআনে বর্ণিত শাস্তির ঘটনাকে নির্দিষ্ট কোনো স্থাপনার সঙ্গে নিশ্চিতভাবে যুক্ত করতে পারে না।\n\n'
+        'সহিহ হাদিসে হিজরের কথা\n'
+        'সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হয়েছে, নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাবুক অভিযানের পথে হিজরে পৌঁছালে সাহাবিদের বললেন, যারা নিজেদের ওপর জুলুম করেছে, তাদের বসতিতে কান্নারত অবস্থা ছাড়া প্রবেশ করো না, নইলে তাদের ওপর যা এসেছিল, তা তোমাদের ওপরও আসতে পারে। তিনি মাথা ঢেকে দ্রুত গতিতে সেখান থেকে চলে গিয়েছিলেন (বুখারি: ৪৪১৯, মুসলিম: ২৯৮০)। সাহাবিদের সেখানে পানি পান করা বা সেই পানিতে আটা মাখানো নিয়েও তিনি নির্দেশনা দিয়েছিলেন। বিস্তারিত বর্ণনার শব্দ বিভিন্ন গ্রন্থে একটু ভিন্ন, তাই আলেমের কাছ থেকে যাচাই করে নিন। এখানে শিক্ষা হলো, কৌতূহলের চেয়েও বড় বিষয় হলো ভীতি ও শিক্ষা।',
+    previewEn:
+        'Nine conspirators swore a secret oath against Prophet Salih and his family—while centuries later, UNESCO-listed Hegra and authentic Hadith offer quiet, sobering testimony.',
+    bodyEn:
+        'Surah An-Naml (27:48–50) tells of nine corrupt leaders plotting secretly against Prophet Salih—yet Allah’s plan prevailed. When the most wretched among them killed the she-camel, they were still given three days (11:65)—showing the door of repentance remained open till the final hour.\n\n'
+        'The Quran describes the punishment using terms such as Rajfah (tremor, 7:78), Sayhah (mighty blast, 11:67 & 15:83), and Taghiyah (overwhelming strike, 69:5). Before departing, Salih spoke with deep sadness: “I had conveyed to you the message of my Lord and advised you, but you do not like advisors” (7:79).\n\n'
+        'Archaeological honesty: Al-Hijr (Hegra) near Al-Ula became Saudi Arabia’s first UNESCO World Heritage Site in 2008. Mainstream archaeologists date its 100+ monumental rock-cut tombs to the Nabataean era (1st century BCE–1st century CE), far later than Thamud—though older Assyrian, Greek, and Roman sources do mention a “Tamud” / “Thamudaei” people. Meanwhile, authentic Hadith (Sahih al-Bukhari 4419, Sahih Muslim 2980) reminds us the Prophet (peace be upon him) hurried past Al-Hijr covering his head, teaching reflection and humility over idle sightseeing.',
+    verses: [
+      QsQuranVerse(
+        arabic:
+            'وَكَانَ فِي الْمَدِينَةِ تِسْعَةُ رَهْطٍ يُفْسِدُونَ فِي الْأَرْضِ وَلَا يُصْلِحُونَ',
+        transliterationBn:
+            'ওয়া কানা ফিল মাদিনাতি তিসআতু রাহতিই ইউফসিদূনা ফিল আরদি ওয়া লা ইউসলিহূন।',
+        meaningBn:
+            'আর সেই শহরে নয়জন দলপতি ছিল, যারা পৃথিবীতে বিপর্যয় সৃষ্টি করত এবং সংস্কার করত না।',
+        meaningEn:
+            'And there were in the city nine family heads causing corruption in the land and not amending.',
+        reference: 'সূরা আন-নামল ২৭:৪৮',
+        referenceEn: 'Surah An-Naml 27:48',
+      ),
+      QsQuranVerse(
+        arabic:
+            'لَقَدْ أَبْلَغْتُكُمْ رِسَالَةَ رَبِّي وَنَصَحْتُ لَكُمْ وَلَٰكِن لَّا تُحِبُّونَ النَّاصِحِينَ',
+        transliterationBn:
+            'লাকাদ আবলাগতুকুম রিসালাতা রাব্বি ওয়া নাসাহতু লাকুম, ওয়া লাকিল্লা তুহিব্বূনান নাসিহিন।',
+        meaningBn:
+            'আমি তো তোমাদের কাছে আমার রবের বার্তা পৌঁছে দিয়েছি এবং তোমাদের কল্যাণ কামনা করেছি, কিন্তু তোমরা কল্যাণকামীদের পছন্দ করো না।',
+        meaningEn:
+            'I had already conveyed to you the message of my Lord and advised you, but you do not like advisors.',
+        reference: 'সূরা আল-আরাফ ৭:৭৯ (আয়াতের অংশ)',
+        referenceEn: 'Surah Al-A’raf 7:79 (excerpt)',
+      ),
+    ],
+  ),
+  QsDocumentaryChapter(
+    id: 'qs_hijr_ch3',
+    number: 3,
+    titleKey: 'qs_doc_hijr_ch3_title',
+    readMinutes: 7,
+    coverAssetPath: 'assets/images/doc_hijr_ch3_erosion.jpg',
+    previewBn:
+        'আল-হিজরের বেলেপাথর আমাদের এক গভীর রূপক শেখায়: মানুষ যে শক্ত পাথরে নিজের নিরাপত্তা খোঁজে, বাতাস ও সময় একদিন তাকেও ক্ষইয়ে দেয়। আসল আশ্রয় কোথায়?',
+    bodyBn:
+        'পাথর ও ক্ষয়\n'
+        'আল-হিজরের পাথর মূলত বেলেপাথর। বেলেপাথর নরম, খোদাই করা সহজ, কিন্তু বাতাস, বালু ও তাপের কারণে তা ধীরে ধীরে ক্ষয়ে যায়। সংরক্ষণকারী বিশেষজ্ঞদের মতে, এই এলাকার বহু স্থাপনা ক্ষয় ও ভাঙনের ঝুঁকিতে আছে। এখানে একটি গভীর রূপক লুকিয়ে আছে: মানুষ যে শক্ত পাথরে নিজের নিরাপত্তা খোঁজে, সময় তাকেও ক্ষইয়ে দেয়।\n\n'
+        'কম্পন ও বিকট আওয়াজ: বিজ্ঞানের ভাষায়\n'
+        'কুরআনের শাস্তির বর্ণনায় «রাজফাহ» ও «সাইহা»-র উল্লেখ আছে। কোনো কোনো আধুনিক লেখক এগুলোকে ভূমিকম্প বা শব্দতরঙ্গের সঙ্গে মেলান। এটি একটি অনুমান। এ ধরনের ব্যাখ্যার নিশ্চিত প্রমাণ নেই, আর কুরআনের বর্ণিত ঘটনাকে কেবল প্রাকৃতিক দুর্যোগে সীমাবদ্ধ করার দরকারও নেই। বিশ্বাসীর দৃষ্টিতে প্রাকৃতিক মাধ্যমও আল্লাহর নির্ধারিত ব্যবস্থার অংশ।\n\n'
+        'পানি ও সম্পদের বণ্টন\n'
+        'আমরা উটনীর পানির ভাগের কথা পড়েছি। আজকের পৃথিবীতে পানির সংকট, নদীর পানি নিয়ে বিরোধ, ভূগর্ভস্থ পানির অতিব্যবহার—এসবই একই প্রশ্নের নতুন রূপ: সীমিত সম্পদ কীভাবে ন্যায্যভাবে ভাগ হবে? কুরআনের এই গল্প আমাদের শেখায়, সম্পদ বণ্টনে ন্যায্যতা ও সংযম না থাকলে সমাজে বিশৃঙ্খলা আসে।\n\n'
+        'দক্ষতা, বিনয় ও ছাত্র-জীবন\n'
+        'সামুদ জাতি দক্ষ শিল্পী ও প্রকৌশলী ছিল। আজকের মানুষও প্রযুক্তিতে অগ্রসর। কিন্তু কুরআনের মূল প্রশ্ন আজও বদলায়নি: দক্ষতা কি আমাদের কৃতজ্ঞ করছে, নাকি অহংকারী? আল্লাহ বলেছেন: «তারা যা অর্জন করত, তা তাদের কোনো কাজে আসেনি» (সূরা আল-হিজর, ১৫:৮৪)। একজন ছাত্রের জন্য অর্জন মানে ভালো ফলাফল। এতে কোনো দোষ নেই। তবে ফলাফল যতই ভালো হোক, তা আপনার মূল্য বা ভবিষ্যতের একমাত্র নিশ্চয়তা নয়। আপনি চেষ্টা করুন, দোয়া করুন, আর ফল আল্লাহর ওপর ছেড়ে দিন।\n\n'
+        'পাঁচটি শিক্ষা\n'
+        '১. দক্ষতা নিয়ামত, কিন্তু অহংকার সেই নিয়ামত নষ্ট করে।\n'
+        '২. সীমিত সম্পদ ন্যায়ভাবে ভাগ করতে হবে।\n'
+        '৩. উপদেশদাতাকে অবহেলা করলে ক্ষতি নিজেরই।\n'
+        '৪. আল্লাহ শেষ মুহূর্ত পর্যন্ত তাওবার সুযোগ দেন।\n'
+        '৫. নিরাপত্তা পাথরে নয়, আল্লাহর আশ্রয়ে।\n\n'
+        'আত্মসমালোচনা\n'
+        '১. আমি কি কোনো উপদেশ শুনে বিরক্ত হয়েছি, যা আসলে সত্য ছিল?\n'
+        '২. আমি কি কারও ন্যায্য অধিকার দিতে গড়িমসি করছি?\n'
+        '৩. আমার জীবনের «পাহাড়ের ঘর» কোনটি, যাকে আমি সবচেয়ে নিরাপদ ভাবি?\n\n'
+        'আজকের আমল\n'
+        'আজ কারও একটি ছোট হক আদায় করুন: ঋণ ফেরত, কৃতজ্ঞতা জানানো বা ক্ষমা চাওয়া। আর রাতে আল-হিজরের ১৫:৮৪ আয়াতটি অর্থসহ পড়ে ভাবুন, কোন অর্জন আপনাকে আল্লাহর কাছ থেকে দূরে সরাচ্ছে কি না।\n\n'
+        'পরীক্ষার জন্য দোয়া\n'
+        '«হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন» (সূরা ত্বহা, ২০:১১৪)।\n\n'
+        'শেষ দোয়া\n'
+        'হে আল্লাহ, আপনি আমাদের নিয়ামত দিয়েছেন, আমাদের কৃতজ্ঞ করুন। আমাদের অন্তর থেকে অহংকার দূর করুন। আমাদের উপদেশ শোনার ও তা মানার তাওফিক দিন। যারা আমাদের ভুলগুলো দেখিয়ে দেয়, তাদের প্রতি আমাদের হৃদয় নরম করুন। আমাদের পরীক্ষা সহজ করুন, আমাদের পড়া মনে রাখার শক্তি দিন, আমাদের পরিবারকে নিরাপদ রাখুন। আমাদের গুনাহ ক্ষমা করুন, আর আপনার আশ্রয়ে আমাদের শেষ পরিণতি উত্তম করুন। আমিন, ইয়া রাব্বাল আলামিন।',
+    previewEn:
+        'Sandstone yields gently to wind, sand, and heat—reminding us that the very stone where people seek permanence erodes with time. True refuge lies only with Allah.',
+    bodyEn:
+        'Al-Hijr’s facades are carved from sandstone—easy to shape, yet vulnerable to centuries of wind, heat, and erosion. Even stone fortifications wear away. While some writers link Quranic terms like Rajfah and Sayhah to earthquakes or shockwaves, honest faith avoids reducing revelation to conjecture.\n\n'
+        'The story returns directly to our lives: fair sharing of limited water and resources, humility in our skills and exam results, and valuing sincere advisors. As Surah Al-Hijr (15:84) reminds us: “And what they used to earn did not avail them.” Five lasting lessons: skill needs gratitude; resources need justice; listen to honest advice; repentance stays open till the end; and real safety lives with Allah, not stone.\n\n'
+        'Closing prayer: O Allah, make us grateful, remove arrogance from our hearts, soften us toward sincere counsel, ease our exams and strengthen our memory, protect our families, forgive our sins, and grant us a blessed ending in Your refuge. Ameen, Ya Rabbal ‘Alameen.',
+    verses: [
+      QsQuranVerse(
+        arabic: 'فَمَا أَغْنَىٰ عَنْهُم مَّا كَانُوا يَكْسِبُونَ',
+        transliterationBn: 'ফামা আগনা আনহুম মা কানূ ইয়াকসিবূন।',
+        meaningBn: 'তারা যা অর্জন করত, তা তাদের কোনো কাজে আসেনি।',
+        meaningEn: 'And what they used to earn did not avail them.',
+        reference: 'সূরা আল-হিজর ১৫:৮৪',
+        referenceEn: 'Surah Al-Hijr 15:84',
+      ),
+      QsQuranVerse(
+        arabic: 'رَّبِّ زِدْنِي عِلْمًا',
+        transliterationBn: 'রাব্বি যিদনী ইলমা।',
+        meaningBn: 'হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।',
+        meaningEn: 'My Lord, increase me in knowledge.',
+        reference: 'সূরা ত্বহা ২০:১১৪ (আয়াতের অংশ)',
+        referenceEn: 'Surah Ta-Ha 20:114 (excerpt)',
+      ),
+    ],
+  ),
+];
+
 final List<QsDocumentarySeries> kQsDocumentaries = [
+  QsDocumentarySeries(
+    id: 'qs_doc_hijr',
+    titleKey: 'qs_doc_hijr_title',
+    subtitleKey: 'qs_doc_hijr_subtitle',
+    tagKey: 'qs_doc_hijr_tag',
+    gradientStartHex: 0xFF9A3412,
+    gradientEndHex: 0xFFB45309,
+    coverAssetPath: 'assets/images/doc_hijr_ch1_sandstone.jpg',
+    chapters: _kHijrChapters,
+  ),
   QsDocumentarySeries(
     id: 'qs_doc_ayyub',
     titleKey: 'qs_doc_ayyub_title',

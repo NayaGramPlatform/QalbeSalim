@@ -789,7 +789,13 @@
       "qs_doc_ayyub_tag": "ধৈর্য ও দোয়া",
       "qs_doc_ayyub_ch1_title": "সবকিছু হারানোর পরেও ধৈর্য ও পরীক্ষার স্বরূপ",
       "qs_doc_ayyub_ch2_title": "আইয়ুবের দোয়া, সুস্থতা ও ফিরে পাওয়া",
-      "qs_doc_ayyub_ch3_title": "ইতিহাস, মনোবিজ্ঞান, শিক্ষা ও শেষ দোয়া"
+      "qs_doc_ayyub_ch3_title": "ইতিহাস, মনোবিজ্ঞান, শিক্ষা ও শেষ দোয়া",
+      "qs_doc_hijr_title": "আসহাবুল হিজর ও সামুদ: পাথরের ঘর ও বিনয়ের শিক্ষা",
+      "qs_doc_hijr_subtitle": "পাহাড় কেটে গড়া ঘর, সালিহ (আ.)-এর উটনী, প্রত্নতত্ত্ব ও প্রকৃত আশ্রয়ের গল্প",
+      "qs_doc_hijr_tag": "ইতিহাস ও সতর্কতা",
+      "qs_doc_hijr_ch1_title": "পাহাড়ের ঘর, সালিহ (আ.) ও পানির ন্যায্য ভাগ",
+      "qs_doc_hijr_ch2_title": "ষড়যন্ত্র, প্রত্নতত্ত্ব ও হিজরের সহিহ হাদিস",
+      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1326,7 +1332,13 @@
       "qs_doc_ayyub_tag": "ধৈর্য ও দোয়া",
       "qs_doc_ayyub_ch1_title": "সবকিছু হারানোর পরেও ধৈর্য ও পরীক্ষার স্বরূপ",
       "qs_doc_ayyub_ch2_title": "আইয়ুবের দোয়া, সুস্থতা ও ফিরে পাওয়া",
-      "qs_doc_ayyub_ch3_title": "ইতিহাস, মনোবিজ্ঞান, শিক্ষা ও শেষ দোয়া"
+      "qs_doc_ayyub_ch3_title": "ইতিহাস, মনোবিজ্ঞান, শিক্ষা ও শেষ দোয়া",
+      "qs_doc_hijr_title": "আসহাবুল হিজর ও সামুদ: পাথরের ঘর ও বিনয়ের শিক্ষা",
+      "qs_doc_hijr_subtitle": "পাহাড় কেটে গড়া ঘর, সালিহ (আ.)-এর উটনী, প্রত্নতত্ত্ব ও প্রকৃত আশ্রয়ের গল্প",
+      "qs_doc_hijr_tag": "ইতিহাস ও সতর্কতা",
+      "qs_doc_hijr_ch1_title": "পাহাড়ের ঘর, সালিহ (আ.) ও পানির ন্যায্য ভাগ",
+      "qs_doc_hijr_ch2_title": "ষড়যন্ত্র, প্রত্নতত্ত্ব ও হিজরের সহিহ হাদিস",
+      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1863,7 +1875,13 @@
       "qs_doc_ayyub_tag": "Patience & Prayer",
       "qs_doc_ayyub_ch1_title": "Patience Amid Loss & The Nature of Trials",
       "qs_doc_ayyub_ch2_title": "The Prayer of Ayyub, Healing & Restoration",
-      "qs_doc_ayyub_ch3_title": "History, Psychology, Lessons & Closing Prayer"
+      "qs_doc_ayyub_ch3_title": "History, Psychology, Lessons & Closing Prayer",
+      "qs_doc_hijr_title": "Ashabul Hijr & Thamud: Rock Homes & Humility",
+      "qs_doc_hijr_subtitle": "Carved mountain dwellings, Prophet Salih’s sign, archaeology, and true refuge",
+      "qs_doc_hijr_tag": "History & Warning",
+      "qs_doc_hijr_ch1_title": "Mountain Homes, Prophet Salih & Shared Water",
+      "qs_doc_hijr_ch2_title": "The Plot, Archaeology & Hadith on Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Even Stone Erodes: Lessons & Closing Prayer"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2400,7 +2418,13 @@
       "qs_doc_ayyub_tag": "صبر ودعاء",
       "qs_doc_ayyub_ch1_title": "الصبر بعد الفقد وطبيعة الابتلاء",
       "qs_doc_ayyub_ch2_title": "دعاء أيوب والشفاء والاسترداد",
-      "qs_doc_ayyub_ch3_title": "التاريخ وعلم النفس والدروس والدعاء"
+      "qs_doc_ayyub_ch3_title": "التاريخ وعلم النفس والدروس والدعاء",
+      "qs_doc_hijr_title": "أصحاب الحجر وثمود: بيوت الصخر ودرس التواضع",
+      "qs_doc_hijr_subtitle": "بيوت منحوتة في الجبال، وآية صالح عليه السلام، وعلم الآثار والملاذ الحقيقي",
+      "qs_doc_hijr_tag": "تاريخ وعبرة",
+      "qs_doc_hijr_ch1_title": "بيوت الجبال وصالح عليه السلام وقسمة الماء",
+      "qs_doc_hijr_ch2_title": "المؤامرة والآثار وحديث الحجر الصحيح",
+      "qs_doc_hijr_ch3_title": "حتى الصخر يتآكل: الدروس والدعاء الختامي"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2937,7 +2961,13 @@
       "qs_doc_ayyub_tag": "صبر و دعا",
       "qs_doc_ayyub_ch1_title": "سب کچھ کھونے پر صبر اور آزمائش کی حقیقت",
       "qs_doc_ayyub_ch2_title": "ایوبؑ کی دعا، شفا اور بحالی",
-      "qs_doc_ayyub_ch3_title": "تاریخ، نفسیات، اسباق اور اختتامی دعا"
+      "qs_doc_ayyub_ch3_title": "تاریخ، نفسیات، اسباق اور اختتامی دعا",
+      "qs_doc_hijr_title": "اصحابِ حجر اور ثمود: پتھر کے گھر اور عاجزی کا سبق",
+      "qs_doc_hijr_subtitle": "پہاڑ تراش کر بنائے گئے گھر، حضرت صالحؑ کی نشانی، آثارِ قدیمہ اور حقیقی پناہ",
+      "qs_doc_hijr_tag": "تاریخ و عبرت",
+      "qs_doc_hijr_ch1_title": "پہاڑ کے گھر، صالحؑ اور پانی کی منصفانہ تقسیم",
+      "qs_doc_hijr_ch2_title": "سازش، آثارِ قدیمہ اور حجر کی صحیح حدیث",
+      "qs_doc_hijr_ch3_title": "پتھر بھی گھس جاتا ہے: اسباق اور اختتامی دعا"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3474,7 +3504,13 @@
       "qs_doc_ayyub_tag": "Sabr va duo",
       "qs_doc_ayyub_ch1_title": "Hamma narsani yo‘qotganda sabr va sinov mohiyati",
       "qs_doc_ayyub_ch2_title": "Ayyub duosi, shifo va qaytish",
-      "qs_doc_ayyub_ch3_title": "Tarix, psixologiya, saboqlar va duo"
+      "qs_doc_ayyub_ch3_title": "Tarix, psixologiya, saboqlar va duo",
+      "qs_doc_hijr_title": "Ashobi Hijr va Samud: Tosh uylar va kamtarlik",
+      "qs_doc_hijr_subtitle": "Tog‘dan o‘yilgan uylar, Solih alayhissalom mo‘jizasi, arxeologiya va haqiqiy panoh",
+      "qs_doc_hijr_tag": "Tarix va ibrat",
+      "qs_doc_hijr_ch1_title": "Tog‘ uylari, Solih (a.s.) va suv taqsimi",
+      "qs_doc_hijr_ch2_title": "Fitna, arxeologiya va Hijr haqidagi hadis",
+      "qs_doc_hijr_ch3_title": "Tosh ham yemirilar: saboqlar va yakuniy duo"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -4011,7 +4047,13 @@
       "qs_doc_ayyub_tag": "सब्र व दुआ",
       "qs_doc_ayyub_ch1_title": "सब कुछ खोने के बाद सब्र और परीक्षा का रूप",
       "qs_doc_ayyub_ch2_title": "अय्यूब की दुआ, शिफ़ा और वापसी",
-      "qs_doc_ayyub_ch3_title": "इतिहास, मनोविज्ञान, सीख और अंतिम दुआ"
+      "qs_doc_ayyub_ch3_title": "इतिहास, मनोविज्ञान, सीख और अंतिम दुआ",
+      "qs_doc_hijr_title": "असहाबुल हिज्र व समूद: पत्थर के घर और विनम्रता",
+      "qs_doc_hijr_subtitle": "पहाड़ काटकर बने घर, पैग़म्बर सालेह की निशानी, पुरातत्व और सच्ची शरण",
+      "qs_doc_hijr_tag": "इतिहास व चेतावनी",
+      "qs_doc_hijr_ch1_title": "पहाड़ के घर, सालेह और पानी का न्यायपूर्ण बँटवारा",
+      "qs_doc_hijr_ch2_title": "षड्यंत्र, पुरातत्व और हिज्र की सहीह हदीस",
+      "qs_doc_hijr_ch3_title": "पत्थर भी घिसता है: सीख और अंतिम दुआ"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4548,7 +4590,13 @@
       "qs_doc_ayyub_tag": "Sabır ve Dua",
       "qs_doc_ayyub_ch1_title": "Kayıp Ortasında Sabır ve İmtihanın Hakikati",
       "qs_doc_ayyub_ch2_title": "Eyyüb’ün Duası, Şifa ve Yeniden Kavuşma",
-      "qs_doc_ayyub_ch3_title": "Tarih, Psikoloji, Dersler ve Dua"
+      "qs_doc_ayyub_ch3_title": "Tarih, Psikoloji, Dersler ve Dua",
+      "qs_doc_hijr_title": "Ashab-ı Hicr ve Semûd: Taş Evler ve Tevazu",
+      "qs_doc_hijr_subtitle": "Dağlardan oyulan evler, Hz. Salih’in mucizesi, arkeoloji ve gerçek sığınak",
+      "qs_doc_hijr_tag": "Tarih ve İbret",
+      "qs_doc_hijr_ch1_title": "Dağ Evleri, Hz. Salih ve Adil Su Paylaşımı",
+      "qs_doc_hijr_ch2_title": "Komplo, Arkeoloji ve Hicr Hakkındaki Hadis",
+      "qs_doc_hijr_ch3_title": "Taş da Aşınır: Dersler ve Kapanış Duası"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -5085,7 +5133,13 @@
       "qs_doc_ayyub_tag": "Sabar & Doa",
       "qs_doc_ayyub_ch1_title": "Sabar di Tengah Kehilangan & Hakikat Ujian",
       "qs_doc_ayyub_ch2_title": "Doa Ayyub, Kesembuhan & Pemulihan",
-      "qs_doc_ayyub_ch3_title": "Sejarah, Psikologi, Pelajaran & Doa Penutup"
+      "qs_doc_ayyub_ch3_title": "Sejarah, Psikologi, Pelajaran & Doa Penutup",
+      "qs_doc_hijr_title": "Ashabul Hijr & Tsamud: Rumah Batu & Kerendahan Hati",
+      "qs_doc_hijr_subtitle": "Rumah pahatan gunung, mukjizat Nabi Saleh, arkeologi, dan perlindungan sejati",
+      "qs_doc_hijr_tag": "Sejarah & Peringatan",
+      "qs_doc_hijr_ch1_title": "Rumah Gunung, Nabi Saleh & Pembagian Air",
+      "qs_doc_hijr_ch2_title": "Persekongkolan, Arkeologi & Hadis Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Batu Pun Lapuk: Pelajaran & Doa Penutup"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5622,7 +5676,13 @@
       "qs_doc_ayyub_tag": "Sabar & Doa",
       "qs_doc_ayyub_ch1_title": "Sabar Menghadapi Kehilangan & Hakikat Ujian",
       "qs_doc_ayyub_ch2_title": "Doa Ayyub, Kesembuhan & Pemulihan",
-      "qs_doc_ayyub_ch3_title": "Sejarah, Psikologi, Pengajaran & Doa"
+      "qs_doc_ayyub_ch3_title": "Sejarah, Psikologi, Pengajaran & Doa",
+      "qs_doc_hijr_title": "Ashabul Hijr & Thamud: Rumah Batu & Rendah Hati",
+      "qs_doc_hijr_subtitle": "Rumah diukir di gunung, tanda Nabi Saleh, arkeologi dan perlindungan hakiki",
+      "qs_doc_hijr_tag": "Sejarah & Iktibar",
+      "qs_doc_hijr_ch1_title": "Rumah Gunung, Nabi Saleh & Bahagian Air",
+      "qs_doc_hijr_ch2_title": "Pakatan, Arkeologi & Hadis Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Batu Pun Terhakis: Pengajaran & Doa Penutup"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -6159,7 +6219,13 @@
       "qs_doc_ayyub_tag": "صبر و دعا",
       "qs_doc_ayyub_ch1_title": "صبر در میان فقدان و حقیقت آزمون",
       "qs_doc_ayyub_ch2_title": "دعای ایوب، شفا و بازگشت نعمت‌ها",
-      "qs_doc_ayyub_ch3_title": "تاریخ، روان‌شناسی، درس‌ها و دعای پایانی"
+      "qs_doc_ayyub_ch3_title": "تاریخ، روان‌شناسی، درس‌ها و دعای پایانی",
+      "qs_doc_hijr_title": "اصحاب حجر و ثمود: خانه‌های سنگی و درس فروتنی",
+      "qs_doc_hijr_subtitle": "خانه‌های تراشیده در کوه، نشانه حضرت صالح، باستان‌شناسی و پناهگاه حقیقی",
+      "qs_doc_hijr_tag": "تاریخ و عبرت",
+      "qs_doc_hijr_ch1_title": "خانه‌های کوه، صالح (ع) و تقسیم عادلانه آب",
+      "qs_doc_hijr_ch2_title": "توطئه، باستان‌شناسی و حدیث صحیح حجر",
+      "qs_doc_hijr_ch3_title": "سنگ هم فرسوده می‌شود: درس‌ها و دعای پایانی"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6696,7 +6762,13 @@
       "qs_doc_ayyub_tag": "Patience & Prière",
       "qs_doc_ayyub_ch1_title": "La patience face à la perte et le sens de l’épreuve",
       "qs_doc_ayyub_ch2_title": "La prière d’Ayyub, la guérison et la restauration",
-      "qs_doc_ayyub_ch3_title": "Histoire, psychologie, leçons et prière finale"
+      "qs_doc_ayyub_ch3_title": "Histoire, psychologie, leçons et prière finale",
+      "qs_doc_hijr_title": "Ashab al-Hijr & Thamud : Maisons de pierre et humilité",
+      "qs_doc_hijr_subtitle": "Demeures taillées dans la roche, signe du prophète Salih, archéologie et vrai refuge",
+      "qs_doc_hijr_tag": "Histoire & Rappel",
+      "qs_doc_hijr_ch1_title": "Maisons de roche, Salih et partage équitable de l’eau",
+      "qs_doc_hijr_ch2_title": "Le complot, l’archéologie et le hadith sur Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Même la pierre s’érode : leçons et prière finale"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -7233,7 +7305,13 @@
       "qs_doc_ayyub_tag": "Geduld & Gebet",
       "qs_doc_ayyub_ch1_title": "Geduld im Verlust & Wesen der Prüfung",
       "qs_doc_ayyub_ch2_title": "Ayyubs Gebet, Heilung & Wiederherstellung",
-      "qs_doc_ayyub_ch3_title": "Geschichte, Psychologie, Lehren & Abschlussgebet"
+      "qs_doc_ayyub_ch3_title": "Geschichte, Psychologie, Lehren & Abschlussgebet",
+      "qs_doc_hijr_title": "Ashab al-Hijr & Thamud: Felsenhäuser & Demut",
+      "qs_doc_hijr_subtitle": "Aus Bergen gehauene Häuser, Prophet Salihs Zeichen, Archäologie & wahre Zuflucht",
+      "qs_doc_hijr_tag": "Geschichte & Mahnung",
+      "qs_doc_hijr_ch1_title": "Felsenhäuser, Salih & gerechte Wasserteilung",
+      "qs_doc_hijr_ch2_title": "Die Verschwörung, Archäologie & Hadith zu Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Selbst Stein verwittert: Lehren & Abschlussgebet"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7770,7 +7848,13 @@
       "qs_doc_ayyub_tag": "Paciencia y Oración",
       "qs_doc_ayyub_ch1_title": "Paciencia ante la pérdida y sentido de la prueba",
       "qs_doc_ayyub_ch2_title": "La súplica de Ayyub, sanación y restauración",
-      "qs_doc_ayyub_ch3_title": "Historia, psicología, lecciones y oración final"
+      "qs_doc_ayyub_ch3_title": "Historia, psicología, lecciones y oración final",
+      "qs_doc_hijr_title": "Ashab al-Hijr y Thamud: Casas de piedra y humildad",
+      "qs_doc_hijr_subtitle": "Viviendas excavadas en roca, señal de Salih, arqueología y verdadero refugio",
+      "qs_doc_hijr_tag": "Historia y Advertencia",
+      "qs_doc_hijr_ch1_title": "Casas de montaña, Salih y agua compartida",
+      "qs_doc_hijr_ch2_title": "La conspiración, arqueología y hadiz sobre Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Incluso la piedra se erosiona: lecciones y oración"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8307,7 +8391,13 @@
       "qs_doc_ayyub_tag": "Терпение и мольба",
       "qs_doc_ayyub_ch1_title": "Терпение в потере и смысл испытания",
       "qs_doc_ayyub_ch2_title": "Молитва Айюба, исцеление и возвращение",
-      "qs_doc_ayyub_ch3_title": "История, психология, уроки и завершающая дуа"
+      "qs_doc_ayyub_ch3_title": "История, психология, уроки и завершающая дуа",
+      "qs_doc_hijr_title": "Асхаб аль-Хиджр и Самуд: Дома в скалах и смирение",
+      "qs_doc_hijr_subtitle": "Высеченные в горах жилища, знамение Салиха, археология и истинное убежище",
+      "qs_doc_hijr_tag": "История и предостережение",
+      "qs_doc_hijr_ch1_title": "Дома в горах, Салих и справедливый раздел воды",
+      "qs_doc_hijr_ch2_title": "Заговор, археология и хадис об аль-Хиджре",
+      "qs_doc_hijr_ch3_title": "Даже камень разрушается: уроки и дуа"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -8844,7 +8934,13 @@
       "qs_doc_ayyub_tag": "坚忍与祈祷",
       "qs_doc_ayyub_ch1_title": "失去中的坚忍与考验的本质",
       "qs_doc_ayyub_ch2_title": "艾郁普的祈祷、痊愈与重获恩典",
-      "qs_doc_ayyub_ch3_title": "历史、心理学、启示与结尾祈祷"
+      "qs_doc_ayyub_ch3_title": "历史、心理学、启示与结尾祈祷",
+      "qs_doc_hijr_title": "石谷人与赛莫德：凿石之居与谦卑之道",
+      "qs_doc_hijr_subtitle": "凿山建屋、先知萨利赫的迹象、考古发现与真正的庇护",
+      "qs_doc_hijr_tag": "历史与警示",
+      "qs_doc_hijr_ch1_title": "山中石屋、萨利赫与公平分水",
+      "qs_doc_hijr_ch2_title": "密谋、考古学与石谷的圣训",
+      "qs_doc_hijr_ch3_title": "顽石亦风化：启示与结尾祈祷"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9381,7 +9477,13 @@
       "qs_doc_ayyub_tag": "忍耐と祈り",
       "qs_doc_ayyub_ch1_title": "喪失の中の忍耐と試練の本質",
       "qs_doc_ayyub_ch2_title": "アイユーブの祈り、癒やしと回復",
-      "qs_doc_ayyub_ch3_title": "歴史・心理学・教訓と結びの祈り"
+      "qs_doc_ayyub_ch3_title": "歴史・心理学・教訓と結びの祈り",
+      "qs_doc_hijr_title": "ヒジュルの民とサムード：岩の家と謙虚さの教え",
+      "qs_doc_hijr_subtitle": "山を削った住まい、預言者サーリフのしるし、考古学と真の隠れ家",
+      "qs_doc_hijr_tag": "歴史と戒め",
+      "qs_doc_hijr_ch1_title": "山の住まい・サーリフと公正な水の分け合い",
+      "qs_doc_hijr_ch2_title": "陰謀・考古学とヒジュルのハディース",
+      "qs_doc_hijr_ch3_title": "石さえ風化する：教訓と結びの祈り"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -9918,7 +10020,13 @@
       "qs_doc_ayyub_tag": "인내와 기도",
       "qs_doc_ayyub_ch1_title": "상실 속 인내와 시험의 본질",
       "qs_doc_ayyub_ch2_title": "아유브의 기도, 치유와 회복",
-      "qs_doc_ayyub_ch3_title": "역사, 심리학, 교훈과 마무리 기도"
+      "qs_doc_ayyub_ch3_title": "역사, 심리학, 교훈과 마무리 기도",
+      "qs_doc_hijr_title": "알히즈르와 사무드: 바위 집과 겸손의 교훈",
+      "qs_doc_hijr_subtitle": "산을 깎아 만든 집, 예언자 살리흐의 징표, 고고학과 참된 피난처",
+      "qs_doc_hijr_tag": "역사와 경고",
+      "qs_doc_hijr_ch1_title": "산악의 집, 살리흐와 공정한 물 나눔",
+      "qs_doc_hijr_ch2_title": "음모, 고고학과 알히즈르의 하디스",
+      "qs_doc_hijr_ch3_title": "돌도 닳는다: 교훈과 마무리 기도"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10455,7 +10563,13 @@
       "qs_doc_ayyub_tag": "Paciência e Oração",
       "qs_doc_ayyub_ch1_title": "Paciência na perda e natureza das provações",
       "qs_doc_ayyub_ch2_title": "A oração de Ayyub, cura e restauração",
-      "qs_doc_ayyub_ch3_title": "História, psicologia, lições e prece final"
+      "qs_doc_ayyub_ch3_title": "História, psicologia, lições e prece final",
+      "qs_doc_hijr_title": "Ashab al-Hijr e Thamud: Casas de pedra e humildade",
+      "qs_doc_hijr_subtitle": "Moradias esculpidas na rocha, sinal de Salih, arqueologia e verdadeiro refúgio",
+      "qs_doc_hijr_tag": "História e Alerta",
+      "qs_doc_hijr_ch1_title": "Casas na montanha, Salih e partilha da água",
+      "qs_doc_hijr_ch2_title": "A conspiração, arqueologia e hadith de Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Até a pedra se desgasta: lições e prece final"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -10992,7 +11106,13 @@
       "qs_doc_ayyub_tag": "Pazienza e Preghiera",
       "qs_doc_ayyub_ch1_title": "Pazienza nella perdita e natura della prova",
       "qs_doc_ayyub_ch2_title": "La preghiera di Ayyub, guarigione e rinascita",
-      "qs_doc_ayyub_ch3_title": "Storia, psicologia, lezioni e preghiera finale"
+      "qs_doc_ayyub_ch3_title": "Storia, psicologia, lezioni e preghiera finale",
+      "qs_doc_hijr_title": "Ashab al-Hijr e Thamud: Case di pietra e umiltà",
+      "qs_doc_hijr_subtitle": "Dimore scavate nella roccia, segno di Salih, archeologia e vero rifugio",
+      "qs_doc_hijr_tag": "Storia e Monito",
+      "qs_doc_hijr_ch1_title": "Case nella roccia, Salih e condivisione dell’acqua",
+      "qs_doc_hijr_ch2_title": "Il complotto, l’archeologia e l’hadith su Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Anche la pietra si erode: lezioni e preghiera"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11529,7 +11649,13 @@
       "qs_doc_ayyub_tag": "Cierpliwość i modlitwa",
       "qs_doc_ayyub_ch1_title": "Cierpliwość w stracie i natura próby",
       "qs_doc_ayyub_ch2_title": "Modlitwa Ajjuba, uzdrowienie i odnowa",
-      "qs_doc_ayyub_ch3_title": "Historia, psychologia, lekcje i modlitwa końcowa"
+      "qs_doc_ayyub_ch3_title": "Historia, psychologia, lekcje i modlitwa końcowa",
+      "qs_doc_hijr_title": "Ashab al-Hidżr i Samud: Skalne domy i pokora",
+      "qs_doc_hijr_subtitle": "Domy wykute w górach, znak proroka Saliha, archeologia i prawdziwe schronienie",
+      "qs_doc_hijr_tag": "Historia i przestroga",
+      "qs_doc_hijr_ch1_title": "Domy w górach, Salih i sprawiedliwy podział wody",
+      "qs_doc_hijr_ch2_title": "Spisek, archeologia i hadis o Al-Hidżr",
+      "qs_doc_hijr_ch3_title": "Nawet kamień wietrzeje: lekcje i modlitwa"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -12066,7 +12192,13 @@
       "qs_doc_ayyub_tag": "Geduld & Gebed",
       "qs_doc_ayyub_ch1_title": "Geduld bij verlies & aard van beproevingen",
       "qs_doc_ayyub_ch2_title": "Ayyubs gebed, genezing & herstel",
-      "qs_doc_ayyub_ch3_title": "Geschiedenis, psychologie, lessen & slotgebed"
+      "qs_doc_ayyub_ch3_title": "Geschiedenis, psychologie, lessen & slotgebed",
+      "qs_doc_hijr_title": "Ashab al-Hijr & Thamoed: Rotswoningen & nederigheid",
+      "qs_doc_hijr_subtitle": "In bergen uitgehouwen huizen, het teken van Salih, archeologie & ware toevlucht",
+      "qs_doc_hijr_tag": "Geschiedenis & Waarschuwing",
+      "qs_doc_hijr_ch1_title": "Bergwoningen, Salih & eerlijke waterverdeling",
+      "qs_doc_hijr_ch2_title": "Het complot, archeologie & hadith over Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Zelfs steen slijt: lessen & slotgebed"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -12603,7 +12735,13 @@
       "qs_doc_ayyub_tag": "Subira & Dua",
       "qs_doc_ayyub_ch1_title": "Subira Katika Hasara & Maana ya Majaribu",
       "qs_doc_ayyub_ch2_title": "Dua ya Ayyub, Uponyaji & Urejesho",
-      "qs_doc_ayyub_ch3_title": "Historia, Saikolojia, Mafunzo & Dua ya Mwisho"
+      "qs_doc_ayyub_ch3_title": "Historia, Saikolojia, Mafunzo & Dua ya Mwisho",
+      "qs_doc_hijr_title": "Watu wa Al-Hijr & Thamud: Nyumba za Mawe & Unyenyekevu",
+      "qs_doc_hijr_subtitle": "Nyumba zilizochongwa milimani, ishara ya Nabii Salih, akiolojia & kimbilio la kweli",
+      "qs_doc_hijr_tag": "Historia & Onyo",
+      "qs_doc_hijr_ch1_title": "Nyumba za Milimani, Salih & Ugavi wa Maji",
+      "qs_doc_hijr_ch2_title": "Njama, Akiolojia & Hadithi ya Al-Hijr",
+      "qs_doc_hijr_ch3_title": "Hata Jiwe Humomonyoka: Mafunzo & Dua"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -13140,7 +13278,13 @@
       "qs_doc_ayyub_tag": "Samir & Duco",
       "qs_doc_ayyub_ch1_title": "Samirka Khasaaraha & Dabeecadda Imtixaanka",
       "qs_doc_ayyub_ch2_title": "Ducadii Ayuub, Caafimaad & Soo Celin",
-      "qs_doc_ayyub_ch3_title": "Taariikh, Cilmi-nafsi, Casharro & Duco"
+      "qs_doc_ayyub_ch3_title": "Taariikh, Cilmi-nafsi, Casharro & Duco",
+      "qs_doc_hijr_title": "Asxaabul Xijri & Samuud: Guryo Dhagax & Is-hoosaysiin",
+      "qs_doc_hijr_subtitle": "Guryo buuro laga qoray, calaamaddii Nabi Saalax, raad-raac taariikheed & magangalyo dhab ah",
+      "qs_doc_hijr_tag": "Taariikh & Digniin",
+      "qs_doc_hijr_ch1_title": "Guryaha Buuraha, Saalax & Qaybsiga Biyaha",
+      "qs_doc_hijr_ch2_title": "Shirqoolka, Raad-raaca & Xadiiska Al-Xijri",
+      "qs_doc_hijr_ch3_title": "Dhagaxuna waa Duugoobaa: Casharro & Duco"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -13677,7 +13821,13 @@
       "qs_doc_ayyub_tag": "Durim & Lutje",
       "qs_doc_ayyub_ch1_title": "Durimi në humbje dhe natyra e sprovës",
       "qs_doc_ayyub_ch2_title": "Lutja e Ejubit, shërimi dhe rikthimi",
-      "qs_doc_ayyub_ch3_title": "Historia, psikologjia, mësimet dhe lutja finale"
+      "qs_doc_ayyub_ch3_title": "Historia, psikologjia, mësimet dhe lutja finale",
+      "qs_doc_hijr_title": "Ashabul Hixhr & Themud: Shtëpitë prej guri & përulësia",
+      "qs_doc_hijr_subtitle": "Banesa të gdhendura në male, shenja e Salihut, arkeologjia & streha e vërtetë",
+      "qs_doc_hijr_tag": "Histori & Paralajmërim",
+      "qs_doc_hijr_ch1_title": "Shtëpitë e maleve, Salihu & ndarja e ujit",
+      "qs_doc_hijr_ch2_title": "Komploti, arkeologjia & hadithi për Hixhrin",
+      "qs_doc_hijr_ch3_title": "Edhe guri gërryhet: mësimet & lutja finale"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -14214,7 +14364,13 @@
       "qs_doc_ayyub_tag": "Sabur i dova",
       "qs_doc_ayyub_ch1_title": "Sabur u gubitku i priroda iskušenja",
       "qs_doc_ayyub_ch2_title": "Ejjubova dova, ozdravljenje i obnova",
-      "qs_doc_ayyub_ch3_title": "Historija, psihologija, pouke i završna dova"
+      "qs_doc_ayyub_ch3_title": "Historija, psihologija, pouke i završna dova",
+      "qs_doc_hijr_title": "Ashabul-Hidžr i Semud: Kamene kuće i skromnost",
+      "qs_doc_hijr_subtitle": "Kuće isklesane u planinama, znak Saliha, arheologija i istinsko utočište",
+      "qs_doc_hijr_tag": "Historija i opomena",
+      "qs_doc_hijr_ch1_title": "Planinske kuće, Salih i pravedna podjela vode",
+      "qs_doc_hijr_ch2_title": "Zavjera, arheologija i hadis o Hidžru",
+      "qs_doc_hijr_ch3_title": "I kamen se troši: pouke i završna dova"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -14751,7 +14907,13 @@
       "qs_doc_ayyub_tag": "பொறுமை & துஆ",
       "qs_doc_ayyub_ch1_title": "இழப்பில் பொறுமை & சோதனையின் இயல்பு",
       "qs_doc_ayyub_ch2_title": "அய்யூபின் துஆ, குணம் & மீட்சி",
-      "qs_doc_ayyub_ch3_title": "வரலாறு, உளவியல், பாடங்கள் & இறுதி துஆ"
+      "qs_doc_ayyub_ch3_title": "வரலாறு, உளவியல், பாடங்கள் & இறுதி துஆ",
+      "qs_doc_hijr_title": "அஸ்ஹாபுல் ஹிஜ்ர் & ஸமூத்: கற்கள் வீடுகளும் பணிவும்",
+      "qs_doc_hijr_subtitle": "மலைகளைக் குடைந்த வீடுகள், நபி ஸாலிஹின் சான்று, தொல்லியல் & உண்மையான தஞ்சம்",
+      "qs_doc_hijr_tag": "வரலாறு & எச்சரிக்கை",
+      "qs_doc_hijr_ch1_title": "மலை வீடுகள், ஸாலிஹ் & நியாயமான நீர் பங்கீடு",
+      "qs_doc_hijr_ch2_title": "சதி, தொல்லியல் & ஹிஜ்ர் பற்றிய ஹதீஸ்",
+      "qs_doc_hijr_ch3_title": "கல்லும் தேயும்: பாடங்கள் & இறுதி துஆ"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -15288,7 +15450,13 @@
       "qs_doc_ayyub_tag": "సహనం & దుఆ",
       "qs_doc_ayyub_ch1_title": "నష్టంలో సహనం & పరీక్ష స్వరూపం",
       "qs_doc_ayyub_ch2_title": "అయ్యూబ్ దుఆ, స్వస్థత & పునరుద్ధరణ",
-      "qs_doc_ayyub_ch3_title": "చరిత్ర, మనస్తత్వం, పాఠాలు & ముగింపు దుఆ"
+      "qs_doc_ayyub_ch3_title": "చరిత్ర, మనస్తత్వం, పాఠాలు & ముగింపు దుఆ",
+      "qs_doc_hijr_title": "అస్హాబుల్ హిజ్ర్ & సమూద్: రాతి ఇళ్లు & వినయం",
+      "qs_doc_hijr_subtitle": "కొండలను తొలిచిన ఇళ్లు, ప్రవక్త సాలిహ్ నిదర్శనం, పురావస్తు & నిజమైన ఆశ్రయం",
+      "qs_doc_hijr_tag": "చరిత్ర & హెచ్చరిక",
+      "qs_doc_hijr_ch1_title": "కొండ ఇళ్లు, సాలిహ్ & నీటి న్యాయమైన పంపకం",
+      "qs_doc_hijr_ch2_title": "కుట్ర, పురావస్తు & హిజ్ర్ హదీసు",
+      "qs_doc_hijr_ch3_title": "రాయి కూడా కరిగిపోతుంది: పాఠాలు & ముగింపు దుఆ"
     }
   }
 }
