@@ -807,7 +807,13 @@
       "qs_doc_yusuf_tag": "ধৈর্য ও ক্ষমা",
       "qs_doc_yusuf_ch1_title": "স্বপ্ন, ভাইদের ষড়যন্ত্র, কূপ ও মিশরে আগমন",
       "qs_doc_yusuf_ch2_title": "পরীক্ষা, কারাগারে দাওয়াত, রাজার স্বপ্ন ও দায়িত্ব",
-      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া"
+      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া",
+      "qs_doc_nuh_title": "নবী নূহ (আ.): ৯৫০ বছরের ধৈর্য, নৌকা ও তাওবার শিক্ষা",
+      "qs_doc_nuh_subtitle": "প্রথম রাসূল ও মূর্তির সূচনা, দীর্ঘ দাওয়াত, নৌকা নির্মাণ, প্লাবন এবং ইতিহাস ও বিজ্ঞানের আলোকে শিক্ষা",
+      "qs_doc_nuh_tag": "ধৈর্য ও তাওবা",
+      "qs_doc_nuh_ch1_title": "প্রথম রাসূল, মূর্তির সূচনা ও ৯৫০ বছরের দাওয়াত",
+      "qs_doc_nuh_ch2_title": "নেতাদের আপত্তি, নূহের জবাব ও নৌকা নির্মাণ",
+      "qs_doc_nuh_ch3_title": "প্লাবন, তাওবা, আল-জুদি ও ইতিহাস-বিজ্ঞানের শিক্ষা"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1362,7 +1368,13 @@
       "qs_doc_yusuf_tag": "ধৈর্য ও ক্ষমা",
       "qs_doc_yusuf_ch1_title": "স্বপ্ন, ভাইদের ষড়যন্ত্র, কূপ ও মিশরে আগমন",
       "qs_doc_yusuf_ch2_title": "পরীক্ষা, কারাগারে দাওয়াত, রাজার স্বপ্ন ও দায়িত্ব",
-      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া"
+      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া",
+      "qs_doc_nuh_title": "নবী নূহ (আ.): ৯৫০ বছরের ধৈর্য, নৌকা ও তাওবার শিক্ষা",
+      "qs_doc_nuh_subtitle": "প্রথম রাসূল ও মূর্তির সূচনা, দীর্ঘ দাওয়াত, নৌকা নির্মাণ, প্লাবন এবং ইতিহাস ও বিজ্ঞানের আলোকে শিক্ষা",
+      "qs_doc_nuh_tag": "ধৈর্য ও তাওবা",
+      "qs_doc_nuh_ch1_title": "প্রথম রাসূল, মূর্তির সূচনা ও ৯৫০ বছরের দাওয়াত",
+      "qs_doc_nuh_ch2_title": "নেতাদের আপত্তি, নূহের জবাব ও নৌকা নির্মাণ",
+      "qs_doc_nuh_ch3_title": "প্লাবন, তাওবা, আল-জুদি ও ইতিহাস-বিজ্ঞানের শিক্ষা"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1917,7 +1929,13 @@
       "qs_doc_yusuf_tag": "Patience & Forgiveness",
       "qs_doc_yusuf_ch1_title": "The Dream, Brothers’ Plot, Well & Arrival in Egypt",
       "qs_doc_yusuf_ch2_title": "The Trial, Prison Da’wah, King’s Dream & Stewardship",
-      "qs_doc_yusuf_ch3_title": "Famine, Forgiveness, Reunion & Closing Prayer"
+      "qs_doc_yusuf_ch3_title": "Famine, Forgiveness, Reunion & Closing Prayer",
+      "qs_doc_nuh_title": "Prophet Nuh: 950 Years of Patience, The Ark & Repentance",
+      "qs_doc_nuh_subtitle": "The first Messenger, origins of idols, centuries of da’wah, the ark, the flood, history, and science",
+      "qs_doc_nuh_tag": "Patience & Repentance",
+      "qs_doc_nuh_ch1_title": "The First Messenger, Origin of Idols & 950 Years of Calling",
+      "qs_doc_nuh_ch2_title": "Leaders’ Objections, Nuh’s Reply & Building the Ark",
+      "qs_doc_nuh_ch3_title": "The Flood, Repentance, Al-Judi & Lessons from History"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2472,7 +2490,13 @@
       "qs_doc_yusuf_tag": "صبر وعفو",
       "qs_doc_yusuf_ch1_title": "الرؤيا، كيد الإخوة، الجب ودخول مصر",
       "qs_doc_yusuf_ch2_title": "الفتنة، دعوة السجن، رؤيا الملك والأمانة",
-      "qs_doc_yusuf_ch3_title": "المجاعة، العفو، اللقاء والدعاء الختامي"
+      "qs_doc_yusuf_ch3_title": "المجاعة، العفو، اللقاء والدعاء الختامي",
+      "qs_doc_nuh_title": "النبي نوح (عليه السلام): 950 عاماً من الصبر والسفينة والتوبة",
+      "qs_doc_nuh_subtitle": "أول رسول، نشأة الأصنام، الدعوة الطويلة، بناء السفينة، الطوفان، ودروس التاريخ والعلم",
+      "qs_doc_nuh_tag": "صبر وتوبة",
+      "qs_doc_nuh_ch1_title": "أول رسول، نشأة الأصنام و950 عاماً من الدعوة",
+      "qs_doc_nuh_ch2_title": "اعتراضات الملأ، جواب نوح وبناء السفينة",
+      "qs_doc_nuh_ch3_title": "الطوفان، التوبة، الجودي ودروس التاريخ والعلم"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -3027,7 +3051,13 @@
       "qs_doc_yusuf_tag": "صبر و معافی",
       "qs_doc_yusuf_ch1_title": "خواب، بھائیوں کی سازش، کنواں اور مصر آمد",
       "qs_doc_yusuf_ch2_title": "آزمائش، قید کی دعوت، بادشاہ کا خواب اور امانت",
-      "qs_doc_yusuf_ch3_title": "قحط، پہچان، معافی، ملاپ اور اختتامی دعا"
+      "qs_doc_yusuf_ch3_title": "قحط، پہچان، معافی، ملاپ اور اختتامی دعا",
+      "qs_doc_nuh_title": "نبی نوح (علیہ السلام): 950 سال کا صبر، کشتی اور توبہ کا سبق",
+      "qs_doc_nuh_subtitle": "پہلے رسول اور بتوں کی ابتدا، طویل دعوت، کشتی کی تعمیر، طوفان اور تاریخ و سائنس کی روشنی میں اسباق",
+      "qs_doc_nuh_tag": "صبر و توبہ",
+      "qs_doc_nuh_ch1_title": "پہلے رسول، بتوں کی ابتدا اور 950 سال کی دعوت",
+      "qs_doc_nuh_ch2_title": "سرداروں کے اعتراضات، نوح کا جواب اور کشتی کی تعمیر",
+      "qs_doc_nuh_ch3_title": "طوفان، توبہ، جودی اور تاریخ و سائنس کے اسباق"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3582,7 +3612,13 @@
       "qs_doc_yusuf_tag": "Sabr va kechirim",
       "qs_doc_yusuf_ch1_title": "Tush, akalar hiylasi, quduq va Misrga kelish",
       "qs_doc_yusuf_ch2_title": "Sinov, zindonda da’vat, podshoh tushi va mas’uliyat",
-      "qs_doc_yusuf_ch3_title": "Ocharchilik, kechirim, diydor va yakuniy duo"
+      "qs_doc_yusuf_ch3_title": "Ocharchilik, kechirim, diydor va yakuniy duo",
+      "qs_doc_nuh_title": "Payg‘ambar Nuh: 950 yillik sabr, kema va tavba sabog‘i",
+      "qs_doc_nuh_subtitle": "Ilk rasul, butlarning paydo bo‘lishi, uzoq da’vat, kema qurilishi, to‘fon va tarix saboqlari",
+      "qs_doc_nuh_tag": "Sabr va tavba",
+      "qs_doc_nuh_ch1_title": "Ilk rasul, butlar tarixi va 950 yillik da’vat",
+      "qs_doc_nuh_ch2_title": "Yetakchilar e’tirozi, Nuhning javobi va kema qurilishi",
+      "qs_doc_nuh_ch3_title": "To‘fon, tavba, Al-Judiy va tarix-ilm saboqlari"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -4137,7 +4173,13 @@
       "qs_doc_yusuf_tag": "सब्र और क्षमा",
       "qs_doc_yusuf_ch1_title": "सपना, भाइयों की साज़िश, कुआँ और मिस्र आगमन",
       "qs_doc_yusuf_ch2_title": "परीक्षा, कारागार में दावत, राजा का सपना और ज़िम्मेदारी",
-      "qs_doc_yusuf_ch3_title": "अकाल, पहचान, क्षमा, मिलन और अंतिम दुआ"
+      "qs_doc_yusuf_ch3_title": "अकाल, पहचान, क्षमा, मिलन और अंतिम दुआ",
+      "qs_doc_nuh_title": "पैग़ंबर नूह (अ.): 950 वर्ष का सब्र, नाव और तौबा की सीख",
+      "qs_doc_nuh_subtitle": "प्रथम रसूल और मूर्तिपूजा की शुरुआत, लंबी दावत, नाव निर्माण, महाप्रलय और इतिहास-विज्ञान के सबक़",
+      "qs_doc_nuh_tag": "सब्र और तौबा",
+      "qs_doc_nuh_ch1_title": "प्रथम रसूल, मूर्तियों की शुरुआत और 950 साल की दावत",
+      "qs_doc_nuh_ch2_title": "नेताओं के एतराज़, नूह का जवाब और नाव निर्माण",
+      "qs_doc_nuh_ch3_title": "प्रलय, तौबा, अल-जूदी और इतिहास-विज्ञान की सीख"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4692,7 +4734,13 @@
       "qs_doc_yusuf_tag": "Sabır ve Bağışlama",
       "qs_doc_yusuf_ch1_title": "Rüya, Kardeşlerin Tuzakları, Kuyu ve Mısır’a Geliş",
       "qs_doc_yusuf_ch2_title": "İmtihan, Zindanda Davet, Kralın Rüyası ve Emanet",
-      "qs_doc_yusuf_ch3_title": "Kıtlık, Bağışlama, Kavuşma ve Kapanış Duası"
+      "qs_doc_yusuf_ch3_title": "Kıtlık, Bağışlama, Kavuşma ve Kapanış Duası",
+      "qs_doc_nuh_title": "Hz. Nuh: 950 Yıllık Sabır, Gemi ve Tövbe Dersi",
+      "qs_doc_nuh_subtitle": "İlk resul, putların doğuşu, asırlık davet, geminin inşası, tufan, tarih ve bilim dersleri",
+      "qs_doc_nuh_tag": "Sabır ve Tövbe",
+      "qs_doc_nuh_ch1_title": "İlk Resul, Putların Doğuşu ve 950 Yıllık Davet",
+      "qs_doc_nuh_ch2_title": "Önderlerin İtirazları, Nuh’un Cevabı ve Geminin İnşası",
+      "qs_doc_nuh_ch3_title": "Tufan, Tövbe, Cudi ve Tarih-Bilim Dersleri"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -5247,7 +5295,13 @@
       "qs_doc_yusuf_tag": "Sabar & Ampunan",
       "qs_doc_yusuf_ch1_title": "Mimpi, Tipu Daya Saudara, Sumur & Tiba di Mesir",
       "qs_doc_yusuf_ch2_title": "Ujian, Dakwah di Penjara, Mimpi Raja & Amanah",
-      "qs_doc_yusuf_ch3_title": "Paceklik, Ampunan, Pertemuan & Doa Penutup"
+      "qs_doc_yusuf_ch3_title": "Paceklik, Ampunan, Pertemuan & Doa Penutup",
+      "qs_doc_nuh_title": "Nabi Nuh: 950 Tahun Kesabaran, Bahtera & Tobat",
+      "qs_doc_nuh_subtitle": "Rasul pertama, asal berhala, dakwah berabad-abad, bahtera, banjir besar, sejarah, dan sains",
+      "qs_doc_nuh_tag": "Sabar & Tobat",
+      "qs_doc_nuh_ch1_title": "Rasul Pertama, Asal Berhala & Dakwah 950 Tahun",
+      "qs_doc_nuh_ch2_title": "Bantahan Pemuka, Jawaban Nuh & Pembuatan Bahtera",
+      "qs_doc_nuh_ch3_title": "Banjir Besar, Tobat, Bukit Judi & Pelajaran Sejarah"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5802,7 +5856,13 @@
       "qs_doc_yusuf_tag": "Sabar & Kemaafan",
       "qs_doc_yusuf_ch1_title": "Mimpi, Rancangan Saudara, Perigi & Tiba di Mesir",
       "qs_doc_yusuf_ch2_title": "Ujian, Dakwah di Penjara, Mimpi Raja & Amanah",
-      "qs_doc_yusuf_ch3_title": "Kemarau, Kemaafan, Pertemuan & Doa Penutup"
+      "qs_doc_yusuf_ch3_title": "Kemarau, Kemaafan, Pertemuan & Doa Penutup",
+      "qs_doc_nuh_title": "Nabi Nuh: 950 Tahun Kesabaran, Bahtera & Taubat",
+      "qs_doc_nuh_subtitle": "Rasul pertama, asal berhala, dakwah berabad-abad, bahtera, banjir besar, sejarah dan sains",
+      "qs_doc_nuh_tag": "Sabar & Taubat",
+      "qs_doc_nuh_ch1_title": "Rasul Pertama, Asal Berhala & Dakwah 950 Tahun",
+      "qs_doc_nuh_ch2_title": "Bantahan Pemimpin, Jawapan Nuh & Pembinaan Bahtera",
+      "qs_doc_nuh_ch3_title": "Banjir Besar, Taubat, Bukit Judi & Iktibar Sejarah"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -6357,7 +6417,13 @@
       "qs_doc_yusuf_tag": "صبر و بخشش",
       "qs_doc_yusuf_ch1_title": "رویا، توطئه برادران، چاه و ورود به مصر",
       "qs_doc_yusuf_ch2_title": "آزمایش، دعوت در زندان، خواب پادشاه و امانت",
-      "qs_doc_yusuf_ch3_title": "قحطی، بخشش، وصال و دعای پایانی"
+      "qs_doc_yusuf_ch3_title": "قحطی، بخشش، وصال و دعای پایانی",
+      "qs_doc_nuh_title": "پیامبر نوح (ع): ۹۵۰ سال صبر، کشتی و درس توبه",
+      "qs_doc_nuh_subtitle": "نخستین پیامبر مرسل، پیدایش بت‌ها، دعوت طولانی، ساخت کشتی، طوفان و درس‌های تاریخ و علم",
+      "qs_doc_nuh_tag": "صبر و توبه",
+      "qs_doc_nuh_ch1_title": "نخستین رسول، پیدایش بت‌ها و ۹۵۰ سال دعوت",
+      "qs_doc_nuh_ch2_title": "اعتراض بزرگان، پاسخ نوح و ساخت کشتی",
+      "qs_doc_nuh_ch3_title": "طوفان، توبه، جودی و درس‌های تاریخ و علم"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6912,7 +6978,13 @@
       "qs_doc_yusuf_tag": "Patience & Pardon",
       "qs_doc_yusuf_ch1_title": "Le rêve, le complot des frères, le puits & l’Égypte",
       "qs_doc_yusuf_ch2_title": "L’épreuve, la prison, le rêve du roi & la gestion",
-      "qs_doc_yusuf_ch3_title": "Famine, pardon, retrouvailles & prière finale"
+      "qs_doc_yusuf_ch3_title": "Famine, pardon, retrouvailles & prière finale",
+      "qs_doc_nuh_title": "Prophète Nouh : 950 ans de patience, l’Arche & le Repentir",
+      "qs_doc_nuh_subtitle": "Le premier Messager, origine des idoles, appel séculaire, l’arche, déluge, histoire et science",
+      "qs_doc_nuh_tag": "Patience & Repentir",
+      "qs_doc_nuh_ch1_title": "Le premier Messager, origine des idoles & 950 ans d’appel",
+      "qs_doc_nuh_ch2_title": "Objections des notables, réponse de Nouh & l’arche",
+      "qs_doc_nuh_ch3_title": "Le déluge, le repentir, Al-Joudi & leçons d’histoire"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -7467,7 +7539,13 @@
       "qs_doc_yusuf_tag": "Geduld & Vergebung",
       "qs_doc_yusuf_ch1_title": "Der Traum, die List der Brüder, Brunnen & Ägypten",
       "qs_doc_yusuf_ch2_title": "Prüfung, Gefängnis, Traum des Königs & Verantwortung",
-      "qs_doc_yusuf_ch3_title": "Hungersnot, Vergebung, Wiedersehen & Schlussgebet"
+      "qs_doc_yusuf_ch3_title": "Hungersnot, Vergebung, Wiedersehen & Schlussgebet",
+      "qs_doc_nuh_title": "Prophet Nuh: 950 Jahre Geduld, die Arche & Reue",
+      "qs_doc_nuh_subtitle": "Erster Gesandter, Ursprung der Götzen, langer Ruf, Bau der Arche, Flut, Geschichte und Wissenschaft",
+      "qs_doc_nuh_tag": "Geduld & Reue",
+      "qs_doc_nuh_ch1_title": "Erster Gesandter, Ursprung der Götzen & 950 Jahre Ruf",
+      "qs_doc_nuh_ch2_title": "Einwände der Anführer, Nuhs Antwort & Bau der Arche",
+      "qs_doc_nuh_ch3_title": "Die Flut, Reue, Al-Dschudi & Lehren der Geschichte"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -8022,7 +8100,13 @@
       "qs_doc_yusuf_tag": "Paciencia y Perdón",
       "qs_doc_yusuf_ch1_title": "El sueño, el complot, el pozo y llegada a Egipto",
       "qs_doc_yusuf_ch2_title": "La prueba, la prisión, sueño del rey y administración",
-      "qs_doc_yusuf_ch3_title": "Hambruna, perdón, reencuentro y súplica final"
+      "qs_doc_yusuf_ch3_title": "Hambruna, perdón, reencuentro y súplica final",
+      "qs_doc_nuh_title": "Profeta Nuh: 950 años de paciencia, el Arca y el Arrepentimiento",
+      "qs_doc_nuh_subtitle": "El primer Mensajero, origen de los ídolos, llamado secular, el arca, diluvio, historia y ciencia",
+      "qs_doc_nuh_tag": "Paciencia y Arrepentimiento",
+      "qs_doc_nuh_ch1_title": "El primer Mensajero, ídolos y 950 años de llamado",
+      "qs_doc_nuh_ch2_title": "Objeciones, respuesta de Nuh y construcción del arca",
+      "qs_doc_nuh_ch3_title": "El diluvio, arrepentimiento, Al-Yudi e historia"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8577,7 +8661,13 @@
       "qs_doc_yusuf_tag": "Терпение и прощение",
       "qs_doc_yusuf_ch1_title": "Сон, заговор братьев, колодец и прибытие в Египет",
       "qs_doc_yusuf_ch2_title": "Испытание, темница, сон царя и ответственность",
-      "qs_doc_yusuf_ch3_title": "Голод, прощение, воссоединение и заключительная мольба"
+      "qs_doc_yusuf_ch3_title": "Голод, прощение, воссоединение и заключительная мольба",
+      "qs_doc_nuh_title": "Пророк Нух: 950 лет терпения, ковчег и покаяние",
+      "qs_doc_nuh_subtitle": "Первый посланник, начало идолопоклонства, долгий призыв, ковчег, потоп, история и наука",
+      "qs_doc_nuh_tag": "Терпение и покаяние",
+      "qs_doc_nuh_ch1_title": "Первый посланник, истоки идолов и 950 лет призыва",
+      "qs_doc_nuh_ch2_title": "Возражения знати, ответ Нуха и постройка ковчега",
+      "qs_doc_nuh_ch3_title": "Потоп, покаяние, аль-Джуди и уроки истории"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -9132,7 +9222,13 @@
       "qs_doc_yusuf_tag": "坚忍与宽恕",
       "qs_doc_yusuf_ch1_title": "梦境、兄长谋划、枯井与抵达埃及",
       "qs_doc_yusuf_ch2_title": "考验、狱中宣教、国王之梦与重任",
-      "qs_doc_yusuf_ch3_title": "饥荒、宽恕、重逢与结束祈祷"
+      "qs_doc_yusuf_ch3_title": "饥荒、宽恕、重逢与结束祈祷",
+      "qs_doc_nuh_title": "先知努哈：950年的坚忍、方舟与悔悟",
+      "qs_doc_nuh_subtitle": "首位使者、偶像起源、漫长宣教、建造方舟、洪水以及历史与科学的启示",
+      "qs_doc_nuh_tag": "坚忍与悔悟",
+      "qs_doc_nuh_ch1_title": "首位使者、偶像起源与950年宣教",
+      "qs_doc_nuh_ch2_title": "首领异议、努哈回应与建造方舟",
+      "qs_doc_nuh_ch3_title": "洪水、悔悟、朱迪山与历史科学启示"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9687,7 +9783,13 @@
       "qs_doc_yusuf_tag": "忍耐と赦し",
       "qs_doc_yusuf_ch1_title": "夢・兄弟の計略・井戸とエジプト到着",
       "qs_doc_yusuf_ch2_title": "試練・獄中の宣教・王の夢と使命",
-      "qs_doc_yusuf_ch3_title": "飢饉・赦し・再会と結びの祈り"
+      "qs_doc_yusuf_ch3_title": "飢饉・赦し・再会と結びの祈り",
+      "qs_doc_nuh_title": "預言者ヌーフ：950年の忍耐・箱舟と悔い改め",
+      "qs_doc_nuh_subtitle": "最初の使徒、偶像の起源、長き呼びかけ、箱舟の建造、洪水と歴史・科学の教訓",
+      "qs_doc_nuh_tag": "忍耐と悔い改め",
+      "qs_doc_nuh_ch1_title": "最初の使徒・偶像の起源と950年の宣教",
+      "qs_doc_nuh_ch2_title": "指導者の反論・ヌーフの答えと箱舟の建造",
+      "qs_doc_nuh_ch3_title": "洪水・悔い改め・ジューディー山と歴史の教訓"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -10242,7 +10344,13 @@
       "qs_doc_yusuf_tag": "인내와 용서",
       "qs_doc_yusuf_ch1_title": "꿈, 형들의 계략, 우물과 이집트 도착",
       "qs_doc_yusuf_ch2_title": "시련, 감옥에서의 전도, 왕의 꿈과 책무",
-      "qs_doc_yusuf_ch3_title": "기근, 용서, 재회와 맺음 기도"
+      "qs_doc_yusuf_ch3_title": "기근, 용서, 재회와 맺음 기도",
+      "qs_doc_nuh_title": "예언자 누흐: 950년의 인내, 방주와 회개의 교훈",
+      "qs_doc_nuh_subtitle": "첫 번째 사도, 우상의 기원, 긴 전도, 방주 건조, 홍수와 역사·과학의 교훈",
+      "qs_doc_nuh_tag": "인내와 회개",
+      "qs_doc_nuh_ch1_title": "첫 사도, 우상의 기원과 950년의 부름",
+      "qs_doc_nuh_ch2_title": "지도자들의 반박, 누흐의 답과 방주 건조",
+      "qs_doc_nuh_ch3_title": "홍수, 회개, 주디 산과 역사·과학의 교훈"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10797,7 +10905,13 @@
       "qs_doc_yusuf_tag": "Paciência e Perdão",
       "qs_doc_yusuf_ch1_title": "O sonho, o plano dos irmãos, o poço e o Egito",
       "qs_doc_yusuf_ch2_title": "A provação, prisão, sonho do rei e responsabilidade",
-      "qs_doc_yusuf_ch3_title": "Fome, perdão, reencontro e oração final"
+      "qs_doc_yusuf_ch3_title": "Fome, perdão, reencontro e oração final",
+      "qs_doc_nuh_title": "Profeta Nuh: 950 anos de paciência, a Arca e o Arrependimento",
+      "qs_doc_nuh_subtitle": "O primeiro Mensageiro, origem dos ídolos, longo chamado, a arca, dilúvio, história e ciência",
+      "qs_doc_nuh_tag": "Paciência e Arrependimento",
+      "qs_doc_nuh_ch1_title": "O primeiro Mensageiro, ídolos e 950 anos de chamado",
+      "qs_doc_nuh_ch2_title": "Objeções dos líderes, resposta de Nuh e a arca",
+      "qs_doc_nuh_ch3_title": "O dilúvio, arrependimento, Al-Judi e lições da história"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -11352,7 +11466,13 @@
       "qs_doc_yusuf_tag": "Pazienza e Perdono",
       "qs_doc_yusuf_ch1_title": "Il sogno, la trama dei fratelli, il pozzo e l’Egitto",
       "qs_doc_yusuf_ch2_title": "La prova, la prigione, il sogno del re e la custodia",
-      "qs_doc_yusuf_ch3_title": "Carestia, perdono, riunione e preghiera finale"
+      "qs_doc_yusuf_ch3_title": "Carestia, perdono, riunione e preghiera finale",
+      "qs_doc_nuh_title": "Profeta Nuh: 950 anni di pazienza, l’Arca e il Pentimento",
+      "qs_doc_nuh_subtitle": "Il primo Messaggero, origine degli idoli, lungo appello, l’arca, diluvio, storia e scienza",
+      "qs_doc_nuh_tag": "Pazienza e Pentimento",
+      "qs_doc_nuh_ch1_title": "Il primo Messaggero, idoli e 950 anni di appello",
+      "qs_doc_nuh_ch2_title": "Obiezioni dei capi, risposta di Nuh e costruzione dell’arca",
+      "qs_doc_nuh_ch3_title": "Il diluvio, pentimento, Al-Judi e lezioni di storia"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11907,7 +12027,13 @@
       "qs_doc_yusuf_tag": "Cierpliwość i przebaczenie",
       "qs_doc_yusuf_ch1_title": "Sen, spisek braci, studnia i przybycie do Egiptu",
       "qs_doc_yusuf_ch2_title": "Próba, więzienie, sen króla i odpowiedzialność",
-      "qs_doc_yusuf_ch3_title": "Głód, przebaczenie, spotkanie i modlitwa końcowa"
+      "qs_doc_yusuf_ch3_title": "Głód, przebaczenie, spotkanie i modlitwa końcowa",
+      "qs_doc_nuh_title": "Prorok Nuh: 950 lat cierpliwości, arka i skrucha",
+      "qs_doc_nuh_subtitle": "Pierwszy Posłaniec, początek bożków, długie wezwanie, arka, potop, historia i nauka",
+      "qs_doc_nuh_tag": "Cierpliwość i skrucha",
+      "qs_doc_nuh_ch1_title": "Pierwszy Posłaniec, początek bożków i 950 lat wezwania",
+      "qs_doc_nuh_ch2_title": "Sprzeciw przywódców, odpowiedź Nuha i budowa arki",
+      "qs_doc_nuh_ch3_title": "Potop, skrucha, Al-Dżudi i lekcje historii"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -12462,7 +12588,13 @@
       "qs_doc_yusuf_tag": "Geduld & Vergeving",
       "qs_doc_yusuf_ch1_title": "De droom, complot van broers, de put & Egypte",
       "qs_doc_yusuf_ch2_title": "Beproeving, gevangenis, droom van de koning & beheer",
-      "qs_doc_yusuf_ch3_title": "Hongersnood, vergeving, hereniging & slotgebed"
+      "qs_doc_yusuf_ch3_title": "Hongersnood, vergeving, hereniging & slotgebed",
+      "qs_doc_nuh_title": "Profeet Nuh: 950 jaar geduld, de Ark & Berouw",
+      "qs_doc_nuh_subtitle": "De eerste Boodschapper, oorsprong van afgoden, eeuwenlange oproep, ark, vloed, geschiedenis en wetenschap",
+      "qs_doc_nuh_tag": "Geduld & Berouw",
+      "qs_doc_nuh_ch1_title": "Eerste Boodschapper, afgoden & 950 jaar oproep",
+      "qs_doc_nuh_ch2_title": "Bezwaren, Nuhs antwoord & bouw van de ark",
+      "qs_doc_nuh_ch3_title": "De vloed, berouw, Al-Judi & lessen uit de geschiedenis"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -13017,7 +13149,13 @@
       "qs_doc_yusuf_tag": "Subira & Msamaha",
       "qs_doc_yusuf_ch1_title": "Ndoto, njama za ndugu, kisima & kufika Misri",
       "qs_doc_yusuf_ch2_title": "Mtihani, gereza, ndoto ya mfalme & uaminifu",
-      "qs_doc_yusuf_ch3_title": "Njaa, msamaha, kuungana & dua ya mwisho"
+      "qs_doc_yusuf_ch3_title": "Njaa, msamaha, kuungana & dua ya mwisho",
+      "qs_doc_nuh_title": "Nabii Nuh: Miaka 950 ya Subira, Safina & Toba",
+      "qs_doc_nuh_subtitle": "Mtume wa kwanza, chanzo cha masanamu, wito mrefu, safina, gharika, historia na sayansi",
+      "qs_doc_nuh_tag": "Subira & Toba",
+      "qs_doc_nuh_ch1_title": "Mtume wa Kwanza, Chanzo cha Masanamu & Miaka 950",
+      "qs_doc_nuh_ch2_title": "Pingamizi za Viongozi, Jibu la Nuh & Safina",
+      "qs_doc_nuh_ch3_title": "Gharika, Toba, Al-Judi & Mafunzo ya Historia"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -13572,7 +13710,13 @@
       "qs_doc_yusuf_tag": "Sabar & Cafis",
       "qs_doc_yusuf_ch1_title": "Riyada, shirqoolkii walaalaha, ceelka & Masar",
       "qs_doc_yusuf_ch2_title": "Imtixaanka, xabsiga, riyada boqorka & mas’uuliyadda",
-      "qs_doc_yusuf_ch3_title": "Abaarta, cafiska, kulanka & ducada u dambeysa"
+      "qs_doc_yusuf_ch3_title": "Abaarta, cafiska, kulanka & ducada u dambeysa",
+      "qs_doc_nuh_title": "Nebi Nuux: 950 Sano oo Sabar, Doonida & Toobadda",
+      "qs_doc_nuh_subtitle": "Rasuulkii ugu horreeyay, bilowgii sanamyada, dacwad dheer, doonida, daadka, taariikh iyo cilmi",
+      "qs_doc_nuh_tag": "Sabar & Toobad",
+      "qs_doc_nuh_ch1_title": "Rasuulkii Ugu Horreeyay, Sanamyada & 950 Sano",
+      "qs_doc_nuh_ch2_title": "Diidmadii Madaxda, Jawaabta Nuux & Doonida",
+      "qs_doc_nuh_ch3_title": "Daadka, Toobadda, Al-Juudi & Casharrada Taariikhda"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -14127,7 +14271,13 @@
       "qs_doc_yusuf_tag": "Durim & Falje",
       "qs_doc_yusuf_ch1_title": "Ëndrra, kurthi i vëllezërve, pusi & Egjipti",
       "qs_doc_yusuf_ch2_title": "Sprova, burgu, ëndrra e mbretit & përgjegjësia",
-      "qs_doc_yusuf_ch3_title": "Uria, falja, ribashkimi & lutja e fundit"
+      "qs_doc_yusuf_ch3_title": "Uria, falja, ribashkimi & lutja e fundit",
+      "qs_doc_nuh_title": "Profeti Nuh: 950 vite durim, arka dhe pendimi",
+      "qs_doc_nuh_subtitle": "I Dërguari i parë, origjina e idhujve, thirrja e gjatë, arka, përmbytja, historia dhe shkenca",
+      "qs_doc_nuh_tag": "Durim & Pendim",
+      "qs_doc_nuh_ch1_title": "I Dërguari i parë, origjina e idhujve & 950 vite thirrje",
+      "qs_doc_nuh_ch2_title": "Kundërshtimet e krerëve, përgjigjja & ndërtimi i arkës",
+      "qs_doc_nuh_ch3_title": "Përmbytja, pendimi, Al-Xhudi & mësimet e historisë"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -14682,7 +14832,13 @@
       "qs_doc_yusuf_tag": "Strpljenje i oprost",
       "qs_doc_yusuf_ch1_title": "San, spletka braće, bunar i dolazak u Egipat",
       "qs_doc_yusuf_ch2_title": "Kušnja, zatvor, kraljev san i odgovornost",
-      "qs_doc_yusuf_ch3_title": "Glad, oprost, susret i završna dova"
+      "qs_doc_yusuf_ch3_title": "Glad, oprost, susret i završna dova",
+      "qs_doc_nuh_title": "Poslanik Nuh: 950 godina strpljenja, lađa i pokajanje",
+      "qs_doc_nuh_subtitle": "Prvi poslanik, nastanak kipova, dugi poziv, gradnja lađe, potop, historija i nauka",
+      "qs_doc_nuh_tag": "Strpljenje i pokajanje",
+      "qs_doc_nuh_ch1_title": "Prvi poslanik, nastanak kipova i 950 godina poziva",
+      "qs_doc_nuh_ch2_title": "Prigovori glavara, Nuhov odgovor i gradnja lađe",
+      "qs_doc_nuh_ch3_title": "Potop, pokajanje, Džudijj i pouke historije"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -15237,7 +15393,13 @@
       "qs_doc_yusuf_tag": "பொறுமை & மன்னிப்பு",
       "qs_doc_yusuf_ch1_title": "கனவு, சகோதரர்கள் சதி, கிணறு & எகிப்து வருகை",
       "qs_doc_yusuf_ch2_title": "சோதனை, சிறை அழைப்பு, அரசர் கனவு & பொறுப்பு",
-      "qs_doc_yusuf_ch3_title": "பஞ்சம், மன்னிப்பு, சந்திப்பு & நிறைவு துஆ"
+      "qs_doc_yusuf_ch3_title": "பஞ்சம், மன்னிப்பு, சந்திப்பு & நிறைவு துஆ",
+      "qs_doc_nuh_title": "நபி நூஹ்: 950 ஆண்டு பொறுமை, கப்பல் & தவ்பா பாடம்",
+      "qs_doc_nuh_subtitle": "முதல் தூதர், சிலைகளின் தொடக்கம், நீண்ட அழைப்பு, கப்பல் கட்டுதல், பெருவெள்ளம் & வரலாற்றுப் பாடங்கள்",
+      "qs_doc_nuh_tag": "பொறுமை & தவ்பா",
+      "qs_doc_nuh_ch1_title": "முதல் தூதர், சிலைகளின் தொடக்கம் & 950 ஆண்டு அழைப்பு",
+      "qs_doc_nuh_ch2_title": "தலைவர்கள் எதிர்ப்பு, நூஹின் பதில் & கப்பல் கட்டுதல்",
+      "qs_doc_nuh_ch3_title": "பெருவெள்ளம், தவ்பா, ஜூதி மலை & வரலாற்றுப் பாடங்கள்"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -15792,7 +15954,13 @@
       "qs_doc_yusuf_tag": "సహనం & క్షమ",
       "qs_doc_yusuf_ch1_title": "కల, సోదరుల కుట్ర, బావి & ఈజిప్ట్ ప్రవేశం",
       "qs_doc_yusuf_ch2_title": "పరీక్ష, చెరసాల దావత్, రాజు కల & బాధ్యత",
-      "qs_doc_yusuf_ch3_title": "కరువు, క్షమ, కలయిక & ముగింపు దుఆ"
+      "qs_doc_yusuf_ch3_title": "కరువు, క్షమ, కలయిక & ముగింపు దుఆ",
+      "qs_doc_nuh_title": "ప్రవక్త నూహ్: 950 ఏళ్ల సహనం, ఓడ & తౌబా పాఠం",
+      "qs_doc_nuh_subtitle": "మొదటి ప్రవక్త, విగ్రహాల ఆరంభం, దీర్ఘ ఆహ్వానం, ఓడ నిర్మాణం, ప్రళయం & చరిత్ర పాఠాలు",
+      "qs_doc_nuh_tag": "సహనం & తౌబా",
+      "qs_doc_nuh_ch1_title": "మొదటి ప్రవక్త, విగ్రహాల ఆరంభం & 950 ఏళ్ల పిలుపు",
+      "qs_doc_nuh_ch2_title": "నాయకుల అభ్యంతరాలు, నూహ్ సమాధానం & ఓడ నిర్మాణం",
+      "qs_doc_nuh_ch3_title": "ప్రళయం, తౌబా, జూదీ పర్వతం & చరిత్ర పాఠాలు"
     }
   }
 }

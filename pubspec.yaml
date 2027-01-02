@@ -66,6 +66,9 @@ flutter:
     - assets/images/doc_yusuf_ch1_well.jpg
     - assets/images/doc_yusuf_ch2_courtyard.jpg
     - assets/images/doc_yusuf_ch3_granary.jpg
+    - assets/images/doc_nuh_ch1_dawn.jpg
+    - assets/images/doc_nuh_ch2_ark.jpg
+    - assets/images/doc_nuh_ch3_judi.jpg
     - assets/data/quran_114.json.gz
     - assets/data/quran_wbw.json.gz
     - assets/data/baby_names_560.json.gz
