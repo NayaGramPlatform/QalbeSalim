@@ -801,7 +801,13 @@
       "qs_doc_sulaiman_tag": "প্রজ্ঞা ও শোকর",
       "qs_doc_sulaiman_ch1_title": "প্রজ্ঞার বিচার, বাতাস, তামার ঝরনা ও পিঁপড়ার উপত্যকা",
       "qs_doc_sulaiman_ch2_title": "পরীক্ষা, তাওবা, বাইতুল মাকদিস ও বিচারের প্রজ্ঞা",
-      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া"
+      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া",
+      "qs_doc_yusuf_title": "নবী ইউসুফ (আ.): ধৈর্য, পবিত্রতা ও ক্ষমার সর্বোত্তম কাহিনি",
+      "qs_doc_yusuf_subtitle": "স্বপ্ন ও কূপ, আযীযের ঘরের পরীক্ষা, কারাগারে দাওয়াত, দুর্ভিক্ষ এবং ক্ষমা ও মিলনের গল্প",
+      "qs_doc_yusuf_tag": "ধৈর্য ও ক্ষমা",
+      "qs_doc_yusuf_ch1_title": "স্বপ্ন, ভাইদের ষড়যন্ত্র, কূপ ও মিশরে আগমন",
+      "qs_doc_yusuf_ch2_title": "পরীক্ষা, কারাগারে দাওয়াত, রাজার স্বপ্ন ও দায়িত্ব",
+      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1350,7 +1356,13 @@
       "qs_doc_sulaiman_tag": "প্রজ্ঞা ও শোকর",
       "qs_doc_sulaiman_ch1_title": "প্রজ্ঞার বিচার, বাতাস, তামার ঝরনা ও পিঁপড়ার উপত্যকা",
       "qs_doc_sulaiman_ch2_title": "পরীক্ষা, তাওবা, বাইতুল মাকদিস ও বিচারের প্রজ্ঞা",
-      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া"
+      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া",
+      "qs_doc_yusuf_title": "নবী ইউসুফ (আ.): ধৈর্য, পবিত্রতা ও ক্ষমার সর্বোত্তম কাহিনি",
+      "qs_doc_yusuf_subtitle": "স্বপ্ন ও কূপ, আযীযের ঘরের পরীক্ষা, কারাগারে দাওয়াত, দুর্ভিক্ষ এবং ক্ষমা ও মিলনের গল্প",
+      "qs_doc_yusuf_tag": "ধৈর্য ও ক্ষমা",
+      "qs_doc_yusuf_ch1_title": "স্বপ্ন, ভাইদের ষড়যন্ত্র, কূপ ও মিশরে আগমন",
+      "qs_doc_yusuf_ch2_title": "পরীক্ষা, কারাগারে দাওয়াত, রাজার স্বপ্ন ও দায়িত্ব",
+      "qs_doc_yusuf_ch3_title": "দুর্ভিক্ষ, পরিচয় প্রকাশ, ক্ষমা, মিলন ও শেষ দোয়া"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1899,7 +1911,13 @@
       "qs_doc_sulaiman_tag": "Wisdom & Gratitude",
       "qs_doc_sulaiman_ch1_title": "Wise Judgment, Wind, Copper Spring & Valley of Ants",
       "qs_doc_sulaiman_ch2_title": "The Trial, Repentance, Al-Aqsa & Wisdom in Judgment",
-      "qs_doc_sulaiman_ch3_title": "Passing Upon His Staff, Unseen Limits & Closing Prayer"
+      "qs_doc_sulaiman_ch3_title": "Passing Upon His Staff, Unseen Limits & Closing Prayer",
+      "qs_doc_yusuf_title": "Prophet Yusuf: Patience, Purity & The Best of Stories",
+      "qs_doc_yusuf_subtitle": "The dream and the well, trial in Egypt, prison da’wah, famine, forgiveness, and reunion",
+      "qs_doc_yusuf_tag": "Patience & Forgiveness",
+      "qs_doc_yusuf_ch1_title": "The Dream, Brothers’ Plot, Well & Arrival in Egypt",
+      "qs_doc_yusuf_ch2_title": "The Trial, Prison Da’wah, King’s Dream & Stewardship",
+      "qs_doc_yusuf_ch3_title": "Famine, Forgiveness, Reunion & Closing Prayer"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2448,7 +2466,13 @@
       "qs_doc_sulaiman_tag": "حكمة وشكر",
       "qs_doc_sulaiman_ch1_title": "حكمة القضاء، الريح، عين القطر ووادي النمل",
       "qs_doc_sulaiman_ch2_title": "الابتلاء، التوبة، بيت المقدس وحكمة الحكم",
-      "qs_doc_sulaiman_ch3_title": "الوفاة على العصا، حدود الغيب والدعاء الختامي"
+      "qs_doc_sulaiman_ch3_title": "الوفاة على العصا، حدود الغيب والدعاء الختامي",
+      "qs_doc_yusuf_title": "النبي يوسف (عليه السلام): الصبر والعفة وأحسن القصص",
+      "qs_doc_yusuf_subtitle": "الرؤيا والجب، ابتلاء العزيز، دعوة السجن، القحط، العفو ولم الشمل",
+      "qs_doc_yusuf_tag": "صبر وعفو",
+      "qs_doc_yusuf_ch1_title": "الرؤيا، كيد الإخوة، الجب ودخول مصر",
+      "qs_doc_yusuf_ch2_title": "الفتنة، دعوة السجن، رؤيا الملك والأمانة",
+      "qs_doc_yusuf_ch3_title": "المجاعة، العفو، اللقاء والدعاء الختامي"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2997,7 +3021,13 @@
       "qs_doc_sulaiman_tag": "حکمت و شکر",
       "qs_doc_sulaiman_ch1_title": "حکمت کا فیصلہ، ہوا، تانبے کا چشمہ اور وادیِ نمل",
       "qs_doc_sulaiman_ch2_title": "آزمائش، توبہ، بیت المقدس اور عدل کی حکمت",
-      "qs_doc_sulaiman_ch3_title": "عصا پر وفات، غیب کی حقیقت اور اختتامی دعا"
+      "qs_doc_sulaiman_ch3_title": "عصا پر وفات، غیب کی حقیقت اور اختتامی دعا",
+      "qs_doc_yusuf_title": "نبی یوسف (علیہ السلام): صبر، عفت اور بہترین قصہ",
+      "qs_doc_yusuf_subtitle": "خواب اور کنواں، عزیز مصر کی آزمائش، قید خانے کی دعوت، قحط، معافی اور ملاپ",
+      "qs_doc_yusuf_tag": "صبر و معافی",
+      "qs_doc_yusuf_ch1_title": "خواب، بھائیوں کی سازش، کنواں اور مصر آمد",
+      "qs_doc_yusuf_ch2_title": "آزمائش، قید کی دعوت، بادشاہ کا خواب اور امانت",
+      "qs_doc_yusuf_ch3_title": "قحط، پہچان، معافی، ملاپ اور اختتامی دعا"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3546,7 +3576,13 @@
       "qs_doc_sulaiman_tag": "Hikmat va shukr",
       "qs_doc_sulaiman_ch1_title": "Hikmatli hukm, shamol, mis bulog‘i va chumolilar vodiysi",
       "qs_doc_sulaiman_ch2_title": "Sinov, tavba, Baytul Maqdis va hukm hikmati",
-      "qs_doc_sulaiman_ch3_title": "Hassaga tayangan vafot, g‘ayb chegarasi va yakuniy duo"
+      "qs_doc_sulaiman_ch3_title": "Hassaga tayangan vafot, g‘ayb chegarasi va yakuniy duo",
+      "qs_doc_yusuf_title": "Payg‘ambar Yusuf: Sabr, poklik va eng go‘zal qissa",
+      "qs_doc_yusuf_subtitle": "Tush va quduq, Misrdagi sinov, zindondagi da’vat, ocharchilik, kechirim va diydor",
+      "qs_doc_yusuf_tag": "Sabr va kechirim",
+      "qs_doc_yusuf_ch1_title": "Tush, akalar hiylasi, quduq va Misrga kelish",
+      "qs_doc_yusuf_ch2_title": "Sinov, zindonda da’vat, podshoh tushi va mas’uliyat",
+      "qs_doc_yusuf_ch3_title": "Ocharchilik, kechirim, diydor va yakuniy duo"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -4095,7 +4131,13 @@
       "qs_doc_sulaiman_tag": "हिकमत और शुक्र",
       "qs_doc_sulaiman_ch1_title": "न्याय की हिकमत, हवा, ताँबे का चश्मा और चींटियों की घाटी",
       "qs_doc_sulaiman_ch2_title": "परीक्षा, तौबा, बैतुल मक़दिस और न्याय की समझ",
-      "qs_doc_sulaiman_ch3_title": "लाठी पर मृत्यु, ग़ैब की सीमा और अंतिम दुआ"
+      "qs_doc_sulaiman_ch3_title": "लाठी पर मृत्यु, ग़ैब की सीमा और अंतिम दुआ",
+      "qs_doc_yusuf_title": "पैग़ंबर यूसुफ़ (अ.): सब्र, पवित्रता और सर्वोत्तम क़िस्सा",
+      "qs_doc_yusuf_subtitle": "सपना और कुआँ, मिस्र की परीक्षा, कारागार में दावत, अकाल, क्षमा और मिलन",
+      "qs_doc_yusuf_tag": "सब्र और क्षमा",
+      "qs_doc_yusuf_ch1_title": "सपना, भाइयों की साज़िश, कुआँ और मिस्र आगमन",
+      "qs_doc_yusuf_ch2_title": "परीक्षा, कारागार में दावत, राजा का सपना और ज़िम्मेदारी",
+      "qs_doc_yusuf_ch3_title": "अकाल, पहचान, क्षमा, मिलन और अंतिम दुआ"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4644,7 +4686,13 @@
       "qs_doc_sulaiman_tag": "Hikmet ve Şükür",
       "qs_doc_sulaiman_ch1_title": "Hikmetli Hüküm, Rüzgâr, Bakır Kaynağı ve Karınca Vadisi",
       "qs_doc_sulaiman_ch2_title": "İmtihan, Tövbe, Beytülmakdis ve Adalet Hikmeti",
-      "qs_doc_sulaiman_ch3_title": "Asaya Dayalı Vefat, Gaybın Sınırı ve Kapanış Duası"
+      "qs_doc_sulaiman_ch3_title": "Asaya Dayalı Vefat, Gaybın Sınırı ve Kapanış Duası",
+      "qs_doc_yusuf_title": "Hz. Yusuf: Sabır, İffet ve Kıssaların En Güzeli",
+      "qs_doc_yusuf_subtitle": "Rüya ve kuyu, Mısır imtihanı, zindan daveti, kıtlık, bağışlama ve kavuşma",
+      "qs_doc_yusuf_tag": "Sabır ve Bağışlama",
+      "qs_doc_yusuf_ch1_title": "Rüya, Kardeşlerin Tuzakları, Kuyu ve Mısır’a Geliş",
+      "qs_doc_yusuf_ch2_title": "İmtihan, Zindanda Davet, Kralın Rüyası ve Emanet",
+      "qs_doc_yusuf_ch3_title": "Kıtlık, Bağışlama, Kavuşma ve Kapanış Duası"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -5193,7 +5241,13 @@
       "qs_doc_sulaiman_tag": "Hikmah & Syukur",
       "qs_doc_sulaiman_ch1_title": "Putusan Bijak, Angin, Mata Air Tembaga & Lembah Semut",
       "qs_doc_sulaiman_ch2_title": "Ujian, Tobat, Baitul Maqdis & Hikmah Keadilan",
-      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Gaib & Doa Penutup"
+      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Gaib & Doa Penutup",
+      "qs_doc_yusuf_title": "Nabi Yusuf: Kesabaran, Kesucian & Kisah Terbaik",
+      "qs_doc_yusuf_subtitle": "Mimpi dan sumur, ujian di Mesir, dakwah di penjara, paceklik, ampunan, dan pertemuan",
+      "qs_doc_yusuf_tag": "Sabar & Ampunan",
+      "qs_doc_yusuf_ch1_title": "Mimpi, Tipu Daya Saudara, Sumur & Tiba di Mesir",
+      "qs_doc_yusuf_ch2_title": "Ujian, Dakwah di Penjara, Mimpi Raja & Amanah",
+      "qs_doc_yusuf_ch3_title": "Paceklik, Ampunan, Pertemuan & Doa Penutup"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5742,7 +5796,13 @@
       "qs_doc_sulaiman_tag": "Hikmah & Syukur",
       "qs_doc_sulaiman_ch1_title": "Hukuman Bijak, Angin, Mata Air Tembaga & Lembah Semut",
       "qs_doc_sulaiman_ch2_title": "Ujian, Taubat, Baitul Maqdis & Hikmah Keadilan",
-      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Ghaib & Doa Penutup"
+      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Ghaib & Doa Penutup",
+      "qs_doc_yusuf_title": "Nabi Yusuf: Kesabaran, Kesucian & Kisah Terbaik",
+      "qs_doc_yusuf_subtitle": "Mimpi dan perigi, ujian di Mesir, dakwah di penjara, kemarau, kemaafan dan pertemuan",
+      "qs_doc_yusuf_tag": "Sabar & Kemaafan",
+      "qs_doc_yusuf_ch1_title": "Mimpi, Rancangan Saudara, Perigi & Tiba di Mesir",
+      "qs_doc_yusuf_ch2_title": "Ujian, Dakwah di Penjara, Mimpi Raja & Amanah",
+      "qs_doc_yusuf_ch3_title": "Kemarau, Kemaafan, Pertemuan & Doa Penutup"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -6291,7 +6351,13 @@
       "qs_doc_sulaiman_tag": "حکمت و شکر",
       "qs_doc_sulaiman_ch1_title": "داوری حکیمانه، باد، چشمه مس و وادی مورچگان",
       "qs_doc_sulaiman_ch2_title": "آزمایش، توبه، بیت‌المقدس و حکمت قضاوت",
-      "qs_doc_sulaiman_ch3_title": "وفات بر عصا، مرز غیب و دعای پایانی"
+      "qs_doc_sulaiman_ch3_title": "وفات بر عصا، مرز غیب و دعای پایانی",
+      "qs_doc_yusuf_title": "پیامبر یوسف (ع): صبر، پاکی و زیباترین داستان",
+      "qs_doc_yusuf_subtitle": "رویا و چاه، آزمایش مصر، دعوت در زندان، قحطی، بخشش و دیدار دوباره",
+      "qs_doc_yusuf_tag": "صبر و بخشش",
+      "qs_doc_yusuf_ch1_title": "رویا، توطئه برادران، چاه و ورود به مصر",
+      "qs_doc_yusuf_ch2_title": "آزمایش، دعوت در زندان، خواب پادشاه و امانت",
+      "qs_doc_yusuf_ch3_title": "قحطی، بخشش، وصال و دعای پایانی"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6840,7 +6906,13 @@
       "qs_doc_sulaiman_tag": "Sagesse & Gratitude",
       "qs_doc_sulaiman_ch1_title": "Jugement sage, vent, source de cuivre & vallée des fourmis",
       "qs_doc_sulaiman_ch2_title": "L’épreuve, le repentir, Al-Aqsa & la sagesse de la justice",
-      "qs_doc_sulaiman_ch3_title": "Sa mort sur son bâton, limites de l’invisible & prière finale"
+      "qs_doc_sulaiman_ch3_title": "Sa mort sur son bâton, limites de l’invisible & prière finale",
+      "qs_doc_yusuf_title": "Prophète Youssouf : Patience, Pureté & Le Meilleur Récit",
+      "qs_doc_yusuf_subtitle": "Le rêve et le puits, l’épreuve en Égypte, l’appel en prison, famine, pardon et retrouvailles",
+      "qs_doc_yusuf_tag": "Patience & Pardon",
+      "qs_doc_yusuf_ch1_title": "Le rêve, le complot des frères, le puits & l’Égypte",
+      "qs_doc_yusuf_ch2_title": "L’épreuve, la prison, le rêve du roi & la gestion",
+      "qs_doc_yusuf_ch3_title": "Famine, pardon, retrouvailles & prière finale"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -7389,7 +7461,13 @@
       "qs_doc_sulaiman_tag": "Weisheit & Dank",
       "qs_doc_sulaiman_ch1_title": "Weises Urteil, Wind, Kupferquelle & Tal der Ameisen",
       "qs_doc_sulaiman_ch2_title": "Prüfung, Reue, Baitul Maqdis & Weisheit im Recht",
-      "qs_doc_sulaiman_ch3_title": "Abschied am Stab, Grenzen des Verborgenen & Schlussgebet"
+      "qs_doc_sulaiman_ch3_title": "Abschied am Stab, Grenzen des Verborgenen & Schlussgebet",
+      "qs_doc_yusuf_title": "Prophet Yusuf: Geduld, Reinheit & Die schönste Geschichte",
+      "qs_doc_yusuf_subtitle": "Traum und Brunnen, Prüfung in Ägypten, Ruf im Gefängnis, Hungersnot, Vergebung und Wiedersehen",
+      "qs_doc_yusuf_tag": "Geduld & Vergebung",
+      "qs_doc_yusuf_ch1_title": "Der Traum, die List der Brüder, Brunnen & Ägypten",
+      "qs_doc_yusuf_ch2_title": "Prüfung, Gefängnis, Traum des Königs & Verantwortung",
+      "qs_doc_yusuf_ch3_title": "Hungersnot, Vergebung, Wiedersehen & Schlussgebet"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7938,7 +8016,13 @@
       "qs_doc_sulaiman_tag": "Sabiduría y Gratitud",
       "qs_doc_sulaiman_ch1_title": "Juicio sabio, viento, manantial de cobre y valle de hormigas",
       "qs_doc_sulaiman_ch2_title": "La prueba, arrepentimiento, Al-Aqsa y sabiduría judicial",
-      "qs_doc_sulaiman_ch3_title": "Su partida sobre el bastón, lo oculto y súplica final"
+      "qs_doc_sulaiman_ch3_title": "Su partida sobre el bastón, lo oculto y súplica final",
+      "qs_doc_yusuf_title": "Profeta Yusuf: Paciencia, Pureza y el Mejor Relato",
+      "qs_doc_yusuf_subtitle": "El sueño y el pozo, la prueba en Egipto, prisión, hambruna, perdón y reencuentro",
+      "qs_doc_yusuf_tag": "Paciencia y Perdón",
+      "qs_doc_yusuf_ch1_title": "El sueño, el complot, el pozo y llegada a Egipto",
+      "qs_doc_yusuf_ch2_title": "La prueba, la prisión, sueño del rey y administración",
+      "qs_doc_yusuf_ch3_title": "Hambruna, perdón, reencuentro y súplica final"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8487,7 +8571,13 @@
       "qs_doc_sulaiman_tag": "Мудрость и благодарность",
       "qs_doc_sulaiman_ch1_title": "Мудрый суд, ветер, медный источник и долина муравьёв",
       "qs_doc_sulaiman_ch2_title": "Испытание, покаяние, Байт аль-Макдис и мудрость суда",
-      "qs_doc_sulaiman_ch3_title": "Кончина на посохе, границы сокровенного и мольба"
+      "qs_doc_sulaiman_ch3_title": "Кончина на посохе, границы сокровенного и мольба",
+      "qs_doc_yusuf_title": "Пророк Юсуф: терпение, чистота и лучшее повествование",
+      "qs_doc_yusuf_subtitle": "Сон и колодец, испытание в Египте, призыв в темнице, голод, прощение и встреча",
+      "qs_doc_yusuf_tag": "Терпение и прощение",
+      "qs_doc_yusuf_ch1_title": "Сон, заговор братьев, колодец и прибытие в Египет",
+      "qs_doc_yusuf_ch2_title": "Испытание, темница, сон царя и ответственность",
+      "qs_doc_yusuf_ch3_title": "Голод, прощение, воссоединение и заключительная мольба"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -9036,7 +9126,13 @@
       "qs_doc_sulaiman_tag": "智慧与感恩",
       "qs_doc_sulaiman_ch1_title": "智慧裁决、风、铜泉与蚁谷",
       "qs_doc_sulaiman_ch2_title": "考验、悔悟、远寺与司法智慧",
-      "qs_doc_sulaiman_ch3_title": "倚杖离世、幽玄界限与结束祈祷"
+      "qs_doc_sulaiman_ch3_title": "倚杖离世、幽玄界限与结束祈祷",
+      "qs_doc_yusuf_title": "先知优素福：坚忍、纯洁与最优美的故事",
+      "qs_doc_yusuf_subtitle": "梦境与枯井、埃及考验、狱中宣教、饥荒、宽恕与重逢",
+      "qs_doc_yusuf_tag": "坚忍与宽恕",
+      "qs_doc_yusuf_ch1_title": "梦境、兄长谋划、枯井与抵达埃及",
+      "qs_doc_yusuf_ch2_title": "考验、狱中宣教、国王之梦与重任",
+      "qs_doc_yusuf_ch3_title": "饥荒、宽恕、重逢与结束祈祷"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9585,7 +9681,13 @@
       "qs_doc_sulaiman_tag": "知恵と感謝",
       "qs_doc_sulaiman_ch1_title": "賢明な裁き・風・銅の泉とアリの谷",
       "qs_doc_sulaiman_ch2_title": "試練・悔い改め・聖地と公正な裁き",
-      "qs_doc_sulaiman_ch3_title": "杖での最期・不可知の境界と結びの祈り"
+      "qs_doc_sulaiman_ch3_title": "杖での最期・不可知の境界と結びの祈り",
+      "qs_doc_yusuf_title": "預言者ユースフ：忍耐・純潔と最も美しい物語",
+      "qs_doc_yusuf_subtitle": "夢と井戸、エジプトでの試練、獄中の宣教、飢饉、赦しと再会",
+      "qs_doc_yusuf_tag": "忍耐と赦し",
+      "qs_doc_yusuf_ch1_title": "夢・兄弟の計略・井戸とエジプト到着",
+      "qs_doc_yusuf_ch2_title": "試練・獄中の宣教・王の夢と使命",
+      "qs_doc_yusuf_ch3_title": "飢饉・赦し・再会と結びの祈り"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -10134,7 +10236,13 @@
       "qs_doc_sulaiman_tag": "지혜와 감사",
       "qs_doc_sulaiman_ch1_title": "지혜로운 판결, 바람, 구리 샘과 개미 골짜기",
       "qs_doc_sulaiman_ch2_title": "시련, 회개, 성지와 공정한 판결의 지혜",
-      "qs_doc_sulaiman_ch3_title": "지팡이 위의 별세, 보이지 않는 영역과 맺음 기도"
+      "qs_doc_sulaiman_ch3_title": "지팡이 위의 별세, 보이지 않는 영역과 맺음 기도",
+      "qs_doc_yusuf_title": "예언자 유수프: 인내, 순결 그리고 가장 아름다운 이야기",
+      "qs_doc_yusuf_subtitle": "꿈과 우물, 이집트의 시련, 감옥의 전도, 기근, 용서와 재회",
+      "qs_doc_yusuf_tag": "인내와 용서",
+      "qs_doc_yusuf_ch1_title": "꿈, 형들의 계략, 우물과 이집트 도착",
+      "qs_doc_yusuf_ch2_title": "시련, 감옥에서의 전도, 왕의 꿈과 책무",
+      "qs_doc_yusuf_ch3_title": "기근, 용서, 재회와 맺음 기도"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10683,7 +10791,13 @@
       "qs_doc_sulaiman_tag": "Sabedoria e Gratidão",
       "qs_doc_sulaiman_ch1_title": "Julgamento sábio, vento, fonte de cobre e vale das formigas",
       "qs_doc_sulaiman_ch2_title": "A provação, arrependimento, Al-Aqsa e sabedoria judicial",
-      "qs_doc_sulaiman_ch3_title": "Partida sobre o cajado, limites do oculto e oração final"
+      "qs_doc_sulaiman_ch3_title": "Partida sobre o cajado, limites do oculto e oração final",
+      "qs_doc_yusuf_title": "Profeta Yusuf: Paciência, Pureza e a Melhor História",
+      "qs_doc_yusuf_subtitle": "O sonho e o poço, a provação no Egito, prisão, fome, perdão e reencontro",
+      "qs_doc_yusuf_tag": "Paciência e Perdão",
+      "qs_doc_yusuf_ch1_title": "O sonho, o plano dos irmãos, o poço e o Egito",
+      "qs_doc_yusuf_ch2_title": "A provação, prisão, sonho do rei e responsabilidade",
+      "qs_doc_yusuf_ch3_title": "Fome, perdão, reencontro e oração final"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -11232,7 +11346,13 @@
       "qs_doc_sulaiman_tag": "Saggezza e Gratitudine",
       "qs_doc_sulaiman_ch1_title": "Giudizio saggio, vento, sorgente di rame e valle delle formiche",
       "qs_doc_sulaiman_ch2_title": "La prova, pentimento, Al-Aqsa e saggezza del giudizio",
-      "qs_doc_sulaiman_ch3_title": "La dipartita sul bastone, limiti dell’invisibile e preghiera finale"
+      "qs_doc_sulaiman_ch3_title": "La dipartita sul bastone, limiti dell’invisibile e preghiera finale",
+      "qs_doc_yusuf_title": "Profeta Yusuf: Pazienza, Purezza e il Racconto Più Bello",
+      "qs_doc_yusuf_subtitle": "Il sogno e il pozzo, la prova in Egitto, prigione, carestia, perdono e riunione",
+      "qs_doc_yusuf_tag": "Pazienza e Perdono",
+      "qs_doc_yusuf_ch1_title": "Il sogno, la trama dei fratelli, il pozzo e l’Egitto",
+      "qs_doc_yusuf_ch2_title": "La prova, la prigione, il sogno del re e la custodia",
+      "qs_doc_yusuf_ch3_title": "Carestia, perdono, riunione e preghiera finale"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11781,7 +11901,13 @@
       "qs_doc_sulaiman_tag": "Mądrość i wdzięczność",
       "qs_doc_sulaiman_ch1_title": "Mądry sąd, wiatr, źródło miedzi i dolina mrówek",
       "qs_doc_sulaiman_ch2_title": "Próba, skrucha, Al-Aksa i mądrość sprawiedliwości",
-      "qs_doc_sulaiman_ch3_title": "Śmierć na lasce, granice tajemnicy i modlitwa końcowa"
+      "qs_doc_sulaiman_ch3_title": "Śmierć na lasce, granice tajemnicy i modlitwa końcowa",
+      "qs_doc_yusuf_title": "Prorok Jusuf: Cierpliwość, czystość i najpiękniejsza opowieść",
+      "qs_doc_yusuf_subtitle": "Sen i studnia, próba w Egipcie, więzienie, głód, przebaczenie i spotkanie",
+      "qs_doc_yusuf_tag": "Cierpliwość i przebaczenie",
+      "qs_doc_yusuf_ch1_title": "Sen, spisek braci, studnia i przybycie do Egiptu",
+      "qs_doc_yusuf_ch2_title": "Próba, więzienie, sen króla i odpowiedzialność",
+      "qs_doc_yusuf_ch3_title": "Głód, przebaczenie, spotkanie i modlitwa końcowa"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -12330,7 +12456,13 @@
       "qs_doc_sulaiman_tag": "Wijsheid & Dank",
       "qs_doc_sulaiman_ch1_title": "Wijs oordeel, wind, koperbron & mierenvallei",
       "qs_doc_sulaiman_ch2_title": "Beproeving, berouw, Al-Aqsa & wijsheid in rechtspraak",
-      "qs_doc_sulaiman_ch3_title": "Heengaan op zijn staf, grenzen van het verborgene & slotgebed"
+      "qs_doc_sulaiman_ch3_title": "Heengaan op zijn staf, grenzen van het verborgene & slotgebed",
+      "qs_doc_yusuf_title": "Profeet Yusuf: Geduld, Zuiverheid & Het Mooiste Verhaal",
+      "qs_doc_yusuf_subtitle": "De droom en de put, beproeving in Egypte, gevangenis, hongersnood, vergeving en hereniging",
+      "qs_doc_yusuf_tag": "Geduld & Vergeving",
+      "qs_doc_yusuf_ch1_title": "De droom, complot van broers, de put & Egypte",
+      "qs_doc_yusuf_ch2_title": "Beproeving, gevangenis, droom van de koning & beheer",
+      "qs_doc_yusuf_ch3_title": "Hongersnood, vergeving, hereniging & slotgebed"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -12879,7 +13011,13 @@
       "qs_doc_sulaiman_tag": "Hekima & Shukrani",
       "qs_doc_sulaiman_ch1_title": "Hukumu ya hekima, upepo, chemchemi ya shaba & bonde la siafu",
       "qs_doc_sulaiman_ch2_title": "Mtihani, toba, Baitul Maqdis & hekima ya haki",
-      "qs_doc_sulaiman_ch3_title": "Kifo juu ya fimbo, mipaka ya ghaibu & dua ya mwisho"
+      "qs_doc_sulaiman_ch3_title": "Kifo juu ya fimbo, mipaka ya ghaibu & dua ya mwisho",
+      "qs_doc_yusuf_title": "Nabii Yusuf: Subira, Usafi & Kisa Bora Zaidi",
+      "qs_doc_yusuf_subtitle": "Ndoto na kisima, mtihani Misri, gereza, njaa, msamaha na kuungana tena",
+      "qs_doc_yusuf_tag": "Subira & Msamaha",
+      "qs_doc_yusuf_ch1_title": "Ndoto, njama za ndugu, kisima & kufika Misri",
+      "qs_doc_yusuf_ch2_title": "Mtihani, gereza, ndoto ya mfalme & uaminifu",
+      "qs_doc_yusuf_ch3_title": "Njaa, msamaha, kuungana & dua ya mwisho"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -13428,7 +13566,13 @@
       "qs_doc_sulaiman_tag": "Xikmad & Mahadnaq",
       "qs_doc_sulaiman_ch1_title": "Xukun xikmad leh, dabayl, isha naxaasta & dooxada quraanjada",
       "qs_doc_sulaiman_ch2_title": "Imtixaanka, toobadda, Baytul Maqdis & xikmadda cadaaladda",
-      "qs_doc_sulaiman_ch3_title": "Geerida ushiisa, xadka qeybka & ducada u dambeysa"
+      "qs_doc_sulaiman_ch3_title": "Geerida ushiisa, xadka qeybka & ducada u dambeysa",
+      "qs_doc_yusuf_title": "Nebi Yuusuf: Sabar, Daahirnimo & Sheekada Ugu Wanaagsan",
+      "qs_doc_yusuf_subtitle": "Riyada iyo ceelka, imtixaanka Masar, xabsiga, abaarta, cafiska iyo kulanka",
+      "qs_doc_yusuf_tag": "Sabar & Cafis",
+      "qs_doc_yusuf_ch1_title": "Riyada, shirqoolkii walaalaha, ceelka & Masar",
+      "qs_doc_yusuf_ch2_title": "Imtixaanka, xabsiga, riyada boqorka & mas’uuliyadda",
+      "qs_doc_yusuf_ch3_title": "Abaarta, cafiska, kulanka & ducada u dambeysa"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -13977,7 +14121,13 @@
       "qs_doc_sulaiman_tag": "Urtësi & Mirënjohje",
       "qs_doc_sulaiman_ch1_title": "Gjykim i urtë, era, burimi i bakrit & lugina e milingonave",
       "qs_doc_sulaiman_ch2_title": "Sprova, pendimi, Bejtul Makdis & urtësia e drejtësisë",
-      "qs_doc_sulaiman_ch3_title": "Vdekja mbi shkop, kufijtë e të fshehtës & lutja e fundit"
+      "qs_doc_sulaiman_ch3_title": "Vdekja mbi shkop, kufijtë e të fshehtës & lutja e fundit",
+      "qs_doc_yusuf_title": "Profeti Jusuf: Durimi, Pastërtia & Rrëfimi më i Bukur",
+      "qs_doc_yusuf_subtitle": "Ëndrra dhe pusi, sprova në Egjipt, burgu, uria, falja dhe ribashkimi",
+      "qs_doc_yusuf_tag": "Durim & Falje",
+      "qs_doc_yusuf_ch1_title": "Ëndrra, kurthi i vëllezërve, pusi & Egjipti",
+      "qs_doc_yusuf_ch2_title": "Sprova, burgu, ëndrra e mbretit & përgjegjësia",
+      "qs_doc_yusuf_ch3_title": "Uria, falja, ribashkimi & lutja e fundit"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -14526,7 +14676,13 @@
       "qs_doc_sulaiman_tag": "Mudrost i zahvalnost",
       "qs_doc_sulaiman_ch1_title": "Mudra presuda, vjetar, izvor bakra i mravlja dolina",
       "qs_doc_sulaiman_ch2_title": "Iskušenje, pokajanje, Bejtul-Makdis i mudrost suđenja",
-      "qs_doc_sulaiman_ch3_title": "Smrt na štapu, granice gajba i završna dova"
+      "qs_doc_sulaiman_ch3_title": "Smrt na štapu, granice gajba i završna dova",
+      "qs_doc_yusuf_title": "Poslanik Jusuf: Strpljenje, čednost i najljepša priča",
+      "qs_doc_yusuf_subtitle": "San i bunar, kušnja u Egiptu, zatvor, glad, oprost i ponovni susret",
+      "qs_doc_yusuf_tag": "Strpljenje i oprost",
+      "qs_doc_yusuf_ch1_title": "San, spletka braće, bunar i dolazak u Egipat",
+      "qs_doc_yusuf_ch2_title": "Kušnja, zatvor, kraljev san i odgovornost",
+      "qs_doc_yusuf_ch3_title": "Glad, oprost, susret i završna dova"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -15075,7 +15231,13 @@
       "qs_doc_sulaiman_tag": "ஞானம் & நன்றி",
       "qs_doc_sulaiman_ch1_title": "ஞானமான தீர்ப்பு, காற்று, செம்பு ஊற்று & எறும்பு பள்ளத்தாக்கு",
       "qs_doc_sulaiman_ch2_title": "சோதனை, தவ்பா, பைத்துல் மக்திஸ் & நீதியின் ஞானம்",
-      "qs_doc_sulaiman_ch3_title": "கோலில் மறைவு, மறைவானதன் எல்லை & நிறைவு துஆ"
+      "qs_doc_sulaiman_ch3_title": "கோலில் மறைவு, மறைவானதன் எல்லை & நிறைவு துஆ",
+      "qs_doc_yusuf_title": "நபி யூசுஃப்: பொறுமை, தூய்மை & மிகச் சிறந்த வரலாறு",
+      "qs_doc_yusuf_subtitle": "கனவும் கிணறும், எகிப்தின் சோதனை, சிறை அழைப்பு, பஞ்சம், மன்னிப்பு மற்றும் சந்திப்பு",
+      "qs_doc_yusuf_tag": "பொறுமை & மன்னிப்பு",
+      "qs_doc_yusuf_ch1_title": "கனவு, சகோதரர்கள் சதி, கிணறு & எகிப்து வருகை",
+      "qs_doc_yusuf_ch2_title": "சோதனை, சிறை அழைப்பு, அரசர் கனவு & பொறுப்பு",
+      "qs_doc_yusuf_ch3_title": "பஞ்சம், மன்னிப்பு, சந்திப்பு & நிறைவு துஆ"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -15624,7 +15786,13 @@
       "qs_doc_sulaiman_tag": "వివేకం & కృతజ్ఞత",
       "qs_doc_sulaiman_ch1_title": "వివేకపు తీర్పు, గాలి, రాగి ఊట & చీమల లోయ",
       "qs_doc_sulaiman_ch2_title": "పరీక్ష, తౌబా, బైతుల్ మఖ్దిస్ & న్యాయ వివేకం",
-      "qs_doc_sulaiman_ch3_title": "కర్రపై నిష్క్రమణ, అదృశ్య పరిమితులు & ముగింపు దుఆ"
+      "qs_doc_sulaiman_ch3_title": "కర్రపై నిష్క్రమణ, అదృశ్య పరిమితులు & ముగింపు దుఆ",
+      "qs_doc_yusuf_title": "ప్రవక్త యూసుఫ్: సహనం, పవిత్రత & అత్యుత్తమ కథనం",
+      "qs_doc_yusuf_subtitle": "కల & బావి, ఈజిప్ట్ పరీక్ష, చెరసాల దావత్, కరువు, క్షమ & కలయిక",
+      "qs_doc_yusuf_tag": "సహనం & క్షమ",
+      "qs_doc_yusuf_ch1_title": "కల, సోదరుల కుట్ర, బావి & ఈజిప్ట్ ప్రవేశం",
+      "qs_doc_yusuf_ch2_title": "పరీక్ష, చెరసాల దావత్, రాజు కల & బాధ్యత",
+      "qs_doc_yusuf_ch3_title": "కరువు, క్షమ, కలయిక & ముగింపు దుఆ"
     }
   }
 }
