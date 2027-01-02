@@ -7,8 +7,9 @@ import 'package:qalbe_salim/data/qs_documentary_data.dart';
 void main() {
   group('QS Documentary Data, Covers & 28-Language QA', () {
     test('contains Ayyub, Kahf, Saba, Water, Civilization, and Ramadan Science', () {
-      expect(kQsDocumentaries.length, greaterThanOrEqualTo(7));
+      expect(kQsDocumentaries.length, greaterThanOrEqualTo(8));
       final ids = kQsDocumentaries.map((s) => s.id).toList();
+      expect(ids, contains('qs_doc_sulaiman'));
       expect(ids, contains('qs_doc_hijr'));
       expect(ids, contains('qs_doc_ayyub'));
       expect(ids, contains('qs_doc_kahf'));
@@ -17,7 +18,7 @@ void main() {
       expect(ids, contains('qs_doc_civilization'));
       expect(ids, contains('qs_doc_ramadan_science'));
 
-      for (final id in ['qs_doc_hijr', 'qs_doc_ayyub', 'qs_doc_kahf', 'qs_doc_saba', 'qs_doc_water']) {
+      for (final id in ['qs_doc_sulaiman', 'qs_doc_hijr', 'qs_doc_ayyub', 'qs_doc_kahf', 'qs_doc_saba', 'qs_doc_water']) {
         final s = kQsDocumentaries.firstWhere((e) => e.id == id);
         expect(s.chapters.length, 3, reason: '$id should be merged into 3 long chapters');
         expect(s.coverAssetPath, isNotNull);
@@ -31,7 +32,7 @@ void main() {
     });
 
     test('All 3-part seamless documentaries have clean prose, covers & verses', () {
-      for (final id in ['qs_doc_hijr', 'qs_doc_ayyub', 'qs_doc_kahf', 'qs_doc_saba', 'qs_doc_water']) {
+      for (final id in ['qs_doc_sulaiman', 'qs_doc_hijr', 'qs_doc_ayyub', 'qs_doc_kahf', 'qs_doc_saba', 'qs_doc_water']) {
         final s = kQsDocumentaries.firstWhere((e) => e.id == id);
         for (var i = 0; i < s.chapters.length; i++) {
           final ch = s.chapters[i];

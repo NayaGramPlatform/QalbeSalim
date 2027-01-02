@@ -795,7 +795,13 @@
       "qs_doc_hijr_tag": "ইতিহাস ও সতর্কতা",
       "qs_doc_hijr_ch1_title": "পাহাড়ের ঘর, সালিহ (আ.) ও পানির ন্যায্য ভাগ",
       "qs_doc_hijr_ch2_title": "ষড়যন্ত্র, প্রত্নতত্ত্ব ও হিজরের সহিহ হাদিস",
-      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া"
+      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া",
+      "qs_doc_sulaiman_title": "নবী সুলাইমান (আ.): প্রজ্ঞা, ক্ষমতা ও শোকরের শিক্ষা",
+      "qs_doc_sulaiman_subtitle": "শস্যক্ষেতের বিচার, বাতাস ও জিন, পিঁপড়ার উপত্যকা, তাওবা এবং লাঠিতে ভর দেওয়া মৃত্যুর শিক্ষা",
+      "qs_doc_sulaiman_tag": "প্রজ্ঞা ও শোকর",
+      "qs_doc_sulaiman_ch1_title": "প্রজ্ঞার বিচার, বাতাস, তামার ঝরনা ও পিঁপড়ার উপত্যকা",
+      "qs_doc_sulaiman_ch2_title": "পরীক্ষা, তাওবা, বাইতুল মাকদিস ও বিচারের প্রজ্ঞা",
+      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া"
     },
     "bn_IN": {
       "app_title": "ক্বালবে সালীম",
@@ -1338,7 +1344,13 @@
       "qs_doc_hijr_tag": "ইতিহাস ও সতর্কতা",
       "qs_doc_hijr_ch1_title": "পাহাড়ের ঘর, সালিহ (আ.) ও পানির ন্যায্য ভাগ",
       "qs_doc_hijr_ch2_title": "ষড়যন্ত্র, প্রত্নতত্ত্ব ও হিজরের সহিহ হাদিস",
-      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া"
+      "qs_doc_hijr_ch3_title": "পাথরও ক্ষয়ে যায়: শিক্ষা, আমল ও শেষ দোয়া",
+      "qs_doc_sulaiman_title": "নবী সুলাইমান (আ.): প্রজ্ঞা, ক্ষমতা ও শোকরের শিক্ষা",
+      "qs_doc_sulaiman_subtitle": "শস্যক্ষেতের বিচার, বাতাস ও জিন, পিঁপড়ার উপত্যকা, তাওবা এবং লাঠিতে ভর দেওয়া মৃত্যুর শিক্ষা",
+      "qs_doc_sulaiman_tag": "প্রজ্ঞা ও শোকর",
+      "qs_doc_sulaiman_ch1_title": "প্রজ্ঞার বিচার, বাতাস, তামার ঝরনা ও পিঁপড়ার উপত্যকা",
+      "qs_doc_sulaiman_ch2_title": "পরীক্ষা, তাওবা, বাইতুল মাকদিস ও বিচারের প্রজ্ঞা",
+      "qs_doc_sulaiman_ch3_title": "লাঠিতে ভর দেওয়া মৃত্যু, গায়েবের শিক্ষা ও শেষ দোয়া"
     },
     "en": {
       "app_title": "Qalbe Salim",
@@ -1881,7 +1893,13 @@
       "qs_doc_hijr_tag": "History & Warning",
       "qs_doc_hijr_ch1_title": "Mountain Homes, Prophet Salih & Shared Water",
       "qs_doc_hijr_ch2_title": "The Plot, Archaeology & Hadith on Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Even Stone Erodes: Lessons & Closing Prayer"
+      "qs_doc_hijr_ch3_title": "Even Stone Erodes: Lessons & Closing Prayer",
+      "qs_doc_sulaiman_title": "Prophet Sulaiman: Wisdom, Power & Gratitude",
+      "qs_doc_sulaiman_subtitle": "The field judgment, wind & jinn, valley of ants, repentance, and lessons from his passing",
+      "qs_doc_sulaiman_tag": "Wisdom & Gratitude",
+      "qs_doc_sulaiman_ch1_title": "Wise Judgment, Wind, Copper Spring & Valley of Ants",
+      "qs_doc_sulaiman_ch2_title": "The Trial, Repentance, Al-Aqsa & Wisdom in Judgment",
+      "qs_doc_sulaiman_ch3_title": "Passing Upon His Staff, Unseen Limits & Closing Prayer"
     },
     "ar": {
       "app_title": "قلب سليم",
@@ -2424,7 +2442,13 @@
       "qs_doc_hijr_tag": "تاريخ وعبرة",
       "qs_doc_hijr_ch1_title": "بيوت الجبال وصالح عليه السلام وقسمة الماء",
       "qs_doc_hijr_ch2_title": "المؤامرة والآثار وحديث الحجر الصحيح",
-      "qs_doc_hijr_ch3_title": "حتى الصخر يتآكل: الدروس والدعاء الختامي"
+      "qs_doc_hijr_ch3_title": "حتى الصخر يتآكل: الدروس والدعاء الختامي",
+      "qs_doc_sulaiman_title": "النبي سليمان (عليه السلام): الحكمة والملك والشكر",
+      "qs_doc_sulaiman_subtitle": "قضاء الحرث، الريح والجن، وادي النمل، التوبة، ودروس وفاته متكئاً على عصاه",
+      "qs_doc_sulaiman_tag": "حكمة وشكر",
+      "qs_doc_sulaiman_ch1_title": "حكمة القضاء، الريح، عين القطر ووادي النمل",
+      "qs_doc_sulaiman_ch2_title": "الابتلاء، التوبة، بيت المقدس وحكمة الحكم",
+      "qs_doc_sulaiman_ch3_title": "الوفاة على العصا، حدود الغيب والدعاء الختامي"
     },
     "ur": {
       "app_title": "قلب سلیم",
@@ -2967,7 +2991,13 @@
       "qs_doc_hijr_tag": "تاریخ و عبرت",
       "qs_doc_hijr_ch1_title": "پہاڑ کے گھر، صالحؑ اور پانی کی منصفانہ تقسیم",
       "qs_doc_hijr_ch2_title": "سازش، آثارِ قدیمہ اور حجر کی صحیح حدیث",
-      "qs_doc_hijr_ch3_title": "پتھر بھی گھس جاتا ہے: اسباق اور اختتامی دعا"
+      "qs_doc_hijr_ch3_title": "پتھر بھی گھس جاتا ہے: اسباق اور اختتامی دعا",
+      "qs_doc_sulaiman_title": "نبی سلیمان (علیہ السلام): حکمت، حکومت اور شکر کی تعلیم",
+      "qs_doc_sulaiman_subtitle": "کھیت کا فیصلہ، ہوا اور جنات، چیونٹیوں کی وادی، توبہ اور عصا کے سہارے وفات کا سبق",
+      "qs_doc_sulaiman_tag": "حکمت و شکر",
+      "qs_doc_sulaiman_ch1_title": "حکمت کا فیصلہ، ہوا، تانبے کا چشمہ اور وادیِ نمل",
+      "qs_doc_sulaiman_ch2_title": "آزمائش، توبہ، بیت المقدس اور عدل کی حکمت",
+      "qs_doc_sulaiman_ch3_title": "عصا پر وفات، غیب کی حقیقت اور اختتامی دعا"
     },
     "uz": {
       "app_title": "Qalbe Salim",
@@ -3510,7 +3540,13 @@
       "qs_doc_hijr_tag": "Tarix va ibrat",
       "qs_doc_hijr_ch1_title": "Tog‘ uylari, Solih (a.s.) va suv taqsimi",
       "qs_doc_hijr_ch2_title": "Fitna, arxeologiya va Hijr haqidagi hadis",
-      "qs_doc_hijr_ch3_title": "Tosh ham yemirilar: saboqlar va yakuniy duo"
+      "qs_doc_hijr_ch3_title": "Tosh ham yemirilar: saboqlar va yakuniy duo",
+      "qs_doc_sulaiman_title": "Payg‘ambar Sulaymon: Hikmat, qudrat va shukr sabog‘i",
+      "qs_doc_sulaiman_subtitle": "Ekin hukmi, shamol va jinlar, chumolilar vodiysi, tavba va hassaga tayangan o‘lim ibrati",
+      "qs_doc_sulaiman_tag": "Hikmat va shukr",
+      "qs_doc_sulaiman_ch1_title": "Hikmatli hukm, shamol, mis bulog‘i va chumolilar vodiysi",
+      "qs_doc_sulaiman_ch2_title": "Sinov, tavba, Baytul Maqdis va hukm hikmati",
+      "qs_doc_sulaiman_ch3_title": "Hassaga tayangan vafot, g‘ayb chegarasi va yakuniy duo"
     },
     "hi": {
       "app_title": "क़ल्बे सलीम",
@@ -4053,7 +4089,13 @@
       "qs_doc_hijr_tag": "इतिहास व चेतावनी",
       "qs_doc_hijr_ch1_title": "पहाड़ के घर, सालेह और पानी का न्यायपूर्ण बँटवारा",
       "qs_doc_hijr_ch2_title": "षड्यंत्र, पुरातत्व और हिज्र की सहीह हदीस",
-      "qs_doc_hijr_ch3_title": "पत्थर भी घिसता है: सीख और अंतिम दुआ"
+      "qs_doc_hijr_ch3_title": "पत्थर भी घिसता है: सीख और अंतिम दुआ",
+      "qs_doc_sulaiman_title": "पैग़ंबर सुलैमान (अ.): हिकमत, शक्ति और शुक्र की सीख",
+      "qs_doc_sulaiman_subtitle": "खेत का न्याय, हवा और जिन्न, चींटियों की घाटी, तौबा और लाठी के सहारे मृत्यु का सबक़",
+      "qs_doc_sulaiman_tag": "हिकमत और शुक्र",
+      "qs_doc_sulaiman_ch1_title": "न्याय की हिकमत, हवा, ताँबे का चश्मा और चींटियों की घाटी",
+      "qs_doc_sulaiman_ch2_title": "परीक्षा, तौबा, बैतुल मक़दिस और न्याय की समझ",
+      "qs_doc_sulaiman_ch3_title": "लाठी पर मृत्यु, ग़ैब की सीमा और अंतिम दुआ"
     },
     "tr": {
       "app_title": "Kalbi Selim",
@@ -4596,7 +4638,13 @@
       "qs_doc_hijr_tag": "Tarih ve İbret",
       "qs_doc_hijr_ch1_title": "Dağ Evleri, Hz. Salih ve Adil Su Paylaşımı",
       "qs_doc_hijr_ch2_title": "Komplo, Arkeoloji ve Hicr Hakkındaki Hadis",
-      "qs_doc_hijr_ch3_title": "Taş da Aşınır: Dersler ve Kapanış Duası"
+      "qs_doc_hijr_ch3_title": "Taş da Aşınır: Dersler ve Kapanış Duası",
+      "qs_doc_sulaiman_title": "Hz. Süleyman: Hikmet, İktidar ve Şükür Dersi",
+      "qs_doc_sulaiman_subtitle": "Ekin hükmü, rüzgâr ve cinler, karınca vadisi, tövbe ve asaya dayalı vefatın ibreti",
+      "qs_doc_sulaiman_tag": "Hikmet ve Şükür",
+      "qs_doc_sulaiman_ch1_title": "Hikmetli Hüküm, Rüzgâr, Bakır Kaynağı ve Karınca Vadisi",
+      "qs_doc_sulaiman_ch2_title": "İmtihan, Tövbe, Beytülmakdis ve Adalet Hikmeti",
+      "qs_doc_sulaiman_ch3_title": "Asaya Dayalı Vefat, Gaybın Sınırı ve Kapanış Duası"
     },
     "id": {
       "app_title": "Qalbe Salim",
@@ -5139,7 +5187,13 @@
       "qs_doc_hijr_tag": "Sejarah & Peringatan",
       "qs_doc_hijr_ch1_title": "Rumah Gunung, Nabi Saleh & Pembagian Air",
       "qs_doc_hijr_ch2_title": "Persekongkolan, Arkeologi & Hadis Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Batu Pun Lapuk: Pelajaran & Doa Penutup"
+      "qs_doc_hijr_ch3_title": "Batu Pun Lapuk: Pelajaran & Doa Penutup",
+      "qs_doc_sulaiman_title": "Nabi Sulaiman: Hikmah, Kekuasaan & Syukur",
+      "qs_doc_sulaiman_subtitle": "Putusan kebun, angin & jin, lembah semut, tobat, dan pelajaran dari wafatnya",
+      "qs_doc_sulaiman_tag": "Hikmah & Syukur",
+      "qs_doc_sulaiman_ch1_title": "Putusan Bijak, Angin, Mata Air Tembaga & Lembah Semut",
+      "qs_doc_sulaiman_ch2_title": "Ujian, Tobat, Baitul Maqdis & Hikmah Keadilan",
+      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Gaib & Doa Penutup"
     },
     "ms": {
       "app_title": "Qalbe Salim",
@@ -5682,7 +5736,13 @@
       "qs_doc_hijr_tag": "Sejarah & Iktibar",
       "qs_doc_hijr_ch1_title": "Rumah Gunung, Nabi Saleh & Bahagian Air",
       "qs_doc_hijr_ch2_title": "Pakatan, Arkeologi & Hadis Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Batu Pun Terhakis: Pengajaran & Doa Penutup"
+      "qs_doc_hijr_ch3_title": "Batu Pun Terhakis: Pengajaran & Doa Penutup",
+      "qs_doc_sulaiman_title": "Nabi Sulaiman: Hikmah, Kekuasaan & Syukur",
+      "qs_doc_sulaiman_subtitle": "Keputusan kebun, angin & jin, lembah semut, taubat, dan pengajaran kewafatan baginda",
+      "qs_doc_sulaiman_tag": "Hikmah & Syukur",
+      "qs_doc_sulaiman_ch1_title": "Hukuman Bijak, Angin, Mata Air Tembaga & Lembah Semut",
+      "qs_doc_sulaiman_ch2_title": "Ujian, Taubat, Baitul Maqdis & Hikmah Keadilan",
+      "qs_doc_sulaiman_ch3_title": "Wafat di Atas Tongkat, Batas Ghaib & Doa Penutup"
     },
     "fa": {
       "app_title": "قلب سلیم",
@@ -6225,7 +6285,13 @@
       "qs_doc_hijr_tag": "تاریخ و عبرت",
       "qs_doc_hijr_ch1_title": "خانه‌های کوه، صالح (ع) و تقسیم عادلانه آب",
       "qs_doc_hijr_ch2_title": "توطئه، باستان‌شناسی و حدیث صحیح حجر",
-      "qs_doc_hijr_ch3_title": "سنگ هم فرسوده می‌شود: درس‌ها و دعای پایانی"
+      "qs_doc_hijr_ch3_title": "سنگ هم فرسوده می‌شود: درس‌ها و دعای پایانی",
+      "qs_doc_sulaiman_title": "پیامبر سلیمان (ع): حکمت، قدرت و شکرگزاری",
+      "qs_doc_sulaiman_subtitle": "داوری مزرعه، باد و جن، وادی مورچگان، توبه و درس درگذشت بر عصا",
+      "qs_doc_sulaiman_tag": "حکمت و شکر",
+      "qs_doc_sulaiman_ch1_title": "داوری حکیمانه، باد، چشمه مس و وادی مورچگان",
+      "qs_doc_sulaiman_ch2_title": "آزمایش، توبه، بیت‌المقدس و حکمت قضاوت",
+      "qs_doc_sulaiman_ch3_title": "وفات بر عصا، مرز غیب و دعای پایانی"
     },
     "fr": {
       "app_title": "Qalbe Salim",
@@ -6768,7 +6834,13 @@
       "qs_doc_hijr_tag": "Histoire & Rappel",
       "qs_doc_hijr_ch1_title": "Maisons de roche, Salih et partage équitable de l’eau",
       "qs_doc_hijr_ch2_title": "Le complot, l’archéologie et le hadith sur Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Même la pierre s’érode : leçons et prière finale"
+      "qs_doc_hijr_ch3_title": "Même la pierre s’érode : leçons et prière finale",
+      "qs_doc_sulaiman_title": "Prophète Souleymane : Sagesse, Pouvoir & Gratitude",
+      "qs_doc_sulaiman_subtitle": "Jugement du champ, vent et djinns, vallée des fourmis, repentir et leçons de son départ",
+      "qs_doc_sulaiman_tag": "Sagesse & Gratitude",
+      "qs_doc_sulaiman_ch1_title": "Jugement sage, vent, source de cuivre & vallée des fourmis",
+      "qs_doc_sulaiman_ch2_title": "L’épreuve, le repentir, Al-Aqsa & la sagesse de la justice",
+      "qs_doc_sulaiman_ch3_title": "Sa mort sur son bâton, limites de l’invisible & prière finale"
     },
     "de": {
       "app_title": "Qalbe Salim",
@@ -7311,7 +7383,13 @@
       "qs_doc_hijr_tag": "Geschichte & Mahnung",
       "qs_doc_hijr_ch1_title": "Felsenhäuser, Salih & gerechte Wasserteilung",
       "qs_doc_hijr_ch2_title": "Die Verschwörung, Archäologie & Hadith zu Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Selbst Stein verwittert: Lehren & Abschlussgebet"
+      "qs_doc_hijr_ch3_title": "Selbst Stein verwittert: Lehren & Abschlussgebet",
+      "qs_doc_sulaiman_title": "Prophet Sulaiman: Weisheit, Macht & Dankbarkeit",
+      "qs_doc_sulaiman_subtitle": "Das Feldurteil, Wind und Dschinn, Tal der Ameisen, Reue und Lehren seines Hinscheidens",
+      "qs_doc_sulaiman_tag": "Weisheit & Dank",
+      "qs_doc_sulaiman_ch1_title": "Weises Urteil, Wind, Kupferquelle & Tal der Ameisen",
+      "qs_doc_sulaiman_ch2_title": "Prüfung, Reue, Baitul Maqdis & Weisheit im Recht",
+      "qs_doc_sulaiman_ch3_title": "Abschied am Stab, Grenzen des Verborgenen & Schlussgebet"
     },
     "es": {
       "app_title": "Qalbe Salim",
@@ -7854,7 +7932,13 @@
       "qs_doc_hijr_tag": "Historia y Advertencia",
       "qs_doc_hijr_ch1_title": "Casas de montaña, Salih y agua compartida",
       "qs_doc_hijr_ch2_title": "La conspiración, arqueología y hadiz sobre Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Incluso la piedra se erosiona: lecciones y oración"
+      "qs_doc_hijr_ch3_title": "Incluso la piedra se erosiona: lecciones y oración",
+      "qs_doc_sulaiman_title": "Profeta Sulaimán: Sabiduría, Poder y Gratitud",
+      "qs_doc_sulaiman_subtitle": "El juicio del campo, viento y genios, valle de las hormigas, arrepentimiento y su partida",
+      "qs_doc_sulaiman_tag": "Sabiduría y Gratitud",
+      "qs_doc_sulaiman_ch1_title": "Juicio sabio, viento, manantial de cobre y valle de hormigas",
+      "qs_doc_sulaiman_ch2_title": "La prueba, arrepentimiento, Al-Aqsa y sabiduría judicial",
+      "qs_doc_sulaiman_ch3_title": "Su partida sobre el bastón, lo oculto y súplica final"
     },
     "ru": {
       "app_title": "Кальбе Салим",
@@ -8397,7 +8481,13 @@
       "qs_doc_hijr_tag": "История и предостережение",
       "qs_doc_hijr_ch1_title": "Дома в горах, Салих и справедливый раздел воды",
       "qs_doc_hijr_ch2_title": "Заговор, археология и хадис об аль-Хиджре",
-      "qs_doc_hijr_ch3_title": "Даже камень разрушается: уроки и дуа"
+      "qs_doc_hijr_ch3_title": "Даже камень разрушается: уроки и дуа",
+      "qs_doc_sulaiman_title": "Пророк Сулейман: мудрость, власть и благодарность",
+      "qs_doc_sulaiman_subtitle": "Суд о поле, ветер и джинны, долина муравьёв, покаяние и урок его кончины",
+      "qs_doc_sulaiman_tag": "Мудрость и благодарность",
+      "qs_doc_sulaiman_ch1_title": "Мудрый суд, ветер, медный источник и долина муравьёв",
+      "qs_doc_sulaiman_ch2_title": "Испытание, покаяние, Байт аль-Макдис и мудрость суда",
+      "qs_doc_sulaiman_ch3_title": "Кончина на посохе, границы сокровенного и мольба"
     },
     "zh": {
       "app_title": "纯洁之心",
@@ -8940,7 +9030,13 @@
       "qs_doc_hijr_tag": "历史与警示",
       "qs_doc_hijr_ch1_title": "山中石屋、萨利赫与公平分水",
       "qs_doc_hijr_ch2_title": "密谋、考古学与石谷的圣训",
-      "qs_doc_hijr_ch3_title": "顽石亦风化：启示与结尾祈祷"
+      "qs_doc_hijr_ch3_title": "顽石亦风化：启示与结尾祈祷",
+      "qs_doc_sulaiman_title": "先知苏莱曼：智慧、权力与感恩",
+      "qs_doc_sulaiman_subtitle": "田地裁决、风与精灵、蚁谷、悔悟与倚杖离世的启示",
+      "qs_doc_sulaiman_tag": "智慧与感恩",
+      "qs_doc_sulaiman_ch1_title": "智慧裁决、风、铜泉与蚁谷",
+      "qs_doc_sulaiman_ch2_title": "考验、悔悟、远寺与司法智慧",
+      "qs_doc_sulaiman_ch3_title": "倚杖离世、幽玄界限与结束祈祷"
     },
     "ja": {
       "app_title": "カルベ・サリム",
@@ -9483,7 +9579,13 @@
       "qs_doc_hijr_tag": "歴史と戒め",
       "qs_doc_hijr_ch1_title": "山の住まい・サーリフと公正な水の分け合い",
       "qs_doc_hijr_ch2_title": "陰謀・考古学とヒジュルのハディース",
-      "qs_doc_hijr_ch3_title": "石さえ風化する：教訓と結びの祈り"
+      "qs_doc_hijr_ch3_title": "石さえ風化する：教訓と結びの祈り",
+      "qs_doc_sulaiman_title": "預言者スライマーン：知恵・権力・感謝の教え",
+      "qs_doc_sulaiman_subtitle": "畑の裁き、風とジン、アリの谷、悔い改め、杖にもたれた最期の教訓",
+      "qs_doc_sulaiman_tag": "知恵と感謝",
+      "qs_doc_sulaiman_ch1_title": "賢明な裁き・風・銅の泉とアリの谷",
+      "qs_doc_sulaiman_ch2_title": "試練・悔い改め・聖地と公正な裁き",
+      "qs_doc_sulaiman_ch3_title": "杖での最期・不可知の境界と結びの祈り"
     },
     "ko": {
       "app_title": "칼베 살림",
@@ -10026,7 +10128,13 @@
       "qs_doc_hijr_tag": "역사와 경고",
       "qs_doc_hijr_ch1_title": "산악의 집, 살리흐와 공정한 물 나눔",
       "qs_doc_hijr_ch2_title": "음모, 고고학과 알히즈르의 하디스",
-      "qs_doc_hijr_ch3_title": "돌도 닳는다: 교훈과 마무리 기도"
+      "qs_doc_hijr_ch3_title": "돌도 닳는다: 교훈과 마무리 기도",
+      "qs_doc_sulaiman_title": "예언자 술라이만: 지혜, 권능 그리고 감사",
+      "qs_doc_sulaiman_subtitle": "밭의 판결, 바람과 진, 개미 골짜기, 회개와 지팡이에 기댄 별세의 교훈",
+      "qs_doc_sulaiman_tag": "지혜와 감사",
+      "qs_doc_sulaiman_ch1_title": "지혜로운 판결, 바람, 구리 샘과 개미 골짜기",
+      "qs_doc_sulaiman_ch2_title": "시련, 회개, 성지와 공정한 판결의 지혜",
+      "qs_doc_sulaiman_ch3_title": "지팡이 위의 별세, 보이지 않는 영역과 맺음 기도"
     },
     "pt": {
       "app_title": "Qalbe Salim",
@@ -10569,7 +10677,13 @@
       "qs_doc_hijr_tag": "História e Alerta",
       "qs_doc_hijr_ch1_title": "Casas na montanha, Salih e partilha da água",
       "qs_doc_hijr_ch2_title": "A conspiração, arqueologia e hadith de Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Até a pedra se desgasta: lições e prece final"
+      "qs_doc_hijr_ch3_title": "Até a pedra se desgasta: lições e prece final",
+      "qs_doc_sulaiman_title": "Profeta Sulaiman: Sabedoria, Poder e Gratidão",
+      "qs_doc_sulaiman_subtitle": "O julgamento do campo, vento e gênios, vale das formigas, arrependimento e sua partida",
+      "qs_doc_sulaiman_tag": "Sabedoria e Gratidão",
+      "qs_doc_sulaiman_ch1_title": "Julgamento sábio, vento, fonte de cobre e vale das formigas",
+      "qs_doc_sulaiman_ch2_title": "A provação, arrependimento, Al-Aqsa e sabedoria judicial",
+      "qs_doc_sulaiman_ch3_title": "Partida sobre o cajado, limites do oculto e oração final"
     },
     "it": {
       "app_title": "Qalbe Salim",
@@ -11112,7 +11226,13 @@
       "qs_doc_hijr_tag": "Storia e Monito",
       "qs_doc_hijr_ch1_title": "Case nella roccia, Salih e condivisione dell’acqua",
       "qs_doc_hijr_ch2_title": "Il complotto, l’archeologia e l’hadith su Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Anche la pietra si erode: lezioni e preghiera"
+      "qs_doc_hijr_ch3_title": "Anche la pietra si erode: lezioni e preghiera",
+      "qs_doc_sulaiman_title": "Profeta Sulaiman: Saggezza, Potere e Gratitudine",
+      "qs_doc_sulaiman_subtitle": "Il giudizio del campo, vento e jinn, valle delle formiche, pentimento e la sua dipartita",
+      "qs_doc_sulaiman_tag": "Saggezza e Gratitudine",
+      "qs_doc_sulaiman_ch1_title": "Giudizio saggio, vento, sorgente di rame e valle delle formiche",
+      "qs_doc_sulaiman_ch2_title": "La prova, pentimento, Al-Aqsa e saggezza del giudizio",
+      "qs_doc_sulaiman_ch3_title": "La dipartita sul bastone, limiti dell’invisibile e preghiera finale"
     },
     "pl": {
       "app_title": "Qalbe Salim",
@@ -11655,7 +11775,13 @@
       "qs_doc_hijr_tag": "Historia i przestroga",
       "qs_doc_hijr_ch1_title": "Domy w górach, Salih i sprawiedliwy podział wody",
       "qs_doc_hijr_ch2_title": "Spisek, archeologia i hadis o Al-Hidżr",
-      "qs_doc_hijr_ch3_title": "Nawet kamień wietrzeje: lekcje i modlitwa"
+      "qs_doc_hijr_ch3_title": "Nawet kamień wietrzeje: lekcje i modlitwa",
+      "qs_doc_sulaiman_title": "Prorok Sulajman: Mądrość, władza i wdzięczność",
+      "qs_doc_sulaiman_subtitle": "Sąd o polu, wiatr i dżinny, dolina mrówek, skrucha i lekcja z jego odejścia",
+      "qs_doc_sulaiman_tag": "Mądrość i wdzięczność",
+      "qs_doc_sulaiman_ch1_title": "Mądry sąd, wiatr, źródło miedzi i dolina mrówek",
+      "qs_doc_sulaiman_ch2_title": "Próba, skrucha, Al-Aksa i mądrość sprawiedliwości",
+      "qs_doc_sulaiman_ch3_title": "Śmierć na lasce, granice tajemnicy i modlitwa końcowa"
     },
     "nl": {
       "app_title": "Qalbe Salim",
@@ -12198,7 +12324,13 @@
       "qs_doc_hijr_tag": "Geschiedenis & Waarschuwing",
       "qs_doc_hijr_ch1_title": "Bergwoningen, Salih & eerlijke waterverdeling",
       "qs_doc_hijr_ch2_title": "Het complot, archeologie & hadith over Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Zelfs steen slijt: lessen & slotgebed"
+      "qs_doc_hijr_ch3_title": "Zelfs steen slijt: lessen & slotgebed",
+      "qs_doc_sulaiman_title": "Profeet Sulaiman: Wijsheid, Macht & Dankbaarheid",
+      "qs_doc_sulaiman_subtitle": "Het akkeroordeel, wind en djinn, mierenvallei, berouw en lessen uit zijn heengaan",
+      "qs_doc_sulaiman_tag": "Wijsheid & Dank",
+      "qs_doc_sulaiman_ch1_title": "Wijs oordeel, wind, koperbron & mierenvallei",
+      "qs_doc_sulaiman_ch2_title": "Beproeving, berouw, Al-Aqsa & wijsheid in rechtspraak",
+      "qs_doc_sulaiman_ch3_title": "Heengaan op zijn staf, grenzen van het verborgene & slotgebed"
     },
     "sw": {
       "app_title": "Qalbe Salim",
@@ -12741,7 +12873,13 @@
       "qs_doc_hijr_tag": "Historia & Onyo",
       "qs_doc_hijr_ch1_title": "Nyumba za Milimani, Salih & Ugavi wa Maji",
       "qs_doc_hijr_ch2_title": "Njama, Akiolojia & Hadithi ya Al-Hijr",
-      "qs_doc_hijr_ch3_title": "Hata Jiwe Humomonyoka: Mafunzo & Dua"
+      "qs_doc_hijr_ch3_title": "Hata Jiwe Humomonyoka: Mafunzo & Dua",
+      "qs_doc_sulaiman_title": "Nabii Sulaiman: Hekima, Nguvu & Shukrani",
+      "qs_doc_sulaiman_subtitle": "Hukumu ya shamba, upepo na majini, bonde la siafu, toba na funzo la kufariki kwake",
+      "qs_doc_sulaiman_tag": "Hekima & Shukrani",
+      "qs_doc_sulaiman_ch1_title": "Hukumu ya hekima, upepo, chemchemi ya shaba & bonde la siafu",
+      "qs_doc_sulaiman_ch2_title": "Mtihani, toba, Baitul Maqdis & hekima ya haki",
+      "qs_doc_sulaiman_ch3_title": "Kifo juu ya fimbo, mipaka ya ghaibu & dua ya mwisho"
     },
     "so": {
       "app_title": "Qalbe Salim",
@@ -13284,7 +13422,13 @@
       "qs_doc_hijr_tag": "Taariikh & Digniin",
       "qs_doc_hijr_ch1_title": "Guryaha Buuraha, Saalax & Qaybsiga Biyaha",
       "qs_doc_hijr_ch2_title": "Shirqoolka, Raad-raaca & Xadiiska Al-Xijri",
-      "qs_doc_hijr_ch3_title": "Dhagaxuna waa Duugoobaa: Casharro & Duco"
+      "qs_doc_hijr_ch3_title": "Dhagaxuna waa Duugoobaa: Casharro & Duco",
+      "qs_doc_sulaiman_title": "Nebi Suleymaan: Xikmad, Awood & Mahadnaq",
+      "qs_doc_sulaiman_subtitle": "Xukunkii beerta, dabaysha iyo jinka, dooxadii quraanjada, toobadda iyo casharka geeridiisa",
+      "qs_doc_sulaiman_tag": "Xikmad & Mahadnaq",
+      "qs_doc_sulaiman_ch1_title": "Xukun xikmad leh, dabayl, isha naxaasta & dooxada quraanjada",
+      "qs_doc_sulaiman_ch2_title": "Imtixaanka, toobadda, Baytul Maqdis & xikmadda cadaaladda",
+      "qs_doc_sulaiman_ch3_title": "Geerida ushiisa, xadka qeybka & ducada u dambeysa"
     },
     "sq": {
       "app_title": "Qalbe Salim",
@@ -13827,7 +13971,13 @@
       "qs_doc_hijr_tag": "Histori & Paralajmërim",
       "qs_doc_hijr_ch1_title": "Shtëpitë e maleve, Salihu & ndarja e ujit",
       "qs_doc_hijr_ch2_title": "Komploti, arkeologjia & hadithi për Hixhrin",
-      "qs_doc_hijr_ch3_title": "Edhe guri gërryhet: mësimet & lutja finale"
+      "qs_doc_hijr_ch3_title": "Edhe guri gërryhet: mësimet & lutja finale",
+      "qs_doc_sulaiman_title": "Profeti Sulejman: Urtësia, Pushteti & Mirënjohja",
+      "qs_doc_sulaiman_subtitle": "Gjykimi i arës, era dhe xhinët, lugina e milingonave, pendimi dhe mësimi i vdekjes së tij",
+      "qs_doc_sulaiman_tag": "Urtësi & Mirënjohje",
+      "qs_doc_sulaiman_ch1_title": "Gjykim i urtë, era, burimi i bakrit & lugina e milingonave",
+      "qs_doc_sulaiman_ch2_title": "Sprova, pendimi, Bejtul Makdis & urtësia e drejtësisë",
+      "qs_doc_sulaiman_ch3_title": "Vdekja mbi shkop, kufijtë e të fshehtës & lutja e fundit"
     },
     "bs": {
       "app_title": "Qalbe Salim",
@@ -14370,7 +14520,13 @@
       "qs_doc_hijr_tag": "Historija i opomena",
       "qs_doc_hijr_ch1_title": "Planinske kuće, Salih i pravedna podjela vode",
       "qs_doc_hijr_ch2_title": "Zavjera, arheologija i hadis o Hidžru",
-      "qs_doc_hijr_ch3_title": "I kamen se troši: pouke i završna dova"
+      "qs_doc_hijr_ch3_title": "I kamen se troši: pouke i završna dova",
+      "qs_doc_sulaiman_title": "Poslanik Sulejman: Mudrost, moć i zahvalnost",
+      "qs_doc_sulaiman_subtitle": "Presuda o njivi, vjetar i džini, mravlja dolina, pokajanje i pouka njegove smrti",
+      "qs_doc_sulaiman_tag": "Mudrost i zahvalnost",
+      "qs_doc_sulaiman_ch1_title": "Mudra presuda, vjetar, izvor bakra i mravlja dolina",
+      "qs_doc_sulaiman_ch2_title": "Iskušenje, pokajanje, Bejtul-Makdis i mudrost suđenja",
+      "qs_doc_sulaiman_ch3_title": "Smrt na štapu, granice gajba i završna dova"
     },
     "ta": {
       "app_title": "கல்பே சலீம்",
@@ -14913,7 +15069,13 @@
       "qs_doc_hijr_tag": "வரலாறு & எச்சரிக்கை",
       "qs_doc_hijr_ch1_title": "மலை வீடுகள், ஸாலிஹ் & நியாயமான நீர் பங்கீடு",
       "qs_doc_hijr_ch2_title": "சதி, தொல்லியல் & ஹிஜ்ர் பற்றிய ஹதீஸ்",
-      "qs_doc_hijr_ch3_title": "கல்லும் தேயும்: பாடங்கள் & இறுதி துஆ"
+      "qs_doc_hijr_ch3_title": "கல்லும் தேயும்: பாடங்கள் & இறுதி துஆ",
+      "qs_doc_sulaiman_title": "நபி சுலைமான்: ஞானம், அதிகாரம் & நன்றியுணர்வு",
+      "qs_doc_sulaiman_subtitle": "வயல் தீர்ப்பு, காற்றும் ஜின்களும், எறும்பு பள்ளத்தாக்கு, தவ்பா மற்றும் மறைவின் பாடம்",
+      "qs_doc_sulaiman_tag": "ஞானம் & நன்றி",
+      "qs_doc_sulaiman_ch1_title": "ஞானமான தீர்ப்பு, காற்று, செம்பு ஊற்று & எறும்பு பள்ளத்தாக்கு",
+      "qs_doc_sulaiman_ch2_title": "சோதனை, தவ்பா, பைத்துல் மக்திஸ் & நீதியின் ஞானம்",
+      "qs_doc_sulaiman_ch3_title": "கோலில் மறைவு, மறைவானதன் எல்லை & நிறைவு துஆ"
     },
     "te": {
       "app_title": "ఖల్బే సలీమ్",
@@ -15456,7 +15618,13 @@
       "qs_doc_hijr_tag": "చరిత్ర & హెచ్చరిక",
       "qs_doc_hijr_ch1_title": "కొండ ఇళ్లు, సాలిహ్ & నీటి న్యాయమైన పంపకం",
       "qs_doc_hijr_ch2_title": "కుట్ర, పురావస్తు & హిజ్ర్ హదీసు",
-      "qs_doc_hijr_ch3_title": "రాయి కూడా కరిగిపోతుంది: పాఠాలు & ముగింపు దుఆ"
+      "qs_doc_hijr_ch3_title": "రాయి కూడా కరిగిపోతుంది: పాఠాలు & ముగింపు దుఆ",
+      "qs_doc_sulaiman_title": "ప్రవక్త సులైమాన్: వివేకం, అధికారం & కృతజ్ఞత",
+      "qs_doc_sulaiman_subtitle": "పొలం తీర్పు, గాలి & జిన్నులు, చీమల లోయ, తౌబా మరియు ఆయన నిష్క్రమణ పాఠం",
+      "qs_doc_sulaiman_tag": "వివేకం & కృతజ్ఞత",
+      "qs_doc_sulaiman_ch1_title": "వివేకపు తీర్పు, గాలి, రాగి ఊట & చీమల లోయ",
+      "qs_doc_sulaiman_ch2_title": "పరీక్ష, తౌబా, బైతుల్ మఖ్దిస్ & న్యాయ వివేకం",
+      "qs_doc_sulaiman_ch3_title": "కర్రపై నిష్క్రమణ, అదృశ్య పరిమితులు & ముగింపు దుఆ"
     }
   }
 }
